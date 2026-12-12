@@ -75,3 +75,11 @@ jq -f "$root/scripts/canon.jq" "$tmp/t.json" >"$tmp/c.json"
 for part in protocols kex cert http other; do
   jq --arg p "$part" -f "$root/scripts/part.jq" "$tmp/c.json" | w "tls-$part.json"
 done
+jq -rn --arg h "$host" --arg t "${SECONDS}s" --slurpfile d "$out/dns.json" --slurpfile w "$out/http.json" \
+  --slurpfile p "$out/pqc.json" --slurpfile e "$out/email.json" --slurpfile c "$tmp/c.json" '
+  def st($x): if $x == null then "-" else ($x.https.status|tostring) end;
+  [$h, $t, "v4=" + st($w[0].v4), "v6=" + st($w[0].v6),
+   "tls13=" + (if any($c[0][]; .id == "TLS1_3" and (.finding|startswith("offered"))) then "yes" else "no" end),
+   "pqc=" + (if ($p[0].X25519MLKEM768 // false) then "yes" else "no" end),
+   "emsign=" + ([$c[0][] | select(.id|test("intermediate_cert_chain|cert_caIssuers")) | .finding | select(test("emSign"))] | if length > 0 then "YES" else "no" end),
+   "dmarc=" + (($e[0].dmarc[0] // "") | (capture("p=(?<p>[a-z]+)"; "i").p // "none"))] | join(" ")'
