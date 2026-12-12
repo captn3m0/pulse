@@ -42,7 +42,6 @@ def summarise(r, meta):
         "kyber_draft": "Kyber" in kems,
         "emsign": sorted({x for c in chain for x in re.findall(r"emSign (?:ECC )?Root CA - [A-Z]\d", c)}),
         "hsts": any(f[:1].isdigit() for f in finding(r, "HSTS_time")),
-        "grade": (finding(r, "overall_grade") or [""])[0],
         "dnssec": r["dns"]["dnssec"], "caa": bool(r["dns"]["caa"]),
         "mx": bool(r["email"]["mx"]), "spf": bool(r["email"]["spf"]),
         "dmarc": m.group(1).lower() if m else ("none" if dmarc else ""),
@@ -80,20 +79,27 @@ def page(path, title, desc, body, jsonld=None):
 <meta property="og:title" content="{escape(title)}">
 <meta property="og:description" content="{escape(desc)}">
 <meta property="og:url" content="{url}">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="/blades.min.css">
 <link rel="stylesheet" href="/style.css">
+<script src="/theme.js"></script>
 <script src="/filter.js" defer></script>
 {ld}
 </head>
 <body>
-<header><a href="/" class="home">Pulse</a>: security of Indian government websites</header>
-<main>
+<header class="container"><nav>
+<ul><li><a href="/" class="home"><strong>Pulse</strong></a></li><li>security of Indian government websites</li></ul>
+<ul><li><button id="theme" type="button" class="outline secondary" hidden>Theme: auto</button></li></ul>
+</nav></header>
+<main class="container">
 {body}
 </main>
-<footer><p>Scanned from Bengaluru with <a href="https://testssl.sh/">testssl.sh</a> and OpenSSL.
-Raw data on <a href="{repo}">GitHub</a>. <a href="/#corrections">Report a correction</a>.</p></footer>
+<footer class="container"><p><small>Scanned from Bengaluru with <a href="https://testssl.sh/">testssl.sh</a> and OpenSSL.
+Raw data on <a href="{repo}">GitHub</a>. <a href="/#corrections">Report a correction</a>.</small></p></footer>
 </body>
 </html>
 """
+    html = html.replace("<table", '<div class="overflow-auto"><table class="striped"').replace("</table>", "</table></div>")
     dest = out / path / "index.html" if path else out / "index.html"
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(html)
@@ -126,12 +132,12 @@ def host_row(r):
     v6 = mark(r["v6"]) if r["aaaa"] else '<td class="m">no AAAA</td>'
     return (f'<tr><td><a href="/h/{r["h"]}/">{escape(r["h"])}</a><br><small>{escape(r["n"])}</small></td>'
             f'{mark(r["v4"])}{v6}{mark(r["tls13"])}{mark(r["pqc"])}{mark(r["pqc_pref"])}'
-            f'<td>{escape(", ".join(r["emsign"]))}</td>{mark(r["hsts"])}<td>{escape(r["grade"])}</td>'
+            f'<td>{escape(", ".join(r["emsign"]))}</td>{mark(r["hsts"])}'
             f'<td>{escape(r["dmarc"] or "–")}</td><td>{escape(", ".join(r["dkim_weak"]))}</td></tr>')
 
 
 HOST_HEAD = ("<tr><th>Host</th><th>IPv4</th><th>IPv6</th><th>TLS 1.3</th><th>PQC</th><th>Prefers PQC</th>"
-             "<th>emSign root</th><th>HSTS</th><th>Grade</th><th>DMARC</th><th>Weak DKIM</th></tr>")
+             "<th>emSign root</th><th>HSTS</th><th>DMARC</th><th>Weak DKIM</th></tr>")
 
 
 def kv(rows):
@@ -166,7 +172,7 @@ def host_page(raw, s):
      ("Retries to hybrid when only an X25519 share is sent", "yes" if pqc.get("hrr_to_hybrid") else "no"),
      ("KEMs (testssl)", escape(" ".join(finding(raw, "FS_KEMs"))) or "none"),
      ("Certificate chain", "<br>".join(escape(c) for c in finding(raw, "intermediate_cert_chain")) or "–"),
-     ("emSign root", escape(", ".join(s["emsign"])) or "no"), ("Grade", escape(s["grade"]) or "–")])}
+     ("emSign root", escape(", ".join(s["emsign"])) or "no")])}
 <h2>Email</h2>
 {kv([("Domain", escape(em["domain"])), ("MX", escape(", ".join(em["mx"])) or "none"), ("SPF", escape(" ".join(em["spf"])) or "none"),
      ("DMARC", escape(" ".join(em["dmarc"])) or "none"), ("MTA-STS", "yes" if em["mta_sts"] else "no"),
