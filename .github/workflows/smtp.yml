@@ -1,0 +1,44 @@
+name: smtp
+on:
+  schedule:
+    - cron: "41 3 * * 0"
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: push
+  cancel-in-progress: false
+jobs:
+  mx:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: testssl/testssl.sh
+          ref: d7853ed5155d3695863ce81f413aee46c0ac7d2c
+          path: testssl
+          persist-credentials: false
+      - name: Check outbound port 25
+        id: port25
+        run: |
+          if timeout 10 bash -c 'exec 3<>/dev/tcp/gmail-smtp-in.l.google.com/25 && head -c 3 <&3' | grep -q 220; then
+            echo "open=true" >>"$GITHUB_OUTPUT"
+          else
+            echo "::warning::Outbound port 25 is blocked on this runner, skipping SMTP scans"
+          fi
+      - name: Scan MX hosts
+        if: steps.port25.outputs.open == 'true'
+        env:
+          PARALLEL: "8"
+        run: |
+          scripts/scan-mx.sh
+      - name: Commit
+        if: steps.port25.outputs.open == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: scripts/commit.sh "[scan] Update MX results"

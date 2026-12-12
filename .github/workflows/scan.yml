@@ -1,0 +1,47 @@
+name: scan
+on:
+  schedule:
+    - cron: "17 20 * * *"
+  workflow_dispatch:
+    inputs:
+      shard:
+        description: "Shard to scan (default: day of year mod shards)"
+        required: false
+      shards:
+        description: "Number of shards"
+        required: false
+        default: "7"
+permissions: {}
+concurrency:
+  group: push
+  cancel-in-progress: false
+jobs:
+  web:
+    # Indian vantage point with IPv6; many sites block non-Indian IPs
+    runs-on: [self-hosted, blr1-srv]
+    timeout-minutes: 1200
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: testssl/testssl.sh
+          ref: d7853ed5155d3695863ce81f413aee46c0ac7d2c
+          path: testssl
+          persist-credentials: false
+      - name: Scan
+        env:
+          SHARD: ${{ inputs.shard }}
+          SHARDS: ${{ inputs.shards || '7' }}
+          PARALLEL: "6"
+        run: |
+          shard=${SHARD:-$(( 10#$(date -u +%j) % SHARDS ))}
+          echo "Scanning shard $shard of $SHARDS"
+          scripts/scan.sh "$shard" "$SHARDS"
+      - name: Commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: scripts/commit.sh "[scan] Update web results"

@@ -1,0 +1,71 @@
+# pulse
+
+Daily security scans of Indian government websites, kept in git
+([git scraping](https://simonwillison.net/2020/Oct/9/git-scraping/)) and rendered as a static site on Netlify.
+
+What it tracks per site:
+
+- TLS 1.3, and older protocols still offered
+- Post-quantum hybrid key exchange: X25519MLKEM768 and SecP256r1MLKEM768 support, which group a
+  browser-like offer gets, and whether the server forces a HelloRetryRequest to reach hybrid
+- Whether the site loads over IPv6 (an HTTP response, not just an AAAA record)
+- eMudhra emSign Root CA G1 and emSign ECC Root CA G3 in the served chain
+- HSTS, the testssl.sh grade, DNSSEC and CAA
+- Email: MX, SPF, DMARC policy, MTA-STS, TLS-RPT, and DKIM keys on common selectors (RSA under 2048 bits is flagged)
+- SMTP STARTTLS on every distinct MX host (weekly, `smtp.yml`, only if the runner can reach port 25)
+
+## Layout
+
+```
+domains/igod.csv          seed list from rishirishhh/IGOD-Dataset
+domains/groups.tsv        regex rules mapping a host or name to a group (state, judiciary, missions, ...)
+domains/hosts.tsv         generated: host, name, group (edit groups.tsv, then rerun seed.py)
+results/in/gov/tn/www/    one directory per host, labels reversed
+  dns.json  http.json  pqc.json  email.json
+  tls-protocols.json  tls-kex.json  tls-cert.json  tls-http.json  tls-other.json
+  smtp.json               only for MX hosts
+scripts/                  scanner, canonicalisation and site generator
+site/                     static assets copied into public/
+```
+
+Files carry no timestamps, IPs inside testssl findings or day counters, and are sorted, so a commit means
+something changed. `git log -p results/in/gov/tn/www` is the history of one site.
+
+## Scanning
+
+`scan.yml` runs daily on a self-hosted runner in Bengaluru (`blr1-srv`, IPv4 and IPv6), since many
+government sites refuse non-Indian addresses. Hosts are split into 7 shards by checksum, so each site is
+rescanned weekly. Each host gets:
+
+1. `dig` against 1.1.1.1 for A, AAAA, CAA, MX, TXT and DKIM selectors
+2. `curl -4` and `curl -6` for `https://` and `http://`, without following redirects
+3. Four `openssl s_client -groups` probes (OpenSSL 3.5+)
+4. `testssl.sh -p -S -f -h` from the 3.3dev branch, pinned by commit in the workflows
+
+```sh
+uv run --no-project scripts/seed.py        # rebuild domains/hosts.tsv
+git clone https://github.com/testssl/testssl.sh testssl
+scripts/scan-host.sh www.tn.gov.in         # one host
+scripts/scan.sh 3 7                        # shard 3 of 7
+uv run --no-project scripts/build_site.py  # render public/
+```
+
+testssl.sh exits nonzero on most real scans; the scripts ignore the exit code and read the JSON.
+
+## Site
+
+Netlify runs `scripts/build_site.py` (stdlib only), which pre-renders an index, one page per group and
+one per host, plus `sitemap.xml`, `robots.txt` and `data.json`. Pages work without JavaScript; `filter.js`
+only filters tables. Corrections come in through a Netlify form.
+
+## Runner
+
+The runner is a rootless podman quadlet on `blr1-srv`, set up by the `blr1-srv.yml` playbook in the
+nebula repo. Only `schedule` and `workflow_dispatch` trigger jobs on it. Keep "Require approval for all
+outside collaborators" on for fork pull requests, since this is a public repo with a self-hosted runner.
+
+## Not covered yet
+
+- The india.gov.in directory hierarchy (it is a client-rendered app); groups come from domain rules
+- SSH (ssh-audit could report `mlkem768x25519-sha256` support) and other ports
+- X25519Kyber768Draft00, beyond what testssl.sh reports in `FS_KEMs`

@@ -1,0 +1,43 @@
+# kind<TAB>regex<TAB>group, first match wins; kind is name or host
+name	^(Embassy|High Commission|Consulate|Honorary Consul|Permanent Mission|Mission of India)	Missions abroad
+name	Kendriya Vidyalaya	Kendriya Vidyalaya Sangathan
+name	High Court|Supreme Court|District Court|Judicial	Judiciary
+host	(^|\.)(ap|andhrapradesh|aponline)\.(gov|nic)\.in$	State: Andhra Pradesh
+host	(^|\.)(ar|arunachal|arunachalpradesh)\.(gov|nic)\.in$	State: Arunachal Pradesh
+host	(^|\.)(as|assam)\.(gov|nic)\.in$	State: Assam
+host	(^|\.)(br|bihar)\.(gov|nic)\.in$	State: Bihar
+host	(^|\.)(cg|chhattisgarh)\.(gov|nic)\.in$	State: Chhattisgarh
+host	(^|\.)(ga|goa)\.(gov|nic)\.in$	State: Goa
+host	(^|\.)(gj|gujarat)\.(gov|nic)\.in$	State: Gujarat
+host	(^|\.)(hr|haryana)\.(gov|nic)\.in$	State: Haryana
+host	(^|\.)(hp|himachal)\.(gov|nic)\.in$	State: Himachal Pradesh
+host	(^|\.)(jh|jharkhand)\.(gov|nic)\.in$	State: Jharkhand
+host	(^|\.)(ka|karnataka|kar)\.(gov|nic)\.in$	State: Karnataka
+host	(^|\.)(kl|kerala)\.(gov|nic)\.in$	State: Kerala
+host	(^|\.)(mp|mponline)\.(gov|nic)\.in$	State: Madhya Pradesh
+host	(^|\.)(mh|maharashtra)\.(gov|nic)\.in$	State: Maharashtra
+host	(^|\.)(mn|manipur)\.(gov|nic)\.in$	State: Manipur
+host	(^|\.)(ml|meghalaya)\.(gov|nic)\.in$	State: Meghalaya
+host	(^|\.)(mz|mizoram)\.(gov|nic)\.in$	State: Mizoram
+host	(^|\.)(nl|nagaland)\.(gov|nic)\.in$	State: Nagaland
+host	(^|\.)(od|odisha|orissa|ori)\.(gov|nic)\.in$	State: Odisha
+host	(^|\.)(pb|punjab)\.(gov|nic)\.in$	State: Punjab
+host	(^|\.)(rj|rajasthan|raj)\.(gov|nic)\.in$	State: Rajasthan
+host	(^|\.)(sk|sikkim)\.(gov|nic)\.in$	State: Sikkim
+host	(^|\.)(tn|tamilnadu)\.(gov|nic)\.in$	State: Tamil Nadu
+host	(^|\.)(ts|tg|telangana)\.(gov|nic)\.in$	State: Telangana
+host	(^|\.)(tr|tripura)\.(gov|nic)\.in$	State: Tripura
+host	(^|\.)(up|uttarpradesh)\.(gov|nic)\.in$	State: Uttar Pradesh
+host	(^|\.)(uk|uttarakhand)\.(gov|nic)\.in$	State: Uttarakhand
+host	(^|\.)(wb|westbengal)\.(gov|nic)\.in$	State: West Bengal
+host	(^|\.)(an|andaman)\.(gov|nic)\.in$	State: Andaman and Nicobar
+host	(^|\.)(ch|chandigarh)\.(gov|nic)\.in$	State: Chandigarh
+host	(^|\.)(dd|dnh|ddd)\.(gov|nic)\.in$	State: Dadra Nagar Haveli and Daman Diu
+host	(^|\.)(dl|delhi)\.(gov|nic)\.in$	State: Delhi
+host	(^|\.)(jk|jammukashmir)\.(gov|nic)\.in$	State: Jammu and Kashmir
+host	(^|\.)(la|ladakh)\.(gov|nic)\.in$	State: Ladakh
+host	(^|\.)(ld|lakshadweep)\.(gov|nic)\.in$	State: Lakshadweep
+host	(^|\.)(py|puducherry)\.(gov|nic)\.in$	State: Puducherry
+host	\.(ac|edu|res)\.in$	Academic and research
+host	\.(nic|gov)\.in$	Central and other gov.in
+host	\.(mil|org|co|in)\.in$|\.in$	Other .in

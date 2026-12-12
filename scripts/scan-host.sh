@@ -1,0 +1,77 @@
+#!/usr/bin/env bash
+# Scan one host into results/<reversed labels>/*.json, small canonical files (no timestamps, sorted keys)
+set -uo pipefail
+host=$1
+root=$(cd "$(dirname "$0")/.." && pwd)
+testssl=${TESTSSL:-$root/testssl/testssl.sh}
+dns=${DNS_SERVER:-1.1.1.1}
+out=$root/results/$(tr '.' '\n' <<<"$host" | tac | paste -sd/)
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+
+q() { dig +short +time=3 +tries=2 "@$dns" "$@" 2>/dev/null; }
+ips() { q "$1" "$host" | grep -E "$2" | sort -u | jq -Rn '[inputs]'; }
+txt() { q TXT "$1" | tr -d '"' | grep -iE "$2" | sort -u | jq -Rn '[inputs]'; }
+
+a=$(ips A '^[0-9.]+$')
+aaaa=$(ips AAAA ':')
+
+probe() {
+  local fam=$1 scheme=$2 code
+  code=$(curl "-$fam" -sS -o /dev/null --max-redirs 0 -m 20 -A "pulse-scanner (+https://github.com/captn3m0/pulse)" \
+    -w '%{http_code} %{redirect_url}' "$scheme://$host/" 2>/dev/null)
+  local rc=$?
+  jq -n --arg c "${code%% *}" --arg r "${code#* }" --argjson rc "$rc" \
+    '{status: ($c|tonumber? // 0), curl_exit: $rc, redirect: (if ($r|test("^https?://")) then ($r|sub("[?#].*$";"")) else null end)}'
+}
+http4=null; http6=null
+[ "$a" != "[]" ] && http4=$(jq -n --argjson s "$(probe 4 https)" --argjson p "$(probe 4 http)" '{https:$s, http:$p}')
+[ "$aaaa" != "[]" ] && http6=$(jq -n --argjson s "$(probe 6 https)" --argjson p "$(probe 6 http)" '{https:$s, http:$p}')
+
+group() {
+  timeout 10 openssl s_client -connect "$host:443" -servername "$host" -tls1_3 -groups "$1" -brief </dev/null 2>&1 \
+    | sed -n 's/^Negotiated TLS1.3 group: //p' | head -1
+}
+pqc=null
+if [ "$a$aaaa" != "[][]" ]; then
+  pqc=$(jq -n --arg only "$(group X25519MLKEM768)" --arg p256 "$(group SecP256r1MLKEM768)" \
+    --arg browser "$(group '*X25519MLKEM768:*X25519:secp256r1')" --arg hrr "$(group 'X25519MLKEM768:*X25519')" \
+    '{X25519MLKEM768: ($only != ""), SecP256r1MLKEM768: ($p256 != ""),
+      browser_offer: (if $browser == "" then null else $browser end),
+      hrr_to_hybrid: ($hrr == "X25519MLKEM768")}')
+  fam=(-4); [ "$a" = "[]" ] && fam=(-6)
+  timeout 900 "$testssl" --jsonfile "$tmp/t.json" --quiet --color 0 --warnings off --ip one --sneaky \
+    --connect-timeout 10 --openssl-timeout 10 "${fam[@]}" -p -S -f -h "$host" >/dev/null 2>&1
+fi
+[ -s "$tmp/t.json" ] || echo '[]' >"$tmp/t.json"
+
+dkim() {
+  local sel rec p
+  for sel in default dkim mail selector1 selector2 google k1 k2 s1 s2 s1024 s2048 smtp email zimbra nic mgov zoho zmail; do
+    rec=$(q TXT "$sel._domainkey.$1" | tr -d '" \n')
+    case $rec in *p=*) ;; *) continue ;; esac
+    p=$(sed -n 's/.*p=\([^;]*\).*/\1/p' <<<"$rec")
+    jq -n --arg s "$sel" --arg k "$(sed -n 's/.*k=\([^;]*\).*/\1/p' <<<"$rec")" \
+      --arg bits "$(base64 -d <<<"$p" 2>/dev/null | openssl pkey -pubin -inform DER -noout -text 2>/dev/null | sed -n 's/.*(\([0-9]*\) bit).*/\1/p' | head -1)" \
+      '{selector:$s, type:(if $k == "" then "rsa" else $k end), bits:($bits|tonumber? // null), revoked:($bits == "" and $k != "ed25519")}'
+  done | jq -s .
+}
+dom=${host#www.}
+email=$(jq -n --argjson mx "$(q MX "$dom" | awk '{print tolower($2)}' | sed 's/\.$//' | sort -u | jq -Rn '[inputs|select(.!="")]')" \
+  --argjson spf "$(txt "$dom" '^v=spf1')" --argjson dmarc "$(txt "_dmarc.$dom" '^v=dmarc1')" \
+  --argjson sts "$(txt "_mta-sts.$dom" '^v=stsv1')" --argjson rpt "$(txt "_smtp._tls.$dom" '^v=tlsrptv1')" \
+  --argjson dkim "$(dkim "$dom")" '{domain:"'"$dom"'", mx:$mx, spf:$spf, dmarc:$dmarc, mta_sts:$sts, tls_rpt:$rpt, dkim:$dkim}')
+caa=$(q CAA "$dom" | sort -u | jq -Rn '[inputs]')
+dnssec=$(dig +time=3 +tries=2 +adflag "@$dns" A "$host" 2>/dev/null | grep -q 'flags:.* ad[ ;]' && echo true || echo false)
+
+mkdir -p "$out"
+w() { jq -S . >"$out/$1.tmp" && mv "$out/$1.tmp" "$out/$1"; }
+jq -n --argjson a "$a" --argjson aaaa "$aaaa" --argjson caa "$caa" --argjson dnssec "$dnssec" \
+  '{a:$a, aaaa:$aaaa, caa:$caa, dnssec:$dnssec}' | w dns.json
+jq -n --argjson h4 "$http4" --argjson h6 "$http6" '{v4:$h4, v6:$h6}' | w http.json
+jq -n --argjson pqc "$pqc" '$pqc' | w pqc.json
+jq -n --argjson email "$email" '$email' | w email.json
+jq -f "$root/scripts/canon.jq" "$tmp/t.json" >"$tmp/c.json"
+for part in protocols kex cert http other; do
+  jq --arg p "$part" -f "$root/scripts/part.jq" "$tmp/c.json" | w "tls-$part.json"
+done
