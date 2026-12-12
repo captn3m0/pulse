@@ -7,6 +7,8 @@ from collections import defaultdict
 from html import escape
 from pathlib import Path
 
+from checks import CHECKS, NA, evaluate, score
+
 root = Path(__file__).resolve().parent.parent
 out = root / "public"
 base = os.environ.get("URL", "https://pulse.example.invalid").rstrip("/")
@@ -118,33 +120,126 @@ def stats(rows):
         "https": pct(sum(r["https"] for r in live), d), "tls13": pct(sum(r["tls13"] for r in live), d),
         "pqc": pct(sum(r["pqc"] for r in live), d), "v6": pct(sum(r["v6"] for r in live), d),
         "emsign": sum(bool(r["emsign"]) for r in rows), "dmarc": pct(sum(r["dmarc"] == "reject" for r in rows), len(rows)),
+        "score": avg([r["score"] for r in live]),
     }
 
 
-STAT_HEAD = "<th>Sites</th><th>Reachable</th><th>HTTPS</th><th>TLS 1.3</th><th>PQC</th><th>IPv6</th><th>emSign</th><th>DMARC reject</th>"
+def avg(xs):
+    xs = [x for x in xs if x is not None]
+    return round(sum(xs) / len(xs)) if xs else "–"
+
+
+def badge(n):
+    if n in (None, "–"):
+        return '<span class="na">–</span>'
+    return f'<span class="{"pass" if n >= 80 else "warn" if n >= 50 else "fail"}">{n}</span>'
+
+
+
+STAT_HEAD = "<th>Score</th><th>Sites</th><th>Reachable</th><th>HTTPS</th><th>TLS 1.3</th><th>PQC</th><th>IPv6</th><th>emSign</th><th>DMARC reject</th>"
 
 
 def stat_cells(s):
-    return "".join(f"<td>{s[k]}</td>" for k in ("sites", "live", "https", "tls13", "pqc", "v6", "emsign", "dmarc"))
+    return f"<td>{badge(s['score'])}</td>" + "".join(f"<td>{s[k]}</td>" for k in ("sites", "live", "https", "tls13", "pqc", "v6", "emsign", "dmarc"))
 
 
 def host_row(r):
     v6 = mark(r["v6"]) if r["aaaa"] else '<td class="m">no AAAA</td>'
-    return (f'<tr><td><a href="/h/{r["h"]}/">{escape(r["h"])}</a><br><small>{escape(r["n"])}</small></td>'
+    return (f'<tr><td><a href="/h/{r["h"]}/">{escape(r["h"])}</a><br><small>{escape(r["n"])}</small></td><td>{badge(r["score"])}</td>'
             f'{mark(r["v4"])}{v6}{mark(r["tls13"])}{mark(r["pqc"])}{mark(r["pqc_pref"])}'
             f'<td>{escape(", ".join(r["emsign"]))}</td>{mark(r["hsts"])}'
             f'<td>{escape(r["dmarc"] or "–")}</td><td>{escape(", ".join(r["dkim_weak"]))}</td></tr>')
 
 
-HOST_HEAD = ("<tr><th>Host</th><th>IPv4</th><th>IPv6</th><th>TLS 1.3</th><th>PQC</th><th>Prefers PQC</th>"
+HOST_HEAD = ("<tr><th>Host</th><th>Score</th><th>IPv4</th><th>IPv6</th><th>TLS 1.3</th><th>PQC</th><th>Prefers PQC</th>"
              "<th>emSign root</th><th>HSTS</th><th>DMARC</th><th>Weak DKIM</th></tr>")
+
+
+def meter(label, n, d, note="", good=True):
+    share = round(100 * n / d) if d else 0
+    return (f'<article class="metric"><header>{escape(label)}</header><p class="big">{share}%</p>'
+            f'<progress value="{n}" max="{d or 1}" class="{"" if good else "bad"}"></progress>'
+            f'<small>{n} of {d} {escape(note)}</small></article>')
+
+
+def progress(rows):
+    live = [r for r in rows if r["v4"] or r["v6"]]
+    tls = [r for r in live if r["checks"]["tls13"] != NA]
+    em = [r for r in tls if r["emsign"]]
+    g1 = sum(any("G1" in x for x in r["emsign"]) for r in em)
+    g3 = sum(any("G3" in x for x in r["emsign"]) for r in em)
+    v6 = [r for r in live if r["aaaa"]]
+    return f"""<h2>Progress</h2>
+<p>{len(rows)} sites, {len(live)} reachable, {len(tls)} with a TLS scan. Average score {badge(avg([r["score"] for r in live]))}/100.</p>
+<div class="grid metrics">
+{meter("Post-quantum key exchange", sum(r["pqc"] for r in tls), len(tls), "TLS sites offer X25519MLKEM768")}
+{meter("Prefers post-quantum", sum(r["pqc_pref"] for r in tls), len(tls), "TLS sites pick hybrid first")}
+{meter("TLS 1.3", sum(r["tls13"] for r in tls), len(tls), "TLS sites")}
+{meter("Still on legacy TLS", sum(r["checks"]["legacy"] == "fail" for r in tls), len(tls), "offer SSL, TLS 1.0 or 1.1", False)}
+</div>
+<div class="grid metrics">
+<article class="metric"><header>eMudhra emSign roots left</header><p class="big">{len(em)}</p>
+<progress value="{len(tls) - len(em)}" max="{len(tls) or 1}"></progress>
+<small>{len(em)} of {len(tls)} TLS sites still chain to emSign: G1 {g1}, G3 {g3}</small></article>
+{meter("Loads over IPv6", sum(r["v6"] for r in live), len(live), "reachable sites")}
+{meter("Broken IPv6", sum(not r["v6"] for r in v6), len(v6), "sites with AAAA fail over IPv6", False)}
+{meter("HTTPS", sum(r["https"] for r in live), len(live), "reachable sites")}
+</div>
+<div class="grid metrics">
+{meter("DMARC reject", sum(r["dmarc"] == "reject" for r in rows), len(rows), "domains")}
+{meter("SPF", sum(r["spf"] for r in rows), len(rows), "domains")}
+{meter("Weak DKIM keys", sum(bool(r["dkim_weak"]) for r in rows), sum(r["checks"]["dkim"] != NA for r in rows), "domains with DKIM found", False)}
+{meter("DNSSEC", sum(r["dnssec"] for r in rows), len(rows), "hosts")}
+</div>"""
 
 
 def kv(rows):
     return "<dl>" + "".join(f"<dt>{escape(k)}</dt><dd>{v}</dd>" for k, v in rows) + "</dl>"
 
 
-def host_page(raw, s):
+def checklist(c):
+    rows = "".join(f'<tr><td class="{c[k][0].replace("/", "")}">{c[k][0]}</td><td>{escape(label)}'
+                   f'{"<br><small>" + escape(c[k][1]) + "</small>" if c[k][1] else ""}</td><td><small>{escape(why)}</small></td></tr>'
+                   for k, label, _, why in CHECKS)
+    return f'<table id="checks"><thead><tr><th>Result</th><th>Check</th><th>Why it matters</th></tr></thead><tbody>{rows}</tbody></table>'
+
+
+def pem(one_line):
+    body = re.sub(r"-----(BEGIN|END) CERTIFICATE-----|\s", "", one_line)
+    return "-----BEGIN CERTIFICATE-----\n" + "\n".join(body[i:i + 64] for i in range(0, len(body), 64)) + "\n-----END CERTIFICATE-----"
+
+
+def crtsh(fp):
+    fp = re.sub(r"[^0-9A-Fa-f]", "", fp)
+    return f'<a href="https://crt.sh/?q={fp}" rel="nofollow">{fp[:16]}… on crt.sh</a>' if fp else "–"
+
+
+def certs(raw):
+    by = {t["id"]: t["finding"] for t in raw["testssl"]}
+    tags = sorted({m.group(0) for i in by for m in [re.search(r"<hostCert#\d+>", i)] if m}) or [""]
+    out = []
+    for n, tag in enumerate(tags, 1):
+        g = lambda k: by.get(f"{k} {tag}".strip(), "")
+        leaf = kv([("Names", escape(g("cert_subjectAltName")) or "–"), ("Issuer", escape(g("cert_caIssuers")) or "–"),
+                   ("Valid", f'{escape(g("cert_notBefore"))} to {escape(g("cert_notAfter"))}'),
+                   ("Key", escape(g("cert_keySize")) or "–"), ("Signature", escape(g("cert_signatureAlgorithm")) or "–"),
+                   ("Trust", escape(g("cert_chain_of_trust")) or "–"), ("SHA-256", crtsh(g("cert_fingerprintSHA256")))])
+        inter = []
+        i = 1
+        while (f"intermediate_cert <#{i}> {tag}".strip()) in by:
+            k = lambda name: by.get(f"{name} <#{i}> {tag}".strip(), "")
+            inter.append(f'<li>{escape(k("intermediate_cert_chain"))} · expires {escape(k("intermediate_cert_notAfter"))} · '
+                         f'{crtsh(k("intermediate_cert_fingerprintSHA256"))}'
+                         f'<details><summary>PEM</summary><pre>{escape(pem(k("intermediate_cert")))}</pre></details></li>')
+            i += 1
+        title = escape(g("cert_commonName")) or f"Certificate {n}"
+        out.append(f'<article><header><strong>{title}</strong></header>{leaf}'
+                   f'<details><summary>PEM</summary><pre>{escape(pem(g("cert")))}</pre></details>'
+                   + (f"<p>Intermediates sent by the server:</p><ol>{''.join(inter)}</ol>" if inter else "") + "</article>")
+    return "".join(out) if by.get(f"cert {tags[0]}".strip()) else "<p>No certificate data.</p>"
+
+
+def host_page(raw, s, c):
     h = s["h"]
 
     def http(f):
@@ -156,10 +251,13 @@ def host_page(raw, s):
     pqc = raw.get("pqc") or {}
     em = raw["email"]
     dkim = ", ".join(f'{d["selector"]} ({d["type"]}{" " + str(d["bits"]) if d["bits"] else ""})' for d in em["dkim"]) or "none found"
-    findings = "".join(f'<tr><td>{escape(t["id"])}</td><td>{escape(t["severity"])}</td><td>{escape(t["finding"])}</td></tr>'
-                       for t in raw["testssl"])
+    findings = "".join(f'<tr><td>{escape(t["id"])}</td><td>{escape(t["severity"])}</td><td>'
+                       + ('<a href="#certificates">PEM, see Certificates</a>' if re.match(r"(cert|intermediate_cert) <", t["id"]) else escape(t["finding"]))
+                       + "</td></tr>" for t in raw["testssl"])
     body = f"""<h1>{escape(h)}</h1>
-<p>{escape(s["n"])} · <a href="/g/{slug(s["g"])}/">{escape(s["g"])}</a></p>
+<p>{escape(s["n"]) + " · " if s["n"] else ""}<a href="/g/{slug(s["g"])}/">{escape(s["g"])}</a></p>
+<p class="score">Score {badge(s["score"])}<small>/100</small></p>
+{checklist(c)}
 <h2>Reachability</h2>
 {kv([("IPv4", escape(", ".join(raw["dns"]["a"])) or "none"), ("IPv6", escape(", ".join(raw["dns"]["aaaa"])) or "none"),
      ("Over IPv4", http("v4")), ("Over IPv6", http("v6")), ("DNSSEC", "yes" if raw["dns"]["dnssec"] else "no"),
@@ -171,8 +269,9 @@ def host_page(raw, s):
      ("Group chosen for a browser-like offer", escape(pqc.get("browser_offer") or "–")),
      ("Retries to hybrid when only an X25519 share is sent", "yes" if pqc.get("hrr_to_hybrid") else "no"),
      ("KEMs (testssl)", escape(" ".join(finding(raw, "FS_KEMs"))) or "none"),
-     ("Certificate chain", "<br>".join(escape(c) for c in finding(raw, "intermediate_cert_chain")) or "–"),
      ("emSign root", escape(", ".join(s["emsign"])) or "no")])}
+<h2 id="certificates">Certificates</h2>
+{certs(raw)}
 <h2>Email</h2>
 {kv([("Domain", escape(em["domain"])), ("MX", escape(", ".join(em["mx"])) or "none"), ("SPF", escape(" ".join(em["spf"])) or "none"),
      ("DMARC", escape(" ".join(em["dmarc"])) or "none"), ("MTA-STS", "yes" if em["mta_sts"] else "no"),
@@ -182,7 +281,7 @@ def host_page(raw, s):
 <a href="{repo}/commits/master/results/{rel(h)}">History</a></p>
 <input type="search" data-filter="findings" placeholder="Filter findings">
 <table id="findings"><thead><tr><th>Id</th><th>Severity</th><th>Finding</th></tr></thead><tbody>{findings}</tbody></table>"""
-    desc = (f'{h}: TLS 1.3 {"yes" if s["tls13"] else "no"}, post-quantum key exchange {"yes" if s["pqc"] else "no"}, '
+    desc = (f'{h} scores {s["score"] if s["score"] is not None else "n/a"}/100. TLS 1.3 {"yes" if s["tls13"] else "no"}, post-quantum key exchange {"yes" if s["pqc"] else "no"}, '
             f'IPv6 {"yes" if s["v6"] else "no"}, DMARC {s["dmarc"] or "none"}.')
     return page(f"h/{h}", f"{h} security scan · Pulse", desc, body)
 
@@ -198,7 +297,12 @@ def main():
     for d in sorted(p.parent for p in (root / "results").rglob("dns.json")):
         raw = load(d)
         raws[raw["host"]] = raw
-        rows.append(summarise(raw, meta.get(raw["host"], {})))
+        s = summarise(raw, meta.get(raw["host"], {}))
+        c = evaluate(raw, s)
+        s["checks"] = {k: v[0] for k, v in c.items()}
+        s["score"] = score(c) if s["v4"] or s["v6"] else None
+        raw["checks"] = c
+        rows.append(s)
     (out / "data.json").write_text(json.dumps(rows, sort_keys=True, separators=(",", ":")))
     by = defaultdict(list)
     for r in rows:
@@ -211,7 +315,7 @@ def main():
         urls.append(page(f"g/{slug(g)}", f"{g}: government website security · Pulse",
                          f"TLS 1.3, post-quantum, IPv6 and email security for {len(rs)} {g} websites.", body))
     for r in rows:
-        urls.append(host_page(raws[r["h"]], r))
+        urls.append(host_page(raws[r["h"]], r, raws[r["h"]]["checks"]))
     total = stats(rows)
     groups = "".join(f'<tr><td><a href="/g/{slug(g)}/">{escape(g)}</a></td>{stat_cells(stats(rs))}</tr>'
                      for g, rs in sorted(by.items(), key=lambda x: -len(x[1])))
@@ -219,9 +323,16 @@ def main():
 <p>How Indian government websites do on TLS 1.3, post-quantum hybrid key exchange (X25519MLKEM768),
 IPv6, eMudhra emSign certificate chains and email authentication. {total["sites"]} sites, {total["live"]} reachable;
 percentages are of reachable sites. Each site is rescanned weekly from Bengaluru.</p>
-<table><thead><tr><th></th>{STAT_HEAD}</tr></thead><tbody><tr><th>All</th>{stat_cells(total)}</tr></tbody></table>
+{progress(rows)}
+<h2>By group</h2>
 <input type="search" data-filter="groups" placeholder="Filter groups">
 <table id="groups"><thead><tr><th>Group</th>{STAT_HEAD}</tr></thead><tbody>{groups}</tbody></table>
+<h2 id="scoring">Scoring</h2>
+<p>Each check passes (full credit), warns (half) or fails (none), weighted as below. Checks that do not apply,
+such as MTA-STS for a domain without MX, are left out. Unreachable sites get no score.</p>
+<table><thead><tr><th>Check</th><th>Weight</th><th>Why it matters</th></tr></thead><tbody>
+{"".join(f"<tr><td>{escape(l)}</td><td>{w}</td><td><small>{escape(y)}</small></td></tr>" for _, l, w, y in CHECKS)}
+</tbody></table>
 <h2>Method</h2>
 <p>Each site gets a <a href="https://testssl.sh/">testssl.sh</a> scan (protocols, certificates, key exchange, headers)
 and four OpenSSL probes: X25519MLKEM768 only, SecP256r1MLKEM768 only, a browser-like offer, and a hybrid offer with only an

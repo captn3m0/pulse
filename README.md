@@ -54,8 +54,9 @@ testssl.sh exits nonzero on most real scans; the scripts ignore the exit code an
 
 ## Site
 
-Netlify runs `scripts/build_site.py` (stdlib only), which pre-renders an index, one page per group and
-one per host, plus `sitemap.xml`, `robots.txt` and `data.json`. Pages work without JavaScript; `filter.js`
+Netlify runs `scripts/build_site.py` (stdlib only), which pre-renders an index with progress metrics,
+one page per group and one per host. `scripts/checks.py` turns each host's results into pass, warn or fail
+checks and a weighted 0-100 score at build time, so rules change without rescanning. It also writes `sitemap.xml`, `robots.txt` and `data.json`. Pages work without JavaScript; `filter.js`
 only filters tables. Corrections come in through a Netlify form.
 
 ## Runner

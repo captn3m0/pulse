@@ -6,6 +6,22 @@ th, td { font-variant-numeric: tabular-nums; }
 dl { display: grid; grid-template-columns: max-content 1fr; gap: .25rem 1rem; }
 dt { font-weight: 600; }
 dd { margin: 0; overflow-wrap: anywhere; }
-#findings td { overflow-wrap: anywhere; }
+#findings td:last-child { overflow-wrap: anywhere; }
 nav li:nth-child(2) { color: var(--pico-muted-color); }
 @media (max-width: 576px) { nav li:nth-child(2) { display: none; } }
+:root { --warn: #9a6700; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme=light]) { --warn: #d29922; } }
+[data-theme=dark] { --warn: #d29922; }
+.pass { color: var(--pico-ins-color); } .fail { color: var(--pico-del-color); }
+.warn { color: var(--warn); } .na { color: var(--pico-muted-color); }
+td.pass, td.warn, td.fail, td.na { font-weight: 600; text-transform: uppercase; font-size: .8em; white-space: nowrap; }
+.score { font-size: 1.5rem; } .score span { font-weight: 700; font-size: 2.5rem; margin: 0 .25rem; }
+.metrics { margin-bottom: 1rem; }
+.metric { margin: 0; } .metric header { margin-bottom: .5rem; font-weight: 600; }
+.metric .big { font-size: 2rem; font-weight: 700; margin: 0; }
+progress.bad::-webkit-progress-value { background: var(--pico-del-color); }
+progress.bad::-moz-progress-bar { background: var(--pico-del-color); }
+#findings td:first-child { white-space: nowrap; }
+#findings td:last-child { min-width: 20rem; }
+pre { font-size: .75rem; max-height: 24rem; }
+article ol { padding-left: 1.25rem; } article li { overflow-wrap: anywhere; margin-bottom: .5rem; }
