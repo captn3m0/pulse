@@ -11,7 +11,7 @@ CHECKS = [
     ("cert", "Trusted, unexpired certificate", "HTTPS", "Browsers block or warn on an untrusted or expired certificate."),
     ("tls13", "Offers TLS 1.3", "Modern", "TLS 1.3 drops weak options, and post-quantum key exchange needs it."),
     ("legacy", "No SSL, TLS 1.0 or TLS 1.1", "HTTPS", "These versions are deprecated (RFC 8996)."),
-    ("ciphers", "No weak cipher suites", "HTTPS", "NULL, export, DES, RC4 and 3DES ciphers are broken or brute-forceable."),
+    ("ciphers", "No broken cipher suites", "HTTPS", "NULL, anonymous, export, DES and RC4 are broken; 3DES and plain CBC are only weak, so they do not fail."),
     ("pqc", "Post-quantum key exchange", "Modern", "X25519MLKEM768 keeps recorded traffic safe from later quantum decryption."),
     ("pqc_pref", "Prefers post-quantum", "Info", "The server picks the hybrid group even when the client leads with X25519."),
     ("emsign", "No emSign G1 or G3 root", "HTTPS", "eMudhra's emSign G1 and G3 roots are being dropped from trust stores."),
@@ -68,10 +68,11 @@ def evaluate(r, s):
         if not any(t["id"].startswith("cipherlist_") for t in r["testssl"]):
             c["ciphers"] = (NA, "no cipher-list scan")
         else:
-            weak = [n for cid, n in (("cipherlist_NULL", "NULL"), ("cipherlist_aNULL", "no-auth"), ("cipherlist_EXPORT", "export"),
-                                     ("cipherlist_LOW", "DES/RC4/64-bit"), ("cipherlist_3DES_IDEA", "3DES"))
-                    if any(t["severity"] not in ("OK", "INFO") for t in items(r, cid))]
-            c["ciphers"] = (FAIL, ", ".join(weak)) if weak else (PASS, "")
+            # Follow testssl's own severity so new weak categories are caught without a hardcoded list:
+            # NULL/anon/export are CRITICAL and DES/RC4/64-bit HIGH, while 3DES and plain CBC stay MEDIUM/LOW.
+            broken = sorted({t["id"][len("cipherlist_"):] for t in r["testssl"]
+                             if t["id"].startswith("cipherlist_") and t["severity"] in ("HIGH", "CRITICAL")})
+            c["ciphers"] = (FAIL, ", ".join(broken)) if broken else (PASS, "")
         c["pqc"] = (PASS, "X25519MLKEM768") if s["pqc"] else (FAIL, "classical key exchange only")
         c["pqc_pref"] = (INFO, "yes, forces a retry to hybrid" if s["pqc_pref"] else "no, chooses X25519 when offered" if s["pqc"] else "no post-quantum support")
         c["emsign"] = (FAIL, ", ".join(s["emsign"])) if s["emsign"] else (PASS, "")
