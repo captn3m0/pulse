@@ -15,6 +15,16 @@ total=$(wc -l <"$root/.shard")
 echo "Shard $shard/$shards: $total of $(wc -l <"$root/.hosts") hosts, $parallel in parallel"
 start=$SECONDS
 xargs -r -P "$parallel" -I{} bash -c 'timeout 1500 "$0" "$1" || echo "$1 FAILED (exit $?)"' "$root/scripts/scan-host.sh" {} <"$root/.shard" \
-  | awk -v n="$total" '{ printf "[%d/%d] %s\n", NR, n, $0; fflush() }' || true
+  | awk -v n="$total" '{ printf "[%d/%d] %s\n", NR, n, $0; fflush() }' | tee "$root/.log" || true
 echo "Shard $shard done: $total hosts in $(( (SECONDS - start) / 60 )) min"
-rm -f "$root/.hosts" "$root/.shard"
+if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
+  c() { grep -c -- "$1" "$root/.log" || true; }
+  {
+    echo "## Shard $shard of $shards"
+    echo
+    echo "$total hosts in $(( (SECONDS - start) / 60 )) min: TLS 1.3 $(c tls13=yes), PQC $(c pqc=yes),"
+    echo "emSign $(c emsign=YES), IPv6 responding $(grep -c ' v6=[1-9]' "$root/.log" || true), failed $(c FAILED)."
+    echo
+  } >>"$GITHUB_STEP_SUMMARY"
+fi
+rm -f "$root/.hosts" "$root/.shard" "$root/.log"

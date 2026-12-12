@@ -6,7 +6,9 @@ git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 git add results
 git diff --cached --quiet && { echo "No changes"; exit 0; }
 git diff --cached --shortstat
-echo "Hosts changed: $(git diff --cached --name-only | xargs -r -n1 dirname | sort -u | wc -l)"
+summary=$("$(dirname "$0")/summary.sh")
+echo "$summary"
+[ -n "${GITHUB_STEP_SUMMARY:-}" ] && echo "$summary" >>"$GITHUB_STEP_SUMMARY"
 git commit -q -m "$1" -m "$(git diff --cached --stat HEAD~0 2>/dev/null | tail -1)"
 remote="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}"
 for _ in 1 2 3; do
