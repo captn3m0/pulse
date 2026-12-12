@@ -7,7 +7,7 @@ from collections import defaultdict
 from html import escape
 from pathlib import Path
 
-from checks import CATEGORIES, CHECKS, NA, PASS, evaluate, verdict
+from checks import CATEGORIES, CHECKS, NA, PASS, evaluate, served_tls, verdict
 
 root = Path(__file__).resolve().parent.parent
 out = root / "public"
@@ -36,7 +36,7 @@ def summarise(r, meta):
     return {
         "h": r["host"], "n": meta.get("n", ""), "g": meta.get("g", "Other"),
         "v4": ok(r["http"]["v4"]), "v6": ok(r["http"]["v6"]), "aaaa": bool(r["dns"]["aaaa"]),
-        "https": any((r["http"][f] or {}).get("https", {}).get("status", 0) > 0 for f in ("v4", "v6")),
+        "https": served_tls(r),  # serves TLS per testssl, independent of curl and cert validity
         "tls13": any(f.startswith("offered") for f in finding(r, "TLS1_3")),
         "tls10": any(f.startswith("offered") for f in finding(r, "TLS1")),
         "pqc": bool(pqc.get("X25519MLKEM768")) or "MLKEM" in kems,
@@ -303,7 +303,7 @@ def main():
         s = summarise(raw, meta.get(raw["host"], {}))
         c = evaluate(raw, s)
         s["checks"] = {k: v[0] for k, v in c.items()}
-        s["verdict"] = verdict(c) if s["v4"] or s["v6"] else {cat: NA for cat in CATEGORIES}
+        s["verdict"] = verdict(c) if (s["v4"] or s["v6"] or s["https"]) else {cat: NA for cat in CATEGORIES}
         raw["checks"] = c
         rows.append(s)
     (out / "data.json").write_text(json.dumps(rows, sort_keys=True, separators=(",", ":")))

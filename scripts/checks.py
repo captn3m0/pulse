@@ -27,6 +27,14 @@ CHECKS = [
 ]
 
 
+TLS_PROTOS = ("SSLv2", "SSLv3", "TLS1", "TLS1_1", "TLS1_2", "TLS1_3")
+
+
+def served_tls(r):
+    """True if testssl saw any TLS/SSL protocol offered, regardless of cert validity or curl's ciphers."""
+    return any(t["finding"].startswith("offered") for t in r["testssl"] if t["id"] in TLS_PROTOS)
+
+
 def items(r, prefix):
     return [t for t in r["testssl"] if t["id"] == prefix or t["id"].startswith(prefix + " ")]
 
@@ -37,8 +45,10 @@ def offered(r, prefix):
 
 def evaluate(r, s):
     """Return {check id: (status, detail)} for raw results r and summary s."""
+    # s["https"] now means "serves TLS" (from testssl), so a bad cert or RC4-only server
+    # is still evaluated for cert, cipher and protocol checks instead of collapsing to n/a.
     https = s["https"]
-    tls = https and bool(items(r, "TLS1_3"))
+    tls = https
     c = {}
     c["https"] = (PASS, "") if https else (FAIL, "no HTTPS response")
     http = [x["http"] for x in (r["http"]["v4"], r["http"]["v6"]) if x]
@@ -55,9 +65,12 @@ def evaluate(r, s):
             c[k] = (NA, "no TLS scan")
     else:
         trust = [t["severity"] for t in items(r, "cert_chain_of_trust")]
+        match = [t["severity"] for t in items(r, "cert_trust")]
         expiry = [t["severity"] for t in items(r, "cert_notAfter")]
         if any(v not in ("OK", "INFO") for v in trust):
             c["cert"] = (FAIL, "chain of trust fails")
+        elif any(v in ("HIGH", "CRITICAL") for v in match):
+            c["cert"] = (FAIL, "hostname mismatch")
         elif "CRITICAL" in expiry:
             c["cert"] = (FAIL, "expired")
         else:
