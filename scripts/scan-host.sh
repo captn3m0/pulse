@@ -41,7 +41,7 @@ if [ "$a$aaaa" != "[][]" ]; then
       hrr_to_hybrid: ($hrr == "X25519MLKEM768")}')
   fam=(-4); [ "$a" = "[]" ] && fam=(-6)
   timeout 900 "$testssl" --jsonfile "$tmp/t.json" --quiet --color 0 --warnings off --ip one --sneaky \
-    --connect-timeout 10 --openssl-timeout 10 "${fam[@]}" -p -S -f -h "$host" >/dev/null 2>&1
+    --connect-timeout 10 --openssl-timeout 10 "${fam[@]}" -p -S -f -h -s "$host" >/dev/null 2>&1
 fi
 [ -s "$tmp/t.json" ] || echo '[]' >"$tmp/t.json"
 

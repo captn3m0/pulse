@@ -14,7 +14,7 @@ one() {
   local mx=$1 tmp
   tmp=$(mktemp -d)
   timeout 900 "$root/testssl/testssl.sh" --jsonfile "$tmp/t.json" --quiet --color 0 --warnings off --ip one \
-    --connect-timeout 15 --openssl-timeout 15 -4 -t smtp -p -S -f "$mx:25" >/dev/null 2>&1 || true
+    --connect-timeout 15 --openssl-timeout 15 -4 -t smtp -p -S -f -s "$mx:25" >/dev/null 2>&1 || true
   [ -s "$tmp/t.json" ] || echo '[]' >"$tmp/t.json"
   mkdir -p "$root/results/$(rev "$mx")"
   jq -S -f "$root/scripts/canon.jq" "$tmp/t.json" >"$root/results/$(rev "$mx")/smtp.json"

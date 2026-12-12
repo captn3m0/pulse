@@ -270,6 +270,8 @@ def host_page(raw, s, c):
      ("Group chosen for a browser-like offer", escape(pqc.get("browser_offer") or "–")),
      ("Retries to hybrid when only an X25519 share is sent", "yes" if pqc.get("hrr_to_hybrid") else "no"),
      ("KEMs (testssl)", escape(" ".join(finding(raw, "FS_KEMs"))) or "none"),
+     ("Weak cipher categories offered", escape(", ".join(t["id"][len("cipherlist_"):] for t in raw["testssl"]
+         if t["id"].startswith("cipherlist_") and t["severity"] not in ("OK", "INFO"))) or "none"),
      ("emSign root", escape(", ".join(s["emsign"])) or "no")])}
 <h2 id="certificates">Certificates</h2>
 {certs(raw)}

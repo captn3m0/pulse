@@ -10,7 +10,7 @@ What it tracks per site:
   browser-like offer gets, and whether the server forces a HelloRetryRequest to reach hybrid
 - Whether the site loads over IPv6 (an HTTP response, not just an AAAA record)
 - eMudhra emSign Root CA G1 and emSign ECC Root CA G3 in the served chain
-- HSTS, the testssl.sh grade, DNSSEC and CAA
+- HSTS, DNSSEC, CAA, and weak cipher categories (NULL, export, DES/RC4, 3DES) via testssl's cipher-list check
 - Email: MX, SPF, DMARC policy, MTA-STS, TLS-RPT, and DKIM keys on common selectors (RSA under 2048 bits is flagged)
 - SMTP STARTTLS on every distinct MX host (weekly, `smtp.yml`, only if the runner can reach port 25)
 
