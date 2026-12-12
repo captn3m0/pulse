@@ -55,8 +55,10 @@ testssl.sh exits nonzero on most real scans; the scripts ignore the exit code an
 ## Site
 
 Netlify runs `scripts/build_site.py` (stdlib only), which pre-renders an index with progress metrics,
-one page per group and one per host. `scripts/checks.py` turns each host's results into pass, warn or fail
-checks and a weighted 0-100 score at build time, so rules change without rescanning. It also writes `sitemap.xml`, `robots.txt` and `data.json`. Pages work without JavaScript; `filter.js`
+one page per group and one per host. `scripts/checks.py` turns each host's results into pass or fail
+checks at build time, so rules change without rescanning. There is no score: a site passes a category
+(HTTPS, Modern, Email, DNS) only if every applicable check in it passes. testssl.sh's SSL Labs grade is not
+used, since it only runs alongside the offensive checks (Heartbleed, ROBOT and others) and ignores PQC, IPv6 and email. It also writes `sitemap.xml`, `robots.txt` and `data.json`. Pages work without JavaScript; `filter.js`
 only filters tables. Corrections come in through a Netlify form.
 
 ## Runner

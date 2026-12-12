@@ -7,7 +7,7 @@ from collections import defaultdict
 from html import escape
 from pathlib import Path
 
-from checks import CHECKS, NA, evaluate, score
+from checks import CATEGORIES, CHECKS, NA, PASS, evaluate, verdict
 
 root = Path(__file__).resolve().parent.parent
 out = root / "public"
@@ -120,38 +120,31 @@ def stats(rows):
         "https": pct(sum(r["https"] for r in live), d), "tls13": pct(sum(r["tls13"] for r in live), d),
         "pqc": pct(sum(r["pqc"] for r in live), d), "v6": pct(sum(r["v6"] for r in live), d),
         "emsign": sum(bool(r["emsign"]) for r in rows), "dmarc": pct(sum(r["dmarc"] == "reject" for r in rows), len(rows)),
-        "score": avg([r["score"] for r in live]),
+        **{cat: pct(sum(r["verdict"][cat] == PASS for r in live), sum(r["verdict"][cat] != NA for r in live)) for cat in CATEGORIES},
     }
 
 
-def avg(xs):
-    xs = [x for x in xs if x is not None]
-    return round(sum(xs) / len(xs)) if xs else "–"
+def badge(st):
+    return f'<span class="{st.replace("/", "")}">{st}</span>'
 
 
-def badge(n):
-    if n in (None, "–"):
-        return '<span class="na">–</span>'
-    return f'<span class="{"pass" if n >= 80 else "warn" if n >= 50 else "fail"}">{n}</span>'
-
-
-
-STAT_HEAD = "<th>Score</th><th>Sites</th><th>Reachable</th><th>HTTPS</th><th>TLS 1.3</th><th>PQC</th><th>IPv6</th><th>emSign</th><th>DMARC reject</th>"
+STAT_HEAD = ("<th>Sites</th><th>Reachable</th>" + "".join(f"<th>Pass {c}</th>" for c in CATEGORIES)
+             + "<th>TLS 1.3</th><th>PQC</th><th>IPv6</th><th>emSign</th>")
 
 
 def stat_cells(s):
-    return f"<td>{badge(s['score'])}</td>" + "".join(f"<td>{s[k]}</td>" for k in ("sites", "live", "https", "tls13", "pqc", "v6", "emsign", "dmarc"))
+    return "".join(f"<td>{s[k]}</td>" for k in ("sites", "live", *CATEGORIES, "tls13", "pqc", "v6", "emsign"))
 
 
 def host_row(r):
     v6 = mark(r["v6"]) if r["aaaa"] else '<td class="m">no AAAA</td>'
-    return (f'<tr><td><a href="/h/{r["h"]}/">{escape(r["h"])}</a><br><small>{escape(r["n"])}</small></td><td>{badge(r["score"])}</td>'
+    return (f'<tr><td><a href="/h/{r["h"]}/">{escape(r["h"])}</a><br><small>{escape(r["n"])}</small></td>{"".join(f'<td class="{r["verdict"][c].replace("/", "")}">{r["verdict"][c]}</td>' for c in CATEGORIES)}'
             f'{mark(r["v4"])}{v6}{mark(r["tls13"])}{mark(r["pqc"])}{mark(r["pqc_pref"])}'
             f'<td>{escape(", ".join(r["emsign"]))}</td>{mark(r["hsts"])}'
             f'<td>{escape(r["dmarc"] or "–")}</td><td>{escape(", ".join(r["dkim_weak"]))}</td></tr>')
 
 
-HOST_HEAD = ("<tr><th>Host</th><th>Score</th><th>IPv4</th><th>IPv6</th><th>TLS 1.3</th><th>PQC</th><th>Prefers PQC</th>"
+HOST_HEAD = ("<tr><th>Host</th>" + "".join(f"<th>{c}</th>" for c in CATEGORIES) + "<th>IPv4</th><th>IPv6</th><th>TLS 1.3</th><th>PQC</th><th>Prefers PQC</th>"
              "<th>emSign root</th><th>HSTS</th><th>DMARC</th><th>Weak DKIM</th></tr>")
 
 
@@ -170,7 +163,10 @@ def progress(rows):
     g3 = sum(any("G3" in x for x in r["emsign"]) for r in em)
     v6 = [r for r in live if r["aaaa"]]
     return f"""<h2>Progress</h2>
-<p>{len(rows)} sites, {len(live)} reachable, {len(tls)} with a TLS scan. Average score {badge(avg([r["score"] for r in live]))}/100.</p>
+<p>{len(rows)} sites, {len(live)} reachable, {len(tls)} with a TLS scan. A site passes a category only if it passes every check in it.</p>
+<div class="grid metrics">
+{"".join(meter(f"Pass {c}", sum(r["verdict"][c] == PASS for r in live), sum(r["verdict"][c] != NA for r in live), "applicable sites") for c in CATEGORIES)}
+</div>
 <div class="grid metrics">
 {meter("Post-quantum key exchange", sum(r["pqc"] for r in tls), len(tls), "TLS sites offer X25519MLKEM768")}
 {meter("Prefers post-quantum", sum(r["pqc_pref"] for r in tls), len(tls), "TLS sites pick hybrid first")}
@@ -197,11 +193,15 @@ def kv(rows):
     return "<dl>" + "".join(f"<dt>{escape(k)}</dt><dd>{v}</dd>" for k, v in rows) + "</dl>"
 
 
-def checklist(c):
-    rows = "".join(f'<tr><td class="{c[k][0].replace("/", "")}">{c[k][0]}</td><td>{escape(label)}'
-                   f'{"<br><small>" + escape(c[k][1]) + "</small>" if c[k][1] else ""}</td><td><small>{escape(why)}</small></td></tr>'
-                   for k, label, _, why in CHECKS)
-    return f'<table id="checks"><thead><tr><th>Result</th><th>Check</th><th>Why it matters</th></tr></thead><tbody>{rows}</tbody></table>'
+def checklist(c, v):
+    out = []
+    for cat in CATEGORIES + ["Info"]:
+        rows = "".join(f'<tr><td class="{c[k][0].replace("/", "")}">{c[k][0]}</td><td>{escape(label)}'
+                       f'{"<br><small>" + escape(c[k][1]) + "</small>" if c[k][1] else ""}</td><td><small>{escape(why)}</small></td></tr>'
+                       for k, label, kc, why in CHECKS if kc == cat)
+        head = f'{cat} <span class="{v[cat].replace("/", "")}">{v[cat]}</span>' if cat in v else "For information"
+        out.append(f'<h3>{head}</h3><table><thead><tr><th>Result</th><th>Check</th><th>Why it matters</th></tr></thead><tbody>{rows}</tbody></table>')
+    return "".join(out)
 
 
 def pem(one_line):
@@ -256,8 +256,9 @@ def host_page(raw, s, c):
                        + "</td></tr>" for t in raw["testssl"])
     body = f"""<h1>{escape(h)}</h1>
 <p>{escape(s["n"]) + " · " if s["n"] else ""}<a href="/g/{slug(s["g"])}/">{escape(s["g"])}</a></p>
-<p class="score">Score {badge(s["score"])}<small>/100</small></p>
-{checklist(c)}
+<p class="verdict">{" ".join(f'<span class="tag {s["verdict"][cat].replace("/", "")}">{cat}: {s["verdict"][cat]}</span>' for cat in CATEGORIES)}</p>
+<h2>Checks</h2>
+{checklist(c, s["verdict"])}
 <h2>Reachability</h2>
 {kv([("IPv4", escape(", ".join(raw["dns"]["a"])) or "none"), ("IPv6", escape(", ".join(raw["dns"]["aaaa"])) or "none"),
      ("Over IPv4", http("v4")), ("Over IPv6", http("v6")), ("DNSSEC", "yes" if raw["dns"]["dnssec"] else "no"),
@@ -281,7 +282,7 @@ def host_page(raw, s, c):
 <a href="{repo}/commits/master/results/{rel(h)}">History</a></p>
 <input type="search" data-filter="findings" placeholder="Filter findings">
 <table id="findings"><thead><tr><th>Id</th><th>Severity</th><th>Finding</th></tr></thead><tbody>{findings}</tbody></table>"""
-    desc = (f'{h} scores {s["score"] if s["score"] is not None else "n/a"}/100. TLS 1.3 {"yes" if s["tls13"] else "no"}, post-quantum key exchange {"yes" if s["pqc"] else "no"}, '
+    desc = (", ".join(f'{k} {v}' for k, v in s["verdict"].items()) + f'. TLS 1.3 {"yes" if s["tls13"] else "no"}, post-quantum key exchange {"yes" if s["pqc"] else "no"}, '
             f'IPv6 {"yes" if s["v6"] else "no"}, DMARC {s["dmarc"] or "none"}.')
     return page(f"h/{h}", f"{h} security scan · Pulse", desc, body)
 
@@ -300,7 +301,7 @@ def main():
         s = summarise(raw, meta.get(raw["host"], {}))
         c = evaluate(raw, s)
         s["checks"] = {k: v[0] for k, v in c.items()}
-        s["score"] = score(c) if s["v4"] or s["v6"] else None
+        s["verdict"] = verdict(c) if s["v4"] or s["v6"] else {cat: NA for cat in CATEGORIES}
         raw["checks"] = c
         rows.append(s)
     (out / "data.json").write_text(json.dumps(rows, sort_keys=True, separators=(",", ":")))
@@ -327,11 +328,11 @@ percentages are of reachable sites. Each site is rescanned weekly from Bengaluru
 <h2>By group</h2>
 <input type="search" data-filter="groups" placeholder="Filter groups">
 <table id="groups"><thead><tr><th>Group</th>{STAT_HEAD}</tr></thead><tbody>{groups}</tbody></table>
-<h2 id="scoring">Scoring</h2>
-<p>Each check passes (full credit), warns (half) or fails (none), weighted as below. Checks that do not apply,
-such as MTA-STS for a domain without MX, are left out. Unreachable sites get no score.</p>
-<table><thead><tr><th>Check</th><th>Weight</th><th>Why it matters</th></tr></thead><tbody>
-{"".join(f"<tr><td>{escape(l)}</td><td>{w}</td><td><small>{escape(y)}</small></td></tr>" for _, l, w, y in CHECKS)}
+<h2 id="checks">Checks</h2>
+<p>Every check passes or fails; there is no score. A site passes a category only if every applicable check in it passes.
+Checks that do not apply, such as MTA-STS for a domain without MX, are skipped. Unreachable sites are not rated.</p>
+<table><thead><tr><th>Category</th><th>Check</th><th>Why it matters</th></tr></thead><tbody>
+{"".join(f"<tr><td>{escape(c)}</td><td>{escape(l)}</td><td><small>{escape(y)}</small></td></tr>" for _, l, c, y in CHECKS)}
 </tbody></table>
 <h2>Method</h2>
 <p>Each site gets a <a href="https://testssl.sh/">testssl.sh</a> scan (protocols, certificates, key exchange, headers)
