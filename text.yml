@@ -172,12 +172,12 @@ geofencing:
 signals:
   pqc:
     label: Post-quantum key exchange
-    note: offer <pre>X25519MLKEM768</pre>
-    why: <tt>X25519MLKEM768</tt> keeps recorded traffic safe from later quantum decryption.
+    note: offer X25519MLKEM768
+    why: X25519MLKEM768 keeps recorded traffic safe from later quantum decryption.
     column: Hybrid group
     badge:
       offered: PQC
-      offered_title: Offers <pre>X25519MLKEM768</pre>
+      offered_title: Offers a Hybrid Key Exchange
       default: default
       default_title: A browser-like offer ends up on the hybrid group
       preferred: preferred
@@ -188,7 +188,7 @@ signals:
       column: Highest TLS
   hsts:
     label: HSTS
-    note: An HSTS (HTTPS Strict Transport Security) header is configured with a minimum age of 1 day.
+    note: serve an HSTS header
     why: HSTS stops downgrades to plain HTTP on later visits.
     column: max-age
     badge:
@@ -212,7 +212,7 @@ signals:
   caa:
     label: CAA record
     badge: CAA
-    note: are covered by a valid CAA (Certificate Authority Authorization) record.
+    note: are covered by a valid CAA record.
     why: CAA limits which certificate authorities may issue for the domain. Browsers can check a CAA record and alarm users on a rogue CA certificate.
     column: Allowed Certificate Authorities
   ipv6:
@@ -261,7 +261,7 @@ signals:
       untrusted: Untrusted cert
   domain-expiring:
     label: Domain expiring
-    note: sit on a registered domain outside gov.in and nic.in that expires within 7 days, or has expired
+    note: domains expiring in 7 days.
     why: A lapsed domain can be re-registered by anyone, who then controls the site and its mail.
     column: Registration
     badge:
@@ -269,7 +269,7 @@ signals:
       expired: Domain expired
   cert-expiring:
     label: Certificate expiring
-    note: serve a certificate that expires within 7 days
+    note: certificates expiring in 7 days.
     why: Unless it is renewed in time, browsers will block the site.
     column: Expires
     badge:
@@ -278,7 +278,7 @@ signals:
   legacy-tls:
     label: Legacy TLS offered
     badge: Legacy TLS
-    note: offer SSL, TLS 1.0 or TLS 1.1
+    note: offer SSL, TLS 1.0/1.1
     why: These versions are deprecated (RFC 8996).
     column: Legacy offered
   broken-ciphers:
@@ -295,25 +295,25 @@ signals:
   emsign:
     label: eMudhra emSign roots
     badge: eMudhra root
-    note: chain to an emSign G1 or G3 root
+    note: chain to an eMudhra Root Certificate
     why: eMudhra's emSign G1 and G3 roots are being dropped from trust stores.
     column: Chain (issuer ← root)
   p256-root:
     label: ECDSA P-256 CA in chain
     badge: P-256 CA
-    note: chain through a CA key on ECDSA P-256, which Chrome stops trusting on 15 Mar 2027
+    note: rely on a P-256 Root Certificate, which Chrome stops trusting on 15 Mar 2027
     why: Chrome stops trusting CA keys on ECDSA P-256 on 15 March 2027.
     column: P-256 CA
   caa-mismatch:
     label: CAA mismatch
     badge: CAA mismatch
-    note: serve a certificate from a CA their CAA record does not authorize
+    note: serve a certificate from an unauthorized Certificate Authority
     why: The live certificate came from a CA the domain's CAA record does not allow.
     column: CAA vs issuer
   broken-ipv6:
     label: Broken IPv6
     badge: Broken IPv6
-    note: answer on IPv4 and have an AAAA record but fail over IPv6
+    note: answer on IPv4 and have an IPv6 record but fail over IPv6
     why: "A broken AAAA record is worse than none: IPv6 clients stall or fail."
   bad-spf:
     label: Missing or broken SPF
@@ -343,7 +343,7 @@ signals:
   geofenced:
     label: Geofenced
     badge: Geofenced
-    note: Website is blocked outside of India
+    note: websites are blocked outside of India
     why: Users outside India cannot reach the site.
     column: Unreachable from
   badkeys:
