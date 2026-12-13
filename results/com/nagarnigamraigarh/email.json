@@ -1,0 +1,22 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; adkim=s; aspf=s"
+  ],
+  "domain": "nagarnigamraigarh.com",
+  "mta_sts": [],
+  "mx": [
+    "_dc-mx.2ac69fd308c7.nagarnigamraigarh.com"
+  ],
+  "spf": [
+    "v=spf1 +a +mx +a:optimistic-kalam.198-38-92-10.plesk.page -all"
+  ],
+  "tls_rpt": []
+}

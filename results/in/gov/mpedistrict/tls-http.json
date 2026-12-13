@@ -1,0 +1,72 @@
+[
+  {
+    "finding": "No support for HTTP Public Key Pinning",
+    "id": "HPKP",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "HSTS",
+    "severity": "LOW"
+  },
+  {
+    "finding": "200 OK ('/')",
+    "id": "HTTP_status_code",
+    "severity": "INFO"
+  },
+  {
+    "finding": "strict-origin-when-cross-origin",
+    "id": "Referrer-Policy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Multiple Referrer-Policy headers. Using first header: strict-origin-when-cross-origin",
+    "id": "Referrer-Policy_multiple",
+    "severity": "MEDIUM"
+  },
+  {
+    "finding": "nosniff",
+    "id": "X-Content-Type-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "Multiple X-Content-Type-Options headers. Using first header: nosniff",
+    "id": "X-Content-Type-Options_multiple",
+    "severity": "MEDIUM"
+  },
+  {
+    "finding": "SAMEORIGIN",
+    "id": "X-Frame-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "none",
+    "id": "X-Permitted-Cross-Domain-Policies",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Multiple X-Permitted-Cross-Domain-Policies headers. Using first header: none",
+    "id": "X-Permitted-Cross-Domain-Policies_multiple",
+    "severity": "MEDIUM"
+  },
+  {
+    "finding": "1; mode=block",
+    "id": "X-XSS-Protection",
+    "severity": "INFO"
+  },
+  {
+    "finding": "No application banner found",
+    "id": "banner_application",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "banner_reverseproxy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Edistrict Webserver",
+    "id": "banner_server",
+    "severity": "INFO"
+  }
+]

@@ -1,0 +1,24 @@
+{
+  "dkim": [
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "zmail",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; fo=1; rua= mailto:pmaster-wlist@nixi.in; ruf= mailto:pmaster-wlist@nixi.in"
+  ],
+  "domain": "nixi.in",
+  "mta_sts": [],
+  "mx": [
+    "mx.mgovcloud.in",
+    "mx2.mgovcloud.in",
+    "mx3.mgovcloud.in"
+  ],
+  "spf": [
+    "v=spf1 include:20704235.spf08.hubspotemail.net include:343165382.spf03.hubspotemail.net include:mgovcloud.in ~all"
+  ],
+  "tls_rpt": []
+}

@@ -1,0 +1,162 @@
+[
+  {
+    "finding": "not checked IP address scan, no domain to query",
+    "id": "DNS_CAArecord",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "OCSP_stapling",
+    "severity": "LOW"
+  },
+  {
+    "finding": "-----BEGIN CERTIFICATE----- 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 -----END CERTIFICATE-----",
+    "id": "cert",
+    "severity": "INFO"
+  },
+  {
+    "finding": "GlobalSign RSA OV SSL CA 2018 (GlobalSign nv-sa from BE)",
+    "id": "cert_caIssuers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "cert_certificatePolicies_EV",
+    "severity": "INFO"
+  },
+  {
+    "finding": "failed (chain incomplete).",
+    "id": "cert_chain_of_trust",
+    "severity": "CRITICAL"
+  },
+  {
+    "finding": "*.maharashtra.gov.in",
+    "id": "cert_commonName",
+    "severity": "OK"
+  },
+  {
+    "finding": "*.maharashtra.gov.in",
+    "id": "cert_commonName_wo_SNI",
+    "severity": "INFO"
+  },
+  {
+    "finding": "http://crl.globalsign.com/gsrsaovsslca2018.crl",
+    "id": "cert_crlDistributionPoints",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not present",
+    "id": "cert_eTLS",
+    "severity": "INFO"
+  },
+  {
+    "finding": "TLS Web Server Authentication, TLS Web Client Authentication",
+    "id": "cert_extKeyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "certificate has no extended life time according to browser forum",
+    "id": "cert_extlifeSpan",
+    "severity": "OK"
+  },
+  {
+    "finding": "CEC8929F31F73581E829453945EEE8449ED60B4C",
+    "id": "cert_fingerprintSHA1",
+    "severity": "INFO"
+  },
+  {
+    "finding": "E0F1639F04A4C8EF5002F6FB7EF3D280C1AAA71124D61BB5B3546F012412F292",
+    "id": "cert_fingerprintSHA256",
+    "severity": "INFO"
+  },
+  {
+    "finding": "RSA 2048 bits (exponent is 65537)",
+    "id": "cert_keySize",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Digital Signature, Key Encipherment",
+    "id": "cert_keyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_mustStapleExtension",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2027-03-25 09:25",
+    "id": "cert_notAfter",
+    "severity": "OK"
+  },
+  {
+    "finding": "2026-02-21 09:25",
+    "id": "cert_notBefore",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1",
+    "id": "cert_numbers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "http://ocsp.globalsign.com/gsrsaovsslca2018",
+    "id": "cert_ocspURL",
+    "severity": "INFO"
+  },
+  {
+    "finding": "077BE24AA6B257DD34157079",
+    "id": "cert_serialNumber",
+    "severity": "INFO"
+  },
+  {
+    "finding": "12",
+    "id": "cert_serialNumberLen",
+    "severity": "INFO"
+  },
+  {
+    "finding": "SHA256 with RSA",
+    "id": "cert_signatureAlgorithm",
+    "severity": "OK"
+  },
+  {
+    "finding": "*.maharashtra.gov.in maharashtra.gov.in",
+    "id": "cert_subjectAltName",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Ok via SAN wildcard and CN wildcard (same w/o SNI)",
+    "id": "cert_trust",
+    "severity": "OK"
+  },
+  {
+    "finding": "trust is via wildcard",
+    "id": "cert_trust_wildcard",
+    "severity": "LOW"
+  },
+  {
+    "finding": "none",
+    "id": "certificate_compression",
+    "severity": "INFO"
+  },
+  {
+    "finding": "yes (certificate extension)",
+    "id": "certificate_transparency",
+    "severity": "OK"
+  },
+  {
+    "finding": "1",
+    "id": "certs_countServer",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "certs_list_ordering_problem",
+    "severity": "INFO"
+  },
+  {
+    "finding": "intermediate certificate(s) is/are ok",
+    "id": "intermediate_cert_badOCSP",
+    "severity": "OK"
+  }
+]

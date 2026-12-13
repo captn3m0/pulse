@@ -1,0 +1,107 @@
+[
+  {
+    "finding": "default-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'nonce-GgC0wKpB3L6w+2kZ/IbWaldm' 'strict-dynamic' 'self' https://www.instagram.com https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/; script-src-attr 'none'; style-src 'self' 'nonce-GgC0wKpB3L6w+2kZ/IbWaldm' https://fonts.googleapis.com https://api.fontshare.com; style-src-attr 'unsafe-inline'; font-src 'self' data: https://fonts.gstatic.com https://cdn.fontshare.com; img-src 'self' data: blob: https:; connect-src 'self' https://www.google.com/recaptcha/; frame-src https://www.facebook.com https://www.instagram.com https://www.youtube.com https://www.youtube-nocookie.com https://www.google.com/recaptcha/ https://recaptcha.google.com/recaptcha/; media-src 'self' blob:; worker-src 'self' blob:; manifest-src 'self'; upgrade-insecure-requests",
+    "id": "Content-Security-Policy",
+    "severity": "OK"
+  },
+  {
+    "finding": "No support for HTTP Public Key Pinning",
+    "id": "HPKP",
+    "severity": "INFO"
+  },
+  {
+    "finding": "domain is NOT marked for preloading",
+    "id": "HSTS_preload",
+    "severity": "INFO"
+  },
+  {
+    "finding": "only for this domain",
+    "id": "HSTS_subdomains",
+    "severity": "INFO"
+  },
+  {
+    "finding": "365 days (=31536000 seconds) > 15552000 seconds",
+    "id": "HSTS_time",
+    "severity": "OK"
+  },
+  {
+    "finding": "200 OK ('/')",
+    "id": "HTTP_status_code",
+    "severity": "INFO"
+  },
+  {
+    "finding": "geolocation=(), microphone=(), camera=()",
+    "id": "Permissions-Policy",
+    "severity": "OK"
+  },
+  {
+    "finding": "Multiple Permissions-Policy headers. Using first header: geolocation=(), microphone=(), camera=()",
+    "id": "Permissions-Policy_multiple",
+    "severity": "MEDIUM"
+  },
+  {
+    "finding": "strict-origin-when-cross-origin",
+    "id": "Referrer-Policy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Multiple Referrer-Policy headers. Using first header: strict-origin-when-cross-origin",
+    "id": "Referrer-Policy_multiple",
+    "severity": "MEDIUM"
+  },
+  {
+    "finding": "nosniff",
+    "id": "X-Content-Type-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "Multiple X-Content-Type-Options headers. Using first header: nosniff",
+    "id": "X-Content-Type-Options_multiple",
+    "severity": "MEDIUM"
+  },
+  {
+    "finding": "DENY",
+    "id": "X-Frame-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "Multiple X-Frame-Options headers. Using first header: DENY",
+    "id": "X-Frame-Options_multiple",
+    "severity": "MEDIUM"
+  },
+  {
+    "finding": "none",
+    "id": "X-Permitted-Cross-Domain-Policies",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1; mode=block",
+    "id": "X-XSS-Protection",
+    "severity": "INFO"
+  },
+  {
+    "finding": "No application banner found",
+    "id": "banner_application",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "banner_reverseproxy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Apache/2.4.58 (Ubuntu)",
+    "id": "banner_server",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2/2 at '/' marked as HttpOnly",
+    "id": "cookie_httponly",
+    "severity": "INFO"
+  },
+  {
+    "finding": "All (2) at '/' marked as secure",
+    "id": "cookie_secure",
+    "severity": "OK"
+  }
+]

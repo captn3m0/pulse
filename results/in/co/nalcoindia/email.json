@@ -1,0 +1,22 @@
+{
+  "dkim": [
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; pct=100; ruf=mailto:mailsupport@nalcoindia.co.in; rua=mailto:mailsupport@nalcoindia.co.in; aspf=s;"
+  ],
+  "domain": "nalcoindia.co.in",
+  "mta_sts": [],
+  "mx": [
+    "nalco.in.tmes-in.trendmicro.com"
+  ],
+  "spf": [
+    "v=spf1 include:spf.tmes-in.trendmicro.com -all"
+  ],
+  "tls_rpt": []
+}

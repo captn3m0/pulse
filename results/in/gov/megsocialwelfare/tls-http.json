@@ -1,0 +1,77 @@
+[
+  {
+    "finding": "default-src 'none'; script-src 'self' https://translation-plugin.bhashini.co.in; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://translation-plugin.bhashini.co.in; img-src 'self' data: https://translation-plugin.bhashini.co.in; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https://translation-plugin.bhashini.co.in; media-src 'self' data:; manifest-src 'self'; worker-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self' https://duckduckgo.com https://html.duckduckgo.com; frame-ancestors 'none'; upgrade-insecure-requests",
+    "id": "Content-Security-Policy",
+    "severity": "OK"
+  },
+  {
+    "finding": "No support for HTTP Public Key Pinning",
+    "id": "HPKP",
+    "severity": "INFO"
+  },
+  {
+    "finding": "domain IS marked for preloading",
+    "id": "HSTS_preload",
+    "severity": "OK"
+  },
+  {
+    "finding": "includes subdomains",
+    "id": "HSTS_subdomains",
+    "severity": "OK"
+  },
+  {
+    "finding": "730 days (=63072000 seconds) > 15552000 seconds",
+    "id": "HSTS_time",
+    "severity": "OK"
+  },
+  {
+    "finding": "200 OK ('/')",
+    "id": "HTTP_status_code",
+    "severity": "INFO"
+  },
+  {
+    "finding": "accelerometer=(), autoplay=(), browsing-topics=(), camera=(), display-capture=(), encrypted-media=(), fullscreen=(self), geolocation=(), gyroscope=(), hid=(), idle-detection=(), magnetometer=(), microphone=(), midi=(), payment=(), picture-in-picture=(), publickey-credentials-get=(), screen-wake-lock=(), serial=(), usb=(), xr-spatial-tracking=()",
+    "id": "Permissions-Policy",
+    "severity": "OK"
+  },
+  {
+    "finding": "strict-origin-when-cross-origin",
+    "id": "Referrer-Policy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "nosniff",
+    "id": "X-Content-Type-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "DENY",
+    "id": "X-Frame-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "none",
+    "id": "X-Permitted-Cross-Domain-Policies",
+    "severity": "INFO"
+  },
+  {
+    "finding": "0",
+    "id": "X-XSS-Protection",
+    "severity": "INFO"
+  },
+  {
+    "finding": "No application banner found",
+    "id": "banner_application",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "banner_reverseproxy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "",
+    "id": "banner_server",
+    "severity": "INFO"
+  }
+]

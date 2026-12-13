@@ -1,0 +1,16 @@
+{
+  "dkim": [],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; fo=1; rua=mailto:pmaster-rua@niti.gov.in; ruf=mailto:pmaster-ruf@niti.gov.in"
+  ],
+  "domain": "niti.gov.in",
+  "mta_sts": [],
+  "mx": [
+    "communications",
+    "no"
+  ],
+  "spf": [
+    "v=spf1 include:mgovcloud.in mx ip4:164.100.14.0/24 ip4:164.100.2.0/24 ip4:164.100.10.0/24 ip4:164.100.15.0/24 ip4:164.100.172.0/24 ip4:164.100.13.0/24 -all"
+  ],
+  "tls_rpt": []
+}

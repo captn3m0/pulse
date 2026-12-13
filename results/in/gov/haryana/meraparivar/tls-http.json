@@ -1,0 +1,97 @@
+[
+  {
+    "finding": "default-src 'self'; script-src 'self' https://challenges.cloudflare.com https://cdn.ux4g.gov.in https://gistlangserver.in; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net https://cdn.ux4g.gov.in https://use.fontawesome.com https://gistlangserver.in; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net https://use.fontawesome.com https://cdn.ux4g.gov.in https://gisttransserver.in; img-src 'self' data: blob:; connect-src 'self' https://challenges.cloudflare.com https://cdn.ux4g.gov.in https://gisttransserver.in; frame-src 'self' https://challenges.cloudflare.com data: blob:; manifest-src 'self'; worker-src 'self' blob:; object-src 'self' data: blob:; media-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests;",
+    "id": "Content-Security-Policy",
+    "severity": "OK"
+  },
+  {
+    "finding": "None of the SPKI match your host certificate, intermediate CA or known root CAs. Bricked site?",
+    "id": "HPKP_SPKImatch",
+    "severity": "HIGH"
+  },
+  {
+    "finding": "Only one key pinned",
+    "id": "HPKP_SPKIs",
+    "severity": "HIGH"
+  },
+  {
+    "finding": "HPKP age is set to 30 days (2592000 sec)",
+    "id": "HPKP_age",
+    "severity": "OK"
+  },
+  {
+    "finding": "SPKI klO23nT2ehFDXCfx3eHTDRESMz3asj1muO+4aIdjiuY doesn't match anything. This is ok for a backup for any certificate",
+    "id": "HPKP_klO23nT2ehFDXCfx3eHTDRESMz3asj1muO+4aIdjiuY",
+    "severity": "INFO"
+  },
+  {
+    "finding": "NOT marked for browser preloading",
+    "id": "HPKP_preload",
+    "severity": "INFO"
+  },
+  {
+    "finding": "is valid for subdomains as well",
+    "id": "HPKP_subdomains",
+    "severity": "INFO"
+  },
+  {
+    "finding": "domain IS marked for preloading",
+    "id": "HSTS_preload",
+    "severity": "OK"
+  },
+  {
+    "finding": "includes subdomains",
+    "id": "HSTS_subdomains",
+    "severity": "OK"
+  },
+  {
+    "finding": "730 days (=63072000 seconds) > 15552000 seconds",
+    "id": "HSTS_time",
+    "severity": "OK"
+  },
+  {
+    "finding": "200 OK ('/')",
+    "id": "HTTP_status_code",
+    "severity": "INFO"
+  },
+  {
+    "finding": "camera=(), microphone=(), geolocation=()",
+    "id": "Permissions-Policy",
+    "severity": "OK"
+  },
+  {
+    "finding": "strict-origin-when-cross-origin",
+    "id": "Referrer-Policy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "nosniff",
+    "id": "X-Content-Type-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "DENY",
+    "id": "X-Frame-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "1; mode=block",
+    "id": "X-XSS-Protection",
+    "severity": "INFO"
+  },
+  {
+    "finding": "No application banner found",
+    "id": "banner_application",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "banner_reverseproxy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "nginx",
+    "id": "banner_server",
+    "severity": "INFO"
+  }
+]

@@ -1,0 +1,15 @@
+{
+  "dkim": [],
+  "dmarc": [
+    "v=DMARC1; p=none; p=reject; adkim=s; aspf=r; sp=quarantine; fo=1; ri=633600;rua=mailto:dmarc@mpcb.gov.in; ruf=mailto:dmarc@mpcb.gov.in"
+  ],
+  "domain": "mpcb.gov.in",
+  "mta_sts": [],
+  "mx": [
+    "mpcb-gov-in.mail.protection.outlook.com"
+  ],
+  "spf": [
+    "v=spf1 a:mail.mpcb.gov.in include:spf.protection.outlook.com include:_spf.elasticemail.com include:spf.powerhost.in include:spf.themasterrelay.com include:mx18.io ~all"
+  ],
+  "tls_rpt": []
+}

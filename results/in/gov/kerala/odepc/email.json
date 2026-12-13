@@ -1,0 +1,22 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "google",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=none; fo=1;rua=mailto:pmaster-wlist@odepc.kerala.gov.in;ruf=mailto:pmaster-wlist@odepc.kerala.gov.in"
+  ],
+  "domain": "odepc.kerala.gov.in",
+  "mta_sts": [],
+  "mx": [
+    "pop.odepc.kerala.gov.in"
+  ],
+  "spf": [
+    "v=spf1 include:_spf.google.com ip4:64.227.135.236 ~all"
+  ],
+  "tls_rpt": []
+}

@@ -1,0 +1,82 @@
+[
+  {
+    "finding": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.google.com https://unpkg.com/xlsx@0.15.1/dist/xlsx.full.min.js https://fastly.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js https://cdnjs.cloudflare.com https://stackpath.bootstrapcdn.com https://www.w3schools.com https://maxcdn.bootstrapcdn.com https://code.cdn.mozilla.net https://ajax.googleapis.com https://cdn.jsdelivr.net https://fonts.googleapis.com https://use.fontawesome.com https://platform.twitter.com https://fonts.gstatic.com; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://stackpath.bootstrapcdn.com https://www.w3schools.com https://maxcdn.bootstrapcdn.com https://code.cdn.mozilla.net https://ajax.googleapis.com https://cdn.jsdelivr.net https://fonts.googleapis.com https://use.fontawesome.com https://platform.twitter.com https://fonts.gstatic.com; font-src 'self' https://use.fontawesome.com https://maxcdn.bootstrapcdn.com https://fonts.gstatic.com https://code.cdn.mozilla.net https://cdnjs.cloudflare.com; frame-src 'self' https://www.google.com https://syndication.twitter.com https://platform.twitter.com; img-src 'self' https://www.hitwebcounter.com;",
+    "id": "Content-Security-Policy",
+    "severity": "OK"
+  },
+  {
+    "finding": "No support for HTTP Public Key Pinning",
+    "id": "HPKP",
+    "severity": "INFO"
+  },
+  {
+    "finding": "domain IS marked for preloading",
+    "id": "HSTS_preload",
+    "severity": "OK"
+  },
+  {
+    "finding": "includes subdomains",
+    "id": "HSTS_subdomains",
+    "severity": "OK"
+  },
+  {
+    "finding": "365 days (=31536000 seconds) > 15552000 seconds",
+    "id": "HSTS_time",
+    "severity": "OK"
+  },
+  {
+    "finding": "200 OK ('/')",
+    "id": "HTTP_status_code",
+    "severity": "INFO"
+  },
+  {
+    "finding": "same-origin",
+    "id": "Referrer-Policy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "nosniff",
+    "id": "X-Content-Type-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "SAMEORIGIN",
+    "id": "X-Frame-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "master-only",
+    "id": "X-Permitted-Cross-Domain-Policies",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1; mode=block",
+    "id": "X-XSS-Protection",
+    "severity": "INFO"
+  },
+  {
+    "finding": "No application banner found",
+    "id": "banner_application",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "banner_reverseproxy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "No Server banner line in header, interesting!",
+    "id": "banner_server",
+    "severity": "INFO"
+  },
+  {
+    "finding": "All (1) at '/' marked as HttpOnly",
+    "id": "cookie_httponly",
+    "severity": "OK"
+  },
+  {
+    "finding": "All (1) at '/' marked as secure",
+    "id": "cookie_secure",
+    "severity": "OK"
+  }
+]

@@ -1,0 +1,162 @@
+[
+  {
+    "finding": "not checked IP address scan, no domain to query",
+    "id": "DNS_CAArecord",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "OCSP_stapling",
+    "severity": "INFO"
+  },
+  {
+    "finding": "-----BEGIN CERTIFICATE----- MIIEHTCCAwWgAwIBAgIUEDLXLIZPiWcL87cNlRDBGExQxjwwDQYJKoZIhvcNAQELBQAwgZ0xCzAJBgNVBAYTAklOMRcwFQYDVQQIDA5NYWRoeWEgUHJhZGVzaDEPMA0GA1UEBwwGQmhvcGFsMQ8wDQYDVQQKDAZNUFNFREMxDzANBgNVBAsMBk1QU0VEQzEYMBYGA1UEAwwPbXBzZGNzcnY0NTMtcmh2MSgwJgYJKoZIhvcNAQkBFhlzZXJ2ZXIuYWRtaW5AbXBzZGMuZ292LmluMB4XDTIyMDIwNDExNTMxM1oXDTIzMDIwNDExNTMxM1owgZ0xCzAJBgNVBAYTAklOMRcwFQYDVQQIDA5NYWRoeWEgUHJhZGVzaDEPMA0GA1UEBwwGQmhvcGFsMQ8wDQYDVQQKDAZNUFNFREMxDzANBgNVBAsMBk1QU0VEQzEYMBYGA1UEAwwPbXBzZGNzcnY0NTMtcmh2MSgwJgYJKoZIhvcNAQkBFhlzZXJ2ZXIuYWRtaW5AbXBzZGMuZ292LmluMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA4qHIyjDVmwza8+3d7juX+GVP9cmZGo7bZSpATHRd+03FPBAFYvJxNUpkeTRLvWUrW1M9hWwtlT7cr1XO++vc+FEBtsY+KUmItl4qqX3VJ1ANs3u/Fgvp/D6+Wea27NxknXmvUGSmT6Tho7fqmSOsLrEWCz+n+Cj00wevq16Jwm5v79Lw411uHmRqo8bm1cFkY2YkcP8vGZaEnBTwd9OmLVxXslpF1RTn29JuJ0cg9zG/8xXL9A9fuYP/z/QL3KqLgKwGu6gTeKbfpYeZnOMCNarADXGOppbkfCrDyTw6HEEyt672w4SkgIpsU9HDQ20GxG1EO+Bo3h2U5yXwTSGvbQIDAQABo1MwUTAdBgNVHQ4EFgQUyUEMgT8ta84sFosIJ7uI+h41pdwwHwYDVR0jBBgwFoAUyUEMgT8ta84sFosIJ7uI+h41pdwwDwYDVR0TAQH/BAUwAwEB/zANBgkqhkiG9w0BAQsFAAOCAQEAfROx4LjBsqRkO57pqyMZ3mwvnRPLsLn5Y5YH1QWekAYlr/gB6Gx9WwtY//l9IkgNp4qfHX+dE96AMOtvm4KUNZ/Ms2CgQN+TadlQDabh17C7SufolGGmU9Su9hbpPQ///qNKr7ICOTp5zfah6rsTSrJGl3nNKnknV5Ipy5j4LllhxfOO5/SJZeyxiIHURKnu7DcW3d8Jl6kG6oZvzBesnz2mZv6LU1sdHjj9RmfVdbxINTnRiY4QJGMcbwUu3UZwL2ZjPc1byhfnYiAklLSXgfT8EbeNvY6p7tj9AKzHFkYvGsdmBvfjCLXN90XIjwzwY42jljGeofRnYiO3327fwg== -----END CERTIFICATE-----",
+    "id": "cert",
+    "severity": "INFO"
+  },
+  {
+    "finding": "mpsdcsrv453-rhv (MPSEDC from IN)",
+    "id": "cert_caIssuers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "cert_certificatePolicies_EV",
+    "severity": "INFO"
+  },
+  {
+    "finding": "failed (self signed).",
+    "id": "cert_chain_of_trust",
+    "severity": "CRITICAL"
+  },
+  {
+    "finding": "mpsdcsrv453-rhv",
+    "id": "cert_commonName",
+    "severity": "OK"
+  },
+  {
+    "finding": "mpsdcsrv453-rhv",
+    "id": "cert_commonName_wo_SNI",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_crlDistributionPoints",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not present",
+    "id": "cert_eTLS",
+    "severity": "INFO"
+  },
+  {
+    "finding": "No server extended key usage information",
+    "id": "cert_extKeyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "certificate has no extended life time according to browser forum",
+    "id": "cert_extlifeSpan",
+    "severity": "OK"
+  },
+  {
+    "finding": "80DFD787DCA0F9D2B28FC80DEC45DD7BB25C27A6",
+    "id": "cert_fingerprintSHA1",
+    "severity": "INFO"
+  },
+  {
+    "finding": "75F05222D1FB2E753CAA3E2A8809B1281026321459186A6BBE212F6D22C3A5F3",
+    "id": "cert_fingerprintSHA256",
+    "severity": "INFO"
+  },
+  {
+    "finding": "RSA 2048 bits (exponent is 65537)",
+    "id": "cert_keySize",
+    "severity": "INFO"
+  },
+  {
+    "finding": "No server key usage information",
+    "id": "cert_keyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_mustStapleExtension",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2023-02-04 11:53",
+    "id": "cert_notAfter",
+    "severity": "CRITICAL"
+  },
+  {
+    "finding": "2022-02-04 11:53",
+    "id": "cert_notBefore",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1",
+    "id": "cert_numbers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_ocspURL",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Neither CRL nor OCSP URI provided",
+    "id": "cert_revocation",
+    "severity": "HIGH"
+  },
+  {
+    "finding": "1032D72C864F89670BF3B70D9510C1184C50C63C",
+    "id": "cert_serialNumber",
+    "severity": "INFO"
+  },
+  {
+    "finding": "20",
+    "id": "cert_serialNumberLen",
+    "severity": "INFO"
+  },
+  {
+    "finding": "SHA256 with RSA",
+    "id": "cert_signatureAlgorithm",
+    "severity": "OK"
+  },
+  {
+    "finding": "No SAN, browsers are complaining",
+    "id": "cert_subjectAltName",
+    "severity": "HIGH"
+  },
+  {
+    "finding": "certificate does not match supplied URI (same w/o SNI)",
+    "id": "cert_trust",
+    "severity": "HIGH"
+  },
+  {
+    "finding": "none",
+    "id": "certificate_compression",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "certificate_transparency",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1",
+    "id": "certs_countServer",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "certs_list_ordering_problem",
+    "severity": "INFO"
+  },
+  {
+    "finding": "intermediate certificate(s) is/are ok",
+    "id": "intermediate_cert_badOCSP",
+    "severity": "OK"
+  }
+]

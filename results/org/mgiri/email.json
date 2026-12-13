@@ -1,0 +1,28 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    },
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "s1",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=none; pct=100; rua=mailto:re+s4xat4svdgo@dmarc.postmarkapp.com; sp=none; aspf=r;"
+  ],
+  "domain": "mgiri.org",
+  "mta_sts": [],
+  "mx": [
+    "mx.stackmail.com"
+  ],
+  "spf": [
+    "v=spf1 include:spf.stackmail.com a mx -all"
+  ],
+  "tls_rpt": []
+}

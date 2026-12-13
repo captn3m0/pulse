@@ -1,0 +1,20 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [],
+  "domain": "osme.co.in",
+  "mta_sts": [],
+  "mx": [
+    "osme.co.in"
+  ],
+  "spf": [
+    "v=spf1 ip4:209.133.206.18 +a +mx +ip4:184.171.164.210 +ip4:108.170.34.18 +ip4:108.170.10.162 ~all"
+  ],
+  "tls_rpt": []
+}

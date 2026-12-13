@@ -1,0 +1,22 @@
+{
+  "dkim": [
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "dkim",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [],
+  "domain": "niperguwahati.ac.in",
+  "mta_sts": [],
+  "mx": [
+    "mx.mgovcloud.in",
+    "mx2.mgovcloud.in",
+    "mx3.mgovcloud.in"
+  ],
+  "spf": [
+    "v=spf1 include:mgovcloud.in ~all"
+  ],
+  "tls_rpt": []
+}

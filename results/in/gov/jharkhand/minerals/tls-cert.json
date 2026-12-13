@@ -1,0 +1,162 @@
+[
+  {
+    "finding": "not checked IP address scan, no domain to query",
+    "id": "DNS_CAArecord",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "OCSP_stapling",
+    "severity": "LOW"
+  },
+  {
+    "finding": "-----BEGIN CERTIFICATE----- MIIGijCCBXKgAwIBAgIMFFXjgiYWkx6xcaeJMA0GCSqGSIb3DQEBCwUAMFQxCzAJBgNVBAYTAkJFMRkwFwYDVQQKExBHbG9iYWxTaWduIG52LXNhMSowKAYDVQQDEyFHbG9iYWxTaWduIEdDQyBSNDYgT1YgVExTIENBIDIwMjUwHhcNMjYwNzI5MDYyNTUwWhcNMjcwMjA3MTM1NjUwWjCBkjELMAkGA1UEBhMCSU4xEjAQBgNVBAgTCUpoYXJraGFuZDEPMA0GA1UEBxMGUmFuY2hpMUEwPwYDVQQKEzhKaGFya2hhbmQgYWdlbmN5IGZvciBwcm9tb3Rpb24gb2YgaW5mb3JtYXRpb24gdGVjaG5vbG9neTEbMBkGA1UEAwwSKi5qaGFya2hhbmQuZ292LmluMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAqn9e60PMMWEK+Xa3bYEOg7dKikB4WDsZrEtSBh2+CvkkcP29wm4bw/eEerHbMw+j5ZZUyxNNrYeI8c74bBhYvCbmsvz6YzR5uh05ClgPdgCfQ9+Zu8RR8Thoj/AZeDRe0JJLF0QGY7bfhUnK0uiYxnl6/8qjnWQRf5zXMd2BWFUXl+mCevlVGzxcmYLC1Pp4HG3LcVJx2wdX2EByakGccF7gfE5jTue5+JIE43CVD393+ZSY9Cwefjh40qg5D5Bfvlppdcz57OPkhYqHzU+6RtX29jB74jeK6FAmaKs2TMakJRkgtyIZSJ2yT+C5aI3UugraJ7m/b587HiIqzCxTiQIDAQABo4IDGzCCAxcwDgYDVR0PAQH/BAQDAgWgMAwGA1UdEwEB/wQCMAAwgZUGCCsGAQUFBwEBBIGIMIGFMEcGCCsGAQUFBzAChjtodHRwOi8vc2VjdXJlLmdsb2JhbHNpZ24uY29tL2NhY2VydC9nc2djY3I0Nm92dGxzY2EyMDI1LmNydDA6BggrBgEFBQcwAYYuaHR0cDovL29jc3AuZ2xvYmFsc2lnbi5jb20vZ3NnY2NyNDZvdnRsc2NhMjAyNTATBgNVHSAEDDAKMAgGBmeBDAECAjBCBgNVHR8EOzA5MDegNaAzhjFodHRwOi8vY3JsLmdsb2JhbHNpZ24uY29tL2dzZ2NjcjQ2b3Z0bHNjYTIwMjUuY3JsMC8GA1UdEQQoMCaCEiouamhhcmtoYW5kLmdvdi5pboIQamhhcmtoYW5kLmdvdi5pbjAfBgNVHSMEGDAWgBRpdD6vw1sBlUnuFEFak/qxMJjaojATBgNVHSUEDDAKBggrBgEFBQcDATAdBgNVHQ4EFgQUuTr2jD2P6uxsW0XjasKYod8VhtwwggF+BgorBgEEAdZ5AgQCBIIBbgSCAWoBaAB2AByfaCzp+vBFaVD4G5aKh93bMhDYTObIsuOCUkrEz1mfAAABn6yNEgMAAAQDAEcwRQIgMZDmRZuKiGrQbYgCBnmcJM8qOqFZnJh9UnHJ1cSKntgCIQChmuaz3cM6bJEV4dWbzGlKJsSjeVxIywH2BqtfGYbPhQB3AExj3JjlnB2riPYeij3ero+rRKM3e1+blMP7oZz8wb4mAAABn6yND5QAAAQDAEgwRgIhAP4QMnhAIs2m88eojBqHI6/SmsXTbU8LkxC9BqjBI/SfAiEAp2YoIThmtQYCtissTBk490Y+aNecz2ZHvIsG896zeo4AdQBgTJqven93XwHUBvySDciZ6wscffjJUhv6+hd3O5eLyQAAAZ+sjREuAAAEAwBGMEQCHw0/ZsNxjSCKif9cZeWrw7X/8AJU/PVJMotsQWlGiUYCIQDNTB4E2IyDz9oZce2OzyO1EDD6MnhZMsz6/biIoTrIpjANBgkqhkiG9w0BAQsFAAOCAQEAVFCjBVV2GmP/kGpDbaD4El9Yse2hX+Mi7f7Y8maQdZnWnmRuFZGyq28+BYpH+qcrzbR9nzVkvZ5wDNyi1OgxB4M75B48EfTbXK5BZjqElERh6Q1h58gE/TVWeflGP7M+5jpDFPjchII6/ggNCHw7U63gH0ZEHXtP+rt1TgWTv7A5x5lWSkDwZG89O7GtyxsSo7Nf7WEJZf2dx50pbCAHc7Or/dJdEgLmVINOBhYuRqiR8YqTxfzVPD3qB2u61E4kOhkW3e+XTJYcP+c+w72twMS2crMq7ZrDj7raOeg9L8BwJKoEb0XHKzbcg0fA0pPTZYxlPHBSQ/qbghn+/WcMHA== -----END CERTIFICATE-----",
+    "id": "cert",
+    "severity": "INFO"
+  },
+  {
+    "finding": "GlobalSign GCC R46 OV TLS CA 2025 (GlobalSign nv-sa from BE)",
+    "id": "cert_caIssuers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "cert_certificatePolicies_EV",
+    "severity": "INFO"
+  },
+  {
+    "finding": "failed (chain incomplete).",
+    "id": "cert_chain_of_trust",
+    "severity": "CRITICAL"
+  },
+  {
+    "finding": "*.jharkhand.gov.in",
+    "id": "cert_commonName",
+    "severity": "OK"
+  },
+  {
+    "finding": "*.jharkhand.gov.in",
+    "id": "cert_commonName_wo_SNI",
+    "severity": "INFO"
+  },
+  {
+    "finding": "http://crl.globalsign.com/gsgccr46ovtlsca2025.crl",
+    "id": "cert_crlDistributionPoints",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not present",
+    "id": "cert_eTLS",
+    "severity": "INFO"
+  },
+  {
+    "finding": "TLS Web Server Authentication",
+    "id": "cert_extKeyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "certificate has no extended life time according to browser forum",
+    "id": "cert_extlifeSpan",
+    "severity": "OK"
+  },
+  {
+    "finding": "7FB39D819743A1208A07D9126F5803090B4B6C5B",
+    "id": "cert_fingerprintSHA1",
+    "severity": "INFO"
+  },
+  {
+    "finding": "F6B5EAE3AAB635B5C576E6E0D5A310AA82A24F1E6B5F0783AA6038A6864D5840",
+    "id": "cert_fingerprintSHA256",
+    "severity": "INFO"
+  },
+  {
+    "finding": "RSA 2048 bits (exponent is 65537)",
+    "id": "cert_keySize",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Digital Signature, Key Encipherment",
+    "id": "cert_keyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_mustStapleExtension",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2027-02-07 13:56",
+    "id": "cert_notAfter",
+    "severity": "MEDIUM"
+  },
+  {
+    "finding": "2026-07-29 06:25",
+    "id": "cert_notBefore",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1",
+    "id": "cert_numbers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "http://ocsp.globalsign.com/gsgccr46ovtlsca2025",
+    "id": "cert_ocspURL",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1455E3822616931EB171A789",
+    "id": "cert_serialNumber",
+    "severity": "INFO"
+  },
+  {
+    "finding": "12",
+    "id": "cert_serialNumberLen",
+    "severity": "INFO"
+  },
+  {
+    "finding": "SHA256 with RSA",
+    "id": "cert_signatureAlgorithm",
+    "severity": "OK"
+  },
+  {
+    "finding": "*.jharkhand.gov.in jharkhand.gov.in",
+    "id": "cert_subjectAltName",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Ok via SAN wildcard and CN wildcard (same w/o SNI)",
+    "id": "cert_trust",
+    "severity": "OK"
+  },
+  {
+    "finding": "trust is via wildcard",
+    "id": "cert_trust_wildcard",
+    "severity": "LOW"
+  },
+  {
+    "finding": "none",
+    "id": "certificate_compression",
+    "severity": "INFO"
+  },
+  {
+    "finding": "yes (certificate extension)",
+    "id": "certificate_transparency",
+    "severity": "OK"
+  },
+  {
+    "finding": "1",
+    "id": "certs_countServer",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "certs_list_ordering_problem",
+    "severity": "INFO"
+  },
+  {
+    "finding": "intermediate certificate(s) is/are ok",
+    "id": "intermediate_cert_badOCSP",
+    "severity": "OK"
+  }
+]

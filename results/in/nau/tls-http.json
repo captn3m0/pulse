@@ -1,0 +1,67 @@
+[
+  {
+    "finding": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://code.jquery.com https://cdn.datatables.net https://ajax.googleapis.com https://stackpath.bootstrapcdn.com https://maxcdn.bootstrapcdn.com https://cdn.ckeditor.com https://translate.google.com https://translate.googleapis.com https://www.gstatic.com https://www.googletagmanager.com https://img1.digitallocker.gov.in https://translate-pa.googleapis.com; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://code.jquery.com https://cdn.datatables.net https://ajax.googleapis.com https://stackpath.bootstrapcdn.com https://maxcdn.bootstrapcdn.com https://cdn.ckeditor.com https://fonts.googleapis.com https://use.fontawesome.com https://www.gstatic.com https://translate.googleapis.com https://img1.digitallocker.gov.in; img-src 'self' data: blob: https://www.ux4g.gov.in https://img1.digitallocker.gov.in https://www.gstatic.com https://www.google.com https://translate.google.com https://translate.googleapis.com https://www.google-analytics.com https://api.qrserver.com https://www.rajbhavan.gujarat.gov.in https://pbs.twimg.com https://yt3.ggpht.com https://www.kamdhenuuni.edu.in https://i.ytimg.com https://cdnjs.cloudflare.com https://cdn.datatables.net https://fonts.gstatic.com; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://use.fontawesome.com https://maxcdn.bootstrapcdn.com https://stackpath.bootstrapcdn.com https://img1.digitallocker.gov.in; connect-src 'self' https://translate.googleapis.com https://translate-pa.googleapis.com https://translate.google.com https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com https://region1.analytics.google.com https://www.googletagmanager.com https://img1.digitallocker.gov.in; form-action 'self' https://sso.nau.in; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://docs.google.com https://translate.google.com; frame-ancestors 'self'; object-src 'self'; base-uri 'self'",
+    "id": "Content-Security-Policy",
+    "severity": "OK"
+  },
+  {
+    "finding": "No support for HTTP Public Key Pinning",
+    "id": "HPKP",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "HSTS",
+    "severity": "LOW"
+  },
+  {
+    "finding": "307 Temporary Redirect ('/')",
+    "id": "HTTP_status_code",
+    "severity": "INFO"
+  },
+  {
+    "finding": "{'report_to':'cf-nel','success_fraction':0.0,'max_age':604800}",
+    "id": "NEL",
+    "severity": "INFO"
+  },
+  {
+    "finding": "strict-origin-when-cross-origin",
+    "id": "Referrer-Policy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "nosniff",
+    "id": "X-Content-Type-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "SAMEORIGIN",
+    "id": "X-Frame-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "No application banner found",
+    "id": "banner_application",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "banner_reverseproxy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "cloudflare",
+    "id": "banner_server",
+    "severity": "INFO"
+  },
+  {
+    "finding": "All (1) at '/' marked as HttpOnly (maybe missed the application)",
+    "id": "cookie_httponly",
+    "severity": "OK"
+  },
+  {
+    "finding": "All (1) at '/' marked as secure",
+    "id": "cookie_secure",
+    "severity": "OK"
+  }
+]

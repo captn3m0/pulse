@@ -1,0 +1,30 @@
+{
+  "dkim": [
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    },
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "email",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; rua=mailto:gajalakshmi.e86@gov.in; ruf=mailto:gajalakshmi.e86@gov.in; sp=quarantine; adkim=r; aspf=r"
+  ],
+  "domain": "nsd.gov.in",
+  "mta_sts": [],
+  "mx": [
+    "mx.mgovcloud.in",
+    "mx2.mgovcloud.in",
+    "mx3.mgovcloud.in"
+  ],
+  "spf": [
+    "v=spf1 include:mgovcloud.in ~all"
+  ],
+  "tls_rpt": []
+}

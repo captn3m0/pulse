@@ -1,0 +1,22 @@
+[
+  {
+    "finding": "max-age=600, private, must-revalidate",
+    "id": "Cache-Control",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1 . alpn='h3,h2' ipv4hint=104.21.37.57,172.67.204.253 ech=AEX+DQBB4wAgACCdv6MiSm3pfkF4oHNigqgpGYfV5OO/zVMsfdiIjhbLFAAEAAEAAQASY2xvdWRmbGFyZS1lY2guY29tAAA= ipv6hint=2606:4700:3035::ac43:ccfd,2606:4700:3037::6815:2539",
+    "id": "DNS_HTTPS_rrecord",
+    "severity": "OK"
+  },
+  {
+    "finding": "none",
+    "id": "clientAuth",
+    "severity": "INFO"
+  },
+  {
+    "finding": "HTTP",
+    "id": "service",
+    "severity": "INFO"
+  }
+]

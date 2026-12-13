@@ -1,0 +1,21 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [],
+  "domain": "nwcmc.gov.in",
+  "mta_sts": [],
+  "mx": [
+    "mail.nwcmc.gov.in",
+    "md-in-91.webhostbox.net"
+  ],
+  "spf": [
+    "v=spf1 a mx include:websitewelcome.com -all"
+  ],
+  "tls_rpt": []
+}

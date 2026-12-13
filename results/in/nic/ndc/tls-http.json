@@ -1,0 +1,92 @@
+[
+  {
+    "finding": "default-src 'self'; base-uri 'self'; object-src 'self' https://www.google.com; frame-ancestors 'self' https://view.officeapps.live.com; script-src 'self' 'strict-dynamic' https://ndc.jayceetechsoftwares.com https://ndc.nic.in https://cdn.datatables.net https://ajax.googleapis.com https://www.gstatic.com https://translate.googleapis.com https://cdn.jsdelivr.net 'nonce-/rfEs8A9jeLW6QfaBi7ZBw'; style-src 'self' https://cdn.datatables.net https://ajax.googleapis.com https://gstatic.com https://www.gstatic.com https://cdn.jsdelivr.net 'nonce-/rfEs8A9jeLW6QfaBi7ZBw'; img-src 'self' https://ndc.jayceetechsoftwares.com https://ndc.nic.in https://fonts.gstatic.com data: blob:; font-src 'self' https://fonts.gstatic.com data:; connect-src 'self' https://ndc.jayceetechsoftwares.com https://translate.googleapis.com; worker-src 'self' blob:; form-action 'self'; frame-src 'self' https://www.google.com blob:; upgrade-insecure-requests; report-uri /CspReport; report-to csp-endpoint;",
+    "id": "Content-Security-Policy",
+    "severity": "OK"
+  },
+  {
+    "finding": "No support for HTTP Public Key Pinning",
+    "id": "HPKP",
+    "severity": "INFO"
+  },
+  {
+    "finding": "domain IS marked for preloading",
+    "id": "HSTS_preload",
+    "severity": "OK"
+  },
+  {
+    "finding": "only for this domain",
+    "id": "HSTS_subdomains",
+    "severity": "INFO"
+  },
+  {
+    "finding": "186 days (=16070400 seconds) > 15552000 seconds",
+    "id": "HSTS_time",
+    "severity": "OK"
+  },
+  {
+    "finding": "200 OK ('/')",
+    "id": "HTTP_status_code",
+    "severity": "INFO"
+  },
+  {
+    "finding": "fullscreen=()",
+    "id": "Permissions-Policy",
+    "severity": "OK"
+  },
+  {
+    "finding": "strict-origin-when-cross-origin",
+    "id": "Referrer-Policy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "default-src 'self'; base-uri 'self'; object-src 'self' https://www.google.com; frame-ancestors 'self' https://view.officeapps.live.com; script-src 'self' 'strict-dynamic' https://ndc.jayceetechsoftwares.com https://ndc.nic.in https://cdn.datatables.net https://ajax.googleapis.com https://www.gstatic.com https://translate.googleapis.com https://cdn.jsdelivr.net 'nonce-/rfEs8A9jeLW6QfaBi7ZBw'; style-src 'self' https://cdn.datatables.net https://ajax.googleapis.com https://gstatic.com https://www.gstatic.com https://cdn.jsdelivr.net 'nonce-/rfEs8A9jeLW6QfaBi7ZBw'; img-src 'self' https://ndc.jayceetechsoftwares.com https://ndc.nic.in https://fonts.gstatic.com data: blob:; font-src 'self' https://fonts.gstatic.com data:; connect-src 'self' https://ndc.jayceetechsoftwares.com https://translate.googleapis.com; worker-src 'self' blob:; form-action 'self'; frame-src 'self' https://www.google.com blob:; upgrade-insecure-requests; report-uri /CspReport; report-to csp-endpoint;",
+    "id": "X-Content-Security-Policy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "nosniff",
+    "id": "X-Content-Type-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "SAMEORIGIN",
+    "id": "X-Frame-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "default-src 'self'; base-uri 'self'; object-src 'self' https://www.google.com; frame-ancestors 'self' https://view.officeapps.live.com; script-src 'self' 'strict-dynamic' https://ndc.jayceetechsoftwares.com https://ndc.nic.in https://cdn.datatables.net https://ajax.googleapis.com https://www.gstatic.com https://translate.googleapis.com https://cdn.jsdelivr.net 'nonce-/rfEs8A9jeLW6QfaBi7ZBw'; style-src 'self' https://cdn.datatables.net https://ajax.googleapis.com https://gstatic.com https://www.gstatic.com https://cdn.jsdelivr.net 'nonce-/rfEs8A9jeLW6QfaBi7ZBw'; img-src 'self' https://ndc.jayceetechsoftwares.com https://ndc.nic.in https://fonts.gstatic.com data: blob:; font-src 'self' https://fonts.gstatic.com data:; connect-src 'self' https://ndc.jayceetechsoftwares.com https://translate.googleapis.com; worker-src 'self' blob:; form-action 'self'; frame-src 'self' https://www.google.com blob:; upgrade-insecure-requests; report-uri /CspReport; report-to csp-endpoint;",
+    "id": "X-WebKit-CSP",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1; mode=block",
+    "id": "X-XSS-Protection",
+    "severity": "INFO"
+  },
+  {
+    "finding": "No application banner found",
+    "id": "banner_application",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "banner_reverseproxy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "No Server banner line in header, interesting!",
+    "id": "banner_server",
+    "severity": "INFO"
+  },
+  {
+    "finding": "All (2) at '/' marked as HttpOnly",
+    "id": "cookie_httponly",
+    "severity": "OK"
+  },
+  {
+    "finding": "All (2) at '/' marked as secure",
+    "id": "cookie_secure",
+    "severity": "OK"
+  }
+]

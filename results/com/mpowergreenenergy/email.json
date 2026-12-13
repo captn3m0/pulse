@@ -1,0 +1,21 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [],
+  "domain": "mpowergreenenergy.com",
+  "mta_sts": [],
+  "mx": [
+    "mx.zoho.com",
+    "mx2.zoho.com"
+  ],
+  "spf": [
+    "v=spf1 ip4:103.69.196.146 ip4:103.190.54.20 ip4:103.190.54.28 +a +mx +ip4:103.71.99.232 +ip4:103.74.54.48 +include:zoho.com ~all"
+  ],
+  "tls_rpt": []
+}

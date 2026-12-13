@@ -1,0 +1,20 @@
+{
+  "dkim": [
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "s1024",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [],
+  "domain": "nddb.org",
+  "mta_sts": [],
+  "mx": [
+    "nddb.in.tmes-in.trendmicro.com"
+  ],
+  "spf": [
+    "v=spf1 ip4:103.70.139.17 include:spf.tmes-in.trendmicro.com -all"
+  ],
+  "tls_rpt": []
+}

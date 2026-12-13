@@ -1,0 +1,22 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1;p=none;sp=none;adkim=r;aspf=r;pct=100;fo=0;rf=afrf;ri=86400;rua=mailto:admin@nsez.gov.in;ruf=mailto:admin@nsez.gov.in"
+  ],
+  "domain": "nsez.gov.in",
+  "mta_sts": [],
+  "mx": [
+    "gw.nsez.gov.in"
+  ],
+  "spf": [
+    "v=spf1 +a +mx +ip4:111.118.177.222 +ip4:111.118.177.223 +ip4:103.10.190.13 +ip4:103.10.190.18 +ip4:49.50.104.11/24 +ip4:103.10.190.12 +ip4:103.10.190.13 +ip4:103.10.190.17 +ip4:103.10.190.18 +ip4:103.10.190.19 ~all"
+  ],
+  "tls_rpt": []
+}

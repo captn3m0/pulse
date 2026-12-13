@@ -1,0 +1,38 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "google",
+      "type": "rsa"
+    },
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "s1",
+      "type": "rsa"
+    },
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "s2",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1;p=none;sp=none;pct=100;rua=mailto:placements1@nalsar.ac.in;ruf=mailto:placements1@nalsar.ac.in;ri=86400;aspf=s;adkim=s;fo=1"
+  ],
+  "domain": "nalsar.ac.in",
+  "mta_sts": [],
+  "mx": [
+    "alt1.aspmx.l.google.com",
+    "alt2.aspmx.l.google.com",
+    "alt3.aspmx.l.google.com",
+    "alt4.aspmx.l.google.com",
+    "aspmx.l.google.com"
+  ],
+  "spf": [
+    "v=spf1 a mx a:app.shootoffer.com include:_spf.google.com include:156486b00.spf2.netcorecloud.net include:zeptomail.net.in -all"
+  ],
+  "tls_rpt": []
+}

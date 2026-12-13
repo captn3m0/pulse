@@ -1,0 +1,24 @@
+{
+  "dkim": [
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=reject; sp=reject; rua=mailto:pspdmarc@passportindia.gov.in; ruf=mailto:pspdmarc@passportindia.gov.in; fo=1"
+  ],
+  "domain": "passportindia.gov.in",
+  "mta_sts": [],
+  "mx": [
+    "dc1pzsmtp.passportindia.gov.in",
+    "dc2pzsmtp.passportindia.gov.in",
+    "dc3pzsmtp.passportindia.gov.in"
+  ],
+  "spf": [
+    "v=spf1  ip4:219.65.120.159   ip4:219.65.120.158   ip4:103.106.107.158   ip4:103.106.107.159   ip4:203.200.247.30   ip4:203.200.247.31   ip4:103.106.106.159   ip4:103.106.106.158   ip4:103.106.106.30   ip4:103.106.106.31   ip4:203.200.254.158   ip4:203.200.254.159   ~all"
+  ],
+  "tls_rpt": []
+}

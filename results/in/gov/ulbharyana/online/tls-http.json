@@ -1,0 +1,107 @@
+[
+  {
+    "finding": "default-src 'self' https://www.google.com:* https://cdnjs.cloudflare.com:* https://www.google.com:* https://www.w3.org:*; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://code.jquery.com:* https://cdnjs.cloudflare.com:* https://code.jquery.com:* https://www.google.com:* https://www.gstatic.com:* https://ajax.googleapis.com:* https://cdnjs.cloudflare.com:* https://cdn.datatables.net:* https://code.jquery.com:* https://cdn.jsdelivr.net:*; style-src 'self' 'unsafe-inline' https://maxcdn.bootstrapcdn.com:* https://jituchauhan.com:* https://cdn.datatables.net:* https://ajax.googleapis.com:* https://cdnjs.cloudflare.com:* https://code.jquery.com:* https://fonts.googleapis.com:* https://cdn.jsdelivr.net:*; font-src 'self' 'unsafe-inline' https://fonts.gstatic.com:* https://fonts.googleapis.com:*; img-src 'self' data:;",
+    "id": "Content-Security-Policy",
+    "severity": "OK"
+  },
+  {
+    "finding": "None of the SPKI match your host certificate, intermediate CA or known root CAs. Bricked site?",
+    "id": "HPKP_SPKImatch",
+    "severity": "HIGH"
+  },
+  {
+    "finding": "2 keys pinned in header",
+    "id": "HPKP_SPKIs",
+    "severity": "OK"
+  },
+  {
+    "finding": "HPKP age is set to 60 days (5184000 sec)",
+    "id": "HPKP_age",
+    "severity": "OK"
+  },
+  {
+    "finding": "SPKI base64+backup doesn't match anything. This is ok for a backup for any certificate",
+    "id": "HPKP_base64+backup",
+    "severity": "INFO"
+  },
+  {
+    "finding": "SPKI base64+primary doesn't match anything. This is ok for a backup for any certificate",
+    "id": "HPKP_base64+primary",
+    "severity": "INFO"
+  },
+  {
+    "finding": "NOT marked for browser preloading",
+    "id": "HPKP_preload",
+    "severity": "INFO"
+  },
+  {
+    "finding": "is valid for subdomains as well",
+    "id": "HPKP_subdomains",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "HSTS",
+    "severity": "LOW"
+  },
+  {
+    "finding": "200 OK ('/')",
+    "id": "HTTP_status_code",
+    "severity": "INFO"
+  },
+  {
+    "finding": "same-origin",
+    "id": "Referrer-Policy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "nosniff",
+    "id": "X-Content-Type-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "SAMEORIGIN",
+    "id": "X-Frame-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "Multiple X-Frame-Options headers. Using first header: SAMEORIGIN",
+    "id": "X-Frame-Options_multiple",
+    "severity": "MEDIUM"
+  },
+  {
+    "finding": "none",
+    "id": "X-Permitted-Cross-Domain-Policies",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1; mode=block",
+    "id": "X-XSS-Protection",
+    "severity": "INFO"
+  },
+  {
+    "finding": "No application banner found",
+    "id": "banner_application",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "banner_reverseproxy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "No Server banner line in header, interesting!",
+    "id": "banner_server",
+    "severity": "INFO"
+  },
+  {
+    "finding": "All (3) at '/' marked as HttpOnly",
+    "id": "cookie_httponly",
+    "severity": "OK"
+  },
+  {
+    "finding": "2/3 at '/' marked as secure",
+    "id": "cookie_secure",
+    "severity": "INFO"
+  }
+]

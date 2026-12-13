@@ -1,0 +1,17 @@
+{
+  "dkim": [],
+  "dmarc": [
+    "v=DMARC1; p=none; rua=mailto:ao@neramac.com; ruf=mailto:ao@neramac.com; sp=none; adkim=r; aspf=r"
+  ],
+  "domain": "neramac.com",
+  "mta_sts": [],
+  "mx": [
+    "mx.zoho.in",
+    "mx2.zoho.in",
+    "mx3.zoho.in"
+  ],
+  "spf": [
+    "v=spf1 include:zohomail.in ~all"
+  ],
+  "tls_rpt": []
+}

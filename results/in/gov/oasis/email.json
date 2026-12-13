@@ -1,0 +1,20 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [],
+  "domain": "oasis.gov.in",
+  "mta_sts": [],
+  "mx": [
+    "mail.oasis.gov.in"
+  ],
+  "spf": [
+    "v=spf1 ip4:188.208.141.247 ip4:188.241.62.36 +a +mx +ip4:101.53.146.149 ~all"
+  ],
+  "tls_rpt": []
+}

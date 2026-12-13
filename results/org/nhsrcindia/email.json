@@ -1,0 +1,22 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "selector1",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=none; rua=mailto:admin@nhsrc365.onmicrosoft.com; ruf=mailto:admin@nhsrc365.onmicrosoft.com; fo=1"
+  ],
+  "domain": "nhsrcindia.org",
+  "mta_sts": [],
+  "mx": [
+    "nhsrcindia-org.mail.protection.outlook.com"
+  ],
+  "spf": [
+    "v=spf1 include:spf.protection.outlook.com -all"
+  ],
+  "tls_rpt": []
+}

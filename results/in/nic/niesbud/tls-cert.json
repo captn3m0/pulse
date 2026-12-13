@@ -1,0 +1,157 @@
+[
+  {
+    "finding": "not checked IP address scan, no domain to query",
+    "id": "DNS_CAArecord",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "OCSP_stapling",
+    "severity": "LOW"
+  },
+  {
+    "finding": "-----BEGIN CERTIFICATE----- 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 -----END CERTIFICATE-----",
+    "id": "cert",
+    "severity": "INFO"
+  },
+  {
+    "finding": "RapidSSL TLS RSA CA G1 (DigiCert Inc from US)",
+    "id": "cert_caIssuers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "cert_certificatePolicies_EV",
+    "severity": "INFO"
+  },
+  {
+    "finding": "failed (chain incomplete).",
+    "id": "cert_chain_of_trust",
+    "severity": "CRITICAL"
+  },
+  {
+    "finding": "niesbud.nic.in",
+    "id": "cert_commonName",
+    "severity": "OK"
+  },
+  {
+    "finding": "niesbud.nic.in",
+    "id": "cert_commonName_wo_SNI",
+    "severity": "INFO"
+  },
+  {
+    "finding": "N/A",
+    "id": "cert_compression",
+    "severity": "INFO"
+  },
+  {
+    "finding": "http://cdp.rapidssl.com/RapidSSLTLSRSACAG1.crl",
+    "id": "cert_crlDistributionPoints",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not present",
+    "id": "cert_eTLS",
+    "severity": "INFO"
+  },
+  {
+    "finding": "TLS Web Server Authentication",
+    "id": "cert_extKeyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "certificate has no extended life time according to browser forum",
+    "id": "cert_extlifeSpan",
+    "severity": "OK"
+  },
+  {
+    "finding": "40AD57BBD20A59F8C131A89BD98FBDF275161084",
+    "id": "cert_fingerprintSHA1",
+    "severity": "INFO"
+  },
+  {
+    "finding": "83FD4B8E0F8A9B1948C7473571747BCE16F83A37EB5A4CC67559E965B76A83CE",
+    "id": "cert_fingerprintSHA256",
+    "severity": "INFO"
+  },
+  {
+    "finding": "RSA 2048 bits (exponent is 65537)",
+    "id": "cert_keySize",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Digital Signature, Key Encipherment",
+    "id": "cert_keyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_mustStapleExtension",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2026-12-11 23:59",
+    "id": "cert_notAfter",
+    "severity": "CRITICAL"
+  },
+  {
+    "finding": "2025-11-10 00:00",
+    "id": "cert_notBefore",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1",
+    "id": "cert_numbers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "http://status.rapidssl.com",
+    "id": "cert_ocspURL",
+    "severity": "INFO"
+  },
+  {
+    "finding": "034845C8E5BD21880AEC898019B3FCF0",
+    "id": "cert_serialNumber",
+    "severity": "INFO"
+  },
+  {
+    "finding": "16",
+    "id": "cert_serialNumberLen",
+    "severity": "INFO"
+  },
+  {
+    "finding": "SHA256 with RSA",
+    "id": "cert_signatureAlgorithm",
+    "severity": "OK"
+  },
+  {
+    "finding": "niesbud.nic.in www.niesbud.nic.in",
+    "id": "cert_subjectAltName",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Ok via SAN and CN (same w/o SNI)",
+    "id": "cert_trust",
+    "severity": "OK"
+  },
+  {
+    "finding": "yes (certificate extension)",
+    "id": "certificate_transparency",
+    "severity": "OK"
+  },
+  {
+    "finding": "1",
+    "id": "certs_countServer",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "certs_list_ordering_problem",
+    "severity": "INFO"
+  },
+  {
+    "finding": "intermediate certificate(s) is/are ok",
+    "id": "intermediate_cert_badOCSP",
+    "severity": "OK"
+  }
+]

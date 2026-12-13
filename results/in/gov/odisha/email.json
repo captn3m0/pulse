@@ -1,0 +1,22 @@
+{
+  "dkim": [
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=none; fo=1;rua=mailto:dmarc.report@odisha.gov.in;ruf=mailto:dmarc.report@odisha.gov.in;"
+  ],
+  "domain": "odisha.gov.in",
+  "mta_sts": [],
+  "mx": [
+    "mail.odisha.gov.in"
+  ],
+  "spf": [
+    "v=spf1 mx a a:mail.odisha.gov.in ~all"
+  ],
+  "tls_rpt": []
+}
