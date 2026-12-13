@@ -44,6 +44,7 @@ rescanned weekly. Each host gets:
 
 ```sh
 uv run --no-project scripts/discover.py    # grow domains.csv from cert SANs in results/
+uv run --no-project scripts/ca_keys.py      # cache CA key algorithms (needs openssl)
 uv run --no-project scripts/seed.py        # rebuild domains/hosts.tsv
 git clone https://github.com/testssl/testssl.sh testssl
 scripts/scan-host.sh www.tn.gov.in         # one host
