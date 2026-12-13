@@ -41,3 +41,8 @@ td.signals span { cursor: help; }
 .unreachable { margin-top: 2.5rem; }
 .unreachable .hostlist { line-height: 2; word-break: break-word; }
 .metric .big { font-size: 2rem; font-weight: 700; margin: 0; }
+.sankey { width: 100%; height: auto; max-width: 60rem; margin: 1rem 0; }
+.sankey .snode { font-size: 11px; fill: var(--pico-color); }
+#roots td.distrust, #roots td.legacy { color: var(--warn); }
+#roots td.untrusted { color: var(--pico-del-color); }
+#roots td.ok { color: var(--pico-ins-color); }

@@ -3,10 +3,11 @@ import json
 import os
 import re
 import shutil
-from collections import defaultdict
+from collections import Counter, defaultdict
 from html import escape
 from pathlib import Path
 
+import ca as camod
 from checks import CATEGORIES, CHECKS, NA, PASS, evaluate, served_tls, verdict
 
 root = Path(__file__).resolve().parent.parent
@@ -50,6 +51,7 @@ def summarise(r, meta):
         "dmarc": m.group(1).lower() if m else ("none" if dmarc else ""),
         "mta_sts": bool(r["email"]["mta_sts"]),
         "dkim_weak": [d["selector"] for d in r["email"]["dkim"] if d["type"] == "rsa" and (d["bits"] or 4096) < 2048],
+        "p256_cas": camod.chain_p256_cas(r),
     }
 
 
@@ -94,7 +96,7 @@ def page(path, title, desc, body, jsonld=None):
 {body}
 </main>
 <footer class="container"><p><small>Scanned from Bengaluru with <a href="https://testssl.sh/">testssl.sh</a> and OpenSSL.
-Raw data on <a href="{repo}">GitHub</a>. <a href="/about/">About</a> · <a href="/corrections/">Report a correction</a>.</small></p></footer>
+Raw data on <a href="{repo}">GitHub</a>. <a href="/about/">About</a> · <a href="/meta/ca/">CA chains</a> · <a href="/corrections/">Report a correction</a>.</small></p></footer>
 </body>
 </html>
 """
@@ -220,6 +222,7 @@ VIEWS = [
     ("no-spf", "No SPF", "publish no SPF record", False, "live", lambda r: not r["spf"]),
     ("dmarc-weak", "DMARC not enforced", "have no DMARC p=reject policy", False, "live", lambda r: r["dmarc"] != "reject"),
     ("weak-dkim", "Weak DKIM keys", "use an RSA DKIM key under 2048 bits", False, "dkim", lambda r: bool(r["dkim_weak"])),
+    ("p256-root", "ECDSA P-256 CA in chain", "chain through a CA key on ECDSA P-256, which Chrome stops trusting on 15 Mar 2027", False, "tls", lambda r: bool(r["p256_cas"])),
 ]
 
 
@@ -287,6 +290,41 @@ def corrections_page():
 <button type="submit">Send</button>
 </form>"""
     return page("corrections", "Report a correction · Pulse", "Report a wrong group or missing Indian government website.", body)
+
+
+def ca_page(raws):
+    d = camod.analyze(raws)
+    roots, inters = d["roots"], d["inters"]
+    algo = Counter()
+    for r, c in roots.items():
+        a = camod.root_algo(r)
+        algo["ECDSA" if a.startswith("ECDSA") else "RSA" if a.startswith("RSA") else "other"] += c
+
+    def rootrow(r, c):
+        st, txt = camod.status(r)
+        return (f'<tr><td>{escape(r)}</td><td>{c}</td><td>{escape(camod.root_algo(r))}</td>'
+                f'<td class="{st}">{escape(txt)}</td></tr>')
+    rootrows = "".join(rootrow(r, c) for r, c in roots.most_common())
+    interrows = "".join(f'<tr><td>{escape(i)}</td><td>{c}</td><td>{escape(camod.ca_algo(i))}</td></tr>'
+                        for i, c in inters.most_common())
+    p256 = sum(1 for raw in raws.values() if camod.chain_p256_cas(raw))
+    tot = sum(roots.values()) or 1
+    body = f"""<h1>Certificate authority chains</h1>
+<p>Where the {d['scanned']} scanned certificates chain upward, from the issuing organisation to the
+trust anchor. Tracking the <a href="https://blog.google/security/keeping-https-connections-safe-in-chrome/">Chrome
+Root Program</a>: concentration of roots, the algorithms they use, and roots being distrusted.
+Not every certificate goes through an intermediate.</p>
+{camod.sankey_svg(d['edges'])}
+<p>Of {tot} chains, {pct(algo['RSA'], tot)} reach an RSA root and {pct(algo['ECDSA'], tot)} an ECDSA root.
+<a href="/check/p256-root/">{p256} sites chain through an ECDSA P-256 CA</a>, which Chrome stops trusting on 15 March 2027.</p>
+<h2>Root CAs ({len(roots)})</h2>
+<input type="search" data-filter="roots" placeholder="Filter roots">
+<table id="roots"><thead><tr><th>Root CA</th><th>Sites</th><th>Key</th><th>Chrome status</th></tr></thead><tbody>{rootrows}</tbody></table>
+<h2>Intermediate CAs ({len(inters)})</h2>
+<input type="search" data-filter="inters" placeholder="Filter intermediates">
+<table id="inters"><thead><tr><th>Intermediate CA</th><th>Sites</th><th>Key</th></tr></thead><tbody>{interrows}</tbody></table>"""
+    return page("meta/ca", "Certificate authority chains · Pulse",
+                "Where Indian government certificates chain: issuing CAs, intermediates, root CAs and their key algorithms.", body)
 
 
 def kv(rows):
@@ -423,6 +461,7 @@ def main():
         urls.append(check_page(v, rows))
     urls.append(about_page())
     urls.append(corrections_page())
+    urls.append(ca_page(raws))
     total = stats(rows)
     groups = "".join(f'<tr><td><a href="/g/{slug(g)}/">{escape(g)}</a></td>{stat_cells(stats(rs))}</tr>'
                      for g, rs in sorted(by.items(), key=lambda x: -len(x[1])))
