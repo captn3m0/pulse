@@ -99,15 +99,6 @@ about:
     good: Good
     bad: Problem
 
-corrections:
-  title: Report a correction · pulse.gov.in
-  description: Report a wrong group or missing Indian government website.
-  heading: Report a correction
-  intro: Wrong group, a site that is not a government site, or a missing site? Let me know.
-  host: Host
-  message: What is wrong
-  send: Does not Work, don't press
-
 ca:
   title: Certificate authority chains · pulse.gov.in
   description: "Where Indian government certificates chain: issuing CAs, intermediates, root CAs and their key algorithms."
@@ -214,19 +205,21 @@ signals:
   dnssec:
     label: DNSSEC
     badge: DNSSEC
-    note: sign their DNS with DNSSEC
-    why: Signed DNS stops forged answers.
+    note: >
+      sign their DNS with DNSSEC. However, note that DNSSEC has very low adoption worldwide for good reasons - it is hard to get right, and there are huge costs to getting it wrong. See <a href="https://sockpuppet.org/blog/2015/01/15/against-dnssec/">this blog</a> for more. 
+      So consider this page as just a neutral tracker.
+    why: Since DNS is sent unencrypted, DNSSEC avoids DNS spoofing
   caa:
     label: CAA record
     badge: CAA
-    note: are covered by a CAA record, their own or a parent's
-    why: CAA limits which certificate authorities may issue for the domain.
-    column: Allowed CAs
+    note: are covered by a valid CAA (Certificate Authority Authorization) record.
+    why: CAA limits which certificate authorities may issue for the domain. Browsers can check a CAA record and alarm users on a rogue CA certificate.
+    column: Allowed Certificate Authorities
   ipv6:
     label: Loads over IPv6
     badge: IPv6
     note: answer over IPv6
-    why: IPv6-only and mobile networks need it.
+    why: India leads in IPv6 adoption (mainly due to Jio). The Indian government has a IPv6 adoption plan. However, usable IPv6 means sites should work over an IPv6-only connection. Very few sites do.
     tabs:
       with: Loads over IPv6
       without: IPv4 only

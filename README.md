@@ -64,7 +64,7 @@ signals (DNSSEC, HSTS, CAA, PQC) and problems (legacy TLS, weak DKIM): one list 
 used, since it only runs alongside the offensive checks (Heartbleed, ROBOT and others) and ignores PQC, IPv6 and email.
 It also writes `sitemap.xml`, `robots.txt`, `data.json` and `search.json`. Pages work without JavaScript except the
 home search; `filter.js` filters tables and lists. `scripts/mail.py` maps MX hosts to providers for `/meta/mail/`. All reading text (page intros, signal
-labels and explanations, badge wording) is in `text.yml`, so copy edits need no Python. Corrections come in through a Netlify form.
+labels and explanations, badge wording) is in `text.yml`, so copy edits need no Python.
 
 ## Runner
 

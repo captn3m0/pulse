@@ -417,19 +417,6 @@ def about_page():
     return page("about", t("about.title"), t("about.description"), body)
 
 
-def corrections_page():
-    c = t("corrections")
-    body = f"""<h1>{c["heading"]}</h1>
-<p>{c["intro"].strip()}</p>
-<form name="corrections" method="POST" data-netlify="true" netlify-honeypot="website" action="/thanks.html">
-<p hidden><label>Leave empty <input name="website"></label></p>
-<label>{c["host"]} <input name="host" required></label>
-<label>{c["message"]} <textarea name="message" required></textarea></label>
-<button type="submit">{c["send"]}</button>
-</form>"""
-    return page("corrections", c["title"], c["description"], body)
-
-
 def ca_page(raws, d):
     roots, inters = d["roots"], d["inters"]
     algo = Counter()
@@ -677,7 +664,6 @@ def main():
         if not x.href:
             urls.append(check_page(x, rows))
     urls.append(about_page())
-    urls.append(corrections_page())
     urls.append(ca_page(raws, ca_data))
     urls.append(caa_page(rows))
     urls.append(badkeys_page(rows))
