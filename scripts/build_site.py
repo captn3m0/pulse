@@ -112,7 +112,9 @@ def summarise(r, meta, ca_path=None):
         "mx": any("." in m for m in r["email"]["mx"]), "spf": bool(r["email"]["spf"]),
         "dmarc": m.group(1).lower() if m else ("none" if dmarc else ""),
         "mta_sts": bool(r["email"]["mta_sts"]),
-        "dkim_weak": [d["selector"] for d in r["email"]["dkim"] if d["type"] == "rsa" and (d["bits"] or 4096) < 2048],
+        "dkim_weak": [f'{d["selector"]} ({d["bits"]} bits)' for d in r["email"]["dkim"]
+                      if d["type"] == "rsa" and (d["bits"] or 4096) < 2048],
+        "dkim_min": min((d["bits"] for d in r["email"]["dkim"] if d["type"] == "rsa" and d["bits"]), default=0),
         "p256_cas": camod.chain_p256_cas(r), "cert_days": cert_days_left(r),
         "domain_days": domain_days(r["host"]),
         "ca_org": camod.issuer_org(r),

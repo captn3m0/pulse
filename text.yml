@@ -19,39 +19,40 @@ common:
   card_note: "{pct} of {total} {note}"
 
 home:
-  title: "Pulse: security of Indian government websites"
-  description: TLS 1.3, post-quantum key exchange, IPv6, emSign certificates and email security for Indian government websites.
+  title: "pulse.gov.in: Tracking Indian Government Cyberspace' Cybersecurity"
+  description: "Tracking Indian Government Cyberspace' Cybersecurity"
   intro: >
-    How Indian government websites do on TLS 1.3, post-quantum hybrid key exchange (X25519MLKEM768),
-    IPv6, eMudhra emSign certificate chains and email authentication. {sites} sites, {live} reachable.
+    How is the Indian government doing on Cybersecurity? We can track some
+    visible progress across
+    {sites} sites, {live} reachable.
     <a href="/about/">How this works</a>.
-  search_placeholder: "Search {sites} sites by domain or title"
-  search_hint: Type to search. Each site shows a few good signals and every problem.
+  search_placeholder: "Search {sites} Indian Government websites"
+  search_hint: Type to search.
   search_many: "{n} sites, showing 50. Keep typing to narrow."
   search_some: "{n} sites"
   noscript: Search needs JavaScript; browse by group below.
   groups_heading: By group
 
 group:
-  title: "{group}: government website security · Pulse"
-  description: "TLS 1.3, post-quantum, IPv6 and email security for {n} {group} websites."
+  title: "{group}: Indian Government website Cybersecurity / pulse.gov.in"
+  description: "Tracking Indian Government Cyberspace' Cybersecurity for {n} {group} websites."
   intro: "{n} sites, {live} reachable."
-  sites_heading: Sites
+  sites_heading: Websites
 
 check:
-  title: "{label} · Pulse"
+  title: "{label} · pulse.gov.in"
   description: "Indian government sites that {note}."
   intro: "{n} of {total} sites {note} ({pct})."
 
 host:
-  title: "{host} security scan · Pulse"
+  title: "{host} security scan · pulse.gov.in"
   signals_heading: Signals
   signal_columns:
     signal: Signal
     detail: Detail
-    why: Why it matters
+    why: Why?
   missing: "Missing: {list}."
-  not_scanned: "No signals: not scanned."
+  not_scanned: "Not yet scanned."
   reachability_heading: Reachability
   tls_heading: TLS and post-quantum key exchange
   certs_heading: Certificates
@@ -62,39 +63,53 @@ host:
   intermediates: "Intermediates sent by the server:"
 
 about:
-  title: About · Pulse
-  description: How Pulse scans Indian government websites and what each signal means.
+  title: About · pulse.gov.in
+  description: Why?
   body: >
-    <h1>About Pulse</h1>
-    <p>Every site gets a <a href="https://testssl.sh/">testssl.sh</a> scan (protocols, certificates, cipher lists,
-    key exchange, headers) and four OpenSSL probes: X25519MLKEM768 only, SecP256r1MLKEM768 only, a browser-like offer,
-    and a hybrid offer carrying only an X25519 key share (a hybrid result there means the server prefers post-quantum and
-    forced a HelloRetryRequest). "Loads over IPv6" means an HTTP response over IPv6, not just an AAAA record. emSign G1 and
-    G3 roots are flagged from the served chain. DKIM is checked on common selectors only. Scans run daily from Bengaluru.</p>
+    <h1>About pulse.gov.in</h1>
+    <p>This is a project I've wanted to do for a decade to replicate pulse.gov.us, which was a US government
+    led effort to get US Government websites to adopt HTTPS. By having a public tracker, it worked and was retired
+    after it met its goals.</p>
+    <p>Now with cybersecurity changing rapidly, we have a bunch of similar initiatives that need tracking, yet again.
+    There is Post-quantum Cryptography, the eMudhra Certificate usage, P-256 Root certs removal, RSA-2048 getting deprecated,
+    IPV6 support, CAA support, and a few more.
+    So we track all of these signals over all known Indian Government websites
+
     <h2>Signals</h2>
-    <p>There is no score or grade. Each site shows the good signals it has and the problems it has; a signal is only
-    counted where it applies, so mail signals skip domains without MX and TLS signals skip sites without HTTPS.</p>
-    <p>HSTS: browsers honour any max-age above zero, so there is no browser minimum. A max-age under a day lapses
-    between most visits, so it does not count as HSTS; the <a href="https://hstspreload.org/">preload list</a>
-    needs a year.</p>
+    <p>Tracking lots of different things, but the pages themselves should explain</p>
+
+    <h2>Extra</h2>
+    There are a few extra pages that aren't about cybersecurity as such, but use the
+    information we collected to give some nice insights. Such as:
+
+    <ol>
+      <li>Tracking <a href="/meta/geofencing/">which sites are blocked outside of India</a>
+      <li>Seeing which <a href="/meta/ca/">Certificate Authorities are used</a> by Indian
+      government websites</a>. Spoilers: It is mostly LetsEncrypt</li>
+
+      <li>Finding out which Certificate Authorities <a href="/meta/caa/">are most authorized with a CAA record</a></li>
+      <li>Who is hosting government email by checking <a href="/meta/mx/">most popular mailing hosts</a></li>
+      <li>Any trivially breakable keys used for encryption by scanning using <a href="/meta/badkeys/">badkeys</a></li>
+    </ol>
+
   table:
     kind: Kind
     signal: Signal
-    why: Why it matters
+    why: Why?
     good: Good
     bad: Problem
 
 corrections:
-  title: Report a correction · Pulse
+  title: Report a correction · pulse.gov.in
   description: Report a wrong group or missing Indian government website.
   heading: Report a correction
   intro: Wrong group, a site that is not a government site, or a missing site? Let me know.
   host: Host
   message: What is wrong
-  send: Send
+  send: Does not Work, don't press
 
 ca:
-  title: Certificate authority chains · Pulse
+  title: Certificate authority chains · pulse.gov.in
   description: "Where Indian government certificates chain: issuing CAs, intermediates, root CAs and their key algorithms."
   heading: Certificate authority chains
   intro: >
@@ -113,7 +128,7 @@ ca:
   inters_filter: Filter intermediates
 
 caa:
-  title: Authorized certificate authorities · Pulse
+  title: Authorized certificate authorities · pulse.gov.in
   description: Which certificate authorities Indian government sites authorize to issue, from their CAA records.
   heading: Authorized certificate authorities
   intro: >
@@ -124,7 +139,7 @@ caa:
   blocked: No CA — issuance blocked
 
 badkeys:
-  title: Weak and compromised keys · Pulse
+  title: Weak and compromised keys · pulse.gov.in
   description: Indian government TLS and DKIM keys checked against the badkeys database.
   heading: Weak and compromised keys
   intro: >
@@ -137,7 +152,7 @@ badkeys:
   none: No weak or compromised keys found.
 
 mail:
-  title: Mail providers · Pulse
+  title: Mail providers · pulse.gov.in
   description: Which email providers receive mail for Indian government domains, from their MX records.
   heading: Mail providers
   self: Own domain
@@ -150,7 +165,7 @@ mail:
   filter: Filter providers
 
 geofencing:
-  title: IPv4 reachability from outside India · Pulse
+  title: IPv4 reachability from outside India · pulse.gov.in
   description: IPv4 reachability of Indian government sites from Germany and the US.
   heading: IPv4 reachability from outside India
   intro: >
@@ -327,10 +342,14 @@ signals:
       missing: No DMARC
   weak-dkim:
     label: Weak DKIM keys
-    badge: Weak DKIM key
     note: use an RSA DKIM key under 2048 bits
-    why: RSA keys under 2048 bits can be factored and used to forge mail.
+    why: >
+      RFC 8301 asks for 2048-bit DKIM keys. 1024-bit keys have not been publicly factored but leave a
+      thin margin; keys under 1024 bits are rejected by verifiers, so their signatures count for nothing.
     column: Weak selectors
+    badge:
+      weak: Weak DKIM key
+      broken: Broken DKIM key
   geofenced:
     label: Geofenced
     badge: Geofenced
