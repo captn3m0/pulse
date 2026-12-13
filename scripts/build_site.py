@@ -67,7 +67,8 @@ def summarise(r, meta):
     is_root = lambda x: bool(re.search(r"emSign (?:ECC )?Root CA - [A-Z]\d", x))
     emsign_chain = [x for x in emseen if not is_root(x)] + [x for x in emseen if is_root(x)]
     bk = BADKEYS.get(r["host"], {})
-    bk_all = sorted(list(bk.get("tls", [])) + [c for cs in bk.get("dkim", {}).values() for c in cs])
+    bk_all = sorted(list(bk.get("tls", [])) + list(bk.get("dnssec", []))
+                    + [c for cs in bk.get("dkim", {}).values() for c in cs])
     hsts_secs = [int(m.group(1)) for f in finding(r, "HSTS_time")
                  for m in [re.search(r"=(\d+) seconds", f)] if m]
     leaf_caa = [c for c in (r["dns"]["caa"] or []) if re.match(r"\s*\d+\s+(issue|issuewild|iodef)\b", c, re.I)]
@@ -588,18 +589,21 @@ def badkeys_page(rows):
     flagged = sorted((r for r in rows if r["badkeys"]), key=lambda r: r["h"])
     tls_n = sum(1 for r in rows if r["https"])
     dkim_n = sum(r["dkim_n"] for r in rows)
+    dnssec_n = sum(1 for r in rows if r["dnssec"])
 
     def frow(r):
         d = r["badkeys_detail"]
         parts = (["leaf cert: " + ", ".join(d["tls"])] if d.get("tls") else []) + \
-                [f"DKIM {sel}: " + ", ".join(cs) for sel, cs in sorted(d.get("dkim", {}).items())]
+                [f"DKIM {sel}: " + ", ".join(cs) for sel, cs in sorted(d.get("dkim", {}).items())] + \
+                (["DNSKEY: " + ", ".join(d["dnssec"])] if d.get("dnssec") else [])
         return f'<tr>{site_cell(r)}<td>{escape("; ".join(parts))}</td></tr>'
     table = (f'<input type="search" data-filter="hosts" placeholder="Filter by domain or title">'
              f'<table id="hosts"><thead><tr><th>Site</th><th>Flagged key</th></tr></thead>'
              f'<tbody>{"".join(frow(r) for r in flagged)}</tbody></table>') if flagged else \
             "<p>No weak or compromised keys found.</p>"
     body = (f"<h1>Weak and compromised keys</h1>"
-            f"<p>Every served TLS leaf key ({tls_n}) and published DKIM key ({dkim_n}) is rechecked daily with "
+            f"<p>Every served TLS leaf key ({tls_n}), published DKIM key ({dkim_n}) and DNSKEY from a "
+            f"DNSSEC-signed zone ({dnssec_n}) is rechecked daily with "
             f'<a href="https://badkeys.info/">badkeys</a>: ROCA (CVE-2017-15361), Debian OpenSSL weak keys '
             f"(CVE-2008-0166), Fermat and close-prime factoring, small factors, and a blocklist of "
             f"known-compromised keys.</p>"

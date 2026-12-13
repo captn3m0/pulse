@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Run every served TLS leaf key and published DKIM key through badkeys.
+"""Run every served TLS leaf, published DKIM and DNSKEY key through badkeys.
 
-Writes domains/badkeys.json: {host: {"tls": [checks], "dkim": {selector: [checks]}}}
-for hosts with at least one flagged key. Needs `badkeys --update-bl` run first.
+Writes domains/badkeys.json: {host: {"tls": [checks], "dkim": {selector: [checks]},
+"dnssec": [checks]}} for hosts with at least one flagged key. Needs
+`badkeys --update-bl` run first.
 """
 import json
 import re
@@ -58,7 +59,26 @@ def dkim_findings(domain, selectors):
     return out
 
 
+def dnssec_findings(host):
+    # DNSKEY answers are resolver-dependent; a public resolver returns them reliably.
+    try:
+        out = subprocess.run(["dig", "@1.1.1.1", "+short", "DNSKEY", host],
+                             capture_output=True, text=True, timeout=10).stdout
+    except (OSError, subprocess.SubprocessError):
+        return []
+    found = []
+    for line in out.splitlines():
+        if len(line.split(maxsplit=3)) != 4:
+            continue
+        try:
+            found += badkeys.checkdnskey(line, badkeys.defaultchecks).get("results", {})
+        except Exception:
+            continue
+    return sorted(set(found))
+
+
 def scan(d):
+    host = host_of(d)
     entry = {}
     cert = d / "tls-cert.json"
     tls = tls_findings(cert) if cert.exists() else []
@@ -75,12 +95,23 @@ def scan(d):
             dk = dkim_findings(e["domain"], sels)
             if dk:
                 entry["dkim"] = dk
-    return host_of(d), entry
+    df = d / "dns.json"
+    if df.exists():
+        try:
+            dnssec = json.loads(df.read_text()).get("dnssec")
+        except (OSError, ValueError):
+            dnssec = False
+        if dnssec:
+            ds = dnssec_findings(host)
+            if ds:
+                entry["dnssec"] = ds
+    return host, entry
 
 
 def main():
     dirs = sorted({f.parent for f in RES.rglob("tls-cert.json")}
-                  | {f.parent for f in RES.rglob("email.json")})
+                  | {f.parent for f in RES.rglob("email.json")}
+                  | {f.parent for f in RES.rglob("dns.json")})
     result = {}
     with ThreadPoolExecutor(max_workers=24) as ex:
         for host, entry in ex.map(scan, dirs):
