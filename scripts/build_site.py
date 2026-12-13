@@ -35,12 +35,22 @@ def summarise(r, meta):
     dmarc = (r["email"]["dmarc"] or [""])[0]
     m = re.search(r"\bp=([a-z]+)", dmarc, re.I)
     chain = finding(r, "intermediate_cert_chain") + finding(r, "cert_caIssuers")
+    vers = [("TLS1_3", "TLS 1.3"), ("TLS1_2", "TLS 1.2"), ("TLS1_1", "TLS 1.1"),
+            ("TLS1", "TLS 1.0"), ("SSLv3", "SSLv3"), ("SSLv2", "SSLv2")]
+    hsts_secs = [int(m.group(1)) for f in finding(r, "HSTS_time")
+                 for m in [re.search(r"=(\d+) seconds", f)] if m]
+    caa_list = sorted({m.group(1) for c in (r["dns"]["caa"] or [])
+                       for m in [re.search(r'issue\w*\s+"([^"]+)"', c)] if m})
     return {
         "h": r["host"], "n": meta.get("n", ""), "g": meta.get("g", "Other"),
         "v4": ok(r["http"]["v4"]), "v6": ok(r["http"]["v6"]), "aaaa": bool(r["dns"]["aaaa"]),
         "https": served_tls(r),  # serves TLS per testssl, independent of curl and cert validity
         "tls13": any(f.startswith("offered") for f in finding(r, "TLS1_3")),
         "tls10": any(f.startswith("offered") for f in finding(r, "TLS1")),
+        "tls_max": next((lbl for fid, lbl in vers if any(f.startswith("offered") for f in finding(r, fid))), ""),
+        "kems": kems,
+        "hsts_age": max(hsts_secs) // 86400 if hsts_secs else 0,
+        "caa_list": caa_list,
         "pqc": bool(pqc.get("X25519MLKEM768")) or "MLKEM" in kems,
         "pqc_pref": bool(pqc.get("hrr_to_hybrid")) or "MLKEM" in (pqc.get("browser_offer") or ""),
         "kyber_draft": "Kyber" in kems,
@@ -241,28 +251,98 @@ def card_grid(rows):
     return f'<div class="grid metrics">{"".join(card(v, rows) for v in VIEWS)}</div>'
 
 
+def scanned(r):
+    # TLS-serving sites with a bad cert or odd cipher fail curl but were still scanned.
+    return r["v4"] or r["v6"] or r["https"]
+
+
+def unreachable_section(unreach):
+    if not unreach:
+        return ""
+    links = ", ".join(f'<a href="/h/{r["h"]}/">{escape(r["h"])}</a>' for r in unreach)
+    return (f'<section class="unreachable"><h2>{len(unreach)} unreachable, not scanned</h2>'
+            f'<p><small>These did not answer on IPv4 or IPv6, so there is nothing to scan.</small></p>'
+            f'<p class="hostlist">{links}</p></section>')
+
+
 def host_table(members):
-    reach = [r for r in members if r["v4"] or r["v6"]]
-    unreach = [r for r in members if not (r["v4"] or r["v6"])]
-    table = (f'<input type="search" data-filter="hosts" placeholder="Filter by domain or title">'
-             f'<table id="hosts"><thead>{HOST_HEAD}</thead><tbody>'
-             + ("".join(host_row(r) for r in reach) or '<tr><td colspan="99">No reachable sites.</td></tr>')
-             + "</tbody></table>")
-    if unreach:
-        links = ", ".join(f'<a href="/h/{r["h"]}/">{escape(r["h"])}</a>' for r in unreach)
-        table += (f'<section class="unreachable"><h2>{len(unreach)} unreachable, not scanned</h2>'
-                  f'<p><small>These did not answer on IPv4 or IPv6, so there is nothing to scan.</small></p>'
-                  f'<p class="hostlist">{links}</p></section>')
-    return table
+    reach = [r for r in members if scanned(r)]
+    unreach = [r for r in members if not scanned(r)]
+    return (f'<input type="search" data-filter="hosts" placeholder="Filter by domain or title">'
+            f'<table id="hosts"><thead>{HOST_HEAD}</thead><tbody>'
+            + ("".join(host_row(r) for r in reach) or '<tr><td colspan="99">No reachable sites.</td></tr>')
+            + "</tbody></table>" + unreachable_section(unreach))
+
+
+LBL_OF = {cid: lbl for cid, lbl, _, _ in CHECKS}
+
+
+def _detail(check):
+    return lambda r: escape(r["detail"].get(check, "")) or "—"
+
+
+def _fails(cat):
+    def fn(r):
+        rows = [(LBL_OF[cid], "" if cid == "testssl" else r["detail"].get(cid, ""))
+                for cid, _, c, _ in CHECKS if c == cat and r["checks"].get(cid) == "fail"]
+        return "".join(f'<div><strong>{escape(l)}</strong>'
+                       f'{(" — " + escape(d)) if d else ""}</div>' for l, d in rows) or "—"
+    return fn
+
+
+def _hsts(r):
+    return f'{r["hsts_age"]} days' + (" · preload" if r["hsts_preload"] else "") if r["hsts_age"] else "—"
+
+
+def _caa(r):
+    return escape(", ".join("none" if c == ";" else c for c in r["caa_list"])) or "any CA"
+
+
+# slug -> (column header, cell(r)->html). Views with no entry, or whose column
+# would read the same on every row, list Site only.
+DETAIL = {
+    "fail-https": ("Failing checks", _fails("HTTPS")),
+    "fail-modern": ("Failing checks", _fails("Modern")),
+    "fail-email": ("Failing checks", _fails("Email")),
+    "fail-dns": ("Failing checks", _fails("DNS")),
+    "pqc": ("Key exchange", lambda r: escape(r["kems"] or "X25519MLKEM768")),
+    "legacy-tls": ("Legacy offered", _detail("legacy")),
+    "cert-problems": ("Problem", _detail("cert")),
+    "broken-ciphers": ("Broken ciphers", _detail("ciphers")),
+    "no-hsts": ("HSTS", _detail("hsts")),
+    "hsts": ("max-age", _hsts),
+    "hsts-preload": ("max-age", _hsts),
+    "caa": ("Allowed CAs", _caa),
+    "dmarc-weak": ("DMARC", lambda r: escape("p=" + r["dmarc"] if r["dmarc"] else "no DMARC record")),
+    "weak-dkim": ("Weak selectors", lambda r: escape(", ".join(r["dkim_weak"])) or "—"),
+    "p256-root": ("P-256 CA", lambda r: escape(", ".join(r["p256_cas"])) or "—"),
+}
+
+
+def focus_row(r, cell):
+    name = f'<br><small>{escape(r["n"])}</small>' if r["n"] else ""
+    site = f'<td><a href="/h/{r["h"]}/">{escape(r["h"])}</a>{name}</td>'
+    return f'<tr>{site}{("<td>" + cell(r) + "</td>") if cell else ""}</tr>'
+
+
+def focus_table(members, header, cell):
+    reach = [r for r in members if scanned(r)]
+    unreach = [r for r in members if not scanned(r)]
+    head = "<tr><th>Site</th>" + (f"<th>{escape(header)}</th>" if header else "") + "</tr>"
+    return (f'<input type="search" data-filter="hosts" placeholder="Filter by domain or title">'
+            f'<table id="hosts"><thead>{head}</thead><tbody>'
+            + ("".join(focus_row(r, cell) for r in reach) or '<tr><td colspan="99">No reachable sites.</td></tr>')
+            + "</tbody></table>" + unreachable_section(unreach))
 
 
 def check_page(v, rows):
     slug_, label, note, good, universe, member = v
     u = subset(rows, universe)
     members = sorted((r for r in u if member(r)), key=lambda r: r["h"])
+    header, cell = DETAIL.get(slug_, (None, None))
     body = (f"<h1>{escape(label)}</h1>"
             f"<p>{len(members)} of {len(u)} sites {escape(note)} ({pct(len(members), len(u))}).</p>"
-            + host_table(members))
+            + focus_table(members, header, cell))
     return page(f"check/{slug_}", f"{label} · Pulse", f"Indian government sites that {note}.", body)
 
 
@@ -446,10 +526,13 @@ def main():
         s = summarise(raw, meta.get(raw["host"], {}))
         c = evaluate(raw, s)
         s["checks"] = {k: v[0] for k, v in c.items()}
+        s["detail"] = {k: v[1] for k, v in c.items()}
         s["verdict"] = verdict(c) if (s["v4"] or s["v6"] or s["https"]) else {cat: NA for cat in CATEGORIES}
         raw["checks"] = c
         rows.append(s)
-    (out / "data.json").write_text(json.dumps(rows, sort_keys=True, separators=(",", ":")))
+    (out / "data.json").write_text(json.dumps(
+        [{k: v for k, v in r.items() if k != "detail"} for r in rows],
+        sort_keys=True, separators=(",", ":")))
     by = defaultdict(list)
     for r in rows:
         by[r["g"]].append(r)
