@@ -1,0 +1,20 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [],
+  "domain": "punjabagro.gov.in",
+  "mta_sts": [],
+  "mx": [
+    "mail.punjabagro.gov.in"
+  ],
+  "spf": [
+    "v=spf1 +a +mx +ip4:119.18.54.147 +include:websitewelcome.com ~all"
+  ],
+  "tls_rpt": []
+}

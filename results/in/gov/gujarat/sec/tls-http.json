@@ -1,0 +1,77 @@
+[
+  {
+    "finding": "default-src https:; connect-src https:; font-src https: data:; frame-src http://fcsca.gujarat.gov.in about: javascript:; img-src https: data:; media-src https:; object-src https:; script-src 'unsafe-inline' 'unsafe-eval' about: https:; style-src 'unsafe-inline' https:;",
+    "id": "Content-Security-Policy-Report-Only",
+    "severity": "OK"
+  },
+  {
+    "finding": "No support for HTTP Public Key Pinning",
+    "id": "HPKP",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "HSTS",
+    "severity": "LOW"
+  },
+  {
+    "finding": "200 OK ('/')",
+    "id": "HTTP_status_code",
+    "severity": "INFO"
+  },
+  {
+    "finding": "fullscreen=()",
+    "id": "Permissions-Policy",
+    "severity": "OK"
+  },
+  {
+    "finding": "strict-origin",
+    "id": "Referrer-Policy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "default-src 'self'",
+    "id": "X-Content-Security-Policy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "nosniff",
+    "id": "X-Content-Type-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "SAMEORIGIN",
+    "id": "X-Frame-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "1; mode=block",
+    "id": "X-XSS-Protection",
+    "severity": "INFO"
+  },
+  {
+    "finding": "No application banner found",
+    "id": "banner_application",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "banner_reverseproxy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "No Server banner line in header, interesting!",
+    "id": "banner_server",
+    "severity": "INFO"
+  },
+  {
+    "finding": "All (2) at '/' marked as HttpOnly",
+    "id": "cookie_httponly",
+    "severity": "OK"
+  },
+  {
+    "finding": "1/2 at '/' marked as secure",
+    "id": "cookie_secure",
+    "severity": "INFO"
+  }
+]

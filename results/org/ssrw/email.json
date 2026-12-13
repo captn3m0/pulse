@@ -1,0 +1,20 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [],
+  "domain": "ssrw.org",
+  "mta_sts": [],
+  "mx": [
+    "ssrw.org"
+  ],
+  "spf": [
+    "v=spf1 +a +mx +ip4:148.113.1.110 +ip4:185.209.75.32 +ip4:140.99.208.118 ~all"
+  ],
+  "tls_rpt": []
+}

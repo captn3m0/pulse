@@ -1,0 +1,22 @@
+{
+  "dkim": [
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=none; rua=mailto:d6d93acd@mxtoolbox.dmarc-report.com; ruf=mailto:d6d93acd@forensics.dmarc-report.com; fo=1"
+  ],
+  "domain": "rrccr.com",
+  "mta_sts": [],
+  "mx": [
+    "mx.entpmail.com"
+  ],
+  "spf": [
+    "v=spf1 include:spf.antispamcloud.com +a +mx +a:mail.entpmail.com include:relay.mailbaby.net ~all"
+  ],
+  "tls_rpt": []
+}

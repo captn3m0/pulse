@@ -1,0 +1,52 @@
+[
+  {
+    "finding": "default-src 'self' http: https://swayamprabha.gov.in/; script-src 'nonce-lf6RdMsqd0fFYizRLosDtg==' 'strict-dynamic' http: https://swayamprabha.gov.in/; style-src 'self' 'unsafe-inline' http: https://swayamprabha.gov.in/; font-src 'self' data: https://swayamprabha.gov.in/ https://fonts.gstatic.com; frame-src 'self' http: https://swayamprabha.gov.in/; img-src 'self' http: data: https://swayamprabha.gov.in/; connect-src 'self' http: https://swayamprabha.gov.in/; object-src 'none'; media-src 'self' http: https://swayamprabha.gov.in/; base-uri 'none';",
+    "id": "Content-Security-Policy",
+    "severity": "OK"
+  },
+  {
+    "finding": "No support for HTTP Public Key Pinning",
+    "id": "HPKP",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "HSTS",
+    "severity": "LOW"
+  },
+  {
+    "finding": "200 OK ('/')",
+    "id": "HTTP_status_code",
+    "severity": "INFO"
+  },
+  {
+    "finding": "nosniff",
+    "id": "X-Content-Type-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "No application banner found",
+    "id": "banner_application",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "banner_reverseproxy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "No Server banner line in header, interesting!",
+    "id": "banner_server",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2/2 at '/' marked as HttpOnly",
+    "id": "cookie_httponly",
+    "severity": "INFO"
+  },
+  {
+    "finding": "All (2) at '/' marked as secure",
+    "id": "cookie_secure",
+    "severity": "OK"
+  }
+]

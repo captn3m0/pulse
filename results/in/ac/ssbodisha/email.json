@@ -1,0 +1,29 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "s1",
+      "type": "rsa"
+    },
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "s2",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=none;"
+  ],
+  "domain": "ssbodisha.ac.in",
+  "mta_sts": [],
+  "mx": [
+    "mx1.emailsrvr.com",
+    "mx2.emailsrvr.com"
+  ],
+  "spf": [
+    "v=spf1 include:emailsrvr.com include:54754706.ppspf.net -all"
+  ],
+  "tls_rpt": []
+}

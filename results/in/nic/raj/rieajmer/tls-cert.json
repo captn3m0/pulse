@@ -1,0 +1,157 @@
+[
+  {
+    "finding": "not checked IP address scan, no domain to query",
+    "id": "DNS_CAArecord",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "OCSP_stapling",
+    "severity": "INFO"
+  },
+  {
+    "finding": "-----BEGIN CERTIFICATE----- MIIFIzCCBAugAwIBAgISBoSfa47RsynQ5WVPl1QCKyIvMA0GCSqGSIb3DQEBCwUAMDMxCzAJBgNVBAYTAlVTMRYwFAYDVQQKEw1MZXQncyBFbmNyeXB0MQwwCgYDVQQDEwNZUjIwHhcNMjYxMjAzMDMwODExWhcNMjcwMzAzMDMwODEwWjAeMRwwGgYDVQQDExNyaWVham1lci5yYWoubmljLmluMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAyfUhb8iGX0lgEMwUVy2lvmVNHb4vi5o+Er/bBvE161JbSmApkTkPojztT4UamScvWBNtkNsc7sft8tmiLaPRGJoaYatRKJd3764JLQ5fWW3Rc0zaMOBx5buJNh518mfvgZ9luZSwvLsB4fhgHHD4O/XhdjRD/cDvGXWr3NWYOYLq6xOOawZj3jnMWs/9rE3B7snL6XO0+r9jNfC+9wAMHKWPGFuajsXXaMaVI2J4dBmniIbCLjwjPylRWwge3RNinZBbE66r6Nn4OgPMxsXmzEJy5N0atMuqhDyCraa6qPTYJvcUcdIUO6qLuSiWvKizft2cYMl0N6zf5U9XLL2bLwIDAQABo4ICRDCCAkAwDgYDVR0PAQH/BAQDAgWgMBMGA1UdJQQMMAoGCCsGAQUFBwMBMAwGA1UdEwEB/wQCMAAwHQYDVR0OBBYEFOjELpugUfx3HGE8rRDDQIuYzAXwMB8GA1UdIwQYMBaAFEAVLSZ57TIgnt+ach3WMh+BDIEMMDMGCCsGAQUFBwEBBCcwJTAjBggrBgEFBQcwAoYXaHR0cDovL3lyMi5pLmxlbmNyLm9yZy8wNwYDVR0RBDAwLoITcmllYWptZXIucmFqLm5pYy5pboIXd3d3LnJpZWFqbWVyLnJhai5uaWMuaW4wEwYDVR0gBAwwCjAIBgZngQwBAgEwLgYDVR0fBCcwJTAjoCGgH4YdaHR0cDovL3lyMi5jLmxlbmNyLm9yZy80OC5jcmwwggEWBgorBgEEAdZ5AgQCBIIBBgSCAQIBAAB/AFlubDOGlLJZcqJWyKDo3ZBKdugIPdqHOwEIOCgUPO5ZAAABojoVQrgACAAABQA4kM/dBAMASDBGAiEAmEob6vaQLyv7hPQbvaSb5t7j1AVF0LoMlqrHUMuRtaoCIQC+tKVativaRjS+1CP/mGhG2Anw0zakuOGurowB9Z4ovgB9AKKBABhzThduHUfglUDzgbpUZpfNY6hDUHFuuAlO2vENAAABojoVQqsACAAABQBccVlhBAMARjBEAiBZQ0hEb3xfbib4VWdWEmRYHJvROCU53tm3w+xUEA7T9QIgZvpOruJjXJ0kGmCM4//lBQI/XPkEcIfSQcE3R+2b76QwDQYJKoZIhvcNAQELBQADggEBAAwA6aMfRrCGwp1kzxk4RSl2OSHlf/p2Mu90I5eIw8Liy1NaLmdb3wOsS52AuZe+stcVwZBTFqec5eblvQqERGYh7eERUbm+uIE7l4aoYEExC/l12ZgCZLL7UAFiBFO/7/TQqd75Ec6nfHkZ2fLkz8YkJQW8X75gzunZtvhElSQIFFXONxM0jTrkqhGglQiDiLERAclNO1Hv8wjb7hKp7qsYIWej2dd4kkSbg2vrwrBgsPqV7Rj8FeLAOBTVhv002W1Ae6OWQQAV41lbpnZ8yBOHgQZGkMDFV9VHVOkBZ7rR0KHqAEoEkNNQ7LFn33yGdVwY2zNx2K73TjHSUb6Hdlo= -----END CERTIFICATE-----",
+    "id": "cert",
+    "severity": "INFO"
+  },
+  {
+    "finding": "YR2 (Let's Encrypt from US)",
+    "id": "cert_caIssuers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "cert_certificatePolicies_EV",
+    "severity": "INFO"
+  },
+  {
+    "finding": "failed (chain incomplete).",
+    "id": "cert_chain_of_trust",
+    "severity": "CRITICAL"
+  },
+  {
+    "finding": "rieajmer.raj.nic.in",
+    "id": "cert_commonName",
+    "severity": "OK"
+  },
+  {
+    "finding": "rieajmer.raj.nic.in",
+    "id": "cert_commonName_wo_SNI",
+    "severity": "INFO"
+  },
+  {
+    "finding": "N/A",
+    "id": "cert_compression",
+    "severity": "INFO"
+  },
+  {
+    "finding": "http://yr2.c.lencr.org/48.crl",
+    "id": "cert_crlDistributionPoints",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not present",
+    "id": "cert_eTLS",
+    "severity": "INFO"
+  },
+  {
+    "finding": "TLS Web Server Authentication",
+    "id": "cert_extKeyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "certificate has no extended life time according to browser forum",
+    "id": "cert_extlifeSpan",
+    "severity": "OK"
+  },
+  {
+    "finding": "993EF51268BE02EA0D0825737B95246F11BA2C7D",
+    "id": "cert_fingerprintSHA1",
+    "severity": "INFO"
+  },
+  {
+    "finding": "D05B831CC4389BE39EE346B229F638AB245FE2BBE9DA6EA7944ED0BCD52B9413",
+    "id": "cert_fingerprintSHA256",
+    "severity": "INFO"
+  },
+  {
+    "finding": "RSA 2048 bits (exponent is 65537)",
+    "id": "cert_keySize",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Digital Signature, Key Encipherment",
+    "id": "cert_keyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_mustStapleExtension",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2027-03-03 03:08",
+    "id": "cert_notAfter",
+    "severity": "OK"
+  },
+  {
+    "finding": "2026-12-03 03:08",
+    "id": "cert_notBefore",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1",
+    "id": "cert_numbers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_ocspURL",
+    "severity": "INFO"
+  },
+  {
+    "finding": "06849F6B8ED1B329D0E5654F9754022B222F",
+    "id": "cert_serialNumber",
+    "severity": "INFO"
+  },
+  {
+    "finding": "18",
+    "id": "cert_serialNumberLen",
+    "severity": "INFO"
+  },
+  {
+    "finding": "SHA256 with RSA",
+    "id": "cert_signatureAlgorithm",
+    "severity": "OK"
+  },
+  {
+    "finding": "rieajmer.raj.nic.in www.rieajmer.raj.nic.in",
+    "id": "cert_subjectAltName",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Ok via SAN and CN (same w/o SNI)",
+    "id": "cert_trust",
+    "severity": "OK"
+  },
+  {
+    "finding": "yes (certificate extension)",
+    "id": "certificate_transparency",
+    "severity": "OK"
+  },
+  {
+    "finding": "1",
+    "id": "certs_countServer",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "certs_list_ordering_problem",
+    "severity": "INFO"
+  },
+  {
+    "finding": "intermediate certificate(s) is/are ok",
+    "id": "intermediate_cert_badOCSP",
+    "severity": "OK"
+  }
+]

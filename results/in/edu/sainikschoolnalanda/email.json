@@ -1,0 +1,22 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=reject; rua=mailto:dmarc@sainikschoolnalanda.edu.in"
+  ],
+  "domain": "sainikschoolnalanda.edu.in",
+  "mta_sts": [],
+  "mx": [
+    "sainikschoolnalanda.edu.in"
+  ],
+  "spf": [
+    "v=spf1 ip4:43.230.203.121 ip4:43.230.203.57 include:linux1.dnsshell.com +a +mx +ip4:43.230.203.58 +a:mail.sainikschoolnalanda.edu.in +a:linux1.dnsshell.com ~all"
+  ],
+  "tls_rpt": []
+}

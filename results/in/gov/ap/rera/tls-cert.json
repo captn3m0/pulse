@@ -1,0 +1,187 @@
+[
+  {
+    "finding": "not checked IP address scan, no domain to query",
+    "id": "DNS_CAArecord",
+    "severity": "INFO"
+  },
+  {
+    "finding": "offered",
+    "id": "OCSP_stapling",
+    "severity": "OK"
+  },
+  {
+    "finding": "-----BEGIN CERTIFICATE----- MIIHBTCCBe2gAwIBAgIMAP2QNrGp4AtXvdPmMA0GCSqGSIb3DQEBCwUAMFMxCzAJBgNVBAYTAkJFMRkwFwYDVQQKExBHbG9iYWxTaWduIG52LXNhMSkwJwYDVQQDEyBHbG9iYWxTaWduIEdDQyBSMyBFViBUTFMgQ0EgMjAyNTAeFw0yNjA3MjEwNjAxNDZaFw0yNzAyMDUwNjAxNDZaMIH+MRowGAYDVQQPDBFHb3Zlcm5tZW50IEVudGl0eTEcMBoGA1UEBRMTR292ZXJubWVudCBFbnRpdGllczETMBEGCysGAQQBgjc8AgEDEwJJTjEfMB0GCysGAQQBgjc8AgECEw5BbmRocmEgUHJhZGVzaDELMAkGA1UEBhMCSU4xFzAVBgNVBAgTDkFuZGhyYSBQcmFkZXNoMRMwEQYDVQQHEwpWaWpheWF3YWRhMTgwNgYDVQQKEy9BTkRIUkEgUFJBREVTSCBSRUFMIEVTVEFURSBSRUdVTEFUT1JZIEFVVEhPUklUWTEXMBUGA1UEAxMOcmVyYS5hcC5nb3YuaW4wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQCuyRRTjjefC5dKVOcxMZSvMaIJbztfjLVsWW8Oxy0PwtyD1Yk2DzOenuwkksoqYuCP6O/5z4iS5CPjWelX4n3vWQrv/sQ/FVy6T8DkUqvO9M7nHzHvJTeW39wC+32vrhnxeBOpM0dA41nywwTJ2QVx3iUXM3hrzeD+/ZhG4wuN79BQWRSsq/s4vED6i7S0sPVyzcfbeDkTZFelLgY52yyBUIwhL2QLl61rm/7vUZto1T5KLuODxYjNen2R40blLiaUu4gumm8Fwp6lAw0hh9NtDbqqqge9BvfdcFAnVEP1fu1OfB5MaubQQw/MDDcHZpT+nCo7VlFcvA9vomoGwHqlAgMBAAGjggMrMIIDJzAOBgNVHQ8BAf8EBAMCBaAwDAYDVR0TAQH/BAIwADCBkwYIKwYBBQUHAQEEgYYwgYMwRgYIKwYBBQUHMAKGOmh0dHA6Ly9zZWN1cmUuZ2xvYmFsc2lnbi5jb20vY2FjZXJ0L2dzZ2NjcjNldnRsc2NhMjAyNS5jcnQwOQYIKwYBBQUHMAGGLWh0dHA6Ly9vY3NwLmdsb2JhbHNpZ24uY29tL2dzZ2NjcjNldnRsc2NhMjAyNTBjBgNVHSAEXDBaMAcGBWeBDAEBMEIGCisGAQQBoDIKAQEwNDAyBggrBgEFBQcCARYmaHR0cHM6Ly93d3cuZ2xvYmFsc2lnbi5jb20vcmVwb3NpdG9yeS8wCwYJKwYBBAGgMgEBMC0GA1UdEQQmMCSCDnJlcmEuYXAuZ292LmlughJ1YXQucmVyYS5hcC5nb3YuaW4wHQYDVR0lBBYwFAYIKwYBBQUHAwEGCCsGAQUFBwMCMB8GA1UdIwQYMBaAFGMQf+QoM5r4R2BZUn5XEMdN+BcWMB0GA1UdDgQWBBT0u3QaLfbnwnIE9H3OZJrMmHGiWDCCAXwGCisGAQQB1nkCBAIEggFsBIIBaAFmAHUAHJ9oLOn68EVpUPgbloqH3dsyENhM5siy44JSSsTPWZ8AAAGfg0Q9aAAABAMARjBEAiAWBRejDEgcWdQhdcqKzWKdDTlN6C8UTy2+RYnawWsKgQIgaQbDW+Q5vK0jh8u3fdoHsWMPlNZM4rjdvcuWed8vgNoAdgBMY9yY5Zwdq4j2Hoo93q6Pq0SjN3tfm5TD+6Gc/MG+JgAAAZ+DRDycAAAEAwBHMEUCIQCyNoIVDnjF0SBaPnVXI7aaQi53sSmWH/lNUOaykUPNSAIgMf733JgOXFl48RbeyKMC3QV2NIKUUAscSlrJz04yJdAAdQBgTJqven93XwHUBvySDciZ6wscffjJUhv6+hd3O5eLyQAAAZ+DRDyQAAAEAwBGMEQCICxrMXZitiON6vZIA1aipA3TCrkewIGGJ9FN8xlsAP8HAiBFpcjGiOrhvXgjc+3yJEkY4WjFCE0x2pr4kVOebS8DADANBgkqhkiG9w0BAQsFAAOCAQEAoee/fRAvU9flWxOUmaWIA3Yt6aqCfUdNrFsl8GlMHKOvMZq6mxstv0RNI8JyGHaVmp/Ctmmm7ylUE4loGmsmY9Eu5VGV5iolVt6xn49VcPrRh5XmxFzhRzfzhJwk4pARC4Urf0F7xJVxOilXAhhENN5OkQTdod59KYWZZeV/fR6h2Qx76kkpmajvjMB1s6L3G8B1k3HesXNP3NfVRjL/BzcX/rpFZFI+H7Z9JVfSYLkNpM2Y4nSFndfhHDsMHiCejiMt8362kjMAudGV2vIBkdz8hUv3vxCA6FKLdr8tZU3GKVRFyUps3a/exLnHWGK/XSWCu86wdoRxEA2GFxpiIg== -----END CERTIFICATE-----",
+    "id": "cert",
+    "severity": "INFO"
+  },
+  {
+    "finding": "GlobalSign GCC R3 EV TLS CA 2025 (GlobalSign nv-sa from BE)",
+    "id": "cert_caIssuers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "yes",
+    "id": "cert_certificatePolicies_EV",
+    "severity": "OK"
+  },
+  {
+    "finding": "passed.",
+    "id": "cert_chain_of_trust",
+    "severity": "OK"
+  },
+  {
+    "finding": "rera.ap.gov.in",
+    "id": "cert_commonName",
+    "severity": "OK"
+  },
+  {
+    "finding": "rera.ap.gov.in",
+    "id": "cert_commonName_wo_SNI",
+    "severity": "INFO"
+  },
+  {
+    "finding": "N/A",
+    "id": "cert_compression",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_crlDistributionPoints",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not present",
+    "id": "cert_eTLS",
+    "severity": "INFO"
+  },
+  {
+    "finding": "TLS Web Server Authentication, TLS Web Client Authentication",
+    "id": "cert_extKeyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "certificate has no extended life time according to browser forum",
+    "id": "cert_extlifeSpan",
+    "severity": "OK"
+  },
+  {
+    "finding": "67559F41FAE2A35F822237089DA72862E7ACA155",
+    "id": "cert_fingerprintSHA1",
+    "severity": "INFO"
+  },
+  {
+    "finding": "903FEAFB394C407D956F2765233730B95A947023B4A8C77A8BA74531E483A415",
+    "id": "cert_fingerprintSHA256",
+    "severity": "INFO"
+  },
+  {
+    "finding": "RSA 2048 bits (exponent is 65537)",
+    "id": "cert_keySize",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Digital Signature, Key Encipherment",
+    "id": "cert_keyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_mustStapleExtension",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2027-02-05 06:01",
+    "id": "cert_notAfter",
+    "severity": "MEDIUM"
+  },
+  {
+    "finding": "2026-07-21 06:01",
+    "id": "cert_notBefore",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1",
+    "id": "cert_numbers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not revoked",
+    "id": "cert_ocspRevoked",
+    "severity": "OK"
+  },
+  {
+    "finding": "http://ocsp.globalsign.com/gsgccr3evtlsca2025",
+    "id": "cert_ocspURL",
+    "severity": "INFO"
+  },
+  {
+    "finding": "FD9036B1A9E00B57BDD3E6",
+    "id": "cert_serialNumber",
+    "severity": "INFO"
+  },
+  {
+    "finding": "11",
+    "id": "cert_serialNumberLen",
+    "severity": "INFO"
+  },
+  {
+    "finding": "SHA256 with RSA",
+    "id": "cert_signatureAlgorithm",
+    "severity": "OK"
+  },
+  {
+    "finding": "rera.ap.gov.in uat.rera.ap.gov.in",
+    "id": "cert_subjectAltName",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Ok via SAN and CN (same w/o SNI)",
+    "id": "cert_trust",
+    "severity": "OK"
+  },
+  {
+    "finding": "yes (certificate extension)",
+    "id": "certificate_transparency",
+    "severity": "OK"
+  },
+  {
+    "finding": "2",
+    "id": "certs_countServer",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "certs_list_ordering_problem",
+    "severity": "INFO"
+  },
+  {
+    "finding": "-----BEGIN CERTIFICATE----- MIIElzCCA3+gAwIBAgIRAIPahmyfUtUakxi40OfAMWkwDQYJKoZIhvcNAQELBQAwTDEgMB4GA1UECxMXR2xvYmFsU2lnbiBSb290IENBIC0gUjMxEzARBgNVBAoTCkdsb2JhbFNpZ24xEzARBgNVBAMTCkdsb2JhbFNpZ24wHhcNMjUwNzE2MDMwNTQ2WhcNMjcwNzE2MDAwMDAwWjBTMQswCQYDVQQGEwJCRTEZMBcGA1UEChMQR2xvYmFsU2lnbiBudi1zYTEpMCcGA1UEAxMgR2xvYmFsU2lnbiBHQ0MgUjMgRVYgVExTIENBIDIwMjUwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDEG4l4CpUk556CyXIAB3ihV2b8sWMNGwnW0wCpuaHHA5rlXpSWE1AD6r9hyGhQOrc45nPOj6Fvsqw8dFZwFpAJzlk6FxhYP1ve8KPJvIpt6f5v28jOlzfs8c7dJ8ZmqKHB0Zj6RbAvA9vAl2A3j0mu+ooXN3/QaFvVihDV/SRyOfFBlhPAsRk8y97tLPWx7/4YzfE6NSLKsU1yF+tfBTttbaXTH/cWY/KQE3ZHTFRo6XouemjPBP9CDXeTR11tm37Bgn3QOj93FHdi1JJpeNBGEOGvM8qhTV/77kDiUyOvsp4jZOhas6kIRn8nWK7fCPNdFJYi1Ctvd7gnQ1gBlW71AgMBAAGjggFrMIIBZzAOBgNVHQ8BAf8EBAMCAYYwHQYDVR0lBBYwFAYIKwYBBQUHAwEGCCsGAQUFBwMCMBIGA1UdEwEB/wQIMAYBAf8CAQAwHQYDVR0OBBYEFGMQf+QoM5r4R2BZUn5XEMdN+BcWMB8GA1UdIwQYMBaAFI/wS3+oLkUkrk1Q+mOai97i3Ru8MHsGCCsGAQUFBwEBBG8wbTAuBggrBgEFBQcwAYYiaHR0cDovL29jc3AyLmdsb2JhbHNpZ24uY29tL3Jvb3RyMzA7BggrBgEFBQcwAoYvaHR0cDovL3NlY3VyZS5nbG9iYWxzaWduLmNvbS9jYWNlcnQvcm9vdC1yMy5jcnQwNgYDVR0fBC8wLTAroCmgJ4YlaHR0cDovL2NybC5nbG9iYWxzaWduLmNvbS9yb290LXIzLmNybDAtBgNVHSAEJjAkMAcGBWeBDAEBMAwGCisGAQQBoDIKAQEwCwYJKwYBBAGgMgEBMA0GCSqGSIb3DQEBCwUAA4IBAQCtcTjIgw+tiW7E+sCTJ36nrC0IOxMpwE+nTaUG1xQJb+QE18vFcPvEiqv8OonEBkQJFQ1N5YdDu9kydDYXBmIheYD9Z//TlUBnLL7HBje1ugplB0xEjpU52q0XLxe6nHfeEKnslZ/Q/eDEsjZKxwF51SlGO6ap+09hfdbfMXDkTsfa+yXgdIxZRCud0QEBTZAow0iCs3rf5wVALhhh2ePEwqxEm1LkUhvkJMLSCobYcJ+vXprKJijbpPM602H1kqxNcD/nE7aCNm7g5GTaT04SCGYiQJ32r9mhx34peuYz05pY+AA3aVB22PDvfoNyGZyClRtNt4KKg8dGJlYEhc3D -----END CERTIFICATE-----",
+    "id": "intermediate_cert <#1>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "intermediate certificate(s) is/are ok",
+    "id": "intermediate_cert_badOCSP",
+    "severity": "OK"
+  },
+  {
+    "finding": "GlobalSign GCC R3 EV TLS CA 2025 <-- GlobalSign",
+    "id": "intermediate_cert_chain <#1>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1B2928021A4B89CF0F572A2436E914E25412AD58EDEE221E6C7C3C5437179A26",
+    "id": "intermediate_cert_fingerprintSHA256 <#1>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2027-07-16 00:00",
+    "id": "intermediate_cert_notAfter <#1>",
+    "severity": "OK"
+  },
+  {
+    "finding": "2025-07-16 03:05",
+    "id": "intermediate_cert_notBefore <#1>",
+    "severity": "INFO"
+  }
+]

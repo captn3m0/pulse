@@ -1,0 +1,162 @@
+[
+  {
+    "finding": "not checked IP address scan, no domain to query",
+    "id": "DNS_CAArecord",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "OCSP_stapling",
+    "severity": "INFO"
+  },
+  {
+    "finding": "-----BEGIN CERTIFICATE----- MIIFATCCA+mgAwIBAgISBZPDRRsKEnc1+1aqtModZxdxMA0GCSqGSIb3DQEBCwUAMDMxCzAJBgNVBAYTAlVTMRYwFAYDVQQKEw1MZXQncyBFbmNyeXB0MQwwCgYDVQQDEwNZUjEwHhcNMjYxMjA5MDU0MzA2WhcNMjcwMzA5MDU0MzA1WjAaMRgwFgYDVQQDDA8qLnBnaW1lci5lZHUuaW4wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDkkOyN9OXRPKxBc7kV650Ua/1XQwtSYhYqHVnAiI29t+j9u2OD5mRkcTQnKYiVIJRdRmzxtxDCFKUIh3E2M45VQJo5vTCJXHVe7upBC7Jy3VQH4RlEVDeNIWB19uInhdnFqI6BMZ16+KQqhRK70keu+9cQUjbf8SUljLwnjBrFwaXHy19/Xu5PySnXAGehAfHTUJ60tqEBYjU7VsDiYfeGaNgjI3ZeBAmyAgyf09HxemK/55DcI6ASAymU49DWajW5nXhr85ZcEXChdJ2flQF2CJbnvFgE0O9scWGhUuHMtLmHA0nxbUiasuJLi19jsiY+8nzq3isQQq9lHZJb1xrpAgMBAAGjggImMIICIjAOBgNVHQ8BAf8EBAMCBaAwEwYDVR0lBAwwCgYIKwYBBQUHAwEwDAYDVR0TAQH/BAIwADAdBgNVHQ4EFgQU+QApPmEi4w4e4sSkpw+4COI2ZC0wHwYDVR0jBBgwFoAUHy81vkYUgs1Asa55LFV4+vfUaPswMwYIKwYBBQUHAQEEJzAlMCMGCCsGAQUFBzAChhdodHRwOi8veXIxLmkubGVuY3Iub3JnLzApBgNVHREEIjAggg8qLnBnaW1lci5lZHUuaW6CDXBnaW1lci5lZHUuaW4wEwYDVR0gBAwwCjAIBgZngQwBAgEwLwYDVR0fBCgwJjAkoCKgIIYeaHR0cDovL3lyMS5jLmxlbmNyLm9yZy8xMTQuY3JsMIIBBQYKKwYBBAHWeQIEAgSB9gSB8wDxAHcARqI5Z8YNtkaHxm89+ZmUdpOmphEghFfVVefj0KHZtkYAAAGiWYk92AAABAMASDBGAiEA7Vn6exVxNH0WrveqLSThoDMMIJiJAq5fC0bI81N34dQCIQCk8Q6SUSw6PsO03Jk+dzaOXSzvGUH/N7wzlqZnfXMIlQB2AGBMmq96f3dfAdQG/JINyJnrCxx9+MlSG/r6F3c7l4vJAAABolmJPtwAAAQDAEcwRQIhALA+OwcYatwVj60W8OwkNAvP7hRRSukSwpVde3zyVWvbAiBb8k0Sk9FDfViM4ZoWpeI+RU/XToUjXcM/1IXcx5dZxDANBgkqhkiG9w0BAQsFAAOCAQEAZagiri1AuyJghKpvE8yheYCGWf5f2voY7laZeVjU2Ub+JdGfUX/C6MG6f/7geN/9sGjr1cHBRIQyPVJwS19nxakfLFhDpVsv2MX8i29u9kfWBzTrnBTvlCF/+aREtL8Tgx7S0PmoCOAq+1NIkgT0qZa86GYQAwdx8DvdoIZ+sxkf1QJAzow6LfHvnCGI/dAZaxUtDecRhjUpCpzLAvZU2dhZ5XOGcr23GFxx60eI+Nu2PFlGLWtFEes95BUHRvfDHIJPP3nqh8/M8W38dTfjE6XnNoSo45i/6fjoPlwNTU11/fmIKe+09wVYelEWS1GoHbB9OxdQAAEbhnR5SICjOw== -----END CERTIFICATE-----",
+    "id": "cert",
+    "severity": "INFO"
+  },
+  {
+    "finding": "YR1 (Let's Encrypt from US)",
+    "id": "cert_caIssuers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "cert_certificatePolicies_EV",
+    "severity": "INFO"
+  },
+  {
+    "finding": "failed (chain incomplete).",
+    "id": "cert_chain_of_trust",
+    "severity": "CRITICAL"
+  },
+  {
+    "finding": "*.pgimer.edu.in",
+    "id": "cert_commonName",
+    "severity": "OK"
+  },
+  {
+    "finding": "*.pgimer.edu.in",
+    "id": "cert_commonName_wo_SNI",
+    "severity": "INFO"
+  },
+  {
+    "finding": "http://yr1.c.lencr.org/114.crl",
+    "id": "cert_crlDistributionPoints",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not present",
+    "id": "cert_eTLS",
+    "severity": "INFO"
+  },
+  {
+    "finding": "TLS Web Server Authentication",
+    "id": "cert_extKeyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "certificate has no extended life time according to browser forum",
+    "id": "cert_extlifeSpan",
+    "severity": "OK"
+  },
+  {
+    "finding": "60332185DFFA4BE8949D40B30CC12C893A670B6F",
+    "id": "cert_fingerprintSHA1",
+    "severity": "INFO"
+  },
+  {
+    "finding": "F92CCDC6A6140B367C3E121D5EC4C85F0FC052B5391A3B1859F4E4C0DFAEE4C1",
+    "id": "cert_fingerprintSHA256",
+    "severity": "INFO"
+  },
+  {
+    "finding": "RSA 2048 bits (exponent is 65537)",
+    "id": "cert_keySize",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Digital Signature, Key Encipherment",
+    "id": "cert_keyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_mustStapleExtension",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2027-03-09 05:43",
+    "id": "cert_notAfter",
+    "severity": "OK"
+  },
+  {
+    "finding": "2026-12-09 05:43",
+    "id": "cert_notBefore",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1",
+    "id": "cert_numbers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_ocspURL",
+    "severity": "INFO"
+  },
+  {
+    "finding": "0593C3451B0A127735FB56AAB4CA1D671771",
+    "id": "cert_serialNumber",
+    "severity": "INFO"
+  },
+  {
+    "finding": "18",
+    "id": "cert_serialNumberLen",
+    "severity": "INFO"
+  },
+  {
+    "finding": "SHA256 with RSA",
+    "id": "cert_signatureAlgorithm",
+    "severity": "OK"
+  },
+  {
+    "finding": "*.pgimer.edu.in pgimer.edu.in",
+    "id": "cert_subjectAltName",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Ok via SAN (same w/o SNI)",
+    "id": "cert_trust",
+    "severity": "OK"
+  },
+  {
+    "finding": "trust is via wildcard",
+    "id": "cert_trust_wildcard",
+    "severity": "LOW"
+  },
+  {
+    "finding": "none",
+    "id": "certificate_compression",
+    "severity": "INFO"
+  },
+  {
+    "finding": "yes (certificate extension)",
+    "id": "certificate_transparency",
+    "severity": "OK"
+  },
+  {
+    "finding": "1",
+    "id": "certs_countServer",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "certs_list_ordering_problem",
+    "severity": "INFO"
+  },
+  {
+    "finding": "intermediate certificate(s) is/are ok",
+    "id": "intermediate_cert_badOCSP",
+    "severity": "OK"
+  }
+]

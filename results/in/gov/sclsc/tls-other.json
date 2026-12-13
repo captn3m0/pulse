@@ -1,0 +1,37 @@
+[
+  {
+    "finding": "www.sclsc.gov.in",
+    "id": "Access-Control-Allow-Origin",
+    "severity": "INFO"
+  },
+  {
+    "finding": "max-age=0, must-revalidate, no-store, nocache, private",
+    "id": "Cache-Control",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no resource record found",
+    "id": "DNS_HTTPS_rrecord",
+    "severity": "INFO"
+  },
+  {
+    "finding": "enforce, max-age=30",
+    "id": "Expect-CT",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no-cache",
+    "id": "Pragma",
+    "severity": "INFO"
+  },
+  {
+    "finding": "none",
+    "id": "clientAuth",
+    "severity": "INFO"
+  },
+  {
+    "finding": "HTTP",
+    "id": "service",
+    "severity": "INFO"
+  }
+]

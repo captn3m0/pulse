@@ -1,0 +1,25 @@
+{
+  "dkim": [
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "mail",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1;p=reject;rua=mailto:postmaster@rajasthan.gov.in;ruf=mailto:postmaster@rajasthan.gov.in"
+  ],
+  "domain": "rajasthan.gov.in",
+  "mta_sts": [],
+  "mx": [
+    "ex-cipp.rajasthan.gov.in",
+    "ex-cipp2.rajasthan.gov.in",
+    "ex-cipp3.rajasthan.gov.in",
+    "ex-cipp4.rajasthan.gov.in"
+  ],
+  "spf": [
+    "v=spf1 mx mx:rajasthan.gov.in -all"
+  ],
+  "tls_rpt": []
+}

@@ -1,0 +1,162 @@
+[
+  {
+    "finding": "not checked IP address scan, no domain to query",
+    "id": "DNS_CAArecord",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "OCSP_stapling",
+    "severity": "LOW"
+  },
+  {
+    "finding": "-----BEGIN CERTIFICATE----- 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 -----END CERTIFICATE-----",
+    "id": "cert",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Sectigo Public Server Authentication CA DV R36 (Sectigo Limited from GB)",
+    "id": "cert_caIssuers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "cert_certificatePolicies_EV",
+    "severity": "INFO"
+  },
+  {
+    "finding": "failed (chain incomplete).",
+    "id": "cert_chain_of_trust",
+    "severity": "CRITICAL"
+  },
+  {
+    "finding": "*.coal.gov.in",
+    "id": "cert_commonName",
+    "severity": "OK"
+  },
+  {
+    "finding": "*.coal.gov.in",
+    "id": "cert_commonName_wo_SNI",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_crlDistributionPoints",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not present",
+    "id": "cert_eTLS",
+    "severity": "INFO"
+  },
+  {
+    "finding": "TLS Web Server Authentication, TLS Web Client Authentication",
+    "id": "cert_extKeyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "certificate has no extended life time according to browser forum",
+    "id": "cert_extlifeSpan",
+    "severity": "OK"
+  },
+  {
+    "finding": "4A844B624D5A49D9FE819E67E56A1D7925365BB6",
+    "id": "cert_fingerprintSHA1",
+    "severity": "INFO"
+  },
+  {
+    "finding": "22B6D11A95FA80E129BE2A7331A0C9A03846E73E301F95020B90557FFB9F6CC4",
+    "id": "cert_fingerprintSHA256",
+    "severity": "INFO"
+  },
+  {
+    "finding": "RSA 2048 bits (exponent is 65537)",
+    "id": "cert_keySize",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Digital Signature, Key Encipherment",
+    "id": "cert_keyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_mustStapleExtension",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2027-05-15 23:59",
+    "id": "cert_notAfter",
+    "severity": "OK"
+  },
+  {
+    "finding": "2026-10-29 00:00",
+    "id": "cert_notBefore",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1",
+    "id": "cert_numbers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "http://ocsp.sectigo.com",
+    "id": "cert_ocspURL",
+    "severity": "INFO"
+  },
+  {
+    "finding": "F0C747154E8BEAA611096FA3D3A2CF59",
+    "id": "cert_serialNumber",
+    "severity": "INFO"
+  },
+  {
+    "finding": "16",
+    "id": "cert_serialNumberLen",
+    "severity": "INFO"
+  },
+  {
+    "finding": "SHA256 with RSA",
+    "id": "cert_signatureAlgorithm",
+    "severity": "OK"
+  },
+  {
+    "finding": "*.coal.gov.in coal.gov.in",
+    "id": "cert_subjectAltName",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Ok via SAN wildcard and CN wildcard (same w/o SNI)",
+    "id": "cert_trust",
+    "severity": "OK"
+  },
+  {
+    "finding": "trust is via wildcard",
+    "id": "cert_trust_wildcard",
+    "severity": "LOW"
+  },
+  {
+    "finding": "none",
+    "id": "certificate_compression",
+    "severity": "INFO"
+  },
+  {
+    "finding": "yes (certificate extension)",
+    "id": "certificate_transparency",
+    "severity": "OK"
+  },
+  {
+    "finding": "1",
+    "id": "certs_countServer",
+    "severity": "INFO"
+  },
+  {
+    "finding": "yes",
+    "id": "certs_list_ordering_problem",
+    "severity": "LOW"
+  },
+  {
+    "finding": "intermediate certificate(s) is/are ok",
+    "id": "intermediate_cert_badOCSP",
+    "severity": "OK"
+  }
+]

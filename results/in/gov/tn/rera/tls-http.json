@@ -1,0 +1,62 @@
+[
+  {
+    "finding": "default-src 'self';script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdnjs.cloudflare.com https://www.paynimo.com https://pay.billdesk.com https://api.billdesk.com https://maps.googleapis.com https://www.google.com;style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://fonts.googleapis.com https://www.paynimo.com https://pay.billdesk.com https://api.billdesk.com https://fonts.gstatic.com;img-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.paynimo.com https://pay.billdesk.com https://api.billdesk.com https://rera.tn.gov.in data: https://maps.googleapis.com https://www.gstatic.com https://mt1.google.com https://cdn-icons-png.flaticon.com https://www.openstreetmap.org https://*.tile.openstreetmap.org;font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com https://cdn.linearicons.com https://www.paynimo.com https://pay.billdesk.com https://api.billdesk.com;connect-src 'self' https://www.paynimo.com https://securepg.paynimo.com https://pay.billdesk.com https://api.billdesk.com https://www.googleapis.com https://www.openstreetmap.org https://*.tile.openstreetmap.org https://dashboard.pmay-urban.gov.in;frame-src 'self' https://www.google.com;",
+    "id": "Content-Security-Policy",
+    "severity": "OK"
+  },
+  {
+    "finding": "No support for HTTP Public Key Pinning",
+    "id": "HPKP",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "HSTS",
+    "severity": "LOW"
+  },
+  {
+    "finding": "200 OK ('/')",
+    "id": "HTTP_status_code",
+    "severity": "INFO"
+  },
+  {
+    "finding": "nosniff",
+    "id": "X-Content-Type-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "SAMEORIGIN",
+    "id": "X-Frame-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "1; mode=block",
+    "id": "X-XSS-Protection",
+    "severity": "INFO"
+  },
+  {
+    "finding": "No application banner found",
+    "id": "banner_application",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "banner_reverseproxy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Apache/2.4.63 (AlmaLinux) OpenSSL/3.5.9",
+    "id": "banner_server",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2/2 at '/' marked as HttpOnly",
+    "id": "cookie_httponly",
+    "severity": "INFO"
+  },
+  {
+    "finding": "All (2) at '/' marked as secure",
+    "id": "cookie_secure",
+    "severity": "OK"
+  }
+]

@@ -1,0 +1,22 @@
+{
+  "dkim": [
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "google",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=quarantine"
+  ],
+  "domain": "srfti.ac.in",
+  "mta_sts": [],
+  "mx": [
+    "mail.srfti.ac.in"
+  ],
+  "spf": [
+    "v=spf1 include:_spf.google.com ip4:14.139.206.25  ~all"
+  ],
+  "tls_rpt": []
+}

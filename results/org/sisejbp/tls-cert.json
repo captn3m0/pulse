@@ -1,0 +1,167 @@
+[
+  {
+    "finding": "not checked IP address scan, no domain to query",
+    "id": "DNS_CAArecord",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "OCSP_stapling",
+    "severity": "INFO"
+  },
+  {
+    "finding": "-----BEGIN CERTIFICATE----- MIIETTCCAzWgAwIBAgIESUEjHDANBgkqhkiG9w0BAQsFADAkMSIwIAYDVQQDDBlzaXNlamJwLm9yZy5zYWdhcmdhaXJlLmluMB4XDTI2MDYxMjA3NTYwMFoXDTI3MDYxMjA3NTYwMFowJDEiMCAGA1UEAwwZc2lzZWpicC5vcmcuc2FnYXJnYWlyZS5pbjCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAJ9KPMAEno1KMHmsj0kANEhyW1A/bkppx04L87oZ05yZvbHJmKTjOMxmHSbwiNyzJLyLy1Y3e0qh1M2EKkPkqwUTs/FNQnNDPuDl1wgvNzaydI1gU9UPDFWO6t4sS/67DYNq0Y7soSWsrZqIy+5bW2KHYMIxCJX0oEQnqXx7W7iCekE9CixoPalVicrKlMP1EVnf23yqvkZKoXkJgnQRtwis1m2se4r3oOH5gDThPIEYBuv/6omzAJ2ln+kVBohGzzDOhx0nPQNZOxFqGNZrqXbTOwabvd6KTxtgGtwYpDBKDTCPWiHqE7QD3VaBNp5Q6KZjEVurYegYd6rkb3e2EQ8CAwEAAaOCAYUwggGBMB0GA1UdDgQWBBRLoE2zeT8wdb1TBTCp9+RgrieKuzAJBgNVHRMEAjAAME8GA1UdIwRIMEaAFEugTbN5PzB1vVMFMKn35GCuJ4q7oSikJjAkMSIwIAYDVQQDDBlzaXNlamJwLm9yZy5zYWdhcmdhaXJlLmluggRJQSMcMB0GA1UdJQQWMBQGCCsGAQUFBwMBBggrBgEFBQcDAjCB5AYDVR0RBIHcMIHZghlzaXNlamJwLm9yZy5zYWdhcmdhaXJlLmlughBtYWlsLnNpc2VqYnAub3JnggtzaXNlamJwLm9yZ4IPd3d3LnNpc2VqYnAub3Jngh13d3cuc2lzZWpicC5vcmcuc2FnYXJnYWlyZS5pboISY3BhbmVsLnNpc2VqYnAub3JnghN3ZWJtYWlsLnNpc2VqYnAub3JnghN3ZWJkaXNrLnNpc2VqYnAub3JnghZjcGNvbnRhY3RzLnNpc2VqYnAub3JnghdjcGNhbGVuZGFycy5zaXNlamJwLm9yZzANBgkqhkiG9w0BAQsFAAOCAQEAg5snqcMonF9MZXaUbf/OxVdxawDOW3WNALsOaQmlOeOLU52XhHvHd6JNYaispF8SZZYlMegEUmu+7VgkTw5oeNnOPZ/2a8iuRql1MqlGYO5ANF812yjv3Z2dJAnwmb2pnqRZfiGlI0hdF6nzyBMCtDoZa9KaA/+AQN7LHRnIpMuMFg+A9krJspWpzmMdIuuapqA/mvyg/17qe1qBr0lstY4ZSzvloQgZutvCogQXQiBt37QWjzlDdTO18tfHA/Y+skJ2NxvHa2CWPrhzV5Z3vrUOkWyZRAhE71mk0FGWg4zQw0xCEmsBf+QbaTHmdWPtE5WJwxAH9vnJj2zcXWxFkw== -----END CERTIFICATE-----",
+    "id": "cert",
+    "severity": "INFO"
+  },
+  {
+    "finding": "sisejbp.org.sagargaire.in",
+    "id": "cert_caIssuers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "cert_certificatePolicies_EV",
+    "severity": "INFO"
+  },
+  {
+    "finding": "failed (self signed).",
+    "id": "cert_chain_of_trust",
+    "severity": "CRITICAL"
+  },
+  {
+    "finding": "sisejbp.org.sagargaire.in",
+    "id": "cert_commonName",
+    "severity": "OK"
+  },
+  {
+    "finding": "*.blablab.mileswebhosting.com",
+    "id": "cert_commonName_wo_SNI",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_crlDistributionPoints",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not present",
+    "id": "cert_eTLS",
+    "severity": "INFO"
+  },
+  {
+    "finding": "TLS Web Server Authentication, TLS Web Client Authentication",
+    "id": "cert_extKeyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "certificate has no extended life time according to browser forum",
+    "id": "cert_extlifeSpan",
+    "severity": "OK"
+  },
+  {
+    "finding": "570985D66D390F7953E468D46B71B075757153DB",
+    "id": "cert_fingerprintSHA1",
+    "severity": "INFO"
+  },
+  {
+    "finding": "F1C63A4E65614AF7F68CCD41384C7635531F9F942D2D1950BF38B49532F9A8B9",
+    "id": "cert_fingerprintSHA256",
+    "severity": "INFO"
+  },
+  {
+    "finding": "RSA 2048 bits (exponent is 65537)",
+    "id": "cert_keySize",
+    "severity": "INFO"
+  },
+  {
+    "finding": "No server key usage information",
+    "id": "cert_keyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_mustStapleExtension",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2027-06-12 07:56",
+    "id": "cert_notAfter",
+    "severity": "OK"
+  },
+  {
+    "finding": "2026-06-12 07:56",
+    "id": "cert_notBefore",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1",
+    "id": "cert_numbers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_ocspURL",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Neither CRL nor OCSP URI provided",
+    "id": "cert_revocation",
+    "severity": "HIGH"
+  },
+  {
+    "finding": "4941231C",
+    "id": "cert_serialNumber",
+    "severity": "INFO"
+  },
+  {
+    "finding": "4 is not enough entropy",
+    "id": "cert_serialNumberLen",
+    "severity": "LOW"
+  },
+  {
+    "finding": "SHA256 with RSA",
+    "id": "cert_signatureAlgorithm",
+    "severity": "OK"
+  },
+  {
+    "finding": "sisejbp.org.sagargaire.in mail.sisejbp.org sisejbp.org www.sisejbp.org www.sisejbp.org.sagargaire.in cpanel.sisejbp.org webmail.sisejbp.org webdisk.sisejbp.org cpcontacts.sisejbp.org cpcalendars.sisejbp.org",
+    "id": "cert_subjectAltName",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Ok via SAN (SNI mandatory)",
+    "id": "cert_trust",
+    "severity": "OK"
+  },
+  {
+    "finding": "trust is via wildcard",
+    "id": "cert_trust_wildcard",
+    "severity": "LOW"
+  },
+  {
+    "finding": "0002/Brotli",
+    "id": "certificate_compression",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "certificate_transparency",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1",
+    "id": "certs_countServer",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "certs_list_ordering_problem",
+    "severity": "INFO"
+  },
+  {
+    "finding": "intermediate certificate(s) is/are ok",
+    "id": "intermediate_cert_badOCSP",
+    "severity": "OK"
+  }
+]

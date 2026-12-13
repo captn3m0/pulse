@@ -1,0 +1,162 @@
+[
+  {
+    "finding": "not checked IP address scan, no domain to query",
+    "id": "DNS_CAArecord",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "OCSP_stapling",
+    "severity": "INFO"
+  },
+  {
+    "finding": "-----BEGIN CERTIFICATE----- MIIDVjCCAj6gAwIBAgIIGO1bgw9GoZ0wDQYJKoZIhvcNAQELBQAwHTEbMBkGA1UEAwwSUklEQy0tdW50cnVzdGVkLUNBMB4XDTI2MDUyMDExNTQ1MloXDTI2MTIwNTExNTQ1MlowGjEYMBYGA1UEAxMPcnJibWFsZGEuZ292LmluMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA4/Fh8cWNBqZ4HUuKCGPiQM8ryMPPNynBwBKBUk3PHcYdj0E+N45GS3VvOmO+pVkqil+mxq0K5JXnuGgltKzLX9cS5YI8Bfn6S/nHkCQLUPlSoBsXV6ciPlAFMkEeD/eyBydzGUsJQPI88pAmtVrpVI2qDtOEjwNhJZ7O2Z5qJrnFgM1YRbJx6Hoin04OpbFMinl/mhsQLUFVO7QqJnNuwbOiut+cGSsSTZNMDoLlD233BY+nOzyZPK7Mq7nn6FwRtMPBWUuf45G/fphrD7yzO5k1Bb1Du+TEPR4GTZcuPswu4hYw5J161qRfB5hnsCy4IrKzOljyuso9p7RrGttFmwIDAQABo4GcMIGZMA4GA1UdDwEB/wQEAwIFoDAMBgNVHRMBAf8EAjAAMBoGA1UdEQQTMBGCD3JyYm1hbGRhLmdvdi5pbjAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwHQYDVR0OBBYEFE7ckvctbow81TadRMAG7Ar9OxTAMB8GA1UdIwQYMBaAFOcnGD2JLCVOnbrFzDxG2UiFkcsNMA0GCSqGSIb3DQEBCwUAA4IBAQCDn0myipQI7vorvKVCIBOasFQ+KGpUcxBPDCITxA1/FuCAbhrFSrgdkrDXVOI7cyQYLKG2fKtRnrrdCTlm5jP+vueheciK/bk7GSvJOl+qe4/XfCOdlWLnRo89cxfyeRB2+1wEhsTtubFkUM+RpeW/oyYXknZaPRanIQ901klYL2RSpIyaWRAAYnY0fILwemHvAbSqnzj35GMrz/2KOa0sFMObumAVhlZ98DKhPXUMdizEEQ9cC+nDYWydyvCCIBT0IFdh3vFInAb8GqrCZpTLxIG7a6IvTL5Le4XmusNOzX8VEC6lODhPR0lNvpZjrvEvMexAYsOKfjbIp05cp/6n -----END CERTIFICATE-----",
+    "id": "cert",
+    "severity": "INFO"
+  },
+  {
+    "finding": "RIDC--untrusted-CA",
+    "id": "cert_caIssuers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "cert_certificatePolicies_EV",
+    "severity": "INFO"
+  },
+  {
+    "finding": "failed (chain incomplete).",
+    "id": "cert_chain_of_trust",
+    "severity": "CRITICAL"
+  },
+  {
+    "finding": "rrbmalda.gov.in",
+    "id": "cert_commonName",
+    "severity": "OK"
+  },
+  {
+    "finding": "rrbmalda.gov.in",
+    "id": "cert_commonName_wo_SNI",
+    "severity": "INFO"
+  },
+  {
+    "finding": "N/A",
+    "id": "cert_compression",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_crlDistributionPoints",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not present",
+    "id": "cert_eTLS",
+    "severity": "INFO"
+  },
+  {
+    "finding": "TLS Web Server Authentication, TLS Web Client Authentication",
+    "id": "cert_extKeyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "certificate has no extended life time according to browser forum",
+    "id": "cert_extlifeSpan",
+    "severity": "OK"
+  },
+  {
+    "finding": "9E87E0C5CD8F72419E64F31A20002E8CA15B2F12",
+    "id": "cert_fingerprintSHA1",
+    "severity": "INFO"
+  },
+  {
+    "finding": "42045DAC78534C37AF17DF45351D8406B7E10BA341485D8FA7FBCA59B9FF04C9",
+    "id": "cert_fingerprintSHA256",
+    "severity": "INFO"
+  },
+  {
+    "finding": "RSA 2048 bits (exponent is 65537)",
+    "id": "cert_keySize",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Digital Signature, Key Encipherment",
+    "id": "cert_keyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_mustStapleExtension",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2026-12-05 11:54",
+    "id": "cert_notAfter",
+    "severity": "CRITICAL"
+  },
+  {
+    "finding": "2026-05-20 11:54",
+    "id": "cert_notBefore",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1",
+    "id": "cert_numbers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_ocspURL",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Neither CRL nor OCSP URI provided",
+    "id": "cert_revocation",
+    "severity": "HIGH"
+  },
+  {
+    "finding": "18ED5B830F46A19D",
+    "id": "cert_serialNumber",
+    "severity": "INFO"
+  },
+  {
+    "finding": "8",
+    "id": "cert_serialNumberLen",
+    "severity": "INFO"
+  },
+  {
+    "finding": "SHA256 with RSA",
+    "id": "cert_signatureAlgorithm",
+    "severity": "OK"
+  },
+  {
+    "finding": "rrbmalda.gov.in",
+    "id": "cert_subjectAltName",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Ok via SAN and CN (same w/o SNI)",
+    "id": "cert_trust",
+    "severity": "OK"
+  },
+  {
+    "finding": "--",
+    "id": "certificate_transparency",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1",
+    "id": "certs_countServer",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "certs_list_ordering_problem",
+    "severity": "INFO"
+  },
+  {
+    "finding": "intermediate certificate(s) is/are ok",
+    "id": "intermediate_cert_badOCSP",
+    "severity": "OK"
+  }
+]

@@ -1,0 +1,37 @@
+[
+  {
+    "finding": "RFC2409/Oakley Group 2",
+    "id": "DH_groups",
+    "severity": "MEDIUM"
+  },
+  {
+    "finding": "offered",
+    "id": "FS",
+    "severity": "OK"
+  },
+  {
+    "finding": "",
+    "id": "FS_ECDHE_curves",
+    "severity": "MEDIUM"
+  },
+  {
+    "finding": "No KEMs offered, no PQ safe key exchange",
+    "id": "FS_KEMs",
+    "severity": "MEDIUM"
+  },
+  {
+    "finding": "RSA+SHA1 RSA+SHA256",
+    "id": "FS_TLS12_sig_algs",
+    "severity": "LOW"
+  },
+  {
+    "finding": "DHE-RSA-AES256-GCM-SHA384 DHE-RSA-AES128-GCM-SHA256",
+    "id": "FS_ciphers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "No 128 cipher limit bug",
+    "id": "pre_128cipher",
+    "severity": "INFO"
+  }
+]

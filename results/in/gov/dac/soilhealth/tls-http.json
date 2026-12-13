@@ -1,0 +1,57 @@
+[
+  {
+    "finding": "default-src 'self'; frame-ancestors 'self' https://shc-dev.ddns.net http://localhost:3000 https://pulsesmission.da.gov.in; media-src 'self' https://soilhealth.dac.gov.in; connect-src 'self' https://soilhealth.dac.gov.in soilhealth4.dac.gov.in maps.googleapis.com www.google.com worldtimeapi.org ufsi.agristack.gov.in d31v2c1qhvg4ve.cloudfront.net storage.googleapis.com krishitantrastorage.blob.core.windows.net cdn.appdynamics.com bom-col.eum-appdynamics.com cdn.appdynamics.com *.arcgis.com; frame-src 'self' www.google.com recaptcha.google.com; object-src 'self' maps.googleapis.com; script-src 'self' www.gstatic.com code.highcharts.com api.mapbox.com maps.googleapis.com www.google.com cdn.tailwindcss.com https://bom-col.eum-appdynamics.com/ https://cdn.appdynamics.com/ 'unsafe-inline'; img-src 'self' streetviewpixels-pa.googleapis.com khms0.googleapis.com khms1.googleapis.com fileforwebsite.s3.ap-south-1.amazonaws.com krishitantrastorage.blob.core.windows.net storage.googleapis.com soilhealth.dac.gov.in maps.gstatic.com maps.googleapis.com services.arcgisonline.com *.arcgis.com bhuvan-ras2.nrsc.gov.in data:; font-src 'self' fonts.gstatic.com; style-src 'self' www.gstatic.com fonts.googleapis.com fonts.gstatic.com api.mapbox.com 'unsafe-inline';",
+    "id": "Content-Security-Policy",
+    "severity": "OK"
+  },
+  {
+    "finding": "No support for HTTP Public Key Pinning",
+    "id": "HPKP",
+    "severity": "INFO"
+  },
+  {
+    "finding": "domain IS marked for preloading",
+    "id": "HSTS_preload",
+    "severity": "OK"
+  },
+  {
+    "finding": "includes subdomains",
+    "id": "HSTS_subdomains",
+    "severity": "OK"
+  },
+  {
+    "finding": "730 days (=63072000 seconds) > 15552000 seconds",
+    "id": "HSTS_time",
+    "severity": "OK"
+  },
+  {
+    "finding": "200 OK ('/')",
+    "id": "HTTP_status_code",
+    "severity": "INFO"
+  },
+  {
+    "finding": "nosniff",
+    "id": "X-Content-Type-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "1;mode=block",
+    "id": "X-XSS-Protection",
+    "severity": "INFO"
+  },
+  {
+    "finding": "No application banner found",
+    "id": "banner_application",
+    "severity": "INFO"
+  },
+  {
+    "finding": "via: 1.1 google",
+    "id": "banner_reverseproxy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "nginx",
+    "id": "banner_server",
+    "severity": "INFO"
+  }
+]

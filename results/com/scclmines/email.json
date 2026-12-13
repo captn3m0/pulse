@@ -1,0 +1,24 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "selector1",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; rua=mailto:mgr_fmw@scclmines.com; ruf=mailto:mgr_fmw@scclmines.com; sp=none; adkim=s; fo=0;"
+  ],
+  "domain": "scclmines.com",
+  "mta_sts": [],
+  "mx": [
+    "mx-01.eml100bom.ctr.sophos.com",
+    "mx-02.eml100bom.ctr.sophos.com",
+    "nospam.msecuredatalabs.com"
+  ],
+  "spf": [
+    "v=spf1 ip4:216.55.99.205 include:spf.protection.outlook.com include:_spf.eml100bom.ctr.sophos.com ~all"
+  ],
+  "tls_rpt": []
+}

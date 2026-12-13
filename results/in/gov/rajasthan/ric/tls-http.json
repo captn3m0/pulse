@@ -1,0 +1,97 @@
+[
+  {
+    "finding": "default-src 'self' https://*.rajasthan.gov.in; script-src 'self' https://*.rajasthan.gov.in cdn.datatables.net code.jquery.com 'unsafe-inline' 'unsafe-eval' https://cdn.ux4g.gov.in; style-src 'self' https://*.rajasthan.gov.in cdn.datatables.net 'unsafe-inline' https://cdn.ux4g.gov.in; img-src 'self' https://*.rajasthan.gov.in data: https://cdn.ux4g.gov.in; frame-src 'self' https://jankalyan.rajasthan.gov.in https://rajadvt.rajasthan.gov.in https://*.rajasthan.gov.in https://www.google.com https://www.google.com/maps; font-src 'self' https://fonts.gstatic.com;",
+    "id": "Content-Security-Policy",
+    "severity": "OK"
+  },
+  {
+    "finding": "No support for HTTP Public Key Pinning",
+    "id": "HPKP",
+    "severity": "INFO"
+  },
+  {
+    "finding": "domain is NOT marked for preloading",
+    "id": "HSTS_preload",
+    "severity": "INFO"
+  },
+  {
+    "finding": "includes subdomains",
+    "id": "HSTS_subdomains",
+    "severity": "OK"
+  },
+  {
+    "finding": "misconfiguration, specified not a number for max-age",
+    "id": "HSTS_time",
+    "severity": "MEDIUM"
+  },
+  {
+    "finding": "200 OK ('/')",
+    "id": "HTTP_status_code",
+    "severity": "INFO"
+  },
+  {
+    "finding": "geolocation=(self), microphone=()",
+    "id": "Permissions-Policy",
+    "severity": "OK"
+  },
+  {
+    "finding": "strict-origin-when-cross-origin",
+    "id": "Referrer-Policy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "default-src 'self' https://*.rajasthan.gov.in; script-src 'self' https://*.rajasthan.gov.in 'unsafe-inline' 'unsafe-eval'; style-src 'self' https://*.rajasthan.gov.in 'unsafe-inline'; img-src 'self' https://*.rajasthan.gov.in data:; frame-src 'self' https://jankalyan.rajasthan.gov.in https://rajadvt.rajasthan.gov.in https://*.rajasthan.gov.in https://www.google.com https://www.google.com/maps; font-src 'self' https://fonts.gstatic.com;",
+    "id": "X-Content-Security-Policy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "nosniff",
+    "id": "X-Content-Type-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "DENY",
+    "id": "X-Frame-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "none",
+    "id": "X-Permitted-Cross-Domain-Policies",
+    "severity": "INFO"
+  },
+  {
+    "finding": "default-src 'self' https://*.rajasthan.gov.in; script-src 'self' https://*.rajasthan.gov.in 'unsafe-inline' 'unsafe-eval'; style-src 'self' https://*.rajasthan.gov.in 'unsafe-inline'; img-src 'self' https://*.rajasthan.gov.in data:; frame-src 'self' https://jankalyan.rajasthan.gov.in https://rajadvt.rajasthan.gov.in https://*.rajasthan.gov.in https://www.google.com https://www.google.com/maps; font-src 'self' https://fonts.gstatic.com;",
+    "id": "X-WebKit-CSP",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1; mode=block",
+    "id": "X-XSS-Protection",
+    "severity": "INFO"
+  },
+  {
+    "finding": "No application banner found",
+    "id": "banner_application",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "banner_reverseproxy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "&quot;&quot;",
+    "id": "banner_server",
+    "severity": "INFO"
+  },
+  {
+    "finding": "All (1) at '/' marked as HttpOnly",
+    "id": "cookie_httponly",
+    "severity": "OK"
+  },
+  {
+    "finding": "0/1 at '/' marked as secure",
+    "id": "cookie_secure",
+    "severity": "INFO"
+  }
+]

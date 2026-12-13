@@ -1,0 +1,16 @@
+{
+  "dkim": [],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; rua=mailto:dmarcrua@sanchidairy.com; ruf=mailto:dmarc_ruf@sanchidairy.com; fo=1; adkim=r; aspf=r; pct=100; rf=afrf"
+  ],
+  "domain": "sanchidairy.com",
+  "mta_sts": [],
+  "mx": [
+    "mx1-cluster36.immenzaces.com",
+    "mx2-cluster36.immenzaces.com"
+  ],
+  "spf": [
+    "v=spf1 mx a include:in-iwc-spf.icewarpcloud.in ~all"
+  ],
+  "tls_rpt": []
+}

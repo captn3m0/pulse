@@ -1,0 +1,22 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=none"
+  ],
+  "domain": "sameti.org",
+  "mta_sts": [],
+  "mx": [
+    "sameti.org"
+  ],
+  "spf": [
+    "v=spf1 +a +mx +ip4:103.92.235.21 +ip4:103.92.235.83 ~all"
+  ],
+  "tls_rpt": []
+}

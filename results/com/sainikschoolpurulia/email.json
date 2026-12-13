@@ -1,0 +1,28 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    },
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "zmail",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [],
+  "domain": "sainikschoolpurulia.com",
+  "mta_sts": [],
+  "mx": [
+    "mx.zoho.eu",
+    "mx2.zoho.eu",
+    "mx3.zoho.eu"
+  ],
+  "spf": [
+    "v=spf1 include:zohomail.eu ~all"
+  ],
+  "tls_rpt": []
+}

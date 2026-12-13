@@ -1,0 +1,207 @@
+[
+  {
+    "finding": "not checked IP address scan, no domain to query",
+    "id": "DNS_CAArecord",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "OCSP_stapling",
+    "severity": "INFO"
+  },
+  {
+    "finding": "-----BEGIN CERTIFICATE----- MIIFEzCCA/ugAwIBAgISBtA5Z1kUkimafBPZ6l1BGktxMA0GCSqGSIb3DQEBCwUAMDMxCzAJBgNVBAYTAlVTMRYwFAYDVQQKEw1MZXQncyBFbmNyeXB0MQwwCgYDVQQDEwNZUjEwHhcNMjYxMTE2MDUzMjM2WhcNMjcwMjE0MDUzMjM1WjAnMSUwIwYDVQQDExxzaWtraW1qdWRpY2lhbGFjYWRlbXkubmljLmluMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEArtkUvZtXpfr3yBYxe/fcNZwgagcxrp/fOqyYB14HOtwPq7/G7Wn7hTYOmzJqQFfOMXvnarLdFq1e0SASQqC3H2iRpn0MNZSKveed/EzH1aIOKClML+E0FwQrSGuAWEzE1Di2wdCs6i8ycZ4iQSQgGYfQxlft+YotFnP7f10gxZ0Uj/EX09NKgAmt0Kj+4fUFwp9setiJwSqRvKjT/JXIuU+d3vpbdSPio4CkoKrfMy3nnhjTDpjS6hYKAJZyDbclnCg4oOxPpvptfBbe98NoEi4EhEU1ehfoeOM1/QGp/8kZ3srYDO8/Z9QRm9F+EtFvBZQE+pAI4W65eoOkeYIvtwIDAQABo4ICKzCCAicwDgYDVR0PAQH/BAQDAgWgMBMGA1UdJQQMMAoGCCsGAQUFBwMBMAwGA1UdEwEB/wQCMAAwHQYDVR0OBBYEFKzaylu9yG1vby71fnHkq/UfNhO4MB8GA1UdIwQYMBaAFB8vNb5GFILNQLGueSxVePr31Gj7MDMGCCsGAQUFBwEBBCcwJTAjBggrBgEFBQcwAoYXaHR0cDovL3lyMS5pLmxlbmNyLm9yZy8wJwYDVR0RBCAwHoIcc2lra2ltanVkaWNpYWxhY2FkZW15Lm5pYy5pbjATBgNVHSAEDDAKMAgGBmeBDAECATAvBgNVHR8EKDAmMCSgIqAghh5odHRwOi8veXIxLmMubGVuY3Iub3JnLzExNC5jcmwwggEMBgorBgEEAdZ5AgQCBIH9BIH6APgAfgCigQAYc04Xbh1H4JVA84G6VGaXzWOoQ1BxbrgJTtrxDQAAAaHjDV4kAAgAAAUARxSMvQQDAEcwRQIhAPPekwWXaN0n+eNNKLgu/a6XsZ8yFRmrRcLFYc52myUIAiAZZqluxf2jhopXh86WQoWSFvZ07nw4EZVbzV1axacWRwB2AEaiOWfGDbZGh8ZvPfmZlHaTpqYRIIRX1VXn49Ch2bZGAAABoeMNZaEAAAQDAEcwRQIhANGblhNYxIWlSM8IbHk4vWbhyra9fTl24qnjAzLAP8+JAiACqc8jD9ri0claqFXV+KGGioBxNfiVQVGetAfS7xFunDANBgkqhkiG9w0BAQsFAAOCAQEAjBhTehRUFbzFlvzphuaTExG/m2VDYGlWQ8cEeCVDZG6a2ceP7cruh203JP4/2bGnY9p5025q+BM0pO1+Pc5J/hQ5rKEjiBaQtKE+OSbb2t5uflAEeEnSd45ziD0RoT0eHpJuppo9aYIp/WGXQyClpO1hdwx/TjO6VdOFXPGN48lCp0SZ3Bqab3yCFHG38IxB44PUnlIHaOf/9iyQ5FnnbBhvaASVqdZgdWl4EwAfuq0hTnSImR3rZXCDcVHx9tr6m5fsxbCBiw8FJK5oO1X+gkmZ4qZ7EIoCPz/vZpN0MVnsiI8eSM+ERmABSBZsckh7qbTpLkv8CvkE9tZlKwQ0uQ== -----END CERTIFICATE-----",
+    "id": "cert",
+    "severity": "INFO"
+  },
+  {
+    "finding": "YR1 (Let's Encrypt from US)",
+    "id": "cert_caIssuers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "cert_certificatePolicies_EV",
+    "severity": "INFO"
+  },
+  {
+    "finding": "failed (chain incomplete).",
+    "id": "cert_chain_of_trust",
+    "severity": "CRITICAL"
+  },
+  {
+    "finding": "sikkimjudicialacademy.nic.in",
+    "id": "cert_commonName",
+    "severity": "OK"
+  },
+  {
+    "finding": "sikkimjudicialacademy.nic.in",
+    "id": "cert_commonName_wo_SNI",
+    "severity": "INFO"
+  },
+  {
+    "finding": "N/A",
+    "id": "cert_compression",
+    "severity": "INFO"
+  },
+  {
+    "finding": "http://yr1.c.lencr.org/114.crl",
+    "id": "cert_crlDistributionPoints",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not present",
+    "id": "cert_eTLS",
+    "severity": "INFO"
+  },
+  {
+    "finding": "TLS Web Server Authentication",
+    "id": "cert_extKeyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "certificate has no extended life time according to browser forum",
+    "id": "cert_extlifeSpan",
+    "severity": "OK"
+  },
+  {
+    "finding": "E4D5ACE183DC3554C5140299967978C81CAEA784",
+    "id": "cert_fingerprintSHA1",
+    "severity": "INFO"
+  },
+  {
+    "finding": "A9D7D2CA67EF721B31E8FF7D2D7C3701A32F8D9C29F873F1EA57D1ECC39445BA",
+    "id": "cert_fingerprintSHA256",
+    "severity": "INFO"
+  },
+  {
+    "finding": "RSA 2048 bits (exponent is 65537)",
+    "id": "cert_keySize",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Digital Signature, Key Encipherment",
+    "id": "cert_keyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_mustStapleExtension",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2027-02-14 05:32",
+    "id": "cert_notAfter",
+    "severity": "OK"
+  },
+  {
+    "finding": "2026-11-16 05:32",
+    "id": "cert_notBefore",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1",
+    "id": "cert_numbers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_ocspURL",
+    "severity": "INFO"
+  },
+  {
+    "finding": "06D03967591492299A7C13D9EA5D411A4B71",
+    "id": "cert_serialNumber",
+    "severity": "INFO"
+  },
+  {
+    "finding": "18",
+    "id": "cert_serialNumberLen",
+    "severity": "INFO"
+  },
+  {
+    "finding": "SHA256 with RSA",
+    "id": "cert_signatureAlgorithm",
+    "severity": "OK"
+  },
+  {
+    "finding": "sikkimjudicialacademy.nic.in",
+    "id": "cert_subjectAltName",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Ok via SAN and CN (same w/o SNI)",
+    "id": "cert_trust",
+    "severity": "OK"
+  },
+  {
+    "finding": "yes (certificate extension)",
+    "id": "certificate_transparency",
+    "severity": "OK"
+  },
+  {
+    "finding": "3",
+    "id": "certs_countServer",
+    "severity": "INFO"
+  },
+  {
+    "finding": "yes",
+    "id": "certs_list_ordering_problem",
+    "severity": "LOW"
+  },
+  {
+    "finding": "-----BEGIN CERTIFICATE----- MIIFEzCCA/ugAwIBAgISBtA5Z1kUkimafBPZ6l1BGktxMA0GCSqGSIb3DQEBCwUAMDMxCzAJBgNVBAYTAlVTMRYwFAYDVQQKEw1MZXQncyBFbmNyeXB0MQwwCgYDVQQDEwNZUjEwHhcNMjYxMTE2MDUzMjM2WhcNMjcwMjE0MDUzMjM1WjAnMSUwIwYDVQQDExxzaWtraW1qdWRpY2lhbGFjYWRlbXkubmljLmluMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEArtkUvZtXpfr3yBYxe/fcNZwgagcxrp/fOqyYB14HOtwPq7/G7Wn7hTYOmzJqQFfOMXvnarLdFq1e0SASQqC3H2iRpn0MNZSKveed/EzH1aIOKClML+E0FwQrSGuAWEzE1Di2wdCs6i8ycZ4iQSQgGYfQxlft+YotFnP7f10gxZ0Uj/EX09NKgAmt0Kj+4fUFwp9setiJwSqRvKjT/JXIuU+d3vpbdSPio4CkoKrfMy3nnhjTDpjS6hYKAJZyDbclnCg4oOxPpvptfBbe98NoEi4EhEU1ehfoeOM1/QGp/8kZ3srYDO8/Z9QRm9F+EtFvBZQE+pAI4W65eoOkeYIvtwIDAQABo4ICKzCCAicwDgYDVR0PAQH/BAQDAgWgMBMGA1UdJQQMMAoGCCsGAQUFBwMBMAwGA1UdEwEB/wQCMAAwHQYDVR0OBBYEFKzaylu9yG1vby71fnHkq/UfNhO4MB8GA1UdIwQYMBaAFB8vNb5GFILNQLGueSxVePr31Gj7MDMGCCsGAQUFBwEBBCcwJTAjBggrBgEFBQcwAoYXaHR0cDovL3lyMS5pLmxlbmNyLm9yZy8wJwYDVR0RBCAwHoIcc2lra2ltanVkaWNpYWxhY2FkZW15Lm5pYy5pbjATBgNVHSAEDDAKMAgGBmeBDAECATAvBgNVHR8EKDAmMCSgIqAghh5odHRwOi8veXIxLmMubGVuY3Iub3JnLzExNC5jcmwwggEMBgorBgEEAdZ5AgQCBIH9BIH6APgAfgCigQAYc04Xbh1H4JVA84G6VGaXzWOoQ1BxbrgJTtrxDQAAAaHjDV4kAAgAAAUARxSMvQQDAEcwRQIhAPPekwWXaN0n+eNNKLgu/a6XsZ8yFRmrRcLFYc52myUIAiAZZqluxf2jhopXh86WQoWSFvZ07nw4EZVbzV1axacWRwB2AEaiOWfGDbZGh8ZvPfmZlHaTpqYRIIRX1VXn49Ch2bZGAAABoeMNZaEAAAQDAEcwRQIhANGblhNYxIWlSM8IbHk4vWbhyra9fTl24qnjAzLAP8+JAiACqc8jD9ri0claqFXV+KGGioBxNfiVQVGetAfS7xFunDANBgkqhkiG9w0BAQsFAAOCAQEAjBhTehRUFbzFlvzphuaTExG/m2VDYGlWQ8cEeCVDZG6a2ceP7cruh203JP4/2bGnY9p5025q+BM0pO1+Pc5J/hQ5rKEjiBaQtKE+OSbb2t5uflAEeEnSd45ziD0RoT0eHpJuppo9aYIp/WGXQyClpO1hdwx/TjO6VdOFXPGN48lCp0SZ3Bqab3yCFHG38IxB44PUnlIHaOf/9iyQ5FnnbBhvaASVqdZgdWl4EwAfuq0hTnSImR3rZXCDcVHx9tr6m5fsxbCBiw8FJK5oO1X+gkmZ4qZ7EIoCPz/vZpN0MVnsiI8eSM+ERmABSBZsckh7qbTpLkv8CvkE9tZlKwQ0uQ== -----END CERTIFICATE-----",
+    "id": "intermediate_cert <#1>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "-----BEGIN CERTIFICATE----- MIIE2zCCAsOgAwIBAgIRAKICU/FfJpHAXcHOE7m8yk4wDQYJKoZIhvcNAQELBQAwLjELMAkGA1UEBhMCVVMxDTALBgNVBAoTBElTUkcxEDAOBgNVBAMTB1Jvb3QgWVIwHhcNMjUwOTAzMDAwMDAwWhcNMjgwOTAyMjM1OTU5WjAzMQswCQYDVQQGEwJVUzEWMBQGA1UEChMNTGV0J3MgRW5jcnlwdDEMMAoGA1UEAxMDWVIxMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAoVi8X2xCYgMXvJxNPKp/oF13UMgmPABB07VCLNDtoXmt9luEZNJSBV10VyT1Pz6LD8Zq1d2gc43WNl1AdRrj4sEnazbOiz0nPpmGBp2hui49oZtDIY6wdKeZAi5BbNU20CH6RSBBMLSQ9cXrH8dxdv4PAJ45ssGML68USE3BsjC2a6cAN9L5CgXVIQi5tfNiTPoFZZ3S0OlXqLmmtdV95udWAb5b6e/F49DiCsH0Y00Ag72BVIb1hzynmKe+X0mERBTtsb3BwmpV9ipeBjMLoR/D9cHxHQCWoi5lTmXwY015J5rGelz1nZjJuxc2kioaX29XJBnhMkP531rSdG5uMwIDAQABo4HuMIHrMA4GA1UdDwEB/wQEAwIBhjATBgNVHSUEDDAKBggrBgEFBQcDATASBgNVHRMBAf8ECDAGAQH/AgEAMB0GA1UdDgQWBBQfLzW+RhSCzUCxrnksVXj699Ro+zAfBgNVHSMEGDAWgBTe51tg0CJtQCh9Pw0B/qS1UrRRlDAyBggrBgEFBQcBAQQmMCQwIgYIKwYBBQUHMAKGFmh0dHA6Ly95ci5pLmxlbmNyLm9yZy8wEwYDVR0gBAwwCjAIBgZngQwBAgEwJwYDVR0fBCAwHjAcoBqgGIYWaHR0cDovL3lyLmMubGVuY3Iub3JnLzANBgkqhkiG9w0BAQsFAAOCAgEA0+zvMq3kHig1ddTmmm+RibTr9/RpX7k4buanMMRqbV/yIvP82zAHN3mvaw+cASuVsdpd0ikjhr4hnhJQLQOzOp2ccKrsdGOAgo0vddeISFAqEWEV4lmUM3vFF796up+bSgmJ1u6RupDCMxDgF8M3eLvGuj6L0lu3zkQ0KuQLnKxLtB0oQqn1Idg5CuuGpMvQzk29Pa3D/qHurc0EIM9SxukQuJqq63lxsYyRQFU8yMBOhq1w5LbfaWNRrz1uklOfI/pYkAb2E2MTZrAMQkBIE2S8Jt1F8gRc96o/xOsrgvSka84AisX6xq1lz1Z7jGvrnXc4TMcjxZTjiTaihcYI1JIXZiLtEMSCa5l3cu8YWd6zdLRQlqRdclVjuQfNHawRJ6GWlkK0QJosivTKwdBw3KxEtzGo8yMHERbsy57gP1UXHOMcmZYQC0gtyR3SxfenIM/MxC3Ia2Ypab/kQ/CTnlIn2KQ5JUC6NYrGCbhFN9bp5lKJStEwCUnLpntcrXk5XVDCNv/5RyWpRThkGOV7GetKkQ0qAY8hCzWK6oqnAhDZcjlYVdWfqOw3DIOX6EDNBgAqHarRVxyF9QZdOaXSyPJ0ueD2BYJEBgaCGQ8rAaU/Qc123V5LTXDZW4CcsPBDyhy4v+c8hClAyw/IkJlfBqxB9D+/wvIMHgECZ4ptP6o= -----END CERTIFICATE-----",
+    "id": "intermediate_cert <#2>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "intermediate certificate(s) is/are ok",
+    "id": "intermediate_cert_badOCSP",
+    "severity": "OK"
+  },
+  {
+    "finding": "sikkimjudicialacademy.nic.in <-- YR1",
+    "id": "intermediate_cert_chain <#1>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "YR1 <-- Root YR",
+    "id": "intermediate_cert_chain <#2>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "A9D7D2CA67EF721B31E8FF7D2D7C3701A32F8D9C29F873F1EA57D1ECC39445BA",
+    "id": "intermediate_cert_fingerprintSHA256 <#1>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "13949634D99CD6FD6AA80BC034FEFACCEB1969FEEF986586713ECDBB05758D3F",
+    "id": "intermediate_cert_fingerprintSHA256 <#2>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2027-02-14 05:32",
+    "id": "intermediate_cert_notAfter <#1>",
+    "severity": "OK"
+  },
+  {
+    "finding": "2028-09-02 23:59",
+    "id": "intermediate_cert_notAfter <#2>",
+    "severity": "OK"
+  },
+  {
+    "finding": "2026-11-16 05:32",
+    "id": "intermediate_cert_notBefore <#1>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2025-09-03 00:00",
+    "id": "intermediate_cert_notBefore <#2>",
+    "severity": "INFO"
+  }
+]
