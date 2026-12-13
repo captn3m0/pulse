@@ -1,0 +1,53 @@
+name: geofencing
+on:
+  schedule:
+    - cron: "43 4 * * *"
+  workflow_dispatch:
+    inputs:
+      shard:
+        description: "Shard to probe (default: day of year mod shards)"
+        required: false
+      shards:
+        description: "Number of shards"
+        required: false
+        default: "7"
+permissions: {}
+concurrency:
+  group: push
+  cancel-in-progress: false
+jobs:
+  geo:
+    # German vantage point; compared against the Indian scan to find geofenced sites
+    runs-on: [self-hosted, ber-srv]
+    timeout-minutes: 600
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Probe
+        env:
+          SHARD: ${{ inputs.shard }}
+          SHARDS: ${{ inputs.shards || '7' }}
+          PARALLEL: "20"
+        run: |
+          shard=${SHARD:-$(( 10#$(date -u +%j) % SHARDS ))}
+          echo "Probing shard $shard of $SHARDS"
+          scripts/geo-scan.sh "$shard" "$SHARDS"
+      - name: Commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results-de
+          git diff --cached --quiet && { echo "No changes"; exit 0; }
+          git diff --cached --shortstat
+          git commit -q -m "[geo] Update Berlin reachability" -m "$(git diff --cached --shortstat)"
+          remote="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}"
+          for _ in 1 2 3; do
+            git pull -q --rebase "$remote" master && git push -q "$remote" HEAD:master && exit 0
+            sleep 10
+          done
+          exit 1

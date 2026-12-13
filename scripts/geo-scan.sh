@@ -1,0 +1,53 @@
+#!/usr/bin/env bash
+# Probe shard N of M for reachability from this vantage point into results-de/<rev-dns>/geo.json
+set -euo pipefail
+root=$(cd "$(dirname "$0")/.." && pwd)
+shard=${1:-0} shards=${2:-1} parallel=${PARALLEL:-20}
+export root
+tail -n +2 "$root/domains/hosts.tsv" | cut -f1 >"$root/.hosts"
+find "$root/results-de" -name geo.json -printf '%h\n' | while read -r d; do
+  h=$(realpath --relative-to="$root/results-de" "$d" | tr '/' '\n' | tac | paste -sd.)
+  grep -qxF "$h" "$root/.hosts" || rm -rf "$d"
+done
+if [ -n "${HOSTS_FILE:-}" ]; then
+  cp "$HOSTS_FILE" "$root/.shard"
+else
+  while read -r h; do
+    [ $(( $(cksum <<<"$h" | cut -d' ' -f1) % shards )) -eq "$shard" ] && echo "$h"
+  done <"$root/.hosts" >"$root/.shard"
+fi
+total=$(wc -l <"$root/.shard")
+echo "Geo shard $shard/$shards: $total of $(wc -l <"$root/.hosts") hosts, $parallel in parallel"
+
+geo_host() {
+  local host=$1 out code fam scheme tmp
+  out=$root/results-de/$(tr '.' '\n' <<<"$host" | tac | paste -sd/)
+  declare -A s
+  for fam in 4 6; do
+    for scheme in https http; do
+      code=$(curl "-$fam" -sS -I -m 12 -o /dev/null --max-redirs 0 -w '%{http_code}' \
+        -A "pulse-geo (+https://github.com/captn3m0/pulse)" "$scheme://$host/" 2>/dev/null) || true
+      s[$fam$scheme]=$(( 10#${code:-0} ))
+    done
+  done
+  mkdir -p "$out"
+  tmp=$out/geo.json.tmp
+  jq -nS --argjson a "${s[4https]}" --argjson b "${s[4http]}" --argjson c "${s[6https]}" --argjson d "${s[6http]}" \
+    '{v4:{https:$a, http:$b}, v6:{https:$c, http:$d}, reachable: ([$a,$b,$c,$d] | any(. > 0))}' >"$tmp"
+  mv "$tmp" "$out/geo.json"
+  echo "$host v4=${s[4https]}/${s[4http]} v6=${s[6https]}/${s[6http]}"
+}
+export -f geo_host
+
+start=$SECONDS
+xargs -r -P "$parallel" -I{} bash -c 'timeout 120 bash -c "geo_host $0" || echo "$0 FAILED"' {} <"$root/.shard" \
+  | awk -v n="$total" '{ printf "[%d/%d] %s\n", NR, n, $0; fflush() }' | tee "$root/.log" || true
+echo "Geo shard $shard done: $total hosts in $(( (SECONDS - start) / 60 )) min"
+if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
+  {
+    echo "## Geo shard $shard of $shards"
+    echo
+    echo "$total hosts in $(( (SECONDS - start) / 60 )) min, failed $(grep -c FAILED "$root/.log" || true)."
+  } >>"$GITHUB_STEP_SUMMARY"
+fi
+rm -f "$root/.hosts" "$root/.shard" "$root/.log"

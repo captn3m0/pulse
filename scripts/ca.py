@@ -108,104 +108,164 @@ def _org(ca_finding):
     return ORG_NORM.get(o, o)
 
 
+def _chain(raw):
+    chain = {}
+    for t in raw["testssl"]:
+        if t["id"].startswith("intermediate_cert_chain <#"):
+            i = int(re.search(r"<#(\d+)>", t["id"]).group(1))
+            p = t["finding"].split(" <-- ")
+            if len(p) == 2:
+                chain[i] = (p[0].strip(), p[1].strip())
+    return [chain[i] for i in sorted(chain)]
+
+
+def _caissuer(ts):
+    for t in ts:
+        if t["id"].startswith("cert_caIssuers"):
+            return t["finding"]
+    return None
+
+
+def _is_ca(cn):
+    info = CA_KEYS.get(cn)
+    return info["ca"] if info else True  # unknown CA cert (missing PEM): assume CA
+
+
 def analyze(raws):
-    roots, inters, orgs, edges = Counter(), Counter(), Counter(), Counter()
-    hosts_by_root = {}
+    # Pass 1: global child -> parent map from every chain, so broken chains (missing an
+    # intermediate or the root) still resolve through what other hosts served.
+    parent, selfsigned = Counter(), set()
+    for raw in raws.values():
+        for child, par in _chain(raw):
+            selfsigned.add(child) if child == par else parent.update([(child, par)])
+    pmap = {}
+    for (child, par), _ in parent.most_common():
+        pmap.setdefault(child, par)
+
+    def norm(x):
+        return ROOT_NORM.get(x, x)
+
+    def path(issuer):
+        """CA path from the leaf's issuer up to a trust anchor; [issuer, ..., root]."""
+        issuer = norm(issuer)
+        out, seen, cur = [issuer], {issuer}, issuer
+        while cur not in ROOT_ALGO and cur not in selfsigned and cur in pmap:
+            nxt = norm(pmap[cur])
+            if nxt in seen:
+                break
+            out.append(nxt)
+            seen.add(nxt)
+            cur = nxt
+        return out
+
+    roots, inters, orgs = Counter(), Counter(), Counter()
+    e_oi, e_ir, iparent, hosts_by_root = Counter(), Counter(), {}, {}
     scanned = 0
     for raw in raws.values():
-        ts = raw["testssl"]
-        chain = {}
-        for t in ts:
-            if t["id"].startswith("intermediate_cert_chain <#"):
-                i = int(re.search(r"<#(\d+)>", t["id"]).group(1))
-                p = t["finding"].split(" <-- ")
-                if len(p) == 2:
-                    chain[i] = (p[0].strip(), p[1].strip())
-        ca, first = _issuer(ts)
-        if not chain:
-            if ca and "FIXME" not in ca:  # issuer known but no chain sent
-                issuer = re.sub(r"\s*\([^)]*\)\s*$", "", ca).strip()
-                root = ROOT_NORM.get(issuer, issuer)
-            else:
-                continue
-        else:
-            order = [chain[i] for i in sorted(chain)]
-            issuer = first or order[0][0]
-            root = order[-1][1]
-            if root == issuer and len(order) == 1:  # leaf issued straight from a root
-                pass
-            for child, parent in order:
-                if child != order[-1][1]:
-                    inters[child] += 1
-            root = ROOT_NORM.get(root, root)
-        if "FIXME" in root or "FIXME" in issuer:
+        ca = _caissuer(raw["testssl"])
+        order = _chain(raw)
+        if ca and "FIXME" not in ca:
+            issuer = re.sub(r"\s*\([^)]*\)\s*$", "", ca).strip()
+        else:  # no caIssuers: first CA node in the served chain (skips a leaf served at #1)
+            issuer = next((n for e in order for n in e if _is_ca(n)), order[0][1] if order else None)
+        if not issuer or "FIXME" in issuer:
+            continue
+        p = path(issuer)
+        root = p[-1]
+        if root not in ROOT_ALGO:  # not a CCADB-known trust anchor: self-signed/untrusted, skip
             continue
         scanned += 1
         o = _org(ca)
         roots[root] += 1
         orgs[o] += 1
-        edges[(o, root)] += 1
+        e_oi[(o, p[0])] += 1
+        e_ir[(p[0], root)] += 1
         hosts_by_root.setdefault(root, []).append(raw["host"])
-    return {"roots": roots, "inters": inters, "orgs": orgs, "edges": edges,
-            "scanned": scanned, "hosts_by_root": hosts_by_root}
+        for cn in p[:-1]:
+            if _is_ca(cn):
+                inters[cn] += 1
+                iparent.setdefault(cn, norm(pmap.get(cn, "")))
+    return {"roots": roots, "inters": inters, "orgs": orgs, "iparent": iparent,
+            "e_oi": e_oi, "e_ir": e_ir, "scanned": scanned, "hosts_by_root": hosts_by_root}
 
 
 PALETTE = ["#4e79a7", "#f28e2b", "#59a14f", "#e15759", "#b07aa1",
            "#76b7b2", "#edc948", "#ff9da7", "#9c755f", "#bab0ac"]
 
 
-def sankey_svg(edges, top_left=8, top_right=10, h=640, w=820):
-    left_tot, right_tot = Counter(), Counter()
-    for (l, r), c in edges.items():
-        left_tot[l] += c
-        right_tot[r] += c
-
-    def fold(totals, keep):
-        top = [k for k, _ in totals.most_common(keep)]
-        return top, (set(totals) - set(top))
-
-    lkeep, lother = fold(left_tot, top_left)
-    rkeep, rother = fold(right_tot, top_right)
-    e = Counter()
-    for (l, r), c in edges.items():
-        e[("Other" if l in lother else l, "Other roots" if r in rother else r)] += c
+def _fold(edges, left_keep, right_keep, left_other, right_other):
     lt, rt = Counter(), Counter()
-    for (l, r), c in e.items():
+    for (l, r), c in edges.items():
         lt[l] += c
         rt[r] += c
-    left = [k for k, _ in lt.most_common()]
-    right = [k for k, _ in rt.most_common()]
-    total = sum(lt.values()) or 1
-    pad, nodew = 18, 14
-    scale = (h - pad * (max(len(left), len(right)) - 1)) / total
-    colour = {n: PALETTE[i % len(PALETTE)] for i, n in enumerate(left)}
+    lkeep = {k for k, _ in lt.most_common(left_keep)}
+    rkeep = {k for k, _ in rt.most_common(right_keep)}
+    out = Counter()
+    for (l, r), c in edges.items():
+        out[(l if l in lkeep else left_other, r if r in rkeep else right_other)] += c
+    return out
+
+
+def sankey_svg(e_oi, e_ir, h=760, w=900):
+    """Three layers: issuer organisation -> issuing intermediate -> root CA."""
+    e_oi = _fold(e_oi, 8, 14, "Other orgs", "Other intermediates")
+    e_ir = _fold(e_ir, 14, 10, "Other intermediates", "Other roots")
+    orgs, mids, roots = Counter(), Counter(), Counter()
+    for (o, m), c in e_oi.items():
+        orgs[o] += c
+        mids[m] += c
+    for (m, r), c in e_ir.items():
+        roots[r] += c
+    L1 = [k for k, _ in orgs.most_common()]
+    L2 = [k for k, _ in mids.most_common()]
+    L3 = [k for k, _ in roots.most_common()]
+    colour = {o: PALETTE[i % len(PALETTE)] for i, o in enumerate(L1)}
+    # each intermediate inherits the colour of its dominant organisation
+    mid_org = {}
+    for (o, m), c in e_oi.items():
+        if c > mid_org.get(m, (None, -1))[1]:
+            mid_org[m] = (o, c)
+    mid_colour = {m: colour.get(mid_org.get(m, (None,))[0], "#bab0ac") for m in L2}
+    total = sum(orgs.values()) or 1
+    pad, nodew = 10, 12
+    scale = (h - pad * (max(len(L1), len(L2), len(L3)) - 1)) / total
 
     def ys(names, tot):
         y, out = 0.0, {}
         for n in names:
-            out[n] = (y, tot[n] * scale)
+            out[n] = [y, tot[n] * scale]
             y += tot[n] * scale + pad
         return out
-    ly, ry = ys(left, lt), ys(right, rt)
-    loff = {n: ly[n][0] for n in left}
-    roff = {n: ry[n][0] for n in right}
-    parts = [f'<svg viewBox="0 0 {w} {h}" class="sankey" role="img" aria-label="Certificate chains by issuer and root">']
-    for (l, r), c in sorted(e.items(), key=lambda kv: -kv[1]):
+    y1, y2, y3 = ys(L1, orgs), ys(L2, mids), ys(L3, roots)
+    x1, x2, x3 = nodew, w / 2, w - nodew
+    parts = [f'<svg viewBox="0 -16 {w} {h+16}" class="sankey" role="img" aria-label="Certificate chains: organisation, intermediate, root">']
+
+    def ribbon(xa, xb, ya, yb, tw, col):
+        parts.append(f'<path d="M{xa},{ya} C{(xa+xb)/2},{ya} {(xa+xb)/2},{yb} {xb},{yb}" '
+                     f'stroke="{col}" stroke-width="{max(tw,0.6):.2f}" fill="none" opacity="0.3"/>')
+    for (o, m), c in sorted(e_oi.items(), key=lambda kv: -kv[1]):
         tw = c * scale
-        y0, y1 = loff[l] + tw / 2, roff[r] + tw / 2
-        loff[l] += tw
-        roff[r] += tw
-        x0, x1 = nodew, w - nodew
-        parts.append(f'<path d="M{x0},{y0} C{(x0+x1)/2},{y0} {(x0+x1)/2},{y1} {x1},{y1}" '
-                     f'stroke="{colour[l]}" stroke-width="{max(tw,0.7):.2f}" fill="none" opacity="0.35">'
-                     f'<title>{escape(l)} → {escape(r)}: {c}</title></path>')
-    for n in left:
-        y, hh = ly[n]
-        parts.append(f'<rect x="0" y="{y:.1f}" width="{nodew}" height="{max(hh,1):.1f}" fill="{colour[n]}"><title>{escape(n)}: {lt[n]}</title></rect>'
-                     f'<text x="{nodew+5}" y="{y+hh/2:.1f}" dy="0.35em" class="snode">{escape(n)} ({lt[n]})</text>')
-    for n in right:
-        y, hh = ry[n]
-        parts.append(f'<rect x="{w-nodew}" y="{y:.1f}" width="{nodew}" height="{max(hh,1):.1f}" fill="var(--pico-muted-border-color)"><title>{escape(n)}: {rt[n]}</title></rect>'
-                     f'<text x="{w-nodew-5}" y="{y+hh/2:.1f}" dy="0.35em" text-anchor="end" class="snode">{escape(n)} ({rt[n]})</text>')
+        ribbon(x1 + nodew / 2, x2 - nodew / 2, y1[o][0] + tw / 2, y2[m][0] + tw / 2, tw, colour.get(o, "#bab0ac"))
+        y1[o][0] += tw
+        y2[m][0] += tw
+    y2b = ys(L2, mids)  # reset L2 incoming offsets for the second ribbon set
+    for (m, r), c in sorted(e_ir.items(), key=lambda kv: -kv[1]):
+        tw = c * scale
+        ribbon(x2 + nodew / 2, x3 - nodew / 2, y2b[m][0] + tw / 2, y3[r][0] + tw / 2, tw, mid_colour.get(m, "#bab0ac"))
+        y2b[m][0] += tw
+        y3[r][0] += tw
+
+    def nodes(names, ys0, totals, x, anchor, fill=None):
+        yy = ys(names, totals)
+        for n in names:
+            y, hh = yy[n]
+            f = fill or colour.get(n, mid_colour.get(n, "var(--pico-muted-border-color)"))
+            parts.append(f'<rect x="{x - nodew/2:.1f}" y="{y:.1f}" width="{nodew}" height="{max(hh,1):.1f}" fill="{f}"><title>{escape(n)}: {totals[n]}</title></rect>')
+            tx = x + nodew / 2 + 4 if anchor == "start" else (x - nodew / 2 - 4 if anchor == "end" else x)
+            ta = f' text-anchor="{anchor}"' if anchor != "middle" else ' text-anchor="middle"'
+            parts.append(f'<text x="{tx:.1f}" y="{y - 2:.1f}"{ta} class="snode">{escape(n)} ({totals[n]})</text>')
+    nodes(L1, y1, orgs, x1, "start")
+    nodes(L2, y2, mids, x2, "middle", fill=None)
+    nodes(L3, y3, roots, x3, "end", fill="var(--pico-muted-border-color)")
     parts.append("</svg>")
     return "".join(parts)

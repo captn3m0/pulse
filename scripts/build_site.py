@@ -8,6 +8,7 @@ from html import escape
 from pathlib import Path
 
 import ca as camod
+import geo
 from checks import CATEGORIES, CHECKS, NA, PASS, evaluate, served_tls, verdict
 
 root = Path(__file__).resolve().parent.parent
@@ -96,7 +97,7 @@ def page(path, title, desc, body, jsonld=None):
 {body}
 </main>
 <footer class="container"><p><small>Scanned from Bengaluru with <a href="https://testssl.sh/">testssl.sh</a> and OpenSSL.
-Raw data on <a href="{repo}">GitHub</a>. <a href="/about/">About</a> · <a href="/meta/ca/">CA chains</a> · <a href="/corrections/">Report a correction</a>.</small></p></footer>
+Raw data on <a href="{repo}">GitHub</a>. <a href="/about/">About</a> · <a href="/meta/ca/">CA chains</a> · <a href="/meta/geofencing/">Geofencing</a> · <a href="/corrections/">Report a correction</a>.</small></p></footer>
 </body>
 </html>
 """
@@ -305,16 +306,20 @@ def ca_page(raws):
         return (f'<tr><td>{escape(r)}</td><td>{c}</td><td>{escape(camod.root_algo(r))}</td>'
                 f'<td class="{st}">{escape(txt)}</td></tr>')
     rootrows = "".join(rootrow(r, c) for r, c in roots.most_common())
-    interrows = "".join(f'<tr><td>{escape(i)}</td><td>{c}</td><td>{escape(camod.ca_algo(i))}</td></tr>'
+    iparent = d["iparent"]
+    interrows = "".join(f'<tr><td>{escape(i)}</td><td>{c}</td><td>{escape(camod.ca_algo(i))}</td>'
+                        f'<td>{escape(iparent.get(i) or "–")}</td></tr>'
                         for i, c in inters.most_common())
     p256 = sum(1 for raw in raws.values() if camod.chain_p256_cas(raw))
     tot = sum(roots.values()) or 1
     body = f"""<h1>Certificate authority chains</h1>
-<p>Where the {d['scanned']} scanned certificates chain upward, from the issuing organisation to the
-trust anchor. Tracking the <a href="https://blog.google/security/keeping-https-connections-safe-in-chrome/">Chrome
-Root Program</a>: concentration of roots, the algorithms they use, and roots being distrusted.
-Not every certificate goes through an intermediate.</p>
-{camod.sankey_svg(d['edges'])}
+<p>Where the {d['scanned']} trusted certificates chain upward: issuing organisation, then the signing
+intermediate, then the root CA in the Chrome Root Store. Tracking the
+<a href="https://blog.google/security/keeping-https-connections-safe-in-chrome/">Chrome Root Program</a>:
+concentration, key algorithms and roots being distrusted. Broken chains (a missing intermediate or root)
+are resolved from what other servers send; self-signed and untrusted certificates are left out — they
+appear under <a href="/check/cert-problems/">certificate problems</a> instead.</p>
+{camod.sankey_svg(d['e_oi'], d['e_ir'])}
 <p>Of {tot} chains, {pct(algo['RSA'], tot)} reach an RSA root and {pct(algo['ECDSA'], tot)} an ECDSA root.
 <a href="/check/p256-root/">{p256} sites chain through an ECDSA P-256 CA</a>, which Chrome stops trusting on 15 March 2027.</p>
 <h2>Root CAs ({len(roots)})</h2>
@@ -322,7 +327,7 @@ Not every certificate goes through an intermediate.</p>
 <table id="roots"><thead><tr><th>Root CA</th><th>Sites</th><th>Key</th><th>Chrome status</th></tr></thead><tbody>{rootrows}</tbody></table>
 <h2>Intermediate CAs ({len(inters)})</h2>
 <input type="search" data-filter="inters" placeholder="Filter intermediates">
-<table id="inters"><thead><tr><th>Intermediate CA</th><th>Sites</th><th>Key</th></tr></thead><tbody>{interrows}</tbody></table>"""
+<table id="inters"><thead><tr><th>Intermediate CA</th><th>Sites</th><th>Key</th><th>Signed by</th></tr></thead><tbody>{interrows}</tbody></table>"""
     return page("meta/ca", "Certificate authority chains · Pulse",
                 "Where Indian government certificates chain: issuing CAs, intermediates, root CAs and their key algorithms.", body)
 
@@ -462,6 +467,7 @@ def main():
     urls.append(about_page())
     urls.append(corrections_page())
     urls.append(ca_page(raws))
+    urls.append(geo.geo_page(rows, page, host_table))
     total = stats(rows)
     groups = "".join(f'<tr><td><a href="/g/{slug(g)}/">{escape(g)}</a></td>{stat_cells(stats(rs))}</tr>'
                      for g, rs in sorted(by.items(), key=lambda x: -len(x[1])))
