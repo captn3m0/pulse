@@ -60,10 +60,6 @@ def _pqc_badge(r):
     return t
 
 
-def _no_hsts_badge(r):
-    return f"HSTS only {human(r['hsts_secs'])}" if r["hsts_secs"] else "No HSTS"
-
-
 def _cert_badge(r):
     d = r["detail"]["cert"]
     return "Expired cert" if d.startswith("expired") else "Wrong-host cert" if d.startswith("hostname") else "Untrusted cert"
@@ -87,9 +83,9 @@ GOOD = [
     Signal("tls13", "TLS 1.3", "TLS 1.3", "offer TLS 1.3", True, "tls",
            lambda r: r["tls13"], "TLS 1.3 drops weak options, and post-quantum key exchange needs it."),
     Signal("prefers-pqc", None, "Prefer post-quantum", "pick the hybrid group first", True, "tls",
-           lambda r: r["pqc_pref"], "The server picks the hybrid group even when the client leads with X25519."),
+           lambda r: r["pqc_pref"], "The server picks the hybrid group even when the client leads with X25519.", False),
     Signal("hsts-preload", None, "HSTS preload", "send HSTS with the preload directive", True, "tls",
-           lambda r: r["hsts_preload"], "Preloaded sites are HTTPS-only in browsers from the first visit."),
+           lambda r: r["hsts_preload"], "Preloaded sites are HTTPS-only in browsers from the first visit.", False),
 ]
 
 BAD = [
@@ -123,8 +119,6 @@ BAD = [
     Signal("caa-mismatch", "CAA mismatch", "CAA mismatch",
            "serve a certificate from a CA their CAA record does not authorize", False, "tls", caa_violation,
            "The live certificate came from a CA the domain's CAA record does not allow."),
-    Signal("no-hsts", _no_hsts_badge, "No or short HSTS", "send no HSTS, or a max-age under a day", False, "tls",
-           lambda r: r["hsts_secs"] < 86400 and not r["preloaded"], "Without HSTS a first request can be downgraded to plain HTTP."),
     Signal("broken-ipv6", "Broken IPv6", "Broken IPv6",
            "answer on IPv4 and have an AAAA record but fail over IPv6", False, "v4aaaa",
            lambda r: not r["v6"], "A broken AAAA record is worse than none: IPv6 clients stall or fail."),

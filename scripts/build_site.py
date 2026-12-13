@@ -309,7 +309,6 @@ DETAIL = {
     "legacy-tls": ("Legacy offered", _detail("legacy")),
     "cert-problems": ("Problem", _detail("cert")),
     "broken-ciphers": ("Broken ciphers", _detail("ciphers")),
-    "no-hsts": ("HSTS header", _detail("hsts")),
     "hsts": ("max-age", _hsts),
     "tls13": ("Versions offered", lambda r: escape(", ".join(r["tls_offered"])) or "—"),
     "hsts-preload": ("Preload status", _preload_status),
@@ -319,7 +318,7 @@ DETAIL = {
     "dmarc-weak": ("DMARC", lambda r: escape("p=" + r["dmarc"] if r["dmarc"] else "no DMARC record")),
     "bad-spf": ("Problem", _detail("spf")),
     "domain-expiring": ("Registration", lambda r: escape(
-        f'{registrable(r["h"])} ' + (f'expires in {r["domain_days"]} days' if r["domain_days"] >= 0
+        f'{registrable(r["h"])} ' + (("expires today" if not r["domain_days"] else f'expires in {r["domain_days"]} days') if r["domain_days"] >= 0
                                      else f'expired {-r["domain_days"]} days ago')
         + f' ({RDAP[registrable(r["h"])]["expires"]}, {RDAP[registrable(r["h"])]["registrar"] or "registrar unknown"})')),
     "cert-expiring": ("Expires", lambda r: f'in {r["cert_days"]} days' if r["cert_days"] else "today"),
@@ -331,7 +330,7 @@ DETAIL = {
 # Per-view row order; the rest sort by host. Preload sorts on-list and submittable first.
 VIEW_SORT = {"domain-expiring": lambda r: (r["domain_days"], r["h"]),
              "cert-expiring": lambda r: (r["cert_days"], r["h"]),
-             "hsts-preload": _preload_rank, "no-hsts": lambda r: (-r["hsts_secs"], r["h"]),
+             "hsts-preload": _preload_rank,
              "prefers-pqc": lambda r: (not r["pq_hrr"], r["h"])}
 
 
@@ -351,6 +350,7 @@ def focus_table(members, header, cell, tid="hosts"):
 
 # Low-adoption views get a second tab for the sites without: slug -> (tab, other tab, anchor, detail).
 TABS = {
+    "hsts": ("HSTS", "No or short HSTS", "without", ("HSTS header", _detail("hsts"))),
     "tls13": ("TLS 1.3", "No TLS 1.3", "without",
               ("Versions offered", lambda r: escape(", ".join(r["tls_offered"])) or "—")),
     "pqc": ("Post-quantum", "Classical only", "classical",
@@ -358,6 +358,10 @@ TABS = {
     "ipv6": ("Loads over IPv6", "IPv4 only", "ipv4-only",
              ("Why not", lambda r: escape(r["detail"].get("ipv6", "")) or "—")),
 }
+
+
+REST_SORT = {"hsts": lambda r: (-r["hsts_secs"], r["h"])}  # short max-ages lead the "without" tab
+SUBTIERS = {"pqc": ["prefers-pqc"], "hsts": ["hsts-preload"]}
 
 
 def check_page(sig, rows):
@@ -368,13 +372,16 @@ def check_page(sig, rows):
     intro = f"<p>{len(members)} of {len(u)} sites {escape(sig.note)} ({pct(len(members), len(u))}).</p>"
     if sig.slug in TABS:
         tab, other_tab, anchor, (oh, oc) = TABS[sig.slug]
-        rest = sorted((r for r in u if not sig.member(r)), key=lambda r: r["h"])
+        rest = sorted((r for r in u if not sig.member(r)), key=REST_SORT.get(sig.slug, lambda r: r["h"]))
         lists = (f'<div class="tabs"><nav><a href="#with">{escape(tab)} ({len(members)})</a>'
                  f'<a href="#{anchor}">{escape(other_tab)} ({len(rest)})</a></nav>'
                  f'<section id="with">{focus_table(members, header, cell)}</section>'
                  f'<section id="{anchor}">{focus_table(rest, oh, oc, "rest")}</section></div>')
     else:
         lists = focus_table(members, header, cell)
+    subs = " · ".join(f'<a href="/check/{t}/">{escape(sg.BY_SLUG[t].label)}: '
+                      f'{sum(1 for r in u if sg.BY_SLUG[t].member(r))} →</a>' for t in SUBTIERS.get(sig.slug, []))
+    intro += f"<p>{subs}</p>" if subs else ""
     body = f"<h1>{escape(sig.label)}</h1><p><small>{escape(sig.why)}</small></p>" + intro + lists
     return page(f"check/{sig.slug}", f"{sig.label} · Pulse", f"Indian government sites that {sig.note}.", body)
 
@@ -516,8 +523,8 @@ def kv(rows):
 def signal_table(r):
     rows = []
     for x in sg.SIGNALS:
-        if not sg.applies(x, r) or not x.member(r):
-            continue
+        if not x.badge or not sg.applies(x, r) or not x.member(r):
+            continue  # badge-less tiers (prefers PQC, preload) are part of the PQC and HSTS rows
         cell = DETAIL.get(x.slug, (None, None))[1]
         detail = cell(r) if cell else ""
         rows.append(f'<tr><td>{sg.badge(x, r)}</td><td>{escape(x.label)}'

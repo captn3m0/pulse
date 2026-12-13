@@ -1,0 +1,38 @@
+name: rdap
+on:
+  schedule:
+    - cron: "41 3 * * 1"
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: push
+  cancel-in-progress: false
+jobs:
+  rdap:
+    # Registry RDAP is rate-limited; weekly is enough, and failed lookups keep their last answer.
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Fetch domain expiry
+        run: python3 scripts/rdap.py
+      - name: Commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add domains/rdap.json
+          git diff --cached --quiet && { echo "No changes"; exit 0; }
+          git diff --cached --shortstat
+          git commit -q -m "[rdap] Refresh domain expiry"
+          remote="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}"
+          for _ in 1 2 3; do
+            git pull -q --rebase "$remote" master && git push -q "$remote" HEAD:master && exit 0
+            sleep 10
+          done
+          exit 1
