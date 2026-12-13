@@ -1,6 +1,6 @@
 # pulse
 
-Daily security scans of Indian government websites, kept in git
+Live at <https://pulse.captnemo.in>. Daily security scans of Indian government websites, kept in git
 ([git scraping](https://simonwillison.net/2020/Oct/9/git-scraping/)) and rendered as a static site on Netlify.
 
 What it tracks per site:
