@@ -39,8 +39,9 @@ def summarise(r, meta):
             ("TLS1", "TLS 1.0"), ("SSLv3", "SSLv3"), ("SSLv2", "SSLv2")]
     hsts_secs = [int(m.group(1)) for f in finding(r, "HSTS_time")
                  for m in [re.search(r"=(\d+) seconds", f)] if m]
-    caa_list = sorted({m.group(1) for c in (r["dns"]["caa"] or [])
-                       for m in [re.search(r'issue\w*\s+"([^"]+)"', c)] if m})
+    caa_recs = [c for c in (r["dns"]["caa"] or []) if re.match(r"\s*\d+\s+(issue|issuewild|iodef)\b", c, re.I)]
+    caa_list = sorted({m.group(1) for c in caa_recs
+                       for m in [re.search(r'issue\w*\s+"?([^"\s]+)"?', c, re.I)] if m})
     return {
         "h": r["host"], "n": meta.get("n", ""), "g": meta.get("g", "Other"),
         "v4": ok(r["http"]["v4"]), "v6": ok(r["http"]["v6"]), "aaaa": bool(r["dns"]["aaaa"]),
@@ -57,7 +58,7 @@ def summarise(r, meta):
         "emsign": sorted({x for c in chain for x in re.findall(r"emSign (?:ECC )?Root CA - [A-Z]\d", c)}),
         "hsts": any(f[:1].isdigit() for f in finding(r, "HSTS_time")),
         "hsts_preload": any("IS marked for preloading" in f for f in finding(r, "HSTS_preload")),
-        "dnssec": r["dns"]["dnssec"], "caa": bool(r["dns"]["caa"]),
+        "dnssec": r["dns"]["dnssec"], "caa": bool(caa_recs),
         "mx": bool(r["email"]["mx"]), "spf": bool(r["email"]["spf"]),
         "dmarc": m.group(1).lower() if m else ("none" if dmarc else ""),
         "mta_sts": bool(r["email"]["mta_sts"]),

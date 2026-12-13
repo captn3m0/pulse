@@ -61,7 +61,7 @@ email=$(jq -n --argjson mx "$(q MX "$dom" | awk '{print tolower($2)}' | sed 's/\
   --argjson spf "$(txt "$dom" '^v=spf1')" --argjson dmarc "$(txt "_dmarc.$dom" '^v=dmarc1')" \
   --argjson sts "$(txt "_mta-sts.$dom" '^v=stsv1')" --argjson rpt "$(txt "_smtp._tls.$dom" '^v=tlsrptv1')" \
   --argjson dkim "$(dkim "$dom")" '{domain:"'"$dom"'", mx:$mx, spf:$spf, dmarc:$dmarc, mta_sts:$sts, tls_rpt:$rpt, dkim:$dkim}')
-caa=$(q CAA "$dom" | sort -u | jq -Rn '[inputs]')
+caa=$(q CAA "$dom" | grep -Ei '^[0-9]+[[:space:]]+(issue|issuewild|iodef)[[:space:]]' | sort -u | jq -Rn '[inputs]')
 dnssec=$(dig +time=3 +tries=2 +adflag "@$dns" A "$host" 2>/dev/null | grep -q 'flags:.* ad[ ;]' && echo true || echo false)
 
 mkdir -p "$out"
