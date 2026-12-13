@@ -43,6 +43,7 @@ rescanned weekly. Each host gets:
 4. `testssl.sh -p -S -f -h` from the 3.3dev branch, pinned by commit in the workflows
 
 ```sh
+uv run --no-project scripts/discover.py    # grow domains.csv from cert SANs in results/
 uv run --no-project scripts/seed.py        # rebuild domains/hosts.tsv
 git clone https://github.com/testssl/testssl.sh testssl
 scripts/scan-host.sh www.tn.gov.in         # one host
