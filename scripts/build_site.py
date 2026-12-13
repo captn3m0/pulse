@@ -64,10 +64,6 @@ def load(d):
             "testssl": sorted((t for f in sorted(d.glob("tls-*.json")) for t in json.loads(f.read_text())), key=lambda t: t["id"])}
 
 
-def mark(v):
-    return '<td class="y">yes</td>' if v else '<td class="n">no</td>'
-
-
 def page(path, title, desc, body, jsonld=None):
     url = f"{base}/{path}"
     ld = f'<script type="application/ld+json">{json.dumps(jsonld)}</script>' if jsonld else ""
@@ -125,28 +121,62 @@ def stats(rows):
     }
 
 
-def badge(st):
-    return f'<span class="{st.replace("/", "")}">{st}</span>'
-
-
-STAT_HEAD = ("<th>Sites</th><th>Reachable</th>" + "".join(f"<th>Pass {c}</th>" for c in CATEGORIES)
-             + "<th>TLS 1.3</th><th>PQC</th><th>IPv6</th><th>emSign</th>")
+STAT_HEAD = "<th>Sites</th><th>Reachable</th>" + "".join(f"<th>{c}</th>" for c in CATEGORIES)
 
 
 def stat_cells(s):
-    return "".join(f"<td>{s[k]}</td>" for k in ("sites", "live", *CATEGORIES, "tls13", "pqc", "v6", "emsign"))
+    return "".join(f"<td>{s[k]}</td>" for k in ("sites", "live", *CATEGORIES))
+
+
+def meter(label, n, d, good=True):
+    return (f'<article class="metric"><header>{escape(label)}</header><p class="big">{pct(n, d)}</p>'
+            f'<progress value="{n}" max="{d or 1}" class="{"" if good else "bad"}"></progress>'
+            f'<small>{n} of {d}</small></article>')
+
+
+def group_summary(rows):
+    live = [r for r in rows if r["v4"] or r["v6"]]
+    tls = [r for r in live if r["checks"]["tls13"] != NA]
+    cards = [meter(f"Pass {c}", sum(r["verdict"][c] == PASS for r in live if r["verdict"][c] != NA),
+                   sum(r["verdict"][c] != NA for r in live)) for c in CATEGORIES]
+    cards += [meter("Post-quantum", sum(r["pqc"] for r in tls), len(tls)),
+              meter("Loads over IPv6", sum(r["v6"] for r in live), len(live)),
+              meter("HSTS 6 months+", sum(r["checks"]["hsts"] == "pass" for r in tls), len(tls)),
+              meter("DNSSEC", sum(r["dnssec"] for r in live), len(live))]
+    return f'<div class="grid metrics">{"".join(cards)}</div>'
+
+
+# One ✅/❌ cell per category; absent cells cost nothing, so extra signals live in one cell.
+def vbadge(st, cat):
+    sym = {"pass": "✅", "fail": "❌"}.get(st, "·")
+    return f'<td class="{st.replace("/", "")}" title="{escape(cat)}: {escape(st)}">{sym}</td>'
+
+
+def signals(r):
+    out = []
+    if r["pqc"]:
+        out.append(("🔐", "Post-quantum key exchange (X25519MLKEM768)"))
+    if r["v6"]:
+        out.append(("🌐", "Answers over IPv6"))
+    if r["hsts_preload"]:
+        out.append(("📌", "HSTS preload directive"))
+    elif r["checks"]["hsts"] == "pass":
+        out.append(("🔒", "HSTS, 6 months or more"))
+    if r["emsign"]:
+        out.append(("⚠️", "Chains to eMudhra emSign root (" + ", ".join(r["emsign"]) + "), being distrusted"))
+    if r["dkim_weak"]:
+        out.append(("🔑", "Weak RSA DKIM key, under 2048 bits"))
+    return " ".join(f'<span title="{escape(t)}">{e}</span>' for e, t in out)
 
 
 def host_row(r):
-    v6 = mark(r["v6"]) if r["aaaa"] else '<td class="m">no AAAA</td>'
-    return (f'<tr><td><a href="/h/{r["h"]}/">{escape(r["h"])}</a><br><small>{escape(r["n"])}</small></td>{"".join(f'<td class="{r["verdict"][c].replace("/", "")}">{r["verdict"][c]}</td>' for c in CATEGORIES)}'
-            f'{mark(r["v4"])}{v6}{mark(r["tls13"])}{mark(r["pqc"])}{mark(r["pqc_pref"])}'
-            f'<td>{escape(", ".join(r["emsign"]))}</td>{mark(r["hsts"])}'
-            f'<td>{escape(r["dmarc"] or "–")}</td><td>{escape(", ".join(r["dkim_weak"]))}</td></tr>')
+    name = f'<br><small>{escape(r["n"])}</small>' if r["n"] else ""
+    return (f'<tr><td><a href="/h/{r["h"]}/">{escape(r["h"])}</a>{name}</td>'
+            + "".join(vbadge(r["verdict"][c], c) for c in CATEGORIES)
+            + f'<td class="signals">{signals(r)}</td></tr>')
 
 
-HOST_HEAD = ("<tr><th>Host</th>" + "".join(f"<th>{c}</th>" for c in CATEGORIES) + "<th>IPv4</th><th>IPv6</th><th>TLS 1.3</th><th>PQC</th><th>Prefers PQC</th>"
-             "<th>emSign root</th><th>HSTS</th><th>DMARC</th><th>Weak DKIM</th></tr>")
+HOST_HEAD = "<tr><th>Site</th>" + "".join(f"<th>{c}</th>" for c in CATEGORIES) + "<th>Signals</th></tr>"
 
 
 def subset(rows, which):
@@ -185,10 +215,10 @@ VIEWS = [
     ("hsts-preload", "HSTS preload", "send HSTS with the preload directive", True, "tls", lambda r: r["hsts_preload"]),
     ("ipv6", "Loads over IPv6", "answer over IPv6", True, "live", lambda r: r["v6"]),
     ("broken-ipv6", "Broken IPv6", "answer on IPv4 and have an AAAA record but fail over IPv6", False, "v4aaaa", lambda r: not r["v6"]),
-    ("dnssec", "DNSSEC", "sign their DNS with DNSSEC", True, "all", lambda r: r["dnssec"]),
-    ("caa", "CAA record", "publish a CAA record", True, "all", lambda r: r["caa"]),
-    ("no-spf", "No SPF", "publish no SPF record", False, "all", lambda r: not r["spf"]),
-    ("dmarc-weak", "DMARC not enforced", "have no DMARC p=reject policy", False, "all", lambda r: r["dmarc"] != "reject"),
+    ("dnssec", "DNSSEC", "sign their DNS with DNSSEC", True, "live", lambda r: r["dnssec"]),
+    ("caa", "CAA record", "publish a CAA record", True, "live", lambda r: r["caa"]),
+    ("no-spf", "No SPF", "publish no SPF record", False, "live", lambda r: not r["spf"]),
+    ("dmarc-weak", "DMARC not enforced", "have no DMARC p=reject policy", False, "live", lambda r: r["dmarc"] != "reject"),
     ("weak-dkim", "Weak DKIM keys", "use an RSA DKIM key under 2048 bits", False, "dkim", lambda r: bool(r["dkim_weak"])),
 ]
 
@@ -208,10 +238,18 @@ def card_grid(rows):
 
 
 def host_table(members):
-    return (f'<input type="search" data-filter="hosts" placeholder="Filter by domain or title">'
-            f'<table id="hosts"><thead>{HOST_HEAD}</thead><tbody>'
-            + ("".join(host_row(r) for r in members) or '<tr><td colspan="99">No sites.</td></tr>')
-            + "</tbody></table>")
+    reach = [r for r in members if r["v4"] or r["v6"]]
+    unreach = [r for r in members if not (r["v4"] or r["v6"])]
+    table = (f'<input type="search" data-filter="hosts" placeholder="Filter by domain or title">'
+             f'<table id="hosts"><thead>{HOST_HEAD}</thead><tbody>'
+             + ("".join(host_row(r) for r in reach) or '<tr><td colspan="99">No reachable sites.</td></tr>')
+             + "</tbody></table>")
+    if unreach:
+        links = ", ".join(f'<a href="/h/{r["h"]}/">{escape(r["h"])}</a>' for r in unreach)
+        table += (f'<section class="unreachable"><h2>{len(unreach)} unreachable, not scanned</h2>'
+                  f'<p><small>These did not answer on IPv4 or IPv6, so there is nothing to scan.</small></p>'
+                  f'<p class="hostlist">{links}</p></section>')
+    return table
 
 
 def check_page(v, rows):
@@ -374,8 +412,9 @@ def main():
         by[r["g"]].append(r)
     urls = []
     for g, rs in sorted(by.items()):
-        body = (f"<h1>{escape(g)}</h1><table><thead><tr>{STAT_HEAD}</tr></thead><tbody><tr>{stat_cells(stats(rs))}</tr></tbody></table>"
-                + host_table(sorted(rs, key=lambda r: r["h"])))
+        glive = sum(1 for r in rs if r["v4"] or r["v6"])
+        body = (f"<h1>{escape(g)}</h1><p>{len(rs)} sites, {glive} reachable.</p>"
+                + group_summary(rs) + host_table(sorted(rs, key=lambda r: r["h"])))
         urls.append(page(f"g/{slug(g)}", f"{g}: government website security · Pulse",
                          f"TLS 1.3, post-quantum, IPv6 and email security for {len(rs)} {g} websites.", body))
     for r in rows:

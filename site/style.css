@@ -30,3 +30,14 @@ a.metric-link { text-decoration: none; color: inherit; display: block; }
 a.metric-link article { height: 100%; margin: 0; }
 a.metric-link:hover article, a.metric-link:focus-visible article { outline: 2px solid var(--pico-primary); outline-offset: 2px; }
 a.metric-link .big { color: var(--pico-color); }
+/* Compact host tables: narrow category columns, emoji signals, relegated unreachable list */
+#hosts { width: auto; min-width: min(100%, 36rem); }
+#hosts th, #hosts td { padding: .3rem .55rem; }
+#hosts td.pass, #hosts td.fail, #hosts td.na { text-align: center; }
+#hosts td.na { color: var(--pico-muted-color); }
+#hosts th:not(:first-child) { text-align: center; white-space: nowrap; }
+td.signals { white-space: nowrap; font-size: 1.05em; }
+td.signals span { cursor: help; }
+.unreachable { margin-top: 2.5rem; }
+.unreachable .hostlist { line-height: 2; word-break: break-word; }
+.metric .big { font-size: 2rem; font-weight: 700; margin: 0; }
