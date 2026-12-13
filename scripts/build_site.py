@@ -217,9 +217,19 @@ def signals(r):
     return " ".join(f'<span title="{escape(t)}">{e}</span>' for e, t in out)
 
 
-def host_row(r):
+def ext_link(host):
+    h = escape(host)
+    return (f'<a class="ext" href="https://{h}/" target="_blank" rel="noopener noreferrer" '
+            f'aria-label="Open {h} in a new tab" title="Open {h} over HTTPS in a new tab"></a>')
+
+
+def site_cell(r):
     name = f'<br><small>{escape(r["n"])}</small>' if r["n"] else ""
-    return (f'<tr><td><a href="/h/{r["h"]}/">{escape(r["h"])}</a>{name}</td>'
+    return f'<td><a href="/h/{r["h"]}/">{escape(r["h"])}</a>{ext_link(r["h"])}{name}</td>'
+
+
+def host_row(r):
+    return (f'<tr>{site_cell(r)}'
             + "".join(vbadge(r["verdict"][c], c) for c in CATEGORIES)
             + f'<td class="signals">{signals(r)}</td></tr>')
 
@@ -443,9 +453,7 @@ VIEW_SORT = {"hsts-preload": _preload_rank,
 
 
 def focus_row(r, cell):
-    name = f'<br><small>{escape(r["n"])}</small>' if r["n"] else ""
-    site = f'<td><a href="/h/{r["h"]}/">{escape(r["h"])}</a>{name}</td>'
-    return f'<tr>{site}{("<td>" + cell(r) + "</td>") if cell else ""}</tr>'
+    return f'<tr>{site_cell(r)}{("<td>" + cell(r) + "</td>") if cell else ""}</tr>'
 
 
 def focus_table(members, header, cell):
@@ -634,7 +642,7 @@ def host_page(raw, s, c):
     findings = "".join(f'<tr><td>{escape(t["id"])}</td><td>{escape(t["severity"])}</td><td>'
                        + ('<a href="#certificates">PEM, see Certificates</a>' if re.match(r"(cert|intermediate_cert) <", t["id"]) else escape(t["finding"]))
                        + "</td></tr>" for t in raw["testssl"])
-    body = f"""<h1>{escape(h)}</h1>
+    body = f"""<h1>{escape(h)}{ext_link(h)}</h1>
 <p>{escape(s["n"]) + " · " if s["n"] else ""}<a href="/g/{slug(s["g"])}/">{escape(s["g"])}</a></p>
 <p class="verdict">{" ".join(f'<span class="tag {s["verdict"][cat].replace("/", "")}">{cat}: {s["verdict"][cat]}</span>' for cat in CATEGORIES)}</p>
 <h2>Checks</h2>
@@ -708,7 +716,7 @@ def main():
     urls.append(corrections_page())
     urls.append(ca_page(raws))
     urls.append(caa_page(rows))
-    urls.append(geo.geo_page(rows, page, host_table))
+    urls.append(geo.geo_page(rows, page, host_table, site_cell))
     total = stats(rows)
     groups = "".join(f'<tr><td><a href="/g/{slug(g)}/">{escape(g)}</a></td>{stat_cells(stats(rs))}</tr>'
                      for g, rs in sorted(by.items(), key=lambda x: -len(x[1])))

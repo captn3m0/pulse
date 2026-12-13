@@ -28,7 +28,7 @@ def _cell(state):
     return "<td>✅</td>" if state else "<td>❌</td>"
 
 
-def geo_page(rows, page, host_table):
+def geo_page(rows, page, host_table, site_cell):
     data = {base: vantage_data(base) for base, _ in VANTAGES}
     india = [r for r in rows if r["v4"]]  # compare IPv4 to IPv4; vantages have no IPv6
 
@@ -41,9 +41,8 @@ def geo_page(rows, page, host_table):
             + "".join(f"<th>{escape(label)}</th>" for _, label in VANTAGES) + "</tr>")
     body_rows = []
     for r in members:
-        name = f'<br><small>{escape(r["n"])}</small>' if r.get("n") else ""
         cells = "".join(_cell(s) for s in states(r))
-        body_rows.append(f'<tr><td><a href="/h/{r["h"]}/">{escape(r["h"])}</a>{name}</td>{cells}</tr>')
+        body_rows.append(f'<tr>{site_cell(r)}{cells}</tr>')
     counts = []
     for base, label in VANTAGES:
         d = data[base]
