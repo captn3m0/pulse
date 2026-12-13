@@ -31,9 +31,11 @@ geo_host() {
     done
   done
   mkdir -p "$out"
+  local a=${s[4https]} b=${s[4http]} c=${s[6https]} d=${s[6http]} reach=false
+  (( a > 0 || b > 0 || c > 0 || d > 0 )) && reach=true
   tmp=$out/geo.json.tmp
-  jq -nS --argjson a "${s[4https]}" --argjson b "${s[4http]}" --argjson c "${s[6https]}" --argjson d "${s[6http]}" \
-    '{v4:{https:$a, http:$b}, v6:{https:$c, http:$d}, reachable: ([$a,$b,$c,$d] | any(. > 0))}' >"$tmp"
+  printf '{"reachable":%s,"v4":{"http":%d,"https":%d},"v6":{"http":%d,"https":%d}}\n' \
+    "$reach" "$b" "$a" "$d" "$c" >"$tmp"
   mv "$tmp" "$out/geo.json"
   echo "$host v4=${s[4https]}/${s[4http]} v6=${s[6https]}/${s[6http]}"
 }
