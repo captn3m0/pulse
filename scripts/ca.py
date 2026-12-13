@@ -21,6 +21,7 @@ ORG_NORM = {
     "GlobalSign nv-sa": "GlobalSign", "GoDaddy.com": "GoDaddy",
     "eMudhra Technologies Limited": "eMudhra", "Sectigo Limited": "Sectigo",
     "Entrust Limited": "Entrust", "SSL Corporation": "SSL.com", "ZeroSSL GmbH": "ZeroSSL",
+    "Google Trust Services LLC": "Google Trust Services", "Google Trust Services": "Google Trust Services",
 }
 
 # Root CA key algorithm, by common name.
@@ -65,6 +66,11 @@ def ca_algo(cn):
     return CA_KEYS.get(cn, {}).get("algo", "?")
 
 
+def ca_org(cn):
+    o = CA_KEYS.get(cn, {}).get("org", "")
+    return ORG_NORM.get(o, o)
+
+
 def root_algo(root):
     a = ROOT_ALGO.get(root)
     return f"{a[0]} {a[1]}" if a else "?"
@@ -85,7 +91,8 @@ def chain_p256_cas(raw):
         cn = parts[0].strip()
         info = CA_KEYS.get(cn)
         if info and info["ca"] and "P-256" in info["algo"]:
-            hits.append(cn)
+            org = ca_org(cn)
+            hits.append(f"{cn} ({org})" if org else cn)
     root = ROOT_NORM.get(order[-1][1].strip(), order[-1][1].strip())
     if "P-256" in root_algo(root):
         hits.append(root)

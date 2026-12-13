@@ -28,7 +28,9 @@ def info(one_line):
     else:
         m = re.search(r"Public-Key:\s*\((\d+) bit\)", r)
         algo = f"RSA {m.group(1) if m else '?'}"
-    return {"algo": algo, "ca": "CA:TRUE" in r}
+    subj = re.search(r"^\s*Subject:.*$", r, re.M)
+    o = re.search(r"\bO\s*=\s*([^,/\n]+)", subj.group(0)) if subj else None
+    return {"algo": algo, "ca": "CA:TRUE" in r, "org": o.group(1).strip() if o else ""}
 
 
 cn_pem = {}
