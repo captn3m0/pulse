@@ -99,13 +99,18 @@ def evaluate(r, s):
         c["ipv6"] = (PASS, "") if s["v6"] else (FAIL, "AAAA record but no response over IPv6")
     c["dnssec"] = (PASS, "") if s["dnssec"] else (FAIL, "")
     c["caa"] = (PASS, "") if s["caa"] else (FAIL, "")
-    spf = " ".join(r["email"]["spf"])
-    c["spf"] = (FAIL, "+all allows anyone") if "+all" in spf else (PASS, "") if spf else (FAIL, "missing")
-    d = s["dmarc"]
-    c["dmarc"] = (PASS, "") if d == "reject" else (FAIL, f"p={d}" if d else "missing")
-    keys = r["email"]["dkim"]
-    c["dkim"] = (FAIL, ", ".join(s["dkim_weak"])) if s["dkim_weak"] else (PASS, "") if keys else (NA, "no key on common selectors")
-    c["mta_sts"] = (NA, "no MX") if not s["mx"] else (PASS, "") if s["mta_sts"] else (FAIL, "")
+    if not s["mx"]:
+        # No MX: the domain receives no mail, so email checks do not apply.
+        for k in ("spf", "dmarc", "dkim", "mta_sts"):
+            c[k] = (NA, "no MX")
+    else:
+        spf = " ".join(r["email"]["spf"])
+        c["spf"] = (FAIL, "+all allows anyone") if "+all" in spf else (PASS, "") if spf else (FAIL, "missing")
+        d = s["dmarc"]
+        c["dmarc"] = (PASS, "") if d == "reject" else (FAIL, f"p={d}" if d else "missing")
+        keys = r["email"]["dkim"]
+        c["dkim"] = (FAIL, ", ".join(s["dkim_weak"])) if s["dkim_weak"] else (PASS, "") if keys else (NA, "no key on common selectors")
+        c["mta_sts"] = (PASS, "") if s["mta_sts"] else (FAIL, "")
     return c
 
 

@@ -214,6 +214,8 @@ def subset(rows, which):
         return [r for r in rows if r["v4"] and r["aaaa"]]
     if which == "dkim":
         return [r for r in rows if r["checks"]["dkim"] != NA]
+    if which == "mail":
+        return [r for r in rows if r["checks"]["spf"] != NA]
     if which.startswith("cat:"):
         return [r for r in rows if r["verdict"][which[4:]] != NA]
     return rows
@@ -241,8 +243,8 @@ VIEWS = [
     ("broken-ipv6", "Broken IPv6", "answer on IPv4 and have an AAAA record but fail over IPv6", False, "v4aaaa", lambda r: not r["v6"]),
     ("dnssec", "DNSSEC", "sign their DNS with DNSSEC", True, "live", lambda r: r["dnssec"]),
     ("caa", "CAA record", "publish a CAA record", True, "live", lambda r: r["caa"]),
-    ("no-spf", "No SPF", "publish no SPF record", False, "live", lambda r: not r["spf"]),
-    ("dmarc-weak", "DMARC not enforced", "have no DMARC p=reject policy", False, "live", lambda r: r["dmarc"] != "reject"),
+    ("no-spf", "No SPF", "publish no SPF record", False, "mail", lambda r: not r["spf"]),
+    ("dmarc-weak", "DMARC not enforced", "have no DMARC p=reject policy", False, "mail", lambda r: r["dmarc"] != "reject"),
     ("weak-dkim", "Weak DKIM keys", "use an RSA DKIM key under 2048 bits", False, "dkim", lambda r: bool(r["dkim_weak"])),
     ("p256-root", "ECDSA P-256 CA in chain", "chain through a CA key on ECDSA P-256, which Chrome stops trusting on 15 Mar 2027", False, "tls", lambda r: bool(r["p256_cas"])),
 ]
