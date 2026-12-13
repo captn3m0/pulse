@@ -115,6 +115,11 @@ def _org(ca_finding):
     return ORG_NORM.get(o, o)
 
 
+def issuer_org(raw):
+    """The organisation that issued the leaf certificate, for comparison against CAA."""
+    return _org(_caissuer(raw["testssl"]))
+
+
 def _chain(raw):
     chain = {}
     for t in raw["testssl"]:

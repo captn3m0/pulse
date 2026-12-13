@@ -60,7 +60,7 @@ def summarise(r, meta):
                  for m in [re.search(r"=(\d+) seconds", f)] if m]
     leaf_caa = [c for c in (r["dns"]["caa"] or []) if re.match(r"\s*\d+\s+(issue|issuewild|iodef)\b", c, re.I)]
     caa_recs, caa_from = effective_caa(r["host"], leaf_caa)
-    caa_list = sorted({m.group(1).split(";")[0] or ";" for c in caa_recs
+    caa_list = sorted({m.group(1).lower().split(";")[0] or ";" for c in caa_recs
                        for m in [re.search(r'\bissue\w*\s+"?([^"\s]+)', c, re.I)] if m})
     return {
         "h": r["host"], "n": meta.get("n", ""), "g": meta.get("g", "Other"),
@@ -86,6 +86,7 @@ def summarise(r, meta):
         "mta_sts": bool(r["email"]["mta_sts"]),
         "dkim_weak": [d["selector"] for d in r["email"]["dkim"] if d["type"] == "rsa" and (d["bits"] or 4096) < 2048],
         "p256_cas": camod.chain_p256_cas(r),
+        "ca_org": camod.issuer_org(r),
     }
 
 
@@ -233,6 +234,30 @@ def subset(rows, which):
     return rows
 
 
+# CAA identity domains each CA operator issues under (brands included), to match a domain's CAA.
+ORG_CAA = {
+    "Let's Encrypt": {"letsencrypt.org"},
+    "DigiCert": {"digicert.com", "geotrust.com", "thawte.com", "rapidssl.com", "digicert.ne.jp"},
+    "Sectigo": {"sectigo.com", "comodoca.com", "trust-provider.com", "usertrust.com"},
+    "GlobalSign": {"globalsign.com"}, "GoDaddy": {"godaddy.com", "starfieldtech.com"},
+    "Entrust": {"entrust.net", "affirmtrust.com"}, "SSL.com": {"ssl.com"},
+    "Google Trust Services": {"pki.goog", "google.com"},
+    "Amazon": {"amazon.com", "amazontrust.com", "amazonaws.com", "awstrust.com"},
+    "eMudhra": {"emsign.com", "emudhra.com"}, "ZeroSSL": {"zerossl.com", "sectigo.com"},
+}
+
+
+def caa_violation(r):
+    # The live cert's CA is not among the CAs the domain's CAA record authorizes.
+    if not r["https"] or not r["caa_list"]:
+        return False
+    authorized = {c for c in r["caa_list"] if c != ";"}
+    if not authorized:
+        return True  # CAA says no CA may issue, yet a certificate is served
+    issuer = ORG_CAA.get(r["ca_org"])
+    return issuer is not None and issuer.isdisjoint(authorized)
+
+
 # Each view is one clickable home-page card and one /check/<slug>/ page listing its members.
 # good=True cards celebrate adopters; good=False cards collect the sites with a problem.
 # fields: slug, label, note (verb phrase), good, universe subset, member predicate.
@@ -255,6 +280,7 @@ VIEWS = [
     ("broken-ipv6", "Broken IPv6", "answer on IPv4 and have an AAAA record but fail over IPv6", False, "v4aaaa", lambda r: not r["v6"]),
     ("dnssec", "DNSSEC", "sign their DNS with DNSSEC", True, "live", lambda r: r["dnssec"]),
     ("caa", "CAA record", "are covered by a CAA record, their own or a parent's", True, "live", lambda r: r["caa"]),
+    ("caa-mismatch", "CAA mismatch", "serve a certificate from a CA their CAA record does not authorize", False, "tls", caa_violation),
     ("no-spf", "No SPF", "publish no SPF record", False, "mail", lambda r: not r["spf"]),
     ("dmarc-weak", "DMARC not enforced", "have no DMARC p=reject policy", False, "mail", lambda r: r["dmarc"] != "reject"),
     ("weak-dkim", "Weak DKIM keys", "use an RSA DKIM key under 2048 bits", False, "dkim", lambda r: bool(r["dkim_weak"])),
@@ -335,6 +361,10 @@ def _preload_status(r):
     return "❌ not eligible"
 
 
+def _preload_rank(r):
+    return (0 if r["preloaded"] else 1 if submittable(r) else 2, r["h"])
+
+
 def _caa(r):
     cas = ", ".join("none" if c == ";" else c for c in r["caa_list"]) or "any CA"
     via = f" (via {r['caa_from']})" if r.get("caa_from") and r["caa_from"] != "self" else ""
@@ -356,10 +386,15 @@ DETAIL = {
     "hsts": ("max-age", _hsts),
     "hsts-preload": ("Preload status", _preload_status),
     "caa": ("Allowed CAs", _caa),
+    "caa-mismatch": ("CAA vs issuer", lambda r: escape(
+        f"authorizes {', '.join(c for c in r['caa_list'] if c != ';') or 'no CA'}; issued by {r['ca_org']}")),
     "dmarc-weak": ("DMARC", lambda r: escape("p=" + r["dmarc"] if r["dmarc"] else "no DMARC record")),
     "weak-dkim": ("Weak selectors", lambda r: escape(", ".join(r["dkim_weak"])) or "—"),
     "p256-root": ("P-256 CA", lambda r: escape(", ".join(r["p256_cas"])) or "—"),
 }
+
+# Per-view row order; the rest sort by host. Preload sorts on-list and submittable first.
+VIEW_SORT = {"hsts-preload": _preload_rank}
 
 
 def focus_row(r, cell):
@@ -381,7 +416,7 @@ def focus_table(members, header, cell):
 def check_page(v, rows):
     slug_, label, note, good, universe, member = v
     u = subset(rows, universe)
-    members = sorted((r for r in u if member(r)), key=lambda r: r["h"])
+    members = sorted((r for r in u if member(r)), key=VIEW_SORT.get(slug_, lambda r: r["h"]))
     header, cell = DETAIL.get(slug_, (None, None))
     body = (f"<h1>{escape(label)}</h1>"
             f"<p>{len(members)} of {len(u)} sites {escape(note)} ({pct(len(members), len(u))}).</p>"
