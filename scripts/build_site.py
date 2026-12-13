@@ -352,13 +352,31 @@ def submittable(r):
             and r["checks"].get("redirect") == PASS and r["checks"].get("cert") == PASS and r["https"])
 
 
+def _preload_reasons(r):
+    reasons = []
+    if not r["https"]:
+        reasons.append("no HTTPS")
+    if r["checks"].get("cert") != PASS:
+        reasons.append("certificate not valid")
+    if r["hsts_age"] < 365:
+        reasons.append("max-age under 1 year")
+    if not r["hsts_sub"]:
+        reasons.append("no includeSubDomains")
+    if r["checks"].get("redirect") != PASS:
+        reasons.append("no HTTP→HTTPS redirect")
+    return reasons
+
+
 def _preload_status(r):
     if r["preloaded"]:
-        return "✅ on the list"
-    if submittable(r):
-        return (f'🟢 <a href="https://hstspreload.org/?domain={escape(r["h"])}#submission-form" '
+        head = "✅ on the Chrome preload list"
+    elif submittable(r):
+        head = (f'🟢 <a href="https://hstspreload.org/?domain={escape(r["h"])}#submission-form" '
                 f'rel="noopener">submittable to hstspreload.org</a>')
-    return "❌ not eligible"
+    else:
+        head = "❌ not eligible: " + escape(", ".join(_preload_reasons(r)) or "unknown")
+    sub = f'max-age {r["hsts_age"]} days · includeSubDomains {"yes" if r["hsts_sub"] else "no"}'
+    return f'<div>{head}</div><div><small>{escape(sub)}</small></div>'
 
 
 def _preload_rank(r):
