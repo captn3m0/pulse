@@ -205,10 +205,10 @@ signals:
   dnssec:
     label: DNSSEC
     badge: DNSSEC
-    note: >
-      sign their DNS with DNSSEC. However, note that DNSSEC has very low adoption worldwide for good reasons - it is hard to get right, and there are huge costs to getting it wrong. See <a href="https://sockpuppet.org/blog/2015/01/15/against-dnssec/">this blog</a> for more. 
-      So consider this page as just a neutral tracker.
-    why: Since DNS is sent unencrypted, DNSSEC avoids DNS spoofing
+    note: sign their DNS with DNSSEC.
+    why: >
+      Since DNS is sent unencrypted, DNSSEC avoids DNS spoofing. However, note that DNSSEC has very low adoption worldwide for good reasons - it is hard to get right, and there are huge costs to getting it wrong. See https://sockpuppet.org/blog/2015/01/15/against-dnssec/ for more details.
+      Please consider this page as just a neutral tracker.
   caa:
     label: CAA record
     badge: CAA
