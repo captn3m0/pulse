@@ -26,6 +26,8 @@ except Exception:
 
 _caaf = root / "domains" / "caa.json"
 CAA_TREE = json.loads(_caaf.read_text()) if _caaf.exists() else {}
+_bkf = root / "domains" / "badkeys.json"
+BADKEYS = json.loads(_bkf.read_text()) if _bkf.exists() else {}
 
 
 def effective_caa(host, leaf):
@@ -64,6 +66,8 @@ def summarise(r, meta):
             emseen.append(subj)
     is_root = lambda x: bool(re.search(r"emSign (?:ECC )?Root CA - [A-Z]\d", x))
     emsign_chain = [x for x in emseen if not is_root(x)] + [x for x in emseen if is_root(x)]
+    bk = BADKEYS.get(r["host"], {})
+    bk_all = sorted(list(bk.get("tls", [])) + [c for cs in bk.get("dkim", {}).values() for c in cs])
     hsts_secs = [int(m.group(1)) for f in finding(r, "HSTS_time")
                  for m in [re.search(r"=(\d+) seconds", f)] if m]
     leaf_caa = [c for c in (r["dns"]["caa"] or []) if re.match(r"\s*\d+\s+(issue|issuewild|iodef)\b", c, re.I)]
@@ -87,6 +91,7 @@ def summarise(r, meta):
         "kyber_draft": "Kyber" in kems,
         "emsign": sorted({x for c in chain for x in re.findall(r"emSign (?:ECC )?Root CA - [A-Z]\d", c)}),
         "emsign_chain": emsign_chain, "tls_offered": offered,
+        "badkeys": bk_all, "badkeys_detail": bk, "dkim_n": len(r["email"]["dkim"]),
         "hsts": any(f[:1].isdigit() for f in finding(r, "HSTS_time")),
         "hsts_preload": any("IS marked for preloading" in f for f in finding(r, "HSTS_preload")),
         "hsts_sub": any("includes subdomains" in f for f in finding(r, "HSTS_subdomains")),
@@ -142,7 +147,7 @@ def page(path, title, desc, body, jsonld=None):
 {body}
 </main>
 <footer class="container"><p><small>Scanned from Bengaluru with <a href="https://testssl.sh/">testssl.sh</a> and OpenSSL.
-Raw data on <a href="{repo}">GitHub</a>. <a href="/about/">About</a> · <a href="/meta/ca/">CA chains</a> · <a href="/meta/caa/">CAA</a> · <a href="/meta/geofencing/">Geofencing</a> · <a href="/corrections/">Report a correction</a>.</small></p></footer>
+Raw data on <a href="{repo}">GitHub</a>. <a href="/about/">About</a> · <a href="/meta/ca/">CA chains</a> · <a href="/meta/caa/">CAA</a> · <a href="/meta/badkeys/">Bad keys</a> · <a href="/meta/geofencing/">Geofencing</a> · <a href="/corrections/">Report a correction</a>.</small></p></footer>
 </body>
 </html>
 """
@@ -214,6 +219,8 @@ def signals(r):
         out.append(("⚠️", "Chains to eMudhra emSign root (" + ", ".join(r["emsign"]) + "), being distrusted"))
     if r["dkim_weak"]:
         out.append(("🔑", "Weak RSA DKIM key, under 2048 bits"))
+    if r["badkeys"]:
+        out.append(("☣️", "Key flagged by badkeys: " + ", ".join(r["badkeys"])))
     return " ".join(f'<span title="{escape(t)}">{e}</span>' for e, t in out)
 
 
@@ -577,6 +584,30 @@ record naming which CAs may issue certificates for them; {inherited} inherit it 
                 "Which certificate authorities Indian government sites authorize to issue, from their CAA records.", body)
 
 
+def badkeys_page(rows):
+    flagged = sorted((r for r in rows if r["badkeys"]), key=lambda r: r["h"])
+    tls_n = sum(1 for r in rows if r["https"])
+    dkim_n = sum(r["dkim_n"] for r in rows)
+
+    def frow(r):
+        d = r["badkeys_detail"]
+        parts = (["leaf cert: " + ", ".join(d["tls"])] if d.get("tls") else []) + \
+                [f"DKIM {sel}: " + ", ".join(cs) for sel, cs in sorted(d.get("dkim", {}).items())]
+        return f'<tr>{site_cell(r)}<td>{escape("; ".join(parts))}</td></tr>'
+    table = (f'<input type="search" data-filter="hosts" placeholder="Filter by domain or title">'
+             f'<table id="hosts"><thead><tr><th>Site</th><th>Flagged key</th></tr></thead>'
+             f'<tbody>{"".join(frow(r) for r in flagged)}</tbody></table>') if flagged else \
+            "<p>No weak or compromised keys found.</p>"
+    body = (f"<h1>Weak and compromised keys</h1>"
+            f"<p>Every served TLS leaf key ({tls_n}) and published DKIM key ({dkim_n}) is rechecked daily with "
+            f'<a href="https://badkeys.info/">badkeys</a>: ROCA (CVE-2017-15361), Debian OpenSSL weak keys '
+            f"(CVE-2008-0166), Fermat and close-prime factoring, small factors, and a blocklist of "
+            f"known-compromised keys.</p>"
+            f"<p>{len(flagged)} of these sites serve a flagged key.</p>" + table)
+    return page("meta/badkeys", "Weak and compromised keys · Pulse",
+                "Indian government TLS and DKIM keys checked against the badkeys database.", body)
+
+
 def kv(rows):
     return "<dl>" + "".join(f"<dt>{escape(k)}</dt><dd>{v}</dd>" for k, v in rows) + "</dl>"
 
@@ -716,6 +747,7 @@ def main():
     urls.append(corrections_page())
     urls.append(ca_page(raws))
     urls.append(caa_page(rows))
+    urls.append(badkeys_page(rows))
     urls.append(geo.geo_page(rows, page, host_table, site_cell))
     total = stats(rows)
     groups = "".join(f'<tr><td><a href="/g/{slug(g)}/">{escape(g)}</a></td>{stat_cells(stats(rs))}</tr>'
