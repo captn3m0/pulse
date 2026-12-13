@@ -36,7 +36,7 @@ jobs:
         env:
           SHARD: ${{ inputs.shard }}
           SHARDS: ${{ inputs.shards || '7' }}
-          PARALLEL: "6"
+          PARALLEL: "20"
         run: |
           shard=${SHARD:-$(( 10#$(date -u +%j) % SHARDS ))}
           echo "Scanning shard $shard of $SHARDS"
