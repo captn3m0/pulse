@@ -41,8 +41,23 @@ def caa_violation(r):
     return issuer is not None and issuer.isdisjoint(authorized)
 
 
+# Tiered badges return [(level, text, title)]; each level is a darker green segment.
 def _hsts_badge(r):
-    return "HSTS preloaded" if r["preloaded"] else f"HSTS {human(r['hsts_secs'])}"
+    t = [(1, f"HSTS {human(r['hsts_secs'])}" if r["hsts_secs"] else "HSTS", "Sends an HSTS header")]
+    if r["hsts_preload"]:
+        t.append((2, "preload", "Header carries the preload directive"))
+    if r["preloaded"]:
+        t.append((3, "in Chrome", "On Chrome's HSTS preload list, so HTTPS-only from the first visit"))
+    return t
+
+
+def _pqc_badge(r):
+    t = [(1, "PQC", "Offers X25519MLKEM768")]
+    if "MLKEM" in r["pq_browser"]:
+        t.append((2, "default", "A browser-like offer ends up on the hybrid group"))
+    if r["pq_hrr"]:
+        t.append((3, "preferred", "Forces a retry to hybrid even when the client leads with X25519"))
+    return t
 
 
 def _no_hsts_badge(r):
@@ -59,10 +74,10 @@ def _dmarc_badge(r):
 
 
 GOOD = [
-    Signal("pqc", "Post-quantum", "Post-quantum key exchange", "offer X25519MLKEM768", True, "tls",
+    Signal("pqc", _pqc_badge, "Post-quantum key exchange", "offer X25519MLKEM768", True, "tls",
            lambda r: r["pqc"], "X25519MLKEM768 keeps recorded traffic safe from later quantum decryption."),
     Signal("hsts", _hsts_badge, "HSTS", "send HSTS with a max-age of a day or more", True, "tls",
-           lambda r: r["hsts_secs"] >= 86400, "HSTS stops downgrades to plain HTTP on later visits."),
+           lambda r: r["hsts_secs"] >= 86400 or r["preloaded"], "HSTS stops downgrades to plain HTTP on later visits."),
     Signal("dnssec", "DNSSEC", "DNSSEC", "sign their DNS with DNSSEC", True, "live",
            lambda r: r["dnssec"], "Signed DNS stops forged answers."),
     Signal("caa", "CAA", "CAA record", "are covered by a CAA record, their own or a parent's", True, "live",
@@ -102,7 +117,7 @@ BAD = [
            "serve a certificate from a CA their CAA record does not authorize", False, "tls", caa_violation,
            "The live certificate came from a CA the domain's CAA record does not allow."),
     Signal("no-hsts", _no_hsts_badge, "No or short HSTS", "send no HSTS, or a max-age under a day", False, "tls",
-           lambda r: r["hsts_secs"] < 86400, "Without HSTS a first request can be downgraded to plain HTTP."),
+           lambda r: r["hsts_secs"] < 86400 and not r["preloaded"], "Without HSTS a first request can be downgraded to plain HTTP."),
     Signal("broken-ipv6", "Broken IPv6", "Broken IPv6",
            "answer on IPv4 and have an AAAA record but fail over IPv6", False, "v4aaaa",
            lambda r: not r["v6"], "A broken AAAA record is worse than none: IPv6 clients stall or fail."),
@@ -134,14 +149,23 @@ def href(sig):
     return sig.href or f"/check/{sig.slug}/"
 
 
-def badge_text(sig, r):
+def badge_parts(sig, r):
+    """Badge text, or [(level, text, title)] for a tiered badge."""
     return sig.badge(r) if callable(sig.badge) else sig.badge or sig.label
+
+
+def badge_text(sig, r):
+    b = badge_parts(sig, r)
+    return b if isinstance(b, str) else " ".join(t for _, t, _ in b)
 
 
 def badge(sig, r):
     cls = "good" if sig.good else "bad"
-    return (f'<a class="sig {cls}" href="{href(sig)}" title="{escape(sig.why)}">'
-            f'{escape(badge_text(sig, r))}</a>')
+    b = badge_parts(sig, r)
+    if isinstance(b, str):
+        return f'<a class="sig {cls}" href="{href(sig)}" title="{escape(sig.why)}">{escape(b)}</a>'
+    segs = "".join(f'<span class="t{lv}" title="{escape(ti)}">{escape(t)}</span>' for lv, t, ti in b)
+    return f'<a class="sig {cls} tiered" href="{href(sig)}">{segs}</a>'
 
 
 def shown(r, max_good=4):

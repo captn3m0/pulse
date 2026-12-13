@@ -63,3 +63,8 @@ a.ext { display: inline-block; width: .7em; height: .7em; margin-left: .3em; ver
   background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12"><path fill="%2336c" d="M6 1h5v5L8.86 3.85 4.7 8 4 7.3l4.15-4.16zM2 3h2v1H2v6h6V8h1v2a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1"/></svg>') no-repeat center/contain; }
 a.ext:hover, a.ext:focus-visible { opacity: 1; }
 #mail td.share { width: 9rem; white-space: nowrap; } #mail td.share progress { margin: .2rem 0 0; }
+.sig.tiered { display: inline-flex; padding: 0; overflow: hidden; }
+.sig.tiered span { padding: 0 .45rem; }
+.sig.tiered span + span { border-left: 1px solid currentColor; }
+.sig.tiered .t2 { background: color-mix(in srgb, var(--pico-ins-color) 35%, transparent); }
+.sig.tiered .t3 { background: var(--pico-ins-color); color: var(--pico-background-color); font-weight: 600; }

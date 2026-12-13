@@ -26,7 +26,10 @@
       for (const x of b || []) {
         const [i, dyn] = Array.isArray(x) ? x : [x, null];
         const [href, good, why, text] = s[i];
-        sigs.append(el("a", { href, className: `sig ${good ? "good" : "bad"}`, title: why }, dyn || text));
+        if (!Array.isArray(dyn)) { sigs.append(el("a", { href, className: `sig ${good ? "good" : "bad"}`, title: why }, dyn || text)); continue; }
+        const a = el("a", { href, className: "sig good tiered" });  // [[level, text, title]] segments
+        for (const [lv, t, ti] of dyn) a.append(el("span", { className: `t${lv}`, title: ti }, t));
+        sigs.append(a);
       }
       li.append(head, sigs);
       list.append(li);

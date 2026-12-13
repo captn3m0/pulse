@@ -171,7 +171,9 @@ def card(sig, rows, link=True):
 def card_grids(rows, link=True):
     out = ""
     for head, sigs in (("Good signals", sg.GOOD), ("Problems", sg.BAD)):
-        cards = "".join(card(s, rows, link) for s in sigs if s.card)
+        # A problem nobody here has is noise; good signals stay even at zero, to show the gap.
+        cards = "".join(card(s, rows, link) for s in sigs
+                        if s.card and (s.good or any(sg.applies(s, r) and s.member(r) for r in rows)))
         out += f'<h2>{head}</h2><div class="grid metrics">{cards}</div>'
     return out
 
@@ -548,7 +550,7 @@ def write_search_index(rows):
     items = []
     for r in sorted(rows, key=lambda r: r["h"]):
         if scanned(r):
-            b = [idx[x.slug] if isinstance(x.badge, str) else [idx[x.slug], x.badge(r)] for x in sg.shown(r)]
+            b = [idx[x.slug] if isinstance(x.badge, str) else [idx[x.slug], sg.badge_parts(x, r)] for x in sg.shown(r)]
         else:
             b = None
         items.append([r["h"], r["n"], b])
