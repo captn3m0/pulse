@@ -1,0 +1,8 @@
+title = "pulse gitleaks config"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "results/ is machine-generated TLS scan output; cert fingerprints trip token rules"
+paths = ['''results/''']
