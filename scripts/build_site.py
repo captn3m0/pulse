@@ -56,6 +56,14 @@ def summarise(r, meta):
     chain = finding(r, "intermediate_cert_chain") + finding(r, "cert_caIssuers")
     vers = [("TLS1_3", "TLS 1.3"), ("TLS1_2", "TLS 1.2"), ("TLS1_1", "TLS 1.1"),
             ("TLS1", "TLS 1.0"), ("SSLv3", "SSLv3"), ("SSLv2", "SSLv2")]
+    offered = [lbl for fid, lbl in vers if any(f.startswith("offered") for f in finding(r, fid))]
+    emseen = []
+    for c in chain:
+        subj = c.split(" <-- ")[0].strip()
+        if "emSign" in subj and subj not in emseen:
+            emseen.append(subj)
+    is_root = lambda x: bool(re.search(r"emSign (?:ECC )?Root CA - [A-Z]\d", x))
+    emsign_chain = [x for x in emseen if not is_root(x)] + [x for x in emseen if is_root(x)]
     hsts_secs = [int(m.group(1)) for f in finding(r, "HSTS_time")
                  for m in [re.search(r"=(\d+) seconds", f)] if m]
     leaf_caa = [c for c in (r["dns"]["caa"] or []) if re.match(r"\s*\d+\s+(issue|issuewild|iodef)\b", c, re.I)]
@@ -74,8 +82,11 @@ def summarise(r, meta):
         "caa_list": caa_list,
         "pqc": bool(pqc.get("X25519MLKEM768")) or "MLKEM" in kems,
         "pqc_pref": bool(pqc.get("hrr_to_hybrid")) or "MLKEM" in (pqc.get("browser_offer") or ""),
+        "pq_groups": [g for g in ("X25519MLKEM768", "SecP256r1MLKEM768") if pqc.get(g)],
+        "pq_hrr": bool(pqc.get("hrr_to_hybrid")), "pq_browser": pqc.get("browser_offer") or "",
         "kyber_draft": "Kyber" in kems,
         "emsign": sorted({x for c in chain for x in re.findall(r"emSign (?:ECC )?Root CA - [A-Z]\d", c)}),
+        "emsign_chain": emsign_chain, "tls_offered": offered,
         "hsts": any(f[:1].isdigit() for f in finding(r, "HSTS_time")),
         "hsts_preload": any("IS marked for preloading" in f for f in finding(r, "HSTS_preload")),
         "hsts_sub": any("includes subdomains" in f for f in finding(r, "HSTS_subdomains")),
@@ -262,10 +273,6 @@ def caa_violation(r):
 # good=True cards celebrate adopters; good=False cards collect the sites with a problem.
 # fields: slug, label, note (verb phrase), good, universe subset, member predicate.
 VIEWS = [
-    ("fail-https", "Fails HTTPS checks", "fail an HTTPS check", False, "cat:HTTPS", lambda r: r["verdict"]["HTTPS"] == "fail"),
-    ("fail-modern", "Fails modern-TLS checks", "fail a modern-TLS check", False, "cat:Modern", lambda r: r["verdict"]["Modern"] == "fail"),
-    ("fail-email", "Fails email checks", "fail an email check", False, "cat:Email", lambda r: r["verdict"]["Email"] == "fail"),
-    ("fail-dns", "Fails DNS checks", "fail a DNS check", False, "cat:DNS", lambda r: r["verdict"]["DNS"] == "fail"),
     ("pqc", "Post-quantum key exchange", "offer X25519MLKEM768", True, "tls", lambda r: r["pqc"]),
     ("prefers-pqc", "Prefer post-quantum", "pick the hybrid group first", True, "tls", lambda r: r["pqc_pref"]),
     ("no-tls13", "No TLS 1.3", "do not offer TLS 1.3", False, "tls", lambda r: not r["tls13"]),
@@ -332,17 +339,17 @@ def _detail(check):
     return lambda r: escape(r["detail"].get(check, "")) or "—"
 
 
-def _fails(cat):
-    def fn(r):
-        rows = [(LBL_OF[cid], "" if cid == "testssl" else r["detail"].get(cid, ""))
-                for cid, _, c, _ in CHECKS if c == cat and r["checks"].get(cid) == "fail"]
-        return "".join(f'<div><strong>{escape(l)}</strong>'
-                       f'{(" — " + escape(d)) if d else ""}</div>' for l, d in rows) or "—"
-    return fn
-
-
 def _hsts(r):
     return f'{r["hsts_age"]} days' + (" · preload" if r["hsts_preload"] else "") if r["hsts_age"] else "—"
+
+
+def _pq_pref(r):
+    g = r["pq_browser"] or ", ".join(r["pq_groups"]) or "the hybrid group"
+    if r["pq_hrr"]:
+        return escape(f"forces a HelloRetryRequest to {g}")
+    if r["pq_browser"]:
+        return escape(f"negotiates {g} when a browser offers it")
+    return escape(f"offers {g}")
 
 
 # Public suffixes present in our data; the registrable domain is one label below one of these.
@@ -412,11 +419,10 @@ def _caa(r):
 # slug -> (column header, cell(r)->html). Views with no entry, or whose column
 # would read the same on every row, list Site only.
 DETAIL = {
-    "fail-https": ("Failing checks", _fails("HTTPS")),
-    "fail-modern": ("Failing checks", _fails("Modern")),
-    "fail-email": ("Failing checks", _fails("Email")),
-    "fail-dns": ("Failing checks", _fails("DNS")),
-    "pqc": ("Key exchange", lambda r: escape(r["kems"] or "X25519MLKEM768")),
+    "pqc": ("Hybrid group", lambda r: escape(", ".join(r["pq_groups"])) or "—"),
+    "prefers-pqc": ("How it prefers PQ", _pq_pref),
+    "no-tls13": ("Versions offered", lambda r: escape(", ".join(r["tls_offered"])) or "—"),
+    "emsign": ("emSign chain (intermediate ← root)", lambda r: escape(" ← ".join(r["emsign_chain"])) or "—"),
     "legacy-tls": ("Legacy offered", _detail("legacy")),
     "cert-problems": ("Problem", _detail("cert")),
     "broken-ciphers": ("Broken ciphers", _detail("ciphers")),
@@ -432,7 +438,8 @@ DETAIL = {
 }
 
 # Per-view row order; the rest sort by host. Preload sorts on-list and submittable first.
-VIEW_SORT = {"hsts-preload": _preload_rank}
+VIEW_SORT = {"hsts-preload": _preload_rank,
+             "prefers-pqc": lambda r: (not r["pq_hrr"], r["h"])}
 
 
 def focus_row(r, cell):
