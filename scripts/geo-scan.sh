@@ -6,6 +6,7 @@ shard=${1:-0} shards=${2:-1} parallel=${PARALLEL:-20}
 geodir=${GEO_DIR:-results-de}
 export root geodir
 tail -n +2 "$root/domains/hosts.tsv" | cut -f1 >"$root/.hosts"
+mkdir -p "$root/$geodir"
 find "$root/$geodir" -name geo.json -printf '%h\n' | while read -r d; do
   h=$(realpath --relative-to="$root/$geodir" "$d" | tr '/' '\n' | tac | paste -sd.)
   grep -qxF "$h" "$root/.hosts" || rm -rf "$d"
