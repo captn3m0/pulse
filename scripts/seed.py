@@ -1,4 +1,4 @@
-"""Build domains/hosts.tsv (host, name, group) from the IGOD CSV and groups.tsv."""
+"""Build domains/hosts.tsv (host, name, group) from domains.csv and groups.tsv."""
 import csv
 import re
 import sys
@@ -20,8 +20,9 @@ def group_for(host, name):
     return "Other"
 
 
+# A single growing seed list; the first row for a host wins on duplicates.
 hosts = {}
-with open(root / "domains/igod.csv", newline="") as f:
+with open(root / "domains/domains.csv", newline="") as f:
     for row in csv.DictReader(f):
         url = row["URL"].strip()
         if "://" not in url:
@@ -29,7 +30,7 @@ with open(root / "domains/igod.csv", newline="") as f:
         host = (urlsplit(url).hostname or "").lower().rstrip(".")
         if not host or host == "igod.gov.in" or not re.fullmatch(r"[a-z0-9.-]+", host):
             continue
-        name = " ".join(row["Title"].split())
+        name = " ".join((row.get("Title") or "").split())
         hosts.setdefault(host, (name, group_for(host, name)))
 
 with open(root / "domains/hosts.tsv", "w") as out:

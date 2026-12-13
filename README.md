@@ -17,7 +17,7 @@ What it tracks per site:
 ## Layout
 
 ```
-domains/igod.csv          seed list from rishirishhh/IGOD-Dataset
+domains/domains.csv       growing seed list (Title, URL): IGOD plus eMudhra emSign gov domains
 domains/groups.tsv        regex rules mapping a host or name to a group (state, judiciary, missions, ...)
 domains/hosts.tsv         generated: host, name, group (edit groups.tsv, then rerun seed.py)
 results/in/gov/tn/www/    one directory per host, labels reversed
