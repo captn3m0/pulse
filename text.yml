@@ -6,7 +6,7 @@ site:
     Raw data on <a href="{repo}">GitHub</a>.
     <a href="/about/">About</a> · <a href="/meta/ca/">CA chains</a> · <a href="/meta/caa/">CAA</a> ·
     <a href="/meta/badkeys/">Bad keys</a> · <a href="/meta/mail/">Mail</a> ·
-    <a href="/meta/geofencing/">Geofencing</a>
+    <a href="/meta/geofencing/">Geofencing</a> · <a href="/meta/registrar/">Registrars</a>
 
 common:
   filter_hosts: Search for a government website
@@ -168,6 +168,23 @@ geofencing:
   vantage_count: "{label}: {miss} unreachable of {seen} scanned"
   legend: >
     ✅ reachable, ❌ unreachable, – not yet scanned.
+
+registrar:
+  title: Domain registrars · pulse.gov.in
+  description: Which registrars hold the domains behind Indian government websites, from RDAP and WHOIS.
+  heading: Domain registrars
+  intro: >
+    The {domains} registered domains behind these sites. {nic} sit under gov.in or nic.in, which NIC
+    registers and which cannot lapse into someone else's hands. The other {other} are bought from
+    commercial or academic registrars and renewed like any domain; their registrar and expiry date come
+    from RDAP, or WHOIS where a registry has no RDAP. Open a registrar to see its domains, soonest expiry first.
+  nic: NIC (gov.in and nic.in)
+  unknown: Registrar not listed
+  no_data: No RDAP or WHOIS answer
+  column: Registrar
+  domains: Domains
+  expires: Expires
+  filter: Filter registrars
 
 signals:
   pqc:

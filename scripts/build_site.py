@@ -15,6 +15,7 @@ from pathlib import Path
 import ca as camod
 import geo
 import mail
+import registrar
 import signals as sg
 from text import t
 from checks import PASS, cert_days_left, evaluate, human, registrable, served_tls
@@ -668,6 +669,7 @@ def main():
     urls.append(caa_page(rows))
     urls.append(badkeys_page(rows))
     urls.append(mail.mail_page(raws, rows, page, site_cell))
+    urls.append(registrar.registrar_page(rows, RDAP, page, site_cell))
     urls.append(geo.geo_page(rows, page, host_list, site_cell))
     live = sum(1 for r in rows if r["v4"] or r["v6"])
     groups = " · ".join(f'<a href="/g/{slug(g)}/">{escape(g)}</a> <small>{len(rs)}</small>'
