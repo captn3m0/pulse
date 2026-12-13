@@ -44,6 +44,7 @@ def summarise(r, meta):
         "kyber_draft": "Kyber" in kems,
         "emsign": sorted({x for c in chain for x in re.findall(r"emSign (?:ECC )?Root CA - [A-Z]\d", c)}),
         "hsts": any(f[:1].isdigit() for f in finding(r, "HSTS_time")),
+        "hsts_preload": any("IS marked for preloading" in f for f in finding(r, "HSTS_preload")),
         "dnssec": r["dns"]["dnssec"], "caa": bool(r["dns"]["caa"]),
         "mx": bool(r["email"]["mx"]), "spf": bool(r["email"]["spf"]),
         "dmarc": m.group(1).lower() if m else ("none" if dmarc else ""),
@@ -155,6 +156,8 @@ def subset(rows, which):
         return [r for r in rows if r["checks"]["tls13"] != NA]
     if which == "aaaa":
         return [r for r in rows if r["aaaa"]]
+    if which == "v4aaaa":
+        return [r for r in rows if r["v4"] and r["aaaa"]]
     if which == "dkim":
         return [r for r in rows if r["checks"]["dkim"] != NA]
     if which.startswith("cat:"):
@@ -179,8 +182,9 @@ VIEWS = [
     ("emsign", "eMudhra emSign roots", "chain to an emSign G1 or G3 root", False, "tls", lambda r: bool(r["emsign"])),
     ("no-hsts", "No HSTS", "miss HSTS or set it under 6 months", False, "tls", lambda r: r["checks"]["hsts"] == "fail"),
     ("hsts", "HSTS enabled", "set HSTS to 6 months or more", True, "tls", lambda r: r["checks"]["hsts"] == "pass"),
+    ("hsts-preload", "HSTS preload", "send HSTS with the preload directive", True, "tls", lambda r: r["hsts_preload"]),
     ("ipv6", "Loads over IPv6", "answer over IPv6", True, "live", lambda r: r["v6"]),
-    ("broken-ipv6", "Broken IPv6", "have an AAAA record but do not answer over IPv6", False, "aaaa", lambda r: not r["v6"]),
+    ("broken-ipv6", "Broken IPv6", "answer on IPv4 and have an AAAA record but fail over IPv6", False, "v4aaaa", lambda r: not r["v6"]),
     ("dnssec", "DNSSEC", "sign their DNS with DNSSEC", True, "all", lambda r: r["dnssec"]),
     ("caa", "CAA record", "publish a CAA record", True, "all", lambda r: r["caa"]),
     ("no-spf", "No SPF", "publish no SPF record", False, "all", lambda r: not r["spf"]),
