@@ -1,0 +1,78 @@
+name: geofencing-gh
+on:
+  schedule:
+    - cron: "43 4 * * *"
+  workflow_dispatch:
+    inputs:
+      shard:
+        description: "Shard to probe, or 'all' for every shard (default: day of year mod shards)"
+        required: false
+      shards:
+        description: "Number of shards"
+        required: false
+        default: "7"
+permissions: {}
+concurrency:
+  group: geo-gh
+  cancel-in-progress: false
+jobs:
+  plan:
+    # GitHub-hosted (Azure) vantage; a third point compared against the Indian scan
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      list: ${{ steps.shards.outputs.list }}
+    steps:
+      - id: shards
+        env:
+          SHARD: ${{ inputs.shard }}
+          SHARDS: ${{ inputs.shards || '7' }}
+        run: |
+          n=$SHARDS
+          if [ "$SHARD" = "all" ]; then
+            list=$(seq 0 $((n - 1)) | paste -sd,)
+          elif [ -n "$SHARD" ]; then
+            list=$SHARD
+          else
+            list=$(( 10#$(date -u +%j) % n ))
+          fi
+          echo "list=[$list]" >>"$GITHUB_OUTPUT"
+  geo:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(needs.plan.outputs.list) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Probe
+        env:
+          SHARD: ${{ matrix.shard }}
+          SHARDS: ${{ inputs.shards || '7' }}
+          PARALLEL: "20"
+          GEO_DIR: results-gh
+        run: |
+          echo "Probing shard $SHARD of $SHARDS"
+          scripts/geo-scan.sh "$SHARD" "$SHARDS"
+      - name: Commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results-gh
+          git diff --cached --quiet && { echo "No changes"; exit 0; }
+          git diff --cached --shortstat
+          git commit -q -m "[geo] Update GitHub reachability" -m "$(git diff --cached --shortstat)"
+          remote="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}"
+          for _ in $(seq 1 10); do
+            git pull -q --rebase "$remote" master && git push -q "$remote" HEAD:master && exit 0
+            sleep $((RANDOM % 20 + 5))
+          done
+          exit 1
