@@ -9,7 +9,7 @@ out=$root/results/$(tr '.' '\n' <<<"$host" | tac | paste -sd/)
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 
-q() { dig +short +time=3 +tries=2 "@$dns" "$@" 2>/dev/null; }
+q() { dig +short +time=3 +tries=2 "@$dns" "$@" 2>/dev/null | grep -v "^;"; }  # timeouts print ";; ..." to stdout
 ips() { q "$1" "$host" | grep -E "$2" | sort -u | jq -Rn '[inputs]'; }
 txt() { q TXT "$1" | tr -d '"' | grep -iE "$2" | sort -u | jq -Rn '[inputs]'; }
 
