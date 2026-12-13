@@ -313,13 +313,13 @@ def ca_page(raws):
     p256 = sum(1 for raw in raws.values() if camod.chain_p256_cas(raw))
     tot = sum(roots.values()) or 1
     body = f"""<h1>Certificate authority chains</h1>
-<p>Where the {d['scanned']} trusted certificates chain upward: issuing organisation, then the signing
-intermediate, then the root CA in the Chrome Root Store. Tracking the
+<p>Where the {d['scanned']} trusted certificates chain upward: the signing intermediate, then the root CA in
+the Chrome Root Store, then the CA organisation that operates it. Tracking the
 <a href="https://blog.google/security/keeping-https-connections-safe-in-chrome/">Chrome Root Program</a>:
 concentration, key algorithms and roots being distrusted. Broken chains (a missing intermediate or root)
 are resolved from what other servers send; self-signed and untrusted certificates are left out — they
 appear under <a href="/check/cert-problems/">certificate problems</a> instead.</p>
-{camod.sankey_svg(d['e_oi'], d['e_ir'])}
+{camod.sankey_svg(d['e_ir'], d['e_ro'], d['int_org'], d['root_org'])}
 <p>Of {tot} chains, {pct(algo['RSA'], tot)} reach an RSA root and {pct(algo['ECDSA'], tot)} an ECDSA root.
 <a href="/check/p256-root/">{p256} sites chain through an ECDSA P-256 CA</a>, which Chrome stops trusting on 15 March 2027.</p>
 <h2>Root CAs ({len(roots)})</h2>

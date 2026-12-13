@@ -159,7 +159,7 @@ def analyze(raws):
         return out
 
     roots, inters, orgs = Counter(), Counter(), Counter()
-    e_oi, e_ir, iparent, hosts_by_root = Counter(), Counter(), {}, {}
+    e_oi, e_ir, e_ro, iparent, hosts_by_root = Counter(), Counter(), Counter(), {}, {}
     scanned = 0
     for raw in raws.values():
         ca = _caissuer(raw["testssl"])
@@ -180,13 +180,26 @@ def analyze(raws):
         orgs[o] += 1
         e_oi[(o, p[0])] += 1
         e_ir[(p[0], root)] += 1
+        e_ro[(root, o)] += 1
         hosts_by_root.setdefault(root, []).append(raw["host"])
         for cn in p[:-1]:
             if _is_ca(cn):
                 inters[cn] += 1
                 iparent.setdefault(cn, norm(pmap.get(cn, "")))
+
+    def dominant(edges, key_i, val_i):
+        best = {}
+        for pair, c in edges.items():
+            k, v = pair[key_i], pair[val_i]
+            if c > best.get(k, (None, -1))[1]:
+                best[k] = (v, c)
+        return {k: v for k, (v, _) in best.items()}
+
+    int_org = dominant(e_oi, 1, 0)   # intermediate -> its organisation
+    root_org = dominant(e_ro, 0, 1)  # root -> its organisation
     return {"roots": roots, "inters": inters, "orgs": orgs, "iparent": iparent,
-            "e_oi": e_oi, "e_ir": e_ir, "scanned": scanned, "hosts_by_root": hosts_by_root}
+            "e_oi": e_oi, "e_ir": e_ir, "e_ro": e_ro, "int_org": int_org, "root_org": root_org,
+            "scanned": scanned, "hosts_by_root": hosts_by_root}
 
 
 PALETTE = ["#4e79a7", "#f28e2b", "#59a14f", "#e15759", "#b07aa1",
@@ -206,27 +219,30 @@ def _fold(edges, left_keep, right_keep, left_other, right_other):
     return out
 
 
-def sankey_svg(e_oi, e_ir, h=760, w=900):
-    """Three layers: issuer organisation -> issuing intermediate -> root CA."""
-    e_oi = _fold(e_oi, 8, 14, "Other orgs", "Other intermediates")
-    e_ir = _fold(e_ir, 14, 10, "Other intermediates", "Other roots")
-    orgs, mids, roots = Counter(), Counter(), Counter()
-    for (o, m), c in e_oi.items():
-        orgs[o] += c
-        mids[m] += c
+def sankey_svg(e_ir, e_ro, int_org, root_org, h=760, w=900):
+    """Three layers, following the chain upward: issuing intermediate -> root CA -> CA organisation."""
+    e_ir = _fold(e_ir, 14, 99, "Other intermediates", "")
+    e_ro = _fold(e_ro, 99, 9, "", "Other orgs")
+    mids, roots, orgs = Counter(), Counter(), Counter()
     for (m, r), c in e_ir.items():
+        mids[m] += c
         roots[r] += c
-    L1 = [k for k, _ in orgs.most_common()]
-    L2 = [k for k, _ in mids.most_common()]
-    L3 = [k for k, _ in roots.most_common()]
-    colour = {o: PALETTE[i % len(PALETTE)] for i, o in enumerate(L1)}
-    # each intermediate inherits the colour of its dominant organisation
-    mid_org = {}
-    for (o, m), c in e_oi.items():
-        if c > mid_org.get(m, (None, -1))[1]:
-            mid_org[m] = (o, c)
-    mid_colour = {m: colour.get(mid_org.get(m, (None,))[0], "#bab0ac") for m in L2}
-    total = sum(orgs.values()) or 1
+    for (r, o), c in e_ro.items():
+        orgs[o] += c
+    L1 = [k for k, _ in mids.most_common()]
+    L2 = [k for k, _ in roots.most_common()]
+    L3 = [k for k, _ in orgs.most_common()]
+    pal = {o: PALETTE[i % len(PALETTE)] for i, o in enumerate(L3)}
+
+    def org_of(node, kind):
+        if kind == "org":
+            return node
+        src = int_org if kind == "int" else root_org
+        return src.get(node, "Other orgs")
+
+    def col(node, kind):
+        return pal.get(org_of(node, kind), "#bab0ac")
+    total = max(sum(mids.values()), sum(orgs.values())) or 1
     pad, nodew = 10, 12
     scale = (h - pad * (max(len(L1), len(L2), len(L3)) - 1)) / total
 
@@ -236,36 +252,35 @@ def sankey_svg(e_oi, e_ir, h=760, w=900):
             out[n] = [y, tot[n] * scale]
             y += tot[n] * scale + pad
         return out
-    y1, y2, y3 = ys(L1, orgs), ys(L2, mids), ys(L3, roots)
+    y1, y2, y3 = ys(L1, mids), ys(L2, roots), ys(L3, orgs)
+    y2in = ys(L2, roots)
     x1, x2, x3 = nodew, w / 2, w - nodew
-    parts = [f'<svg viewBox="0 -16 {w} {h+16}" class="sankey" role="img" aria-label="Certificate chains: organisation, intermediate, root">']
+    parts = [f'<svg viewBox="0 -16 {w} {h+16}" class="sankey" role="img" aria-label="Certificate chains: intermediate, root, organisation">']
 
-    def ribbon(xa, xb, ya, yb, tw, col):
+    def ribbon(xa, xb, ya, yb, tw, c):
         parts.append(f'<path d="M{xa},{ya} C{(xa+xb)/2},{ya} {(xa+xb)/2},{yb} {xb},{yb}" '
-                     f'stroke="{col}" stroke-width="{max(tw,0.6):.2f}" fill="none" opacity="0.3"/>')
-    for (o, m), c in sorted(e_oi.items(), key=lambda kv: -kv[1]):
-        tw = c * scale
-        ribbon(x1 + nodew / 2, x2 - nodew / 2, y1[o][0] + tw / 2, y2[m][0] + tw / 2, tw, colour.get(o, "#bab0ac"))
-        y1[o][0] += tw
-        y2[m][0] += tw
-    y2b = ys(L2, mids)  # reset L2 incoming offsets for the second ribbon set
+                     f'stroke="{c}" stroke-width="{max(tw,0.6):.2f}" fill="none" opacity="0.3"/>')
     for (m, r), c in sorted(e_ir.items(), key=lambda kv: -kv[1]):
         tw = c * scale
-        ribbon(x2 + nodew / 2, x3 - nodew / 2, y2b[m][0] + tw / 2, y3[r][0] + tw / 2, tw, mid_colour.get(m, "#bab0ac"))
-        y2b[m][0] += tw
-        y3[r][0] += tw
+        ribbon(x1 + nodew / 2, x2 - nodew / 2, y1[m][0] + tw / 2, y2[r][0] + tw / 2, tw, col(m, "int"))
+        y1[m][0] += tw
+        y2[r][0] += tw
+    for (r, o), c in sorted(e_ro.items(), key=lambda kv: -kv[1]):
+        tw = c * scale
+        ribbon(x2 + nodew / 2, x3 - nodew / 2, y2in[r][0] + tw / 2, y3[o][0] + tw / 2, tw, pal.get(o, "#bab0ac"))
+        y2in[r][0] += tw
+        y3[o][0] += tw
 
-    def nodes(names, ys0, totals, x, anchor, fill=None):
+    def nodes(names, totals, x, kind, anchor):
         yy = ys(names, totals)
         for n in names:
             y, hh = yy[n]
-            f = fill or colour.get(n, mid_colour.get(n, "var(--pico-muted-border-color)"))
-            parts.append(f'<rect x="{x - nodew/2:.1f}" y="{y:.1f}" width="{nodew}" height="{max(hh,1):.1f}" fill="{f}"><title>{escape(n)}: {totals[n]}</title></rect>')
+            parts.append(f'<rect x="{x - nodew/2:.1f}" y="{y:.1f}" width="{nodew}" height="{max(hh,1):.1f}" fill="{col(n, kind)}"><title>{escape(n)}: {totals[n]}</title></rect>')
             tx = x + nodew / 2 + 4 if anchor == "start" else (x - nodew / 2 - 4 if anchor == "end" else x)
-            ta = f' text-anchor="{anchor}"' if anchor != "middle" else ' text-anchor="middle"'
+            ta = f' text-anchor="{anchor}"'
             parts.append(f'<text x="{tx:.1f}" y="{y - 2:.1f}"{ta} class="snode">{escape(n)} ({totals[n]})</text>')
-    nodes(L1, y1, orgs, x1, "start")
-    nodes(L2, y2, mids, x2, "middle", fill=None)
-    nodes(L3, y3, roots, x3, "end", fill="var(--pico-muted-border-color)")
+    nodes(L1, mids, x1, "int", "start")
+    nodes(L2, roots, x2, "root", "middle")
+    nodes(L3, orgs, x3, "org", "end")
     parts.append("</svg>")
     return "".join(parts)
