@@ -19,8 +19,8 @@ def human(secs):
 PUBLIC_SUFFIXES = {
     "in", "gov.in", "nic.in", "ac.in", "co.in", "org.in", "res.in", "edu.in",
     "net.in", "mil.in", "gen.in", "firm.in", "ind.in",
-    "com", "org", "net", "edu", "info", "aero", "ac", "pk", "xn--h2brj9c",
-}
+    "com", "org", "net", "edu", "info", "aero", "ac", "pk", "xn--h2brj9c", "appspot.com",
+}  # keep in sync with psl in scan-host.sh
 
 
 def registrable(host):

@@ -57,10 +57,19 @@ dkim() {
   done | jq -s .
 }
 dom=${host#www.}
+# Keep in sync with PUBLIC_SUFFIXES in checks.py: the organisational domain sits one label below these.
+psl=" in gov.in nic.in ac.in co.in org.in res.in edu.in net.in mil.in gen.in firm.in ind.in com org net edu info aero ac pk xn--h2brj9c appspot.com "
+org() { local d=$1; while [[ $d == *.* ]]; do [[ $psl == *" ${d#*.} "* ]] && { echo "$d"; return; }; d=${d#*.}; done; echo "$1"; }
+dmarc=$(txt "_dmarc.$dom" '^v=dmarc1')
+odom=$(org "$dom")
+# RFC 7489 6.6.3: with no record of its own, a domain falls under its organisational domain's policy.
+dmarc_org=null
+[[ $dmarc == "[]" && $odom != "$dom" ]] && dmarc_org=$(jq -n --arg d "$odom" --argjson r "$(txt "_dmarc.$odom" '^v=dmarc1')" \
+  'if $r == [] then null else {domain:$d, record:$r} end')
 email=$(jq -n --argjson mx "$(q MX "$dom" | awk '{print tolower($2)}' | sed 's/\.$//' | sort -u | jq -Rn '[inputs|select(.!="")]')" \
-  --argjson spf "$(txt "$dom" '^v=spf1')" --argjson dmarc "$(txt "_dmarc.$dom" '^v=dmarc1')" \
+  --argjson spf "$(txt "$dom" '^v=spf1')" --argjson dmarc "$dmarc" --argjson dorg "$dmarc_org" \
   --argjson sts "$(txt "_mta-sts.$dom" '^v=stsv1')" --argjson rpt "$(txt "_smtp._tls.$dom" '^v=tlsrptv1')" \
-  --argjson dkim "$(dkim "$dom")" '{domain:"'"$dom"'", mx:$mx, spf:$spf, dmarc:$dmarc, mta_sts:$sts, tls_rpt:$rpt, dkim:$dkim}')
+  --argjson dkim "$(dkim "$dom")" '{domain:"'"$dom"'", mx:$mx, spf:$spf, dmarc:$dmarc, mta_sts:$sts, tls_rpt:$rpt, dkim:$dkim} + (if $dorg then {dmarc_org:$dorg} else {} end)')
 caa=$(q CAA "$dom" | grep -Ei '^[0-9]+[[:space:]]+(issue|issuewild|iodef)[[:space:]]' | sort -u | jq -Rn '[inputs]')
 dnssec=$(dig +time=3 +tries=2 +adflag "@$dns" A "$host" 2>/dev/null | grep -q 'flags:.* ad[ ;]' && echo true || echo false)
 

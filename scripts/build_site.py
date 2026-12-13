@@ -67,11 +67,27 @@ def ok(h):
     return bool(h) and (h["https"]["status"] > 0 or h["http"]["status"] > 0)
 
 
+DMARC_OF = {}  # mail domain -> its own DMARC records, filled in main() for organisational-domain fallback
+
+
+def dmarc_policy(r):
+    """(policy, inherited-from) per RFC 7489: own p=, else the organisational domain's sp= or p=."""
+    em = r["email"]
+    if em["dmarc"]:
+        m = re.search(r"\bp=([a-z]+)", em["dmarc"][0], re.I)
+        return (m.group(1).lower() if m else "none"), ""
+    org = registrable(em["domain"])
+    rec = (em.get("dmarc_org") or {}).get("record") or (DMARC_OF.get(org) if org != em["domain"] else None)
+    if not rec:
+        return "", ""
+    m = re.search(r"\bsp=([a-z]+)", rec[0], re.I) or re.search(r"\bp=([a-z]+)", rec[0], re.I)
+    return (m.group(1).lower() if m else "none"), org
+
+
 def summarise(r, meta, ca_path=None):
     pqc = r.get("pqc") or {}
     kems = " ".join(finding(r, "FS_KEMs"))
-    dmarc = (r["email"]["dmarc"] or [""])[0]
-    m = re.search(r"\bp=([a-z]+)", dmarc, re.I)
+    dmarc, dmarc_from = dmarc_policy(r)
     vers = [("TLS1_3", "TLS 1.3"), ("TLS1_2", "TLS 1.2"), ("TLS1_1", "TLS 1.1"),
             ("TLS1", "TLS 1.0"), ("SSLv3", "SSLv3"), ("SSLv2", "SSLv2")]
     offered = [lbl for fid, lbl in vers if any(f.startswith("offered") for f in finding(r, fid))]
@@ -110,7 +126,7 @@ def summarise(r, meta, ca_path=None):
         "preloaded": in_hsts_preload(r["host"]),
         "dnssec": r["dns"]["dnssec"], "caa": bool(caa_recs), "caa_from": caa_from,
         "mx": any("." in m for m in r["email"]["mx"]), "spf": bool(r["email"]["spf"]),
-        "dmarc": m.group(1).lower() if m else ("none" if dmarc else ""),
+        "dmarc": dmarc, "dmarc_from": dmarc_from,
         "mta_sts": bool(r["email"]["mta_sts"]),
         "dkim_weak": [f'{d["selector"]} ({d["bits"]} bits)' for d in r["email"]["dkim"]
                       if d["type"] == "rsa" and (d["bits"] or 4096) < 2048],
@@ -320,7 +336,8 @@ DETAIL = {
     "caa": _caa,
     "caa-mismatch": (lambda r: escape(
         f"authorizes {', '.join(c for c in r['caa_list'] if c != ';') or 'no CA'}; issued by {r['ca_org']}")),
-    "dmarc-weak": lambda r: escape("p=" + r["dmarc"] if r["dmarc"] else "no DMARC record"),
+    "dmarc-weak": lambda r: escape(("p=" + r["dmarc"] + (f" (sp= inherited from {r['dmarc_from']})" if r["dmarc_from"] else ""))
+                                   if r["dmarc"] else "no DMARC record, here or on the organisational domain"),
     "bad-spf": _detail("spf"),
     "domain-expiring": (lambda r: escape(
         f'{registrable(r["h"])} ' + (("expires today" if not r["domain_days"] else f'expires in {r["domain_days"]} days') if r["domain_days"] >= 0
@@ -629,6 +646,7 @@ def main():
         raw = load(d)
         raws[raw["host"]] = raw
     ca_data = camod.analyze(raws)
+    DMARC_OF.update({raw["email"]["domain"]: raw["email"]["dmarc"] for raw in raws.values() if raw["email"]["dmarc"]})
     for raw in raws.values():
         s = summarise(raw, meta.get(raw["host"], {}), ca_data["paths"].get(raw["host"]))
         c = evaluate(raw, s)
