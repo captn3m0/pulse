@@ -49,21 +49,22 @@ uv run --no-project scripts/seed.py        # rebuild domains/hosts.tsv
 git clone https://github.com/testssl/testssl.sh testssl
 scripts/scan-host.sh www.tn.gov.in         # one host
 scripts/scan.sh 3 7                        # shard 3 of 7
-uv run --no-project scripts/build_site.py  # render public/
+uv run scripts/build_site.py               # render public/; site copy lives in text.yml
 ```
 
 testssl.sh exits nonzero on most real scans; the scripts ignore the exit code and read the JSON.
 
 ## Site
 
-Netlify runs `scripts/build_site.py` (stdlib only), which pre-renders an index with a site search,
+Netlify runs `scripts/build_site.py` (PyYAML is its only dependency), which pre-renders an index with a site search,
 one page per group and one per host. `scripts/checks.py` turns each host's results into pass or fail
 checks at build time, so rules change without rescanning. `scripts/signals.py` turns those into good
 signals (DNSSEC, HSTS, CAA, PQC) and problems (legacy TLS, weak DKIM): one list drives badges, cards and
 `/check/` pages. There is no score or grade. testssl.sh's SSL Labs grade is not
 used, since it only runs alongside the offensive checks (Heartbleed, ROBOT and others) and ignores PQC, IPv6 and email.
 It also writes `sitemap.xml`, `robots.txt`, `data.json` and `search.json`. Pages work without JavaScript except the
-home search; `filter.js` filters tables and lists. `scripts/mail.py` maps MX hosts to providers for `/meta/mail/`. Corrections come in through a Netlify form.
+home search; `filter.js` filters tables and lists. `scripts/mail.py` maps MX hosts to providers for `/meta/mail/`. All reading text (page intros, signal
+labels and explanations, badge wording) is in `text.yml`, so copy edits need no Python. Corrections come in through a Netlify form.
 
 ## Runner
 

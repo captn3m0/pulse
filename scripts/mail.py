@@ -4,6 +4,7 @@ from collections import Counter, defaultdict
 from html import escape
 
 from checks import registrable
+from text import t
 
 # MX host suffix -> provider; the longest matching suffix wins.
 PROVIDERS = {
@@ -21,7 +22,7 @@ PROVIDERS = {
     "bsnl.in": "BSNL", "sify.net": "Sify", "amazonaws.com": "Amazon SES", "amazonses.com": "Amazon SES",
     "cdot.in": "C-DOT Sandesh",
 }
-SELF, INVALID = "Own domain", "Invalid MX"
+SELF, INVALID = t("mail.self"), t("mail.invalid")
 
 
 def provider(mx, domain):
@@ -65,13 +66,9 @@ def mail_page(raws, rows, page, site_cell):
                 f'<thead><tr><th>Site</th><th>MX</th></tr></thead><tbody>{items}</tbody></table></details></td>'
                 f'<td class="share">{c} <small>{round(100 * c / n)}%</small><progress value="{c}" max="{n}"></progress></td></tr>')
 
-    body = f"""<h1>Mail providers</h1>
-<p>{len(provs)} mail domains publish MX records, which name the servers that receive their mail. Grouped by the
-operator behind each MX host; <em>{SELF}</em> means the MX sits under the domain itself, and
-<em>{INVALID}</em> an MX that is an IP address, not a hostname. {multi} domains split mail across more than one provider.
-Open a provider to see its domains.</p>
-<input type="search" data-filter="mail" placeholder="Filter providers">
+    body = f"""<h1>{t("mail.heading")}</h1>
+<p>{t("mail.intro", domains=len(provs), self=SELF, invalid=INVALID, multi=multi)}</p>
+<input type="search" data-filter="mail" placeholder="{t("mail.filter")}">
 <table id="mail"><thead><tr><th>Provider</th><th>Domains</th></tr></thead>
 <tbody>{"".join(prow(p, c) for p, c in cnt.most_common())}</tbody></table>"""
-    return page("meta/mail", "Mail providers · Pulse",
-                "Which email providers receive mail for Indian government domains, from their MX records.", body)
+    return page("meta/mail", t("mail.title"), t("mail.description"), body)

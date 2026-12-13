@@ -1,0 +1,344 @@
+site:
+  name: pulse.gov.in
+  tagline: Tracking Indian Government Cyberspace' Cybersecurity
+  footer: >
+    Scanned from Bengaluru with <a href="https://testssl.sh/">testssl.sh</a> and OpenSSL.
+    Raw data on <a href="{repo}">GitHub</a>.
+    <a href="/about/">About</a> · <a href="/meta/ca/">CA chains</a> · <a href="/meta/caa/">CAA</a> ·
+    <a href="/meta/badkeys/">Bad keys</a> · <a href="/meta/mail/">Mail</a> ·
+    <a href="/meta/geofencing/">Geofencing</a>
+
+common:
+  filter_hosts: Search for a government website
+  good_heading: Progress
+  bad_heading: Problems
+  unreachable_heading: "{n} unreachable, not scanned"
+  unreachable_note: These sites were either unreachable or have not yet been scanned.
+  unreachable_badge: Not scanned
+  no_reachable: No reachable sites.
+  card_note: "{pct} of {total} {note}"
+
+home:
+  title: "Pulse: security of Indian government websites"
+  description: TLS 1.3, post-quantum key exchange, IPv6, emSign certificates and email security for Indian government websites.
+  intro: >
+    How Indian government websites do on TLS 1.3, post-quantum hybrid key exchange (X25519MLKEM768),
+    IPv6, eMudhra emSign certificate chains and email authentication. {sites} sites, {live} reachable.
+    <a href="/about/">How this works</a>.
+  search_placeholder: "Search {sites} sites by domain or title"
+  search_hint: Type to search. Each site shows a few good signals and every problem.
+  search_many: "{n} sites, showing 50. Keep typing to narrow."
+  search_some: "{n} sites"
+  noscript: Search needs JavaScript; browse by group below.
+  groups_heading: By group
+
+group:
+  title: "{group}: government website security · Pulse"
+  description: "TLS 1.3, post-quantum, IPv6 and email security for {n} {group} websites."
+  intro: "{n} sites, {live} reachable."
+  sites_heading: Sites
+
+check:
+  title: "{label} · Pulse"
+  description: "Indian government sites that {note}."
+  intro: "{n} of {total} sites {note} ({pct})."
+
+host:
+  title: "{host} security scan · Pulse"
+  signals_heading: Signals
+  signal_columns:
+    signal: Signal
+    detail: Detail
+    why: Why it matters
+  missing: "Missing: {list}."
+  not_scanned: "No signals: not scanned."
+  reachability_heading: Reachability
+  tls_heading: TLS and post-quantum key exchange
+  certs_heading: Certificates
+  email_heading: Email
+  findings_heading: All testssl.sh findings
+  findings_filter: Filter findings
+  no_cert: No certificate data.
+  intermediates: "Intermediates sent by the server:"
+
+about:
+  title: About · Pulse
+  description: How Pulse scans Indian government websites and what each signal means.
+  body: >
+    <h1>About Pulse</h1>
+    <p>Every site gets a <a href="https://testssl.sh/">testssl.sh</a> scan (protocols, certificates, cipher lists,
+    key exchange, headers) and four OpenSSL probes: X25519MLKEM768 only, SecP256r1MLKEM768 only, a browser-like offer,
+    and a hybrid offer carrying only an X25519 key share (a hybrid result there means the server prefers post-quantum and
+    forced a HelloRetryRequest). "Loads over IPv6" means an HTTP response over IPv6, not just an AAAA record. emSign G1 and
+    G3 roots are flagged from the served chain. DKIM is checked on common selectors only. Scans run daily from Bengaluru.</p>
+    <h2>Signals</h2>
+    <p>There is no score or grade. Each site shows the good signals it has and the problems it has; a signal is only
+    counted where it applies, so mail signals skip domains without MX and TLS signals skip sites without HTTPS.</p>
+    <p>HSTS: browsers honour any max-age above zero, so there is no browser minimum. A max-age under a day lapses
+    between most visits, so it does not count as HSTS; the <a href="https://hstspreload.org/">preload list</a>
+    needs a year.</p>
+  table:
+    kind: Kind
+    signal: Signal
+    why: Why it matters
+    good: Good
+    bad: Problem
+
+corrections:
+  title: Report a correction · Pulse
+  description: Report a wrong group or missing Indian government website.
+  heading: Report a correction
+  intro: Wrong group, a site that is not a government site, or a missing site? Let me know.
+  host: Host
+  message: What is wrong
+  send: Send
+
+ca:
+  title: Certificate authority chains · Pulse
+  description: "Where Indian government certificates chain: issuing CAs, intermediates, root CAs and their key algorithms."
+  heading: Certificate authority chains
+  intro: >
+    Where the {scanned} trusted certificates chain upward: the signing intermediate, then the root CA in
+    the Chrome Root Store, then the CA organisation that operates it. Tracking the
+    <a href="https://blog.google/security/keeping-https-connections-safe-in-chrome/">Chrome Root Program</a>:
+    concentration, key algorithms and roots being distrusted. Broken chains (a missing intermediate or root)
+    are resolved from what other servers send; self-signed and untrusted certificates are left out — they
+    appear under <a href="/check/cert-problems/">certificate problems</a> instead.
+  algos: >
+    Of {total} chains, {rsa} reach an RSA root and {ecdsa} an ECDSA root.
+    <a href="/check/p256-root/">{p256} sites chain through an ECDSA P-256 CA</a>, which Chrome stops trusting on 15 March 2027.
+  roots_heading: "Root CAs ({n})"
+  roots_filter: Filter roots
+  inters_heading: "Intermediate CAs ({n})"
+  inters_filter: Filter intermediates
+
+caa:
+  title: Authorized certificate authorities · Pulse
+  description: Which certificate authorities Indian government sites authorize to issue, from their CAA records.
+  heading: Authorized certificate authorities
+  intro: >
+    {covered} of {sites} sites are covered by a <abbr title="Certification Authority Authorization">CAA</abbr>
+    record naming which CAs may issue certificates for them; {inherited} inherit it from a parent domain and
+    {single} name a single CA. <a href="/check/caa/">Which sites are covered →</a>
+  filter: Filter certificate authorities
+  blocked: No CA — issuance blocked
+
+badkeys:
+  title: Weak and compromised keys · Pulse
+  description: Indian government TLS and DKIM keys checked against the badkeys database.
+  heading: Weak and compromised keys
+  intro: >
+    Every served TLS leaf key ({tls}), published DKIM key ({dkim}) and DNSKEY from a
+    DNSSEC-signed zone ({dnssec}) is rechecked daily with
+    <a href="https://badkeys.info/">badkeys</a>: ROCA (CVE-2017-15361), Debian OpenSSL weak keys
+    (CVE-2008-0166), Fermat and close-prime factoring, small factors, and a blocklist of
+    known-compromised keys.
+  flagged: "{n} of these sites serve a flagged key."
+  none: No weak or compromised keys found.
+
+mail:
+  title: Mail providers · Pulse
+  description: Which email providers receive mail for Indian government domains, from their MX records.
+  heading: Mail providers
+  self: Own domain
+  invalid: Invalid MX
+  intro: >
+    {domains} mail domains publish MX records, which name the servers that receive their mail. Grouped by the
+    operator behind each MX host; <em>{self}</em> means the MX sits under the domain itself, and
+    <em>{invalid}</em> an MX that is an IP address, not a hostname. {multi} domains split mail across more than
+    one provider. Open a provider to see its domains.
+  filter: Filter providers
+
+geofencing:
+  title: IPv4 reachability from outside India · Pulse
+  description: IPv4 reachability of Indian government sites from Germany and the US.
+  heading: IPv4 reachability from outside India
+  intro: >
+    Each of the {india} IPv4-reachable Indian government sites, probed over IPv4 (HTTPS and HTTP) from
+    vantage points outside India. ❌ marks a site that answered from India but not from that vantage.
+    Only sites blocked somewhere are listed: {listed} of them, blocked everywhere first.
+    {open} more answer from every vantage.
+  vantage_count: "{label}: {miss} unreachable of {seen} probed"
+  legend: >
+    ✅ reachable, ❌ unreachable, – not yet probed. IPv6 is not probed. Germany is a home connection;
+    US/GitHub is datacenter IPs, which some sites block regardless of geography.
+
+# One entry per signal. badge: text on the site badge (omit to hide it from badges);
+# column: header of the detail column on its /check/ page; tabs: the two tabs, where a page has them.
+signals:
+  pqc:
+    label: Post-quantum key exchange
+    note: offer X25519MLKEM768
+    why: X25519MLKEM768 keeps recorded traffic safe from later quantum decryption.
+    column: Hybrid group
+    badge:
+      offered: PQC
+      offered_title: Offers X25519MLKEM768
+      default: default
+      default_title: A browser-like offer ends up on the hybrid group
+      preferred: preferred
+      preferred_title: Forces a retry to hybrid even when the client leads with X25519
+    tabs:
+      with: Post-quantum
+      without: Classical only
+      column: Highest TLS
+  hsts:
+    label: HSTS
+    note: send HSTS with a max-age of a day or more
+    why: HSTS stops downgrades to plain HTTP on later visits.
+    column: max-age
+    badge:
+      sent: "HSTS {age}"
+      sent_title: Sends an HSTS header
+      preload: preload
+      preload_title: Header carries the preload directive
+      chrome: in Chrome
+      chrome_title: On Chrome's HSTS preload list, so HTTPS-only from the first visit
+    tabs:
+      with: HSTS
+      without: No or short HSTS
+      column: HSTS header
+  dnssec:
+    label: DNSSEC
+    badge: DNSSEC
+    note: sign their DNS with DNSSEC
+    why: Signed DNS stops forged answers.
+  caa:
+    label: CAA record
+    badge: CAA
+    note: are covered by a CAA record, their own or a parent's
+    why: CAA limits which certificate authorities may issue for the domain.
+    column: Allowed CAs
+  ipv6:
+    label: Loads over IPv6
+    badge: IPv6
+    note: answer over IPv6
+    why: IPv6-only and mobile networks need it.
+    tabs:
+      with: Loads over IPv6
+      without: IPv4 only
+      column: Why not
+  tls13:
+    label: TLS 1.3
+    badge: TLS 1.3
+    note: offer TLS 1.3
+    why: TLS 1.3 drops weak options, and post-quantum key exchange needs it.
+    column: Versions offered
+    tabs:
+      with: TLS 1.3
+      without: No TLS 1.3
+      column: Versions offered
+  prefers-pqc:
+    label: Prefer post-quantum
+    note: pick the hybrid group first
+    why: The server picks the hybrid group even when the client leads with X25519.
+    column: How it prefers PQ
+  hsts-preload:
+    label: HSTS preload
+    note: send HSTS with the preload directive
+    why: Preloaded sites are HTTPS-only in browsers from the first visit.
+    column: Preload status
+
+  no-https:
+    label: No HTTPS
+    badge: No HTTPS
+    note: answer only over plain HTTP
+    why: Without HTTPS, anyone on the network path can read or change the page.
+  cert-problems:
+    label: Certificate problems
+    note: serve an expired, untrusted or mismatched certificate
+    why: Browsers block or warn on an untrusted or expired certificate.
+    column: Problem
+    badge:
+      expired: Expired cert
+      mismatch: Wrong-host cert
+      untrusted: Untrusted cert
+  domain-expiring:
+    label: Domain expiring
+    note: sit on a registered domain outside gov.in and nic.in that expires within 7 days, or has expired
+    why: A lapsed domain can be re-registered by anyone, who then controls the site and its mail.
+    column: Registration
+    badge:
+      soon: "Domain expires in {days}d"
+      expired: Domain expired
+  cert-expiring:
+    label: Certificate expiring
+    note: serve a certificate that expires within 7 days
+    why: Unless it is renewed in time, browsers will block the site.
+    column: Expires
+    badge:
+      soon: "Cert expires in {days}d"
+      today: Cert expires today
+  legacy-tls:
+    label: Legacy TLS offered
+    badge: Legacy TLS
+    note: offer SSL, TLS 1.0 or TLS 1.1
+    why: These versions are deprecated (RFC 8996).
+    column: Legacy offered
+  broken-ciphers:
+    label: Broken cipher suites
+    badge: Broken ciphers
+    note: offer NULL, export, DES or RC4 ciphers
+    why: NULL, anonymous, export, DES and RC4 are broken; 3DES and plain CBC are only weak.
+    column: Broken ciphers
+  no-pqc:
+    label: No post-quantum
+    badge: No PQC
+    note: offer only classical key exchange
+    why: Traffic recorded today can be decrypted once quantum computers arrive.
+  emsign:
+    label: eMudhra emSign roots
+    badge: eMudhra root
+    note: chain to an emSign G1 or G3 root
+    why: eMudhra's emSign G1 and G3 roots are being dropped from trust stores.
+    column: Chain (issuer ← root)
+  p256-root:
+    label: ECDSA P-256 CA in chain
+    badge: P-256 CA
+    note: chain through a CA key on ECDSA P-256, which Chrome stops trusting on 15 Mar 2027
+    why: Chrome stops trusting CA keys on ECDSA P-256 on 15 March 2027.
+    column: P-256 CA
+  caa-mismatch:
+    label: CAA mismatch
+    badge: CAA mismatch
+    note: serve a certificate from a CA their CAA record does not authorize
+    why: The live certificate came from a CA the domain's CAA record does not allow.
+    column: CAA vs issuer
+  broken-ipv6:
+    label: Broken IPv6
+    badge: Broken IPv6
+    note: answer on IPv4 and have an AAAA record but fail over IPv6
+    why: "A broken AAAA record is worse than none: IPv6 clients stall or fail."
+  bad-spf:
+    label: Missing or broken SPF
+    note: receive mail but publish no working SPF record
+    why: SPF lists the servers allowed to send mail as the domain.
+    column: Problem
+    badge:
+      missing: Missing SPF
+      broken: Broken SPF
+  dmarc-weak:
+    label: DMARC not enforced
+    note: have no DMARC record, or p=none
+    why: Without an enforced DMARC policy anyone can send mail as the domain.
+    column: DMARC
+    badge:
+      none: DMARC p=none
+      missing: No DMARC
+  weak-dkim:
+    label: Weak DKIM keys
+    badge: Weak DKIM key
+    note: use an RSA DKIM key under 2048 bits
+    why: RSA keys under 2048 bits can be factored and used to forge mail.
+    column: Weak selectors
+  geofenced:
+    label: Geofenced
+    badge: Geofenced
+    note: answer from India but from no vantage point abroad
+    why: Citizens and officials abroad cannot reach the site.
+    column: Unreachable from
+  badkeys:
+    label: Compromised keys
+    badge: Compromised key
+    note: serve a key flagged by badkeys
+    why: The key is known-weak or published, so others can impersonate the site.

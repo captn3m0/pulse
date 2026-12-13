@@ -6,6 +6,8 @@ import json
 from html import escape
 from pathlib import Path
 
+from text import t
+
 root = Path(__file__).resolve().parent.parent
 
 # Outside-India vantage points: results dir, column label. IPv6 is not probed from either.
@@ -61,17 +63,11 @@ def geo_page(rows, page, host_table, site_cell):
         d = data[base]
         seen = [r for r in india if r["h"] in d]
         miss = sum(1 for r in seen if not d[r["h"]])
-        counts.append(f"<li>{label}: {miss} unreachable of {len(seen)} probed</li>")
-    body = (f"<h1>IPv4 reachability from outside India</h1>"
-            f"<p>Each of the {len(india)} IPv4-reachable Indian government sites, probed over "
-            f"IPv4 (HTTPS and HTTP) from vantage points outside India. ❌ marks a site that "
-            f"answered from India but not from that vantage. Only sites blocked somewhere are listed: "
-        f"{len(members)} of them, blocked everywhere first. {open_all} more answer from every vantage.</p>"
+        counts.append(f'<li>{t("geofencing.vantage_count", label=label, miss=miss, seen=len(seen))}</li>')
+    body = (f'<h1>{t("geofencing.heading")}</h1>'
+            f'<p>{t("geofencing.intro", india=len(india), listed=len(members), open=open_all)}</p>'
             f"<ul>{''.join(counts)}</ul>"
-            f"<p><small>✅ reachable, ❌ unreachable, – not yet probed. IPv6 is not probed. "
-            f"Germany is a home connection; US/GitHub is datacenter IPs, which some sites block "
-            f"regardless of geography.</small></p>"
-            f'<input type="search" data-filter="hosts" placeholder="Filter by domain or title">'
+            f'<p><small>{t("geofencing.legend")}</small></p>'
+            f'<input type="search" data-filter="hosts" placeholder="{t('common.filter_hosts')}">'
             f'<table id="hosts"><thead>{head}</thead><tbody>{"".join(body_rows)}</tbody></table>')
-    return page("meta/geofencing", "IPv4 reachability from outside India · Pulse",
-                "IPv4 reachability of Indian government sites from Germany and the US.", body)
+    return page("meta/geofencing", t("geofencing.title"), t("geofencing.description"), body)

@@ -3,9 +3,10 @@ from collections import namedtuple
 from html import escape
 
 from checks import FAIL, NA, human
+from text import t
 
-# slug, badge (str or r->str, None hides it from badges), label, note (verb phrase), good,
-# universe, member(r), why, card (home card), href (page the badge links to).
+# slug, badge (str, r->str or r->tiers; None hides it), label, note (verb phrase), good,
+# universe, member(r), why, card (home card), href (page the badge links to). Text is in text.yml.
 Signal = namedtuple("Signal", "slug badge label note good universe member why card href",
                     defaults=(True, None))
 
@@ -41,100 +42,89 @@ def caa_violation(r):
     return issuer is not None and issuer.isdisjoint(authorized)
 
 
+def _b(slug):
+    return t(f"signals.{slug}.badge")
+
+
 # Tiered badges return [(level, text, title)]; each level is a darker green segment.
 def _hsts_badge(r):
-    t = [(1, f"HSTS {human(r['hsts_secs'])}" if r["hsts_secs"] else "HSTS", "Sends an HSTS header")]
+    b = _b("hsts")
+    tiers = [(1, b["sent"].format(age=human(r["hsts_secs"])) if r["hsts_secs"] else "HSTS", b["sent_title"])]
     if r["hsts_preload"]:
-        t.append((2, "preload", "Header carries the preload directive"))
+        tiers.append((2, b["preload"], b["preload_title"]))
     if r["preloaded"]:
-        t.append((3, "in Chrome", "On Chrome's HSTS preload list, so HTTPS-only from the first visit"))
-    return t
+        tiers.append((3, b["chrome"], b["chrome_title"]))
+    return tiers
 
 
 def _pqc_badge(r):
-    t = [(1, "PQC", "Offers X25519MLKEM768")]
+    b = _b("pqc")
+    tiers = [(1, b["offered"], b["offered_title"])]
     if "MLKEM" in r["pq_browser"]:
-        t.append((2, "default", "A browser-like offer ends up on the hybrid group"))
+        tiers.append((2, b["default"], b["default_title"]))
     if r["pq_hrr"]:
-        t.append((3, "preferred", "Forces a retry to hybrid even when the client leads with X25519"))
-    return t
+        tiers.append((3, b["preferred"], b["preferred_title"]))
+    return tiers
 
 
 def _cert_badge(r):
     d = r["detail"]["cert"]
-    return "Expired cert" if d.startswith("expired") else "Wrong-host cert" if d.startswith("hostname") else "Untrusted cert"
+    return _b("cert-problems")["expired" if d.startswith("expired") else "mismatch" if d.startswith("hostname") else "untrusted"]
+
+
+def _domain_badge(r):
+    b = _b("domain-expiring")
+    return b["soon"].format(days=r["domain_days"]) if r["domain_days"] >= 0 else b["expired"]
+
+
+def _cert_exp_badge(r):
+    b = _b("cert-expiring")
+    return b["soon"].format(days=r["cert_days"]) if r["cert_days"] else b["today"]
+
+
+def _spf_badge(r):
+    return _b("bad-spf")["missing" if r["detail"]["spf"].startswith("missing") else "broken"]
 
 
 def _dmarc_badge(r):
-    return "DMARC p=none" if r["dmarc"] == "none" else "No DMARC"
+    return _b("dmarc-weak")["none" if r["dmarc"] == "none" else "missing"]
+
+
+def S(slug, good, universe, member, badge=None, card=True, href=None):
+    """A signal; its label, note, why and static badge text come from text.yml."""
+    txt = t(f"signals.{slug}")
+    static = txt.get("badge") if isinstance(txt.get("badge"), str) else None
+    return Signal(slug, badge or static, txt["label"], txt["note"], good, universe, member, txt["why"], card, href)
 
 
 GOOD = [
-    Signal("pqc", _pqc_badge, "Post-quantum key exchange", "offer X25519MLKEM768", True, "tls",
-           lambda r: r["pqc"], "X25519MLKEM768 keeps recorded traffic safe from later quantum decryption."),
-    Signal("hsts", _hsts_badge, "HSTS", "send HSTS with a max-age of a day or more", True, "tls",
-           lambda r: r["hsts_secs"] >= 86400 or r["preloaded"], "HSTS stops downgrades to plain HTTP on later visits."),
-    Signal("dnssec", "DNSSEC", "DNSSEC", "sign their DNS with DNSSEC", True, "live",
-           lambda r: r["dnssec"], "Signed DNS stops forged answers."),
-    Signal("caa", "CAA", "CAA record", "are covered by a CAA record, their own or a parent's", True, "live",
-           lambda r: r["caa"], "CAA limits which certificate authorities may issue for the domain."),
-    Signal("ipv6", "IPv6", "Loads over IPv6", "answer over IPv6", True, "live",
-           lambda r: r["v6"], "IPv6-only and mobile networks need it."),
-    Signal("tls13", "TLS 1.3", "TLS 1.3", "offer TLS 1.3", True, "tls",
-           lambda r: r["tls13"], "TLS 1.3 drops weak options, and post-quantum key exchange needs it."),
-    Signal("prefers-pqc", None, "Prefer post-quantum", "pick the hybrid group first", True, "tls",
-           lambda r: r["pqc_pref"], "The server picks the hybrid group even when the client leads with X25519.", False),
-    Signal("hsts-preload", None, "HSTS preload", "send HSTS with the preload directive", True, "tls",
-           lambda r: r["hsts_preload"], "Preloaded sites are HTTPS-only in browsers from the first visit.", False),
+    S("pqc", True, "tls", lambda r: r["pqc"], _pqc_badge),
+    S("hsts", True, "tls", lambda r: r["hsts_secs"] >= 86400 or r["preloaded"], _hsts_badge),
+    S("dnssec", True, "live", lambda r: r["dnssec"]),
+    S("caa", True, "live", lambda r: r["caa"]),
+    S("ipv6", True, "live", lambda r: r["v6"]),
+    S("tls13", True, "tls", lambda r: r["tls13"]),
+    S("prefers-pqc", True, "tls", lambda r: r["pqc_pref"], card=False),
+    S("hsts-preload", True, "tls", lambda r: r["hsts_preload"], card=False),
 ]
 
 BAD = [
-    Signal("no-https", "No HTTPS", "No HTTPS", "answer only over plain HTTP", False, "live",
-           lambda r: not r["https"], "Without HTTPS, anyone on the network path can read or change the page."),
-    Signal("cert-problems", _cert_badge, "Certificate problems",
-           "serve an expired, untrusted or mismatched certificate", False, "tls",
-           lambda r: r["checks"]["cert"] == FAIL, "Browsers block or warn on an untrusted or expired certificate."),
-    Signal("domain-expiring", lambda r: f"Domain expires in {r['domain_days']}d" if r["domain_days"] >= 0
-           else "Domain expired", "Domain expiring",
-           "sit on a registered domain outside gov.in and nic.in that expires within 7 days, or has expired",
-           False, "all", lambda r: r["domain_days"] is not None and r["domain_days"] <= 7,
-           "A lapsed domain can be re-registered by anyone, who then controls the site and its mail."),
-    Signal("cert-expiring", lambda r: f"Cert expires in {r['cert_days']}d" if r["cert_days"] else "Cert expires today",
-           "Certificate expiring", "serve a certificate that expires within 7 days", False, "tls",
-           lambda r: r["cert_days"] is not None and 0 <= r["cert_days"] <= 7,
-           "Unless it is renewed in time, browsers will block the site."),
-    Signal("legacy-tls", "Legacy TLS", "Legacy TLS offered", "offer SSL, TLS 1.0 or TLS 1.1", False, "tls",
-           lambda r: r["checks"]["legacy"] == FAIL, "These versions are deprecated (RFC 8996)."),
-    Signal("broken-ciphers", "Broken ciphers", "Broken cipher suites", "offer NULL, export, DES or RC4 ciphers",
-           False, "tls", lambda r: r["checks"]["ciphers"] == FAIL,
-           "NULL, anonymous, export, DES and RC4 are broken; 3DES and plain CBC are only weak."),
-    Signal("no-pqc", "No PQC", "No post-quantum", "offer only classical key exchange", False, "tls",
-           lambda r: not r["pqc"], "Traffic recorded today can be decrypted once quantum computers arrive.",
-           False, "/check/pqc/#classical"),
-    Signal("emsign", "eMudhra root", "eMudhra emSign roots", "chain to an emSign G1 or G3 root", False, "tls",
-           lambda r: bool(r["emsign"]), "eMudhra's emSign G1 and G3 roots are being dropped from trust stores."),
-    Signal("p256-root", "P-256 CA", "ECDSA P-256 CA in chain",
-           "chain through a CA key on ECDSA P-256, which Chrome stops trusting on 15 Mar 2027", False, "tls",
-           lambda r: bool(r["p256_cas"]), "Chrome stops trusting CA keys on ECDSA P-256 on 15 March 2027."),
-    Signal("caa-mismatch", "CAA mismatch", "CAA mismatch",
-           "serve a certificate from a CA their CAA record does not authorize", False, "tls", caa_violation,
-           "The live certificate came from a CA the domain's CAA record does not allow."),
-    Signal("broken-ipv6", "Broken IPv6", "Broken IPv6",
-           "answer on IPv4 and have an AAAA record but fail over IPv6", False, "v4aaaa",
-           lambda r: not r["v6"], "A broken AAAA record is worse than none: IPv6 clients stall or fail."),
-    Signal("bad-spf", lambda r: "Missing SPF" if r["detail"]["spf"].startswith("missing") else "Broken SPF",
-           "Missing or broken SPF", "receive mail but publish no working SPF record", False, "mail",
-           lambda r: r["checks"]["spf"] == FAIL, "SPF lists the servers allowed to send mail as the domain."),
-    Signal("dmarc-weak", _dmarc_badge, "DMARC not enforced", "have no DMARC record, or p=none", False, "mail",
-           lambda r: r["dmarc"] in ("", "none"), "Without an enforced DMARC policy anyone can send mail as the domain."),
-    Signal("weak-dkim", "Weak DKIM key", "Weak DKIM keys", "use an RSA DKIM key under 2048 bits", False, "dkim",
-           lambda r: bool(r["dkim_weak"]), "RSA keys under 2048 bits can be factored and used to forge mail."),
-    Signal("geofenced", "Geofenced", "Geofenced", "answer from India but from no vantage point abroad", False, "live",
-           lambda r: bool(r.get("geo_blocked")), "Citizens and officials abroad cannot reach the site.",
-           True, "/meta/geofencing/"),
-    Signal("badkeys", "Compromised key", "Compromised keys", "serve a key flagged by badkeys", False, "all",
-           lambda r: bool(r["badkeys"]), "The key is known-weak or published, so others can impersonate the site.",
-           False, "/meta/badkeys/"),
+    S("no-https", False, "live", lambda r: not r["https"]),
+    S("cert-problems", False, "tls", lambda r: r["checks"]["cert"] == FAIL, _cert_badge),
+    S("domain-expiring", False, "all", lambda r: r["domain_days"] is not None and r["domain_days"] <= 7, _domain_badge),
+    S("cert-expiring", False, "tls", lambda r: r["cert_days"] is not None and 0 <= r["cert_days"] <= 7, _cert_exp_badge),
+    S("legacy-tls", False, "tls", lambda r: r["checks"]["legacy"] == FAIL),
+    S("broken-ciphers", False, "tls", lambda r: r["checks"]["ciphers"] == FAIL),
+    S("no-pqc", False, "tls", lambda r: not r["pqc"], card=False, href="/check/pqc/#classical"),
+    S("emsign", False, "tls", lambda r: bool(r["emsign"])),
+    S("p256-root", False, "tls", lambda r: bool(r["p256_cas"])),
+    S("caa-mismatch", False, "tls", caa_violation),
+    S("broken-ipv6", False, "v4aaaa", lambda r: not r["v6"]),
+    S("bad-spf", False, "mail", lambda r: r["checks"]["spf"] == FAIL, _spf_badge),
+    S("dmarc-weak", False, "mail", lambda r: r["dmarc"] in ("", "none"), _dmarc_badge),
+    S("weak-dkim", False, "dkim", lambda r: bool(r["dkim_weak"])),
+    S("geofenced", False, "live", lambda r: bool(r.get("geo_blocked")), href="/meta/geofencing/"),
+    S("badkeys", False, "all", lambda r: bool(r["badkeys"]), card=False, href="/meta/badkeys/"),
 ]
 
 SIGNALS = GOOD + BAD
