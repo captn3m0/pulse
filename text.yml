@@ -158,37 +158,35 @@ mail:
   self: Own domain
   invalid: Invalid MX
   intro: >
-    {domains} mail domains publish MX records, which name the servers that receive their mail. Grouped by the
-    operator behind each MX host; <em>{self}</em> means the MX sits under the domain itself, and
-    <em>{invalid}</em> an MX that is an IP address, not a hostname. {multi} domains split mail across more than
-    one provider. Open a provider to see its domains.
-  filter: Filter providers
+    {domains} indian government domains seemingly handle email (they list an MX record). This page checks
+    the provider used, and counts them here. Some domains use multiple providers, so counts are not exact.
+  filter: Filter mail providers. You can click on a row to see the list of domains serviced by that provider.
 
 geofencing:
-  title: IPv4 reachability from outside India · pulse.gov.in
-  description: IPv4 reachability of Indian government sites from Germany and the US.
-  heading: IPv4 reachability from outside India
+  title: Geofenced Indian Government websites · pulse.gov.in
+  description: Reachability of Indian government sites from outside India
+  heading: Reachability
   intro: >
-    Each of the {india} IPv4-reachable Indian government sites, probed over IPv4 (HTTPS and HTTP) from
-    vantage points outside India. ❌ marks a site that answered from India but not from that vantage.
-    Only sites blocked somewhere are listed: {listed} of them, blocked everywhere first.
-    {open} more answer from every vantage.
-  vantage_count: "{label}: {miss} unreachable of {seen} probed"
-  legend: >
-    ✅ reachable, ❌ unreachable, – not yet probed. IPv6 is not probed. Germany is a home connection;
-    US/GitHub is datacenter IPs, which some sites block regardless of geography.
+    A lot of Indian government websites are geofenced to be blocked outside India. This has been
+    a continous problem for users outside of India. This includes Citizens, researchers, diplomats, and anyone
+    else interested in the website. This also causes a lot of technical services (such as website performance scanners)
+    to break for the website. This page tracks such websites.
 
-# One entry per signal. badge: text on the site badge (omit to hide it from badges);
-# column: header of the detail column on its /check/ page; tabs: the two tabs, where a page has them.
+    Each website is tested from a US and German IP address. Websites that didn't open on either are listed at the top.
+    Due to technical limitations, this is currently only an ipv4 check, but I plan to improve this.
+  vantage_count: "{label}: {miss} unreachable of {seen} scanned"
+  legend: >
+    ✅ reachable, ❌ unreachable, – not yet scanned.
+
 signals:
   pqc:
     label: Post-quantum key exchange
-    note: offer X25519MLKEM768
-    why: X25519MLKEM768 keeps recorded traffic safe from later quantum decryption.
+    note: offer <pre>X25519MLKEM768</pre>
+    why: <tt>X25519MLKEM768</tt> keeps recorded traffic safe from later quantum decryption.
     column: Hybrid group
     badge:
       offered: PQC
-      offered_title: Offers X25519MLKEM768
+      offered_title: Offers <pre>X25519MLKEM768</pre>
       default: default
       default_title: A browser-like offer ends up on the hybrid group
       preferred: preferred
@@ -199,19 +197,19 @@ signals:
       column: Highest TLS
   hsts:
     label: HSTS
-    note: send HSTS with a max-age of a day or more
+    note: An HSTS (HTTPS Strict Transport Security) header is configured with a minimum age of 1 day.
     why: HSTS stops downgrades to plain HTTP on later visits.
     column: max-age
     badge:
       sent: "HSTS {age}"
-      sent_title: Sends an HSTS header
+      sent_title: HSTS header configured
       preload: preload
       preload_title: Header carries the preload directive
       chrome: in Chrome
       chrome_title: On Chrome's HSTS preload list, so HTTPS-only from the first visit
     tabs:
       with: HSTS
-      without: No or short HSTS
+      without: No HSTS
       column: HSTS header
   dnssec:
     label: DNSSEC
@@ -334,8 +332,8 @@ signals:
       broken: Broken SPF
   dmarc-weak:
     label: DMARC not enforced
-    note: have no DMARC record, or p=none
-    why: Without an enforced DMARC policy anyone can send mail as the domain.
+    note: have no DMARC record, or DMARC is not enforced
+    why: Without an enforced DMARC policy, it is easier for scammers to send forged emails.
     column: DMARC
     badge:
       none: DMARC p=none
@@ -344,8 +342,7 @@ signals:
     label: Weak DKIM keys
     note: use an RSA DKIM key under 2048 bits
     why: >
-      RFC 8301 asks for 2048-bit DKIM keys. 1024-bit keys have not been publicly factored but leave a
-      thin margin; keys under 1024 bits are rejected by verifiers, so their signatures count for nothing.
+      The general recommendation in 2026 is to use a 3072 bit key (or 2048 at the minimum).
     column: Weak selectors
     badge:
       weak: Weak DKIM key
@@ -353,11 +350,11 @@ signals:
   geofenced:
     label: Geofenced
     badge: Geofenced
-    note: answer from India but from no vantage point abroad
-    why: Citizens and officials abroad cannot reach the site.
+    note: Website is blocked outside of India
+    why: Users outside India cannot reach the site.
     column: Unreachable from
   badkeys:
     label: Compromised keys
     badge: Compromised key
     note: serve a key flagged by badkeys
-    why: The key is known-weak or published, so others can impersonate the site.
+    why: The key is known-weak or published, and considered broken.
