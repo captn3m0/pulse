@@ -1,5 +1,6 @@
 """Render static, crawlable HTML into public/ from results/ and domains/hosts.tsv (stdlib only)."""
 import json
+from datetime import datetime, timezone
 import os
 import re
 import shutil
@@ -12,7 +13,7 @@ import ca as camod
 import geo
 import mail
 import signals as sg
-from checks import PASS, evaluate, human, registrable, served_tls
+from checks import PASS, cert_days_left, evaluate, human, registrable, served_tls
 
 root = Path(__file__).resolve().parent.parent
 out = root / "public"
@@ -28,6 +29,8 @@ except Exception:
 
 _caaf = root / "domains" / "caa.json"
 CAA_TREE = json.loads(_caaf.read_text()) if _caaf.exists() else {}
+_rdf = root / "domains" / "rdap.json"
+RDAP = json.loads(_rdf.read_text()) if _rdf.exists() else {}
 _bkf = root / "domains" / "badkeys.json"
 BADKEYS = json.loads(_bkf.read_text()) if _bkf.exists() else {}
 
@@ -38,6 +41,14 @@ def effective_caa(host, leaf):
     if e:
         return e["caa"], ("self" if e["from"] == host else e["from"])
     return (leaf, "self") if leaf else ([], None)
+
+
+def domain_days(host):
+    # Days until the registered domain lapses, from rdap.py; None for gov.in, nic.in and unknowns.
+    e = RDAP.get(registrable(host), {}).get("expires")
+    if not e:
+        return None
+    return (datetime.strptime(e, "%Y-%m-%d").replace(tzinfo=timezone.utc) - datetime.now(timezone.utc)).days
 
 
 def slug(s):
@@ -98,7 +109,8 @@ def summarise(r, meta, ca_path=None):
         "dmarc": m.group(1).lower() if m else ("none" if dmarc else ""),
         "mta_sts": bool(r["email"]["mta_sts"]),
         "dkim_weak": [d["selector"] for d in r["email"]["dkim"] if d["type"] == "rsa" and (d["bits"] or 4096) < 2048],
-        "p256_cas": camod.chain_p256_cas(r),
+        "p256_cas": camod.chain_p256_cas(r), "cert_days": cert_days_left(r),
+        "domain_days": domain_days(r["host"]),
         "ca_org": camod.issuer_org(r),
     }
 
@@ -165,7 +177,7 @@ def card(sig, rows, link=True):
     inner = (f'<article class="metric"><header>{escape(sig.label)}</header><p class="big">{n}</p>'
              f'<progress value="{n}" max="{len(u) or 1}" class="{"good" if sig.good else "bad"}"></progress>'
              f'<small>{pct(n, len(u))} of {len(u)} {escape(sig.note)}</small></article>')
-    return f'<a class="metric-link" href="/check/{sig.slug}/">{inner}</a>' if link else inner
+    return f'<a class="metric-link" href="{sg.href(sig)}">{inner}</a>' if link else inner
 
 
 def card_grids(rows, link=True):
@@ -293,7 +305,6 @@ def _caa(r):
 DETAIL = {
     "pqc": ("Hybrid group", lambda r: escape(", ".join(r["pq_groups"])) or "—"),
     "prefers-pqc": ("How it prefers PQ", _pq_pref),
-    "no-tls13": ("Versions offered", lambda r: escape(", ".join(r["tls_offered"])) or "—"),
     "emsign": ("Chain (issuer ← root)", lambda r: escape(" ← ".join(r["emsign_chain"])) or "—"),
     "legacy-tls": ("Legacy offered", _detail("legacy")),
     "cert-problems": ("Problem", _detail("cert")),
@@ -306,12 +317,21 @@ DETAIL = {
     "caa-mismatch": ("CAA vs issuer", lambda r: escape(
         f"authorizes {', '.join(c for c in r['caa_list'] if c != ';') or 'no CA'}; issued by {r['ca_org']}")),
     "dmarc-weak": ("DMARC", lambda r: escape("p=" + r["dmarc"] if r["dmarc"] else "no DMARC record")),
+    "bad-spf": ("Problem", _detail("spf")),
+    "domain-expiring": ("Registration", lambda r: escape(
+        f'{registrable(r["h"])} ' + (f'expires in {r["domain_days"]} days' if r["domain_days"] >= 0
+                                     else f'expired {-r["domain_days"]} days ago')
+        + f' ({RDAP[registrable(r["h"])]["expires"]}, {RDAP[registrable(r["h"])]["registrar"] or "registrar unknown"})')),
+    "cert-expiring": ("Expires", lambda r: f'in {r["cert_days"]} days' if r["cert_days"] else "today"),
+    "geofenced": ("Unreachable from", lambda r: escape(", ".join(r["geo_blocked"]))),
     "weak-dkim": ("Weak selectors", lambda r: escape(", ".join(r["dkim_weak"])) or "—"),
     "p256-root": ("P-256 CA", lambda r: escape(", ".join(r["p256_cas"])) or "—"),
 }
 
 # Per-view row order; the rest sort by host. Preload sorts on-list and submittable first.
-VIEW_SORT = {"hsts-preload": _preload_rank, "no-hsts": lambda r: (-r["hsts_secs"], r["h"]),
+VIEW_SORT = {"domain-expiring": lambda r: (r["domain_days"], r["h"]),
+             "cert-expiring": lambda r: (r["cert_days"], r["h"]),
+             "hsts-preload": _preload_rank, "no-hsts": lambda r: (-r["hsts_secs"], r["h"]),
              "prefers-pqc": lambda r: (not r["pq_hrr"], r["h"])}
 
 
@@ -331,6 +351,8 @@ def focus_table(members, header, cell, tid="hosts"):
 
 # Low-adoption views get a second tab for the sites without: slug -> (tab, other tab, anchor, detail).
 TABS = {
+    "tls13": ("TLS 1.3", "No TLS 1.3", "without",
+              ("Versions offered", lambda r: escape(", ".join(r["tls_offered"])) or "—")),
     "pqc": ("Post-quantum", "Classical only", "classical",
             ("Highest TLS", lambda r: escape(r["tls_max"]) or "—")),
     "ipv6": ("Loads over IPv6", "IPv4 only", "ipv4-only",
@@ -626,7 +648,9 @@ def main():
         s["detail"] = {k: v[1] for k, v in c.items()}
         raw["checks"] = c
         rows.append(s)
+    blocked = geo.blocked_abroad()
     for r in rows:
+        r["geo_blocked"] = blocked.get(r["h"], []) if r["v4"] else []
         r["signals"] = [x.slug for x in sg.present(r)]
     (out / "data.json").write_text(json.dumps(
         [{k: v for k, v in r.items() if k != "detail"} for r in rows],

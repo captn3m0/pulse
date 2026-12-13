@@ -22,6 +22,17 @@ def vantage_data(base):
     return out
 
 
+def blocked_abroad():
+    """host -> vantage labels, for hosts that failed from every vantage that probed them."""
+    data = [(label, vantage_data(base)) for base, label in VANTAGES]
+    out = {}
+    for h in {h for _, d in data for h in d}:
+        seen = [(label, d[h]) for label, d in data if h in d]
+        if not any(ok for _, ok in seen):
+            out[h] = [label for label, _ in seen]
+    return out
+
+
 def _cell(state):
     if state is None:
         return '<td><span title="not yet probed">–</span></td>'

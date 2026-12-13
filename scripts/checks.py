@@ -60,6 +60,18 @@ def _ago(stamp, now):
     return days if days >= 0 else None
 
 
+def cert_days_left(r, now=None):
+    """Days until the soonest served leaf certificate expires, or None."""
+    now = now or datetime.now(timezone.utc)
+    left = []
+    for t in items(r, "cert_notAfter"):
+        try:
+            left.append((datetime.strptime(t["finding"], "%Y-%m-%d %H:%M").replace(tzinfo=timezone.utc) - now).days)
+        except ValueError:
+            pass
+    return min(left) if left else None
+
+
 def cert_problem(r, now=None):
     """'' if browsers accept the certificate, else 'expired ...', 'untrusted: ...' or 'hostname mismatch'."""
     now = now or datetime.now(timezone.utc)
@@ -87,6 +99,32 @@ def cert_problem(r, now=None):
                     + (f"; trusted by {', '.join(ok)}" if ok else ""))
     if any(t["severity"] in ("HIGH", "CRITICAL") for t in items(r, "cert_trust")):
         return "hostname mismatch: certificate does not name this host"
+    return ""
+
+
+SPF_TERM = re.compile(r"[-~?+]?(all|include:\S+|a|a[:/]\S+|mx|mx[:/]\S+|ip4:\S+|ip6:\S+|exists:\S+|ptr|ptr:\S+)$|(redirect|exp)=\S+$")
+
+
+def spf_problem(txts):
+    """'' if the SPF record works, else 'missing ...' or 'broken: <why>'."""
+    recs = [t for t in txts if t.lower().split()[:1] == ["v=spf1"]]
+    if not recs:
+        return "missing: no SPF record"
+    if len(recs) > 1:
+        return f"broken: {len(recs)} SPF records, which receivers treat as an error"
+    terms = recs[0].lower().split()[1:]
+    junk = [t for t in terms if not SPF_TERM.match(t)]
+    if junk:
+        return f"broken: unknown term {junk[0]!r}, so the whole record is an error"
+    if "+all" in terms or "all" in terms:
+        return "broken: +all lets any server send as the domain"
+    if "?all" in terms:
+        return "broken: ?all is neutral, so it rejects no one"
+    if not any(t.lstrip("-~?+") == "all" or t.startswith("redirect=") for t in terms):
+        return "broken: no all or redirect, so other senders are not rejected"
+    wide = [t for t in terms if (m := re.match(r"[-~?+]?ip4:[\d.]+/(\d+)$", t)) and int(m.group(1)) < 16]
+    if wide:
+        return f"broken: {wide[0]} authorizes a huge address range"
     return ""
 
 
@@ -146,8 +184,8 @@ def evaluate(r, s):
         for k in ("spf", "dmarc", "dkim", "mta_sts"):
             c[k] = (NA, "no MX")
     else:
-        spf = " ".join(r["email"]["spf"])
-        c["spf"] = (FAIL, "+all allows anyone") if "+all" in spf else (PASS, "") if spf else (FAIL, "missing")
+        bad = spf_problem(r["email"]["spf"])
+        c["spf"] = (FAIL, bad) if bad else (PASS, "")
         d = s["dmarc"]
         c["dmarc"] = (PASS, "") if d == "reject" else (FAIL, f"p={d}" if d else "missing")
         keys = r["email"]["dkim"]

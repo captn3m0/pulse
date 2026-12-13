@@ -11,7 +11,7 @@ trap 'rm -rf "$tmp"' EXIT
 
 q() { dig +short +time=3 +tries=2 "@$dns" "$@" 2>/dev/null | grep -v "^;"; }  # timeouts print ";; ..." to stdout
 ips() { q "$1" "$host" | grep -E "$2" | sort -u | jq -Rn '[inputs]'; }
-txt() { q TXT "$1" | tr -d '"' | grep -iE "$2" | sort -u | jq -Rn '[inputs]'; }
+txt() { q TXT "$1" | sed 's/" "//g' | tr -d '"' | grep -iE "$2" | sort -u | jq -Rn '[inputs]'; }
 
 a=$(ips A '^[0-9.]+$')
 aaaa=$(ips AAAA ':')
