@@ -97,7 +97,7 @@ def page(path, title, desc, body, jsonld=None):
 {body}
 </main>
 <footer class="container"><p><small>Scanned from Bengaluru with <a href="https://testssl.sh/">testssl.sh</a> and OpenSSL.
-Raw data on <a href="{repo}">GitHub</a>. <a href="/#corrections">Report a correction</a>.</small></p></footer>
+Raw data on <a href="{repo}">GitHub</a>. <a href="/about/">About</a> · <a href="/corrections/">Report a correction</a>.</small></p></footer>
 </body>
 </html>
 """
@@ -148,45 +148,102 @@ HOST_HEAD = ("<tr><th>Host</th>" + "".join(f"<th>{c}</th>" for c in CATEGORIES) 
              "<th>emSign root</th><th>HSTS</th><th>DMARC</th><th>Weak DKIM</th></tr>")
 
 
-def meter(label, n, d, note="", good=True):
-    share = round(100 * n / d) if d else 0
-    return (f'<article class="metric"><header>{escape(label)}</header><p class="big">{share}%</p>'
-            f'<progress value="{n}" max="{d or 1}" class="{"" if good else "bad"}"></progress>'
-            f'<small>{n} of {d} {escape(note)}</small></article>')
+def subset(rows, which):
+    if which == "live":
+        return [r for r in rows if r["v4"] or r["v6"]]
+    if which == "tls":
+        return [r for r in rows if r["checks"]["tls13"] != NA]
+    if which == "aaaa":
+        return [r for r in rows if r["aaaa"]]
+    if which == "dkim":
+        return [r for r in rows if r["checks"]["dkim"] != NA]
+    if which.startswith("cat:"):
+        return [r for r in rows if r["verdict"][which[4:]] != NA]
+    return rows
 
 
-def progress(rows):
-    live = [r for r in rows if r["v4"] or r["v6"]]
-    tls = [r for r in live if r["checks"]["tls13"] != NA]
-    em = [r for r in tls if r["emsign"]]
-    g1 = sum(any("G1" in x for x in r["emsign"]) for r in em)
-    g3 = sum(any("G3" in x for x in r["emsign"]) for r in em)
-    v6 = [r for r in live if r["aaaa"]]
-    return f"""<h2>Progress</h2>
-<p>{len(rows)} sites, {len(live)} reachable, {len(tls)} with a TLS scan. A site passes a category only if it passes every check in it.</p>
-<div class="grid metrics">
-{"".join(meter(f"Pass {c}", sum(r["verdict"][c] == PASS for r in live), sum(r["verdict"][c] != NA for r in live), "applicable sites") for c in CATEGORIES)}
-</div>
-<div class="grid metrics">
-{meter("Post-quantum key exchange", sum(r["pqc"] for r in tls), len(tls), "TLS sites offer X25519MLKEM768")}
-{meter("Prefers post-quantum", sum(r["pqc_pref"] for r in tls), len(tls), "TLS sites pick hybrid first")}
-{meter("TLS 1.3", sum(r["tls13"] for r in tls), len(tls), "TLS sites")}
-{meter("Still on legacy TLS", sum(r["checks"]["legacy"] == "fail" for r in tls), len(tls), "offer SSL, TLS 1.0 or 1.1", False)}
-</div>
-<div class="grid metrics">
-<article class="metric"><header>eMudhra emSign roots left</header><p class="big">{len(em)}</p>
-<progress value="{len(tls) - len(em)}" max="{len(tls) or 1}"></progress>
-<small>{len(em)} of {len(tls)} TLS sites still chain to emSign: G1 {g1}, G3 {g3}</small></article>
-{meter("Loads over IPv6", sum(r["v6"] for r in live), len(live), "reachable sites")}
-{meter("Broken IPv6", sum(not r["v6"] for r in v6), len(v6), "sites with AAAA fail over IPv6", False)}
-{meter("HTTPS", sum(r["https"] for r in live), len(live), "reachable sites")}
-</div>
-<div class="grid metrics">
-{meter("DMARC reject", sum(r["dmarc"] == "reject" for r in rows), len(rows), "domains")}
-{meter("SPF", sum(r["spf"] for r in rows), len(rows), "domains")}
-{meter("Weak DKIM keys", sum(bool(r["dkim_weak"]) for r in rows), sum(r["checks"]["dkim"] != NA for r in rows), "domains with DKIM found", False)}
-{meter("DNSSEC", sum(r["dnssec"] for r in rows), len(rows), "hosts")}
-</div>"""
+# Each view is one clickable home-page card and one /check/<slug>/ page listing its members.
+# good=True cards celebrate adopters; good=False cards collect the sites with a problem.
+# fields: slug, label, note (verb phrase), good, universe subset, member predicate.
+VIEWS = [
+    ("fail-https", "Fails HTTPS checks", "fail an HTTPS check", False, "cat:HTTPS", lambda r: r["verdict"]["HTTPS"] == "fail"),
+    ("fail-modern", "Fails modern-TLS checks", "fail a modern-TLS check", False, "cat:Modern", lambda r: r["verdict"]["Modern"] == "fail"),
+    ("fail-email", "Fails email checks", "fail an email check", False, "cat:Email", lambda r: r["verdict"]["Email"] == "fail"),
+    ("fail-dns", "Fails DNS checks", "fail a DNS check", False, "cat:DNS", lambda r: r["verdict"]["DNS"] == "fail"),
+    ("pqc", "Post-quantum key exchange", "offer X25519MLKEM768", True, "tls", lambda r: r["pqc"]),
+    ("prefers-pqc", "Prefer post-quantum", "pick the hybrid group first", True, "tls", lambda r: r["pqc_pref"]),
+    ("no-tls13", "No TLS 1.3", "do not offer TLS 1.3", False, "tls", lambda r: not r["tls13"]),
+    ("legacy-tls", "Legacy TLS offered", "offer SSL, TLS 1.0 or TLS 1.1", False, "tls", lambda r: r["checks"]["legacy"] == "fail"),
+    ("cert-problems", "Certificate problems", "serve an expired, untrusted or mismatched certificate", False, "tls", lambda r: r["checks"]["cert"] == "fail"),
+    ("broken-ciphers", "Broken cipher suites", "offer NULL, export, DES or RC4 ciphers", False, "tls", lambda r: r["checks"]["ciphers"] == "fail"),
+    ("emsign", "eMudhra emSign roots", "chain to an emSign G1 or G3 root", False, "tls", lambda r: bool(r["emsign"])),
+    ("no-hsts", "No HSTS", "miss HSTS or set it under 6 months", False, "tls", lambda r: r["checks"]["hsts"] == "fail"),
+    ("ipv6", "Loads over IPv6", "answer over IPv6", True, "live", lambda r: r["v6"]),
+    ("broken-ipv6", "Broken IPv6", "have an AAAA record but do not answer over IPv6", False, "aaaa", lambda r: not r["v6"]),
+    ("dnssec", "DNSSEC", "sign their DNS with DNSSEC", True, "all", lambda r: r["dnssec"]),
+    ("caa", "CAA record", "publish a CAA record", True, "all", lambda r: r["caa"]),
+    ("no-spf", "No SPF", "publish no SPF record", False, "all", lambda r: not r["spf"]),
+    ("dmarc-weak", "DMARC not enforced", "have no DMARC p=reject policy", False, "all", lambda r: r["dmarc"] != "reject"),
+    ("weak-dkim", "Weak DKIM keys", "use an RSA DKIM key under 2048 bits", False, "dkim", lambda r: bool(r["dkim_weak"])),
+]
+
+
+def card(v, rows):
+    slug_, label, note, good, universe, member = v
+    u = subset(rows, universe)
+    n = sum(1 for r in u if member(r))
+    return (f'<a class="metric-link" href="/check/{slug_}/"><article class="metric">'
+            f'<header>{escape(label)}</header><p class="big">{n}</p>'
+            f'<progress value="{n}" max="{len(u) or 1}" class="{"" if good else "bad"}"></progress>'
+            f'<small>{pct(n, len(u))} of {len(u)} {escape(note)}</small></article></a>')
+
+
+def card_grid(rows):
+    return f'<div class="grid metrics">{"".join(card(v, rows) for v in VIEWS)}</div>'
+
+
+def host_table(members):
+    return (f'<input type="search" data-filter="hosts" placeholder="Filter by domain or title">'
+            f'<table id="hosts"><thead>{HOST_HEAD}</thead><tbody>'
+            + ("".join(host_row(r) for r in members) or '<tr><td colspan="99">No sites.</td></tr>')
+            + "</tbody></table>")
+
+
+def check_page(v, rows):
+    slug_, label, note, good, universe, member = v
+    u = subset(rows, universe)
+    members = sorted((r for r in u if member(r)), key=lambda r: r["h"])
+    body = (f"<h1>{escape(label)}</h1>"
+            f"<p>{len(members)} of {len(u)} sites {escape(note)} ({pct(len(members), len(u))}).</p>"
+            + host_table(members))
+    return page(f"check/{slug_}", f"{label} · Pulse", f"Indian government sites that {note}.", body)
+
+
+def about_page():
+    checks = "".join(f"<tr><td>{escape(c)}</td><td>{escape(l)}</td><td><small>{escape(y)}</small></td></tr>" for _, l, c, y in CHECKS)
+    body = f"""<h1>About Pulse</h1>
+<p>Every site gets a <a href="https://testssl.sh/">testssl.sh</a> scan (protocols, certificates, cipher lists,
+key exchange, headers) and four OpenSSL probes: X25519MLKEM768 only, SecP256r1MLKEM768 only, a browser-like offer,
+and a hybrid offer carrying only an X25519 key share (a hybrid result there means the server prefers post-quantum and
+forced a HelloRetryRequest). "Loads over IPv6" means an HTTP response over IPv6, not just an AAAA record. emSign G1 and
+G3 roots are flagged from the served chain. DKIM is checked on common selectors only. Scans run daily from Bengaluru.</p>
+<h2>Checks</h2>
+<p>Every check passes or fails; there is no score. A site passes a category only if every applicable check in it passes.
+Checks that do not apply, such as MTA-STS for a domain without MX, are skipped. Unreachable sites are not rated.</p>
+<table><thead><tr><th>Category</th><th>Check</th><th>Why it matters</th></tr></thead><tbody>{checks}</tbody></table>"""
+    return page("about", "About · Pulse", "How Pulse scans Indian government websites and what each check means.", body)
+
+
+def corrections_page():
+    body = """<h1>Report a correction</h1>
+<p>Wrong group, a site that is not a government site, or a missing site? Let me know.</p>
+<form name="corrections" method="POST" data-netlify="true" netlify-honeypot="website" action="/thanks.html">
+<p hidden><label>Leave empty <input name="website"></label></p>
+<label>Host <input name="host" required></label>
+<label>What is wrong <textarea name="message" required></textarea></label>
+<button type="submit">Send</button>
+</form>"""
+    return page("corrections", "Report a correction · Pulse", "Report a wrong group or missing Indian government website.", body)
 
 
 def kv(rows):
@@ -313,42 +370,26 @@ def main():
     urls = []
     for g, rs in sorted(by.items()):
         body = (f"<h1>{escape(g)}</h1><table><thead><tr>{STAT_HEAD}</tr></thead><tbody><tr>{stat_cells(stats(rs))}</tr></tbody></table>"
-                f'<input type="search" data-filter="hosts" placeholder="Filter sites"><table id="hosts"><thead>{HOST_HEAD}</thead><tbody>'
-                + "".join(host_row(r) for r in sorted(rs, key=lambda r: r["h"])) + "</tbody></table>")
+                + host_table(sorted(rs, key=lambda r: r["h"])))
         urls.append(page(f"g/{slug(g)}", f"{g}: government website security · Pulse",
                          f"TLS 1.3, post-quantum, IPv6 and email security for {len(rs)} {g} websites.", body))
     for r in rows:
         urls.append(host_page(raws[r["h"]], r, raws[r["h"]]["checks"]))
+    for v in VIEWS:
+        urls.append(check_page(v, rows))
+    urls.append(about_page())
+    urls.append(corrections_page())
     total = stats(rows)
     groups = "".join(f'<tr><td><a href="/g/{slug(g)}/">{escape(g)}</a></td>{stat_cells(stats(rs))}</tr>'
                      for g, rs in sorted(by.items(), key=lambda x: -len(x[1])))
     body = f"""<h1>Pulse</h1>
 <p>How Indian government websites do on TLS 1.3, post-quantum hybrid key exchange (X25519MLKEM768),
-IPv6, eMudhra emSign certificate chains and email authentication. {total["sites"]} sites, {total["live"]} reachable;
-percentages are of reachable sites. Each site is rescanned weekly from Bengaluru.</p>
-{progress(rows)}
+IPv6, eMudhra emSign certificate chains and email authentication. {total["sites"]} sites, {total["live"]} reachable.
+Each card opens the list of sites behind it. <a href="/about/">How this works</a>.</p>
+{card_grid(rows)}
 <h2>By group</h2>
-<input type="search" data-filter="groups" placeholder="Filter groups">
-<table id="groups"><thead><tr><th>Group</th>{STAT_HEAD}</tr></thead><tbody>{groups}</tbody></table>
-<h2 id="checks">Checks</h2>
-<p>Every check passes or fails; there is no score. A site passes a category only if every applicable check in it passes.
-Checks that do not apply, such as MTA-STS for a domain without MX, are skipped. Unreachable sites are not rated.</p>
-<table><thead><tr><th>Category</th><th>Check</th><th>Why it matters</th></tr></thead><tbody>
-{"".join(f"<tr><td>{escape(c)}</td><td>{escape(l)}</td><td><small>{escape(y)}</small></td></tr>" for _, l, c, y in CHECKS)}
-</tbody></table>
-<h2>Method</h2>
-<p>Each site gets a <a href="https://testssl.sh/">testssl.sh</a> scan (protocols, certificates, key exchange, headers)
-and four OpenSSL probes: X25519MLKEM768 only, SecP256r1MLKEM768 only, a browser-like offer, and a hybrid offer with only an
-X25519 key share (a hybrid result there means the server prefers post-quantum and forced a HelloRetryRequest).
-"Loads over IPv6" means an HTTP response over IPv6, not just an AAAA record. emSign G1 and G3 roots are flagged from the
-served chain. DKIM is checked on common selectors only.</p>
-<h2 id="corrections">Corrections</h2>
-<form name="corrections" method="POST" data-netlify="true" netlify-honeypot="website" action="/thanks.html">
-<p hidden><label>Leave empty <input name="website"></label></p>
-<label>Host <input name="host" required></label>
-<label>What is wrong (wrong group, missing site, not a government site) <textarea name="message" required></textarea></label>
-<button type="submit">Send</button>
-</form>"""
+<input type="search" data-filter="groups" placeholder="Filter by group">
+<table id="groups"><thead><tr><th>Group</th>{STAT_HEAD}</tr></thead><tbody>{groups}</tbody></table>"""
     dataset = {"@context": "https://schema.org", "@type": "Dataset", "name": "Pulse: Indian government website security",
                "description": "Daily TLS, post-quantum, IPv6 and email security scans of Indian government websites.",
                "url": base + "/", "license": "https://creativecommons.org/publicdomain/zero/1.0/",
