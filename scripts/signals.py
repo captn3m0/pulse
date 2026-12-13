@@ -49,6 +49,11 @@ def _no_hsts_badge(r):
     return f"HSTS only {human(r['hsts_secs'])}" if r["hsts_secs"] else "No HSTS"
 
 
+def _cert_badge(r):
+    d = r["detail"]["cert"]
+    return "Expired cert" if d.startswith("expired") else "Wrong-host cert" if d.startswith("hostname") else "Untrusted cert"
+
+
 def _dmarc_badge(r):
     return "DMARC p=none" if r["dmarc"] == "none" else "No DMARC"
 
@@ -75,7 +80,7 @@ GOOD = [
 BAD = [
     Signal("no-https", "No HTTPS", "No HTTPS", "answer only over plain HTTP", False, "live",
            lambda r: not r["https"], "Without HTTPS, anyone on the network path can read or change the page."),
-    Signal("cert-problems", "Certificate problem", "Certificate problems",
+    Signal("cert-problems", _cert_badge, "Certificate problems",
            "serve an expired, untrusted or mismatched certificate", False, "tls",
            lambda r: r["checks"]["cert"] == FAIL, "Browsers block or warn on an untrusted or expired certificate."),
     Signal("legacy-tls", "Legacy TLS", "Legacy TLS offered", "offer SSL, TLS 1.0 or TLS 1.1", False, "tls",

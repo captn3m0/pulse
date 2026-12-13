@@ -1,5 +1,6 @@
 """Pass/fail checks per host; signals.py turns them into good and bad signals."""
 import re
+from datetime import datetime, timezone
 
 PASS, FAIL, NA, INFO = "pass", "fail", "n/a", "info"
 # Browsers honour any max-age above 0; under a day it lapses between most visits, so it counts as missing.
@@ -46,6 +47,49 @@ def offered(r, prefix):
     return any(t["finding"].startswith("offered") for t in items(r, prefix))
 
 
+STORES = ("Mozilla", "Microsoft", "Linux", "Apple", "Java")
+WHY = {"chain incomplete": "server does not send its intermediate certificate",
+       "self signed": "self-signed certificate", "self signed CA in chain": "chains to a private CA"}
+
+
+def _ago(stamp, now):
+    try:
+        days = (now - datetime.strptime(stamp, "%Y-%m-%d %H:%M").replace(tzinfo=timezone.utc)).days
+    except ValueError:
+        return None
+    return days if days >= 0 else None
+
+
+def cert_problem(r, now=None):
+    """'' if browsers accept the certificate, else 'expired ...', 'untrusted: ...' or 'hostname mismatch'."""
+    now = now or datetime.now(timezone.utc)
+    for t in items(r, "cert_notAfter"):
+        d = _ago(t["finding"], now)
+        if d is not None:
+            return f"expired {d} days ago ({t['finding'][:10]})"
+    for t in items(r, "intermediate_cert_notAfter"):
+        d = _ago(t["finding"], now)
+        if d is not None:
+            return f"expired: intermediate certificate expired {d} days ago ({t['finding'][:10]})"
+    for t in items(r, "cert_chain_of_trust"):
+        f = t["finding"]
+        if t["severity"] in ("OK", "INFO"):
+            continue
+        m = re.match(r"failed \((.+?)\)", f)
+        if m:
+            return "untrusted: " + WHY.get(m.group(1), m.group(1))
+        # "Some certificate trust checks failed -> Java (x) , OK -> Mozilla ..." names the stores per side.
+        failed = [st for st in STORES if re.search(rf"{st} \(", f.split("OK ->")[0])]
+        if set(failed) - {"Java"}:
+            why = re.search(r"\(([^)]+)\)", f)
+            ok = [st for st in STORES if st not in failed]
+            return (f"untrusted by {', '.join(failed)}" + (f" ({WHY.get(why.group(1), why.group(1))})" if why else "")
+                    + (f"; trusted by {', '.join(ok)}" if ok else ""))
+    if any(t["severity"] in ("HIGH", "CRITICAL") for t in items(r, "cert_trust")):
+        return "hostname mismatch: certificate does not name this host"
+    return ""
+
+
 def evaluate(r, s):
     """Return {check id: (status, detail)} for raw results r and summary s."""
     # s["https"] now means "serves TLS" (from testssl), so a bad cert or RC4-only server
@@ -67,17 +111,8 @@ def evaluate(r, s):
         for k in ("cert", "tls13", "legacy", "ciphers", "pqc", "pqc_pref", "emsign", "hsts", "testssl"):
             c[k] = (NA, "no TLS scan")
     else:
-        trust = [t["severity"] for t in items(r, "cert_chain_of_trust")]
-        match = [t["severity"] for t in items(r, "cert_trust")]
-        expiry = [t["severity"] for t in items(r, "cert_notAfter")]
-        if any(v not in ("OK", "INFO") for v in trust):
-            c["cert"] = (FAIL, "chain of trust fails")
-        elif any(v in ("HIGH", "CRITICAL") for v in match):
-            c["cert"] = (FAIL, "hostname mismatch")
-        elif "CRITICAL" in expiry:
-            c["cert"] = (FAIL, "expired")
-        else:
-            c["cert"] = (PASS, "")
+        bad = cert_problem(r)
+        c["cert"] = (FAIL, bad) if bad else (PASS, "")
         c["tls13"] = (PASS, "") if s["tls13"] else (FAIL, "")
         old = [n for k, n in (("SSLv2", "SSLv2"), ("SSLv3", "SSLv3"), ("TLS1", "TLS 1.0"), ("TLS1_1", "TLS 1.1")) if offered(r, k)]
         c["legacy"] = (FAIL, ", ".join(old) + " offered") if old else (PASS, "")
