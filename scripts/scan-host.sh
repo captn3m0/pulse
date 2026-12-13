@@ -33,12 +33,14 @@ group() {
     | sed -n 's/^Negotiated TLS1.3 group: //p' | head -1
 }
 pqc=null
+# server_prefers_hybrid: the client ranks X25519 first and sends only its share; picking hybrid
+# anyway costs the server a HelloRetryRequest, so it reflects the server's own preference.
 if [ "$a$aaaa" != "[][]" ]; then
   pqc=$(jq -n --arg only "$(group X25519MLKEM768)" --arg p256 "$(group SecP256r1MLKEM768)" \
-    --arg browser "$(group '*X25519MLKEM768:*X25519:secp256r1')" --arg hrr "$(group 'X25519MLKEM768:*X25519')" \
+    --arg browser "$(group '*X25519MLKEM768:*X25519:secp256r1')" --arg pref "$(group '*X25519:X25519MLKEM768')" \
     '{X25519MLKEM768: ($only != ""), SecP256r1MLKEM768: ($p256 != ""),
       browser_offer: (if $browser == "" then null else $browser end),
-      hrr_to_hybrid: ($hrr == "X25519MLKEM768")}')
+      server_prefers_hybrid: ($pref == "X25519MLKEM768")}')
   fam=(-4); [ "$a" = "[]" ] && fam=(-6)
   timeout 900 "$testssl" --jsonfile "$tmp/t.json" --quiet --color 0 --warnings off --ip one --sneaky \
     --connect-timeout 10 --openssl-timeout 10 "${fam[@]}" -p -S -f -h -s "$host" >/dev/null 2>&1

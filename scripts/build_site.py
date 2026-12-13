@@ -114,9 +114,11 @@ def summarise(r, meta, ca_path=None):
         "hsts_age": max(hsts_secs) // 86400 if hsts_secs else 0, "hsts_secs": max(hsts_secs, default=0),
         "caa_list": caa_list,
         "pqc": bool(pqc.get("X25519MLKEM768")) or "MLKEM" in kems,
-        "pqc_pref": bool(pqc.get("hrr_to_hybrid")) or "MLKEM" in (pqc.get("browser_offer") or ""),
-        "pq_groups": [g for g in ("X25519MLKEM768", "SecP256r1MLKEM768") if pqc.get(g)],
-        "pq_hrr": bool(pqc.get("hrr_to_hybrid")), "pq_browser": pqc.get("browser_offer") or "",
+        "pqc_pref": bool(pqc.get("server_prefers_hybrid")),  # older scans lack this probe: counted as no
+        # Every post-quantum group testssl saw, plus what our own OpenSSL probes confirmed.
+        "pq_groups": sorted({g for g in kems.split() if "MLKEM" in g or "Kyber" in g}
+                            | {g for g in ("X25519MLKEM768", "SecP256r1MLKEM768") if pqc.get(g)}),
+        "pq_hrr": bool(pqc.get("server_prefers_hybrid")), "pq_browser": pqc.get("browser_offer") or "",
         "kyber_draft": "Kyber" in kems,
         "emsign": emsign_chain[-1:],
         "emsign_chain": emsign_chain, "tls_offered": offered,
@@ -193,11 +195,28 @@ def pct(n, d):
     return f"{round(100 * n / d)}%" if d else "–"
 
 
+def stacked_bar(sig, u):
+    """One bar split by each site's highest tier, darkest first; SVG because the CSP blocks inline styles."""
+    top = Counter(max(sig.badge(r))[0] for r in u if sig.member(r))  # highest tier level per site
+    names = t(f"signals.{sig.slug}.stack")
+    total, x, rects, legend = len(u) or 1, 0.0, [], []
+    for lv, c in sorted(top.items(), reverse=True):
+        text = names[f"t{lv}"]
+        w = 100 * c / total
+        rects.append(f'<rect class="t{lv}" x="{x:.2f}" width="{w:.2f}" height="1"><title>{escape(text)}: {c}</title></rect>')
+        legend.append(f'<span class="t{lv}">{escape(text)} {c}</span>')
+        x += w
+    return (f'<svg class="stack" viewBox="0 0 100 1" preserveAspectRatio="none" role="img">'
+            f'<rect class="track" width="100" height="1"/>{"".join(rects)}</svg>'
+            f'<p class="stack-legend">{"".join(legend)}</p>')
+
+
 def card(sig, rows, link=True):
     u = [r for r in rows if sg.applies(sig, r)]
     n = sum(1 for r in u if sig.member(r))
-    inner = (f'<article class="metric"><header>{escape(sig.label)}</header><p class="big">{n}</p>'
-             f'<progress value="{n}" max="{len(u) or 1}" class="{"good" if sig.good else "bad"}"></progress>'
+    bar = (stacked_bar(sig, u) if sig.good and callable(sig.badge) and n and isinstance(sig.badge(next(r for r in u if sig.member(r))), list)
+           else f'<progress value="{n}" max="{len(u) or 1}" class="{"good" if sig.good else "bad"}"></progress>')
+    inner = (f'<article class="metric"><header>{escape(sig.label)}</header><p class="big">{n}</p>{bar}'
              f'<small>{t("common.card_note", pct=pct(n, len(u)), total=len(u), note=escape(sig.note))}</small></article>')
     return f'<a class="metric-link" href="{sg.href(sig)}">{inner}</a>' if link else inner
 
@@ -601,7 +620,7 @@ def host_page(raw, s, c):
      ("X25519MLKEM768", "yes" if pqc.get("X25519MLKEM768") else "no"),
      ("SecP256r1MLKEM768", "yes" if pqc.get("SecP256r1MLKEM768") else "no"),
      ("Group chosen for a browser-like offer", escape(pqc.get("browser_offer") or "–")),
-     ("Retries to hybrid when only an X25519 share is sent", "yes" if pqc.get("hrr_to_hybrid") else "no"),
+     ("Forces hybrid when the client ranks X25519 first", "yes" if pqc.get("server_prefers_hybrid") else "no"),
      ("KEMs (testssl)", escape(" ".join(finding(raw, "FS_KEMs"))) or "none"),
      ("Legacy or weak ciphers offered", escape(", ".join(t["id"][len("cipherlist_"):] for t in raw["testssl"]
          if t["id"].startswith("cipherlist_") and t["severity"] not in ("OK", "INFO"))) or "none"),

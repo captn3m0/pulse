@@ -189,16 +189,22 @@ registrar:
 signals:
   pqc:
     label: Post-quantum key exchange
-    note: offer X25519MLKEM768
-    why: X25519MLKEM768 keeps recorded traffic safe from later quantum decryption.
-    column: Hybrid group
+    note: offer a post-quantum hybrid key exchange, such as X25519MLKEM768
+    why: >
+      Hybrid ML-KEM key exchange stops traffic recorded today from being decrypted later by a quantum
+      computer. Certificates are still classical, so it does not protect against impersonation.
+    column: Post-quantum groups
     badge:
       offered: PQC
       offered_title: Offers a Hybrid Key Exchange
       default: default
       default_title: A browser-like offer ends up on the hybrid group
       preferred: preferred
-      preferred_title: Forces a retry to hybrid even when the client leads with X25519
+      preferred_title: Forces hybrid even when the client ranks X25519 first
+    stack:
+      t1: offered
+      t2: browser default
+      t3: server prefers
     tabs:
       with: Post-quantum
       without: Classical only
@@ -215,6 +221,10 @@ signals:
       preload_title: Header carries the preload directive
       chrome: in Chrome
       chrome_title: On Chrome's HSTS preload list, so HTTPS-only from the first visit
+    stack:
+      t1: HSTS only
+      t2: preload sent
+      t3: in Chrome's list
     tabs:
       with: HSTS
       without: No HSTS
@@ -253,8 +263,10 @@ signals:
       column: Versions offered
   prefers-pqc:
     label: Prefer post-quantum
-    note: pick the hybrid group first
-    why: The server picks the hybrid group even when the client leads with X25519.
+    note: choose post-quantum even when the client ranks X25519 first
+    why: >
+      The server pays an extra round trip (a HelloRetryRequest) to get a hybrid key exchange, so clients that
+      prefer classical X25519 still end up post-quantum.
     column: How it prefers PQ
   hsts-preload:
     label: HSTS preload

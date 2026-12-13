@@ -163,7 +163,7 @@ def evaluate(r, s):
                              if t["id"].startswith("cipherlist_") and t["severity"] in ("HIGH", "CRITICAL")})
             c["ciphers"] = (FAIL, ", ".join(broken)) if broken else (PASS, "")
         c["pqc"] = (PASS, "X25519MLKEM768") if s["pqc"] else (FAIL, "classical key exchange only")
-        c["pqc_pref"] = (INFO, "yes, forces a retry to hybrid" if s["pqc_pref"] else "no, chooses X25519 when offered" if s["pqc"] else "no post-quantum support")
+        c["pqc_pref"] = (INFO, "yes, forces hybrid when the client ranks X25519 first" if s["pqc_pref"] else "no, follows the client's order" if s["pqc"] else "no post-quantum support")
         c["emsign"] = (FAIL, ", ".join(s["emsign"])) if s["emsign"] else (PASS, "")
         secs = [int(m.group(1)) for t in items(r, "HSTS_time") for m in [re.search(r"=(\d+) seconds", t["finding"])] if m]
         bad_age = any("not a number" in t["finding"] for t in items(r, "HSTS_time"))
