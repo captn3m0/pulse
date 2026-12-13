@@ -46,8 +46,10 @@ def geo_page(rows, page, host_table, site_cell):
     def states(r):
         return [data[b].get(r["h"]) for b, _ in VANTAGES]
 
-    # Sites blocked somewhere (any vantage probed and failed) float to the top.
-    members = sorted(india, key=lambda r: (not any(s is False for s in states(r)), r["h"]))
+    # Only sites that fail somewhere; blocked from every vantage first, then partly blocked.
+    members = sorted((r for r in india if any(x is False for x in states(r))),
+                     key=lambda r: (not all(x is False for x in states(r) if x is not None), r["h"]))
+    open_all = sum(1 for r in india if states(r) and all(x for x in states(r)))
     head = ("<tr><th>Site</th>"
             + "".join(f"<th>{escape(label)}</th>" for _, label in VANTAGES) + "</tr>")
     body_rows = []
@@ -63,7 +65,8 @@ def geo_page(rows, page, host_table, site_cell):
     body = (f"<h1>IPv4 reachability from outside India</h1>"
             f"<p>Each of the {len(india)} IPv4-reachable Indian government sites, probed over "
             f"IPv4 (HTTPS and HTTP) from vantage points outside India. ❌ marks a site that "
-            f"answered from India but not from that vantage.</p>"
+            f"answered from India but not from that vantage. Only sites blocked somewhere are listed: "
+        f"{len(members)} of them, blocked everywhere first. {open_all} more answer from every vantage.</p>"
             f"<ul>{''.join(counts)}</ul>"
             f"<p><small>✅ reachable, ❌ unreachable, – not yet probed. IPv6 is not probed. "
             f"Germany is a home connection; US/GitHub is datacenter IPs, which some sites block "
