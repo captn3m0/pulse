@@ -345,15 +345,35 @@ def _hsts(r):
     return f'{r["hsts_age"]} days' + (" · preload" if r["hsts_preload"] else "") if r["hsts_age"] else "—"
 
 
+# Public suffixes present in our data; the registrable domain is one label below one of these.
+PUBLIC_SUFFIXES = {
+    "in", "gov.in", "nic.in", "ac.in", "co.in", "org.in", "res.in", "edu.in",
+    "net.in", "mil.in", "gen.in", "firm.in", "ind.in",
+    "com", "org", "net", "edu", "info", "aero", "ac", "pk", "xn--h2brj9c",
+}
+
+
+def registrable(host):
+    labels = host.split(".")
+    for i in range(len(labels)):
+        if ".".join(labels[i:]) in PUBLIC_SUFFIXES:
+            return ".".join(labels[max(i - 1, 0):])
+    return host
+
+
 def submittable(r):
-    # hstspreload.org's static requirements we can see: directive, 1y max-age,
-    # includeSubDomains, HTTP->HTTPS redirect, a valid cert. Subdomains aren't verified.
-    return (r["hsts_preload"] and not r["preloaded"] and r["hsts_age"] >= 365 and r["hsts_sub"]
+    # hstspreload.org accepts only whole registered domains that meet the static requirements:
+    # directive, 1y max-age, includeSubDomains, HTTP->HTTPS redirect and a valid cert.
+    return (r["hsts_preload"] and not r["preloaded"] and r["h"] == registrable(r["h"])
+            and r["hsts_age"] >= 365 and r["hsts_sub"]
             and r["checks"].get("redirect") == PASS and r["checks"].get("cert") == PASS and r["https"])
 
 
 def _preload_reasons(r):
     reasons = []
+    reg = registrable(r["h"])
+    if r["h"] != reg:
+        reasons.append(f"subdomain; preload {reg} instead")
     if not r["https"]:
         reasons.append("no HTTPS")
     if r["checks"].get("cert") != PASS:
