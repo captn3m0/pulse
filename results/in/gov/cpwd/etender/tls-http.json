@@ -1,0 +1,57 @@
+[
+  {
+    "finding": "img-src 'self' cdn.appdynamics.com; object-src 'none'; base-uri 'self'; connect-src 'self' realtime-monitoring.cpwdcld.net wss://127.0.0.1:2130 https://awscpwdmrm01.cpwdcld.net:2021; media-src 'self' https://e-nirmit.cpwd.gov.in; default-src 'self'; style-src 'self'; script-src 'self' 'sha256-rOMLEdJJTEiRwVmN8EsdaMqk7bX/8dbcbInjlCPLs3U='; child-src",
+    "id": "Content-Security-Policy",
+    "severity": "OK"
+  },
+  {
+    "finding": "No support for HTTP Public Key Pinning",
+    "id": "HPKP",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "HSTS",
+    "severity": "LOW"
+  },
+  {
+    "finding": "200 ('/')",
+    "id": "HTTP_status_code",
+    "severity": "INFO"
+  },
+  {
+    "finding": "SAMEORIGIN",
+    "id": "X-Frame-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "1; mode=block",
+    "id": "X-XSS-Protection",
+    "severity": "INFO"
+  },
+  {
+    "finding": "No application banner found",
+    "id": "banner_application",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "banner_reverseproxy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Server banner is empty",
+    "id": "banner_server",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1/2 at '/' marked as HttpOnly",
+    "id": "cookie_httponly",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1/2 at '/' marked as secure",
+    "id": "cookie_secure",
+    "severity": "INFO"
+  }
+]

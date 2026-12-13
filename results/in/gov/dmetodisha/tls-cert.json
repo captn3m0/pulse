@@ -1,0 +1,157 @@
+[
+  {
+    "finding": "not checked IP address scan, no domain to query",
+    "id": "DNS_CAArecord",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "OCSP_stapling",
+    "severity": "INFO"
+  },
+  {
+    "finding": "-----BEGIN CERTIFICATE----- MIIE+zCCA+OgAwIBAgISBat9D0e5sC9LE4DtveFZ9arWMA0GCSqGSIb3DQEBCwUAMDMxCzAJBgNVBAYTAlVTMRYwFAYDVQQKEw1MZXQncyBFbmNyeXB0MQwwCgYDVQQDEwNSMTIwHhcNMjYwMjE2MDc1NzM4WhcNMjYwNTE3MDc1NzM3WjAcMRowGAYDVQQDExFkbWV0b2Rpc2hhLmdvdi5pbjCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBALWeMlSa5NJBS6VOQgfjF0X6fS1+UqY7t7NFuknxp3TdYtgBdSTImKc359n2UVJd8f7e34Sy1PkrGQkvAt7RqEIjdl0+K3lsInnP5nJdRo3Gojnx7EDr9KlKUrN5CGH/MjkJsRclS2jnL3job3lzWdgHvsEi9WSZ6fGoX10Fc2h71W3oKpLFzMLb1ZK7rG9mlw8W+pbXIbM0iPyxRi8iXePHgnbvlzxSGKln/teCh4p3CApJhTa9k3lzcr0/vEYVf2dhgUistaqxRKCHRT71bopLES+9oFAYC+YBGp+69P3UPLU+JYzo2IgwJbk0wIxXv1HjiiW4GpjHhLkLyzqbpfUCAwEAAaOCAh4wggIaMA4GA1UdDwEB/wQEAwIFoDATBgNVHSUEDDAKBggrBgEFBQcDATAMBgNVHRMBAf8EAjAAMB0GA1UdDgQWBBQrpZM5dCp9A5nx26LPREbNx8PTrzAfBgNVHSMEGDAWgBQAtSnyLY5vMeibTK14Pvrc6QzR0jAzBggrBgEFBQcBAQQnMCUwIwYIKwYBBQUHMAKGF2h0dHA6Ly9yMTIuaS5sZW5jci5vcmcvMBwGA1UdEQQVMBOCEWRtZXRvZGlzaGEuZ292LmluMBMGA1UdIAQMMAowCAYGZ4EMAQIBMC4GA1UdHwQnMCUwI6AhoB+GHWh0dHA6Ly9yMTIuYy5sZW5jci5vcmcvODcuY3JsMIIBCwYKKwYBBAHWeQIEAgSB/ASB+QD3AHYAyzj3FYl8hKFEX1vB3fvJbvKaWc1HCmkFhbDLFMMUWOcAAAGcZaoK5wAABAMARzBFAiBrmcQ6urs10jiRYTDM0eXi3DEd32ZTZHBKsklhJJJBZgIhAPpqVPaoRjtXiungye4OD+CJX1VrR8W8NCdU3Zg3Nw2sAH0AcX6V88I4im2x44RJPTHhWqliCHYtQgDgBQzQZ7WmYeIAAAGcZaoLaAAIAAAFAAmUynoEAwBGMEQCIDkJnSjcKzEPPRiIQXJVL6/1mCaZBXMoYhHHQlX57QUfAiA3trOM7N086rMY3Gfet04t7PFciBDHgUMblCz0ru2FmTANBgkqhkiG9w0BAQsFAAOCAQEAYonousuh9SrUNm+/4PtW85BBE8Khdz5nSduSdC/kPGpdU/de+R2qCuFzCksUv2OORoP+uRCvrr7TCGGws0Ia/p73ueqghr6Jo+jpNTqmcz1YpyAfx49viYctieIWWEY72ci8ZXtyB4TVtlh/u34StRBBnj3VGVNfE14dolw6tO4dBK+oXXiDc36obbHcOivFbw8NQiVVkN05x1b34e5fz/nwuV/DRhtyHAGwh5A8OyH18Cf/Gdv0mDAZiJkXS3Xqmc+ChYNBU8kNjpzSCIqw5Fk5N30ZCvtks9uB/fuBl/KHP0tGyOBEGQd+CiigrmTH3/NQQMOpp0Fen/LmL33haw== -----END CERTIFICATE-----",
+    "id": "cert",
+    "severity": "INFO"
+  },
+  {
+    "finding": "R12 (Let's Encrypt from US)",
+    "id": "cert_caIssuers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "cert_certificatePolicies_EV",
+    "severity": "INFO"
+  },
+  {
+    "finding": "failed (chain incomplete).",
+    "id": "cert_chain_of_trust",
+    "severity": "CRITICAL"
+  },
+  {
+    "finding": "dmetodisha.gov.in",
+    "id": "cert_commonName",
+    "severity": "OK"
+  },
+  {
+    "finding": "dmetodisha.gov.in",
+    "id": "cert_commonName_wo_SNI",
+    "severity": "INFO"
+  },
+  {
+    "finding": "N/A",
+    "id": "cert_compression",
+    "severity": "INFO"
+  },
+  {
+    "finding": "http://r12.c.lencr.org/87.crl",
+    "id": "cert_crlDistributionPoints",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not present",
+    "id": "cert_eTLS",
+    "severity": "INFO"
+  },
+  {
+    "finding": "TLS Web Server Authentication",
+    "id": "cert_extKeyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "certificate has no extended life time according to browser forum",
+    "id": "cert_extlifeSpan",
+    "severity": "OK"
+  },
+  {
+    "finding": "8A0A8C3E1394947BB174D708D66F636AC1EFFD08",
+    "id": "cert_fingerprintSHA1",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1D8CE3FEABB47A81BB5682F37246858BAD39F21518E4E557236079593BA03CCE",
+    "id": "cert_fingerprintSHA256",
+    "severity": "INFO"
+  },
+  {
+    "finding": "RSA 2048 bits (exponent is 65537)",
+    "id": "cert_keySize",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Digital Signature, Key Encipherment",
+    "id": "cert_keyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_mustStapleExtension",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2026-05-17 07:57",
+    "id": "cert_notAfter",
+    "severity": "CRITICAL"
+  },
+  {
+    "finding": "2026-02-16 07:57",
+    "id": "cert_notBefore",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1",
+    "id": "cert_numbers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_ocspURL",
+    "severity": "INFO"
+  },
+  {
+    "finding": "05AB7D0F47B9B02F4B1380EDBDE159F5AAD6",
+    "id": "cert_serialNumber",
+    "severity": "INFO"
+  },
+  {
+    "finding": "18",
+    "id": "cert_serialNumberLen",
+    "severity": "INFO"
+  },
+  {
+    "finding": "SHA256 with RSA",
+    "id": "cert_signatureAlgorithm",
+    "severity": "OK"
+  },
+  {
+    "finding": "dmetodisha.gov.in",
+    "id": "cert_subjectAltName",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Ok via SAN and CN (same w/o SNI)",
+    "id": "cert_trust",
+    "severity": "OK"
+  },
+  {
+    "finding": "yes (certificate extension)",
+    "id": "certificate_transparency",
+    "severity": "OK"
+  },
+  {
+    "finding": "1",
+    "id": "certs_countServer",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "certs_list_ordering_problem",
+    "severity": "INFO"
+  },
+  {
+    "finding": "intermediate certificate(s) is/are ok",
+    "id": "intermediate_cert_badOCSP",
+    "severity": "OK"
+  }
+]

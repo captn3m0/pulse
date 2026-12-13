@@ -1,0 +1,92 @@
+[
+  {
+    "finding": "default-src 'self'; script-src 'self' 'nonce-1e64f23714b5b593c8efd571088fed47'; style-src 'self' 'nonce-1e64f23714b5b593c8efd571088fed47' https://fonts.googleapis.com; style-src-attr 'none'; img-src 'self' data: https://agristack.gov.in https://mt1.google.com; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https://agristack.gov.in; frame-src 'self' https://www.google.com; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self';",
+    "id": "Content-Security-Policy",
+    "severity": "OK"
+  },
+  {
+    "finding": "SPKI <your-second-sha256-pin> doesn't match anything. This is ok for a backup for any certificate",
+    "id": "HPKP_<your-second-sha256-pin>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "SPKI <your-sha256-pin> doesn't match anything. This is ok for a backup for any certificate",
+    "id": "HPKP_<your-sha256-pin>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "None of the SPKI match your host certificate, intermediate CA or known root CAs. Bricked site?",
+    "id": "HPKP_SPKImatch",
+    "severity": "HIGH"
+  },
+  {
+    "finding": "2 keys pinned in header",
+    "id": "HPKP_SPKIs",
+    "severity": "OK"
+  },
+  {
+    "finding": "HPKP age is set to 30 days (2592000 sec)",
+    "id": "HPKP_age",
+    "severity": "OK"
+  },
+  {
+    "finding": "NOT marked for browser preloading",
+    "id": "HPKP_preload",
+    "severity": "INFO"
+  },
+  {
+    "finding": "is valid for this domain only",
+    "id": "HPKP_subdomains",
+    "severity": "INFO"
+  },
+  {
+    "finding": "domain IS marked for preloading",
+    "id": "HSTS_preload",
+    "severity": "OK"
+  },
+  {
+    "finding": "includes subdomains",
+    "id": "HSTS_subdomains",
+    "severity": "OK"
+  },
+  {
+    "finding": "365 days (=31536000 seconds) > 15552000 seconds",
+    "id": "HSTS_time",
+    "severity": "OK"
+  },
+  {
+    "finding": "200 OK ('/')",
+    "id": "HTTP_status_code",
+    "severity": "INFO"
+  },
+  {
+    "finding": "strict-origin-when-cross-origin",
+    "id": "Referrer-Policy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "nosniff",
+    "id": "X-Content-Type-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "DENY",
+    "id": "X-Frame-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "No application banner found",
+    "id": "banner_application",
+    "severity": "INFO"
+  },
+  {
+    "finding": "via: 1.1 google",
+    "id": "banner_reverseproxy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Nginx",
+    "id": "banner_server",
+    "severity": "INFO"
+  }
+]

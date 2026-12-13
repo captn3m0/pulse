@@ -1,0 +1,32 @@
+[
+  {
+    "finding": "offered",
+    "id": "FS",
+    "severity": "OK"
+  },
+  {
+    "finding": "",
+    "id": "FS_ECDHE_curves",
+    "severity": "MEDIUM"
+  },
+  {
+    "finding": "No KEMs offered, no PQ safe key exchange",
+    "id": "FS_KEMs",
+    "severity": "MEDIUM"
+  },
+  {
+    "finding": "",
+    "id": "FS_TLS12_sig_algs",
+    "severity": "CRITICAL"
+  },
+  {
+    "finding": "ECDHE-RSA-AES256-GCM-SHA384",
+    "id": "FS_ciphers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "128 cipher limit bug",
+    "id": "pre_128cipher",
+    "severity": "MEDIUM"
+  }
+]

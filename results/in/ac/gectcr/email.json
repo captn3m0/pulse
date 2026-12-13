@@ -1,0 +1,31 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "s1",
+      "type": "rsa"
+    },
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "s2",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [],
+  "domain": "gectcr.ac.in",
+  "mta_sts": [],
+  "mx": [
+    "63400ac96b7f95dca9f874b0a6902b2078ca0d5d.msv1.invalid",
+    "alt1.aspmx.l.google.com",
+    "alt2.aspmx.l.google.com",
+    "aspmx.l.google.com",
+    "aspmx2.googlemail.com",
+    "aspmx3.googlemail.com"
+  ],
+  "spf": [
+    "v=spf1 ip4:35.200.137.92 ip4:10.128.0.2 ip4:130.211.184.7 +ip4:130.211.184.7 include:_spf.google.com +a +mx +ip4:173.193.71.19 ~all"
+  ],
+  "tls_rpt": []
+}

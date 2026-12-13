@@ -1,0 +1,23 @@
+{
+  "dkim": [
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=none;"
+  ],
+  "domain": "cadcentreju.org",
+  "mta_sts": [],
+  "mx": [
+    "mx1.supremebox.com",
+    "mx2.supremebox.com"
+  ],
+  "spf": [
+    "v=spf1 include:spf.supremebox.com mx -all"
+  ],
+  "tls_rpt": []
+}

@@ -1,0 +1,23 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "s1",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=reject; rua=mailto:dmarc_rua@onsecureserver.net;"
+  ],
+  "domain": "biharscb.co.in",
+  "mta_sts": [],
+  "mx": [
+    "mailstore1.secureserver.net",
+    "smtp.secureserver.net"
+  ],
+  "spf": [
+    "v=spf1 include:secureserver.net -all"
+  ],
+  "tls_rpt": []
+}

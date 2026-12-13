@@ -1,0 +1,92 @@
+[
+  {
+    "finding": "default-src 'self' 'unsafe-inline' wms.nic.in player.mycast.in *.media.nic.in *.google.com *.cec.nic.in;",
+    "id": "Content-Security-Policy",
+    "severity": "OK"
+  },
+  {
+    "finding": "No support for HTTP Public Key Pinning",
+    "id": "HPKP",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Multiple HSTS headers. Using first header: max-age=63072000; cec.nic.in",
+    "id": "HSTS_multiple",
+    "severity": "MEDIUM"
+  },
+  {
+    "finding": "domain is NOT marked for preloading",
+    "id": "HSTS_preload",
+    "severity": "INFO"
+  },
+  {
+    "finding": "only for this domain",
+    "id": "HSTS_subdomains",
+    "severity": "INFO"
+  },
+  {
+    "finding": "730 days (=63072000 seconds) > 15552000 seconds",
+    "id": "HSTS_time",
+    "severity": "OK"
+  },
+  {
+    "finding": "302 Found ('/')",
+    "id": "HTTP_status_code",
+    "severity": "INFO"
+  },
+  {
+    "finding": "ALLOW-FROM wms.nic.in player.mycast.in *.media.nic.in *.cec.nic.in",
+    "id": "Referrer-Policy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Multiple Referrer-Policy headers. Using first header: ALLOW-FROM wms.nic.in player.mycast.in *.media.nic.in *.cec.nic.in",
+    "id": "Referrer-Policy_multiple",
+    "severity": "MEDIUM"
+  },
+  {
+    "finding": "nosniff",
+    "id": "X-Content-Type-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "sameorigin",
+    "id": "X-Frame-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "none",
+    "id": "X-Permitted-Cross-Domain-Policies",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1; mode=block",
+    "id": "X-XSS-Protection",
+    "severity": "INFO"
+  },
+  {
+    "finding": "No application banner found",
+    "id": "banner_application",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "banner_reverseproxy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "",
+    "id": "banner_server",
+    "severity": "INFO"
+  },
+  {
+    "finding": "All (1) at '/' marked as HttpOnly (30x detected, better try target URL of 30x)",
+    "id": "cookie_httponly",
+    "severity": "OK"
+  },
+  {
+    "finding": "All (1) at '/' marked as secure",
+    "id": "cookie_secure",
+    "severity": "OK"
+  }
+]

@@ -1,0 +1,37 @@
+[
+  {
+    "finding": "offered",
+    "id": "FS",
+    "severity": "OK"
+  },
+  {
+    "finding": "prime256v1 X25519",
+    "id": "FS_ECDHE_curves",
+    "severity": "OK"
+  },
+  {
+    "finding": "X25519MLKEM768",
+    "id": "FS_KEMs",
+    "severity": "OK"
+  },
+  {
+    "finding": "ECDSA+SHA512 ECDSA+SHA384 ECDSA+SHA256",
+    "id": "FS_TLS12_sig_algs",
+    "severity": "INFO"
+  },
+  {
+    "finding": "ECDSA+SHA256",
+    "id": "FS_TLS13_sig_algs",
+    "severity": "INFO"
+  },
+  {
+    "finding": "TLS_AES_256_GCM_SHA384 TLS_CHACHA20_POLY1305_SHA256 ECDHE-ECDSA-AES256-GCM-SHA384 ECDHE-ECDSA-CHACHA20-POLY1305 TLS_AES_128_GCM_SHA256 ECDHE-ECDSA-AES128-GCM-SHA256",
+    "id": "FS_ciphers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "No 128 cipher limit bug",
+    "id": "pre_128cipher",
+    "severity": "INFO"
+  }
+]

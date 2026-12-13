@@ -1,0 +1,102 @@
+[
+  {
+    "finding": "frame-ancestors 'self'",
+    "id": "Content-Security-Policy",
+    "severity": "OK"
+  },
+  {
+    "finding": "No support for HTTP Public Key Pinning",
+    "id": "HPKP",
+    "severity": "INFO"
+  },
+  {
+    "finding": "domain is NOT marked for preloading",
+    "id": "HSTS_preload",
+    "severity": "INFO"
+  },
+  {
+    "finding": "only for this domain",
+    "id": "HSTS_subdomains",
+    "severity": "INFO"
+  },
+  {
+    "finding": "misconfiguration, specified not a number for max-age",
+    "id": "HSTS_time",
+    "severity": "MEDIUM"
+  },
+  {
+    "finding": "200 OK ('/')",
+    "id": "HTTP_status_code",
+    "severity": "INFO"
+  },
+  {
+    "finding": "camera=(), microphone=(), geolocation=()",
+    "id": "Permissions-Policy",
+    "severity": "OK"
+  },
+  {
+    "finding": "Multiple Permissions-Policy headers. Using first header: camera=(), microphone=(), geolocation=()",
+    "id": "Permissions-Policy_multiple",
+    "severity": "MEDIUM"
+  },
+  {
+    "finding": "no-referrer",
+    "id": "Referrer-Policy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Multiple Referrer-Policy headers. Using first header: no-referrer",
+    "id": "Referrer-Policy_multiple",
+    "severity": "MEDIUM"
+  },
+  {
+    "finding": "nosniff",
+    "id": "X-Content-Type-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "Multiple X-Content-Type-Options headers. Using first header: nosniff",
+    "id": "X-Content-Type-Options_multiple",
+    "severity": "MEDIUM"
+  },
+  {
+    "finding": "SAMEORIGIN",
+    "id": "X-Frame-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "Multiple X-Frame-Options headers. Using first header: SAMEORIGIN",
+    "id": "X-Frame-Options_multiple",
+    "severity": "MEDIUM"
+  },
+  {
+    "finding": "1; mode=block",
+    "id": "X-XSS-Protection",
+    "severity": "INFO"
+  },
+  {
+    "finding": "No application banner found",
+    "id": "banner_application",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "banner_reverseproxy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "No Server banner line in header, interesting!",
+    "id": "banner_server",
+    "severity": "INFO"
+  },
+  {
+    "finding": "All (1) at '/' marked as HttpOnly",
+    "id": "cookie_httponly",
+    "severity": "OK"
+  },
+  {
+    "finding": "All (1) at '/' marked as secure",
+    "id": "cookie_secure",
+    "severity": "OK"
+  }
+]

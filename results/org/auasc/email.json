@@ -1,0 +1,20 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [],
+  "domain": "auasc.org",
+  "mta_sts": [],
+  "mx": [
+    "auasc.org"
+  ],
+  "spf": [
+    "v=spf1 +a +mx +ip4:169.53.30.11 +ip4:169.54.209.228 +ip4:192.155.193.163 +ip4:75.126.80.40 +include:spf.protection.outlook.com ~all"
+  ],
+  "tls_rpt": []
+}

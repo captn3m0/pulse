@@ -1,0 +1,22 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=none;"
+  ],
+  "domain": "gpthane.org.in",
+  "mta_sts": [],
+  "mx": [
+    "gpthane.org.in"
+  ],
+  "spf": [
+    "v=spf1 ip4:148.113.16.211 +a +mx ~all"
+  ],
+  "tls_rpt": []
+}

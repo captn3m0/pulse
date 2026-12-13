@@ -1,0 +1,20 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [],
+  "domain": "gcdharamshala.in",
+  "mta_sts": [],
+  "mx": [
+    "mail.gcdharamshala.in"
+  ],
+  "spf": [
+    "v=spf1 ip4:162.215.254.188 ip4:162.215.240.117 a mx include:webhostbox.net ~all"
+  ],
+  "tls_rpt": []
+}

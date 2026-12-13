@@ -1,0 +1,157 @@
+[
+  {
+    "finding": "not checked IP address scan, no domain to query",
+    "id": "DNS_CAArecord",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "OCSP_stapling",
+    "severity": "INFO"
+  },
+  {
+    "finding": "-----BEGIN CERTIFICATE----- MIIE+jCCA+KgAwIBAgISBcR5CVjT/owQrZZ+bWwgCbLcMA0GCSqGSIb3DQEBCwUAMDMxCzAJBgNVBAYTAlVTMRYwFAYDVQQKEw1MZXQncyBFbmNyeXB0MQwwCgYDVQQDEwNZUjEwHhcNMjYwOTE4MDg0MTQzWhcNMjYxMjE3MDg0MTQyWjAbMRkwFwYDVQQDExBoYW5kbG9vbXMubmljLmluMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAiyqOKzsI56HTIcYm2DDNewgqrfrgPtkbz4Lqqi/p/u26sfZtEHRaEFpD0UgvzPjwsVSIfj3vlI5hrJzGNqe4aMlSG6YeRde3aq1CPHtC8kuBtKbRvucIl9GWs0awmCwthy/KCAjclKtfdx8Q45tAUVSJyVYjpxg8rxJV8brB+61GXXGrRoRLz57w9MVWl7QJByfoTKAIrKyArx//04gLL0hxdR9FxqLGcaBg6NfdvyhAet/xbS0Zfwam5jYl+UAwnMFzgSBjk7cKLi81RsUfR6Ya2PHhQCx1DoN6RACzxtJwBAAk23BCO7bbrpE22pTGTh5srZQH2tOQJ+HbU8K8NQIDAQABo4ICHjCCAhowDgYDVR0PAQH/BAQDAgWgMBMGA1UdJQQMMAoGCCsGAQUFBwMBMAwGA1UdEwEB/wQCMAAwHQYDVR0OBBYEFNuEqXtSeEG3VconpyBktgnZYftKMB8GA1UdIwQYMBaAFB8vNb5GFILNQLGueSxVePr31Gj7MDMGCCsGAQUFBwEBBCcwJTAjBggrBgEFBQcwAoYXaHR0cDovL3lyMS5pLmxlbmNyLm9yZy8wGwYDVR0RBBQwEoIQaGFuZGxvb21zLm5pYy5pbjATBgNVHSAEDDAKMAgGBmeBDAECATAuBgNVHR8EJzAlMCOgIaAfhh1odHRwOi8veXIxLmMubGVuY3Iub3JnLzkzLmNybDCCAQwGCisGAQQB1nkCBAIEgf0EgfoA+AB2AJROQ4f67MHvgfMZJCaoGGUBx9NfOAIBP3JnfVU3LhnYAAABoLPjTkAAAAQDAEcwRQIhAODbCQcmGhr7Gc4wI+wz2xir0ZOqyaV/vdQRdANUwYV0AiB5wx+pjT9MYHxsi9uEd2ShSvUz9BerWaqZIGRinJoZEgB+AI7KRwus3mrzogawpHqEt0b+H8a/lT4l5ptO5AJI88boAAABoLPjT6YACAAABQAOzkloBAMARzBFAiEA8omcdfw+wqS7VSwFTpNS0AqkuJapyYDWIMVAokYtP5gCIDryiWPsNx0fT7HGpvQgkwNcrwYzTnGY2rrYPu7XjMNzMA0GCSqGSIb3DQEBCwUAA4IBAQBhzcSR0RWa2DXiAb/f0DFj3zjtzNU+zzmKkgUJo8mHY9fMVrNnQPNV0z/rI+1tdgzy6a4LirD/ygRGrM6Uwcv+5PD7oNKVhRo9VsdVSKLIbofhBixP/fn9n+ky6kTKyw+fqc2lJ9OULziTklr23oVueO6s3FqqbhOUC0p5j6ibMfPGD4pXXhh+VwtrUvft1egyVEgkDm4m3dEDJHpTc3MNZUN7NVzbHN/njHgTKWZQfE5Q6Oxou7IiABiSedWw6R6MYdpv/sRh0b6+Mi9Mzbxnxj2L2WtOviMcMIBeE1bISHT1BJba2xblzrhYfKRwNHp/BjA0CuZM0pIJpHkQRosu -----END CERTIFICATE-----",
+    "id": "cert",
+    "severity": "INFO"
+  },
+  {
+    "finding": "YR1 (Let's Encrypt from US)",
+    "id": "cert_caIssuers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "cert_certificatePolicies_EV",
+    "severity": "INFO"
+  },
+  {
+    "finding": "failed (chain incomplete).",
+    "id": "cert_chain_of_trust",
+    "severity": "CRITICAL"
+  },
+  {
+    "finding": "handlooms.nic.in",
+    "id": "cert_commonName",
+    "severity": "OK"
+  },
+  {
+    "finding": "handlooms.nic.in",
+    "id": "cert_commonName_wo_SNI",
+    "severity": "INFO"
+  },
+  {
+    "finding": "http://yr1.c.lencr.org/93.crl",
+    "id": "cert_crlDistributionPoints",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not present",
+    "id": "cert_eTLS",
+    "severity": "INFO"
+  },
+  {
+    "finding": "TLS Web Server Authentication",
+    "id": "cert_extKeyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "certificate has no extended life time according to browser forum",
+    "id": "cert_extlifeSpan",
+    "severity": "OK"
+  },
+  {
+    "finding": "0E071D17C5A6FD03A80396C0AB1E23439149D617",
+    "id": "cert_fingerprintSHA1",
+    "severity": "INFO"
+  },
+  {
+    "finding": "3AB0D4B440D8DB549A7044DBD71CFBAFEC43B714C926FC302535EB6D2BB48A52",
+    "id": "cert_fingerprintSHA256",
+    "severity": "INFO"
+  },
+  {
+    "finding": "RSA 2048 bits (exponent is 65537)",
+    "id": "cert_keySize",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Digital Signature, Key Encipherment",
+    "id": "cert_keyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_mustStapleExtension",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2026-12-17 08:41",
+    "id": "cert_notAfter",
+    "severity": "HIGH"
+  },
+  {
+    "finding": "2026-09-18 08:41",
+    "id": "cert_notBefore",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1",
+    "id": "cert_numbers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_ocspURL",
+    "severity": "INFO"
+  },
+  {
+    "finding": "05C4790958D3FE8C10AD967E6D6C2009B2DC",
+    "id": "cert_serialNumber",
+    "severity": "INFO"
+  },
+  {
+    "finding": "18",
+    "id": "cert_serialNumberLen",
+    "severity": "INFO"
+  },
+  {
+    "finding": "SHA256 with RSA",
+    "id": "cert_signatureAlgorithm",
+    "severity": "OK"
+  },
+  {
+    "finding": "handlooms.nic.in",
+    "id": "cert_subjectAltName",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Ok via SAN and CN (same w/o SNI)",
+    "id": "cert_trust",
+    "severity": "OK"
+  },
+  {
+    "finding": "none",
+    "id": "certificate_compression",
+    "severity": "INFO"
+  },
+  {
+    "finding": "yes (certificate extension)",
+    "id": "certificate_transparency",
+    "severity": "OK"
+  },
+  {
+    "finding": "1",
+    "id": "certs_countServer",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "certs_list_ordering_problem",
+    "severity": "INFO"
+  },
+  {
+    "finding": "intermediate certificate(s) is/are ok",
+    "id": "intermediate_cert_badOCSP",
+    "severity": "OK"
+  }
+]

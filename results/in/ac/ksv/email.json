@@ -1,0 +1,22 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; rua=mailto:admin@ksv.ac.in"
+  ],
+  "domain": "ksv.ac.in",
+  "mta_sts": [],
+  "mx": [
+    "mail.ksv.ac.in"
+  ],
+  "spf": [
+    "v=spf1 ip4:65.109.132.173 a mx include:_spf.elasticemail.com ~all"
+  ],
+  "tls_rpt": []
+}

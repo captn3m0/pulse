@@ -1,0 +1,167 @@
+[
+  {
+    "finding": "not checked IP address scan, no domain to query",
+    "id": "DNS_CAArecord",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "OCSP_stapling",
+    "severity": "INFO"
+  },
+  {
+    "finding": "-----BEGIN CERTIFICATE----- MIIDUDCCArmgAwIBAgIFAN3pIXUwDQYJKoZIhvcNAQELBQAwgaoxCzAJBgNVBAYTAlVTMQswCQYDVQQIDAJDQTERMA8GA1UEBwwITWlscGl0YXMxGzAZBgNVBAoMEkFycmF5TmV0d29ya3MgSW5jLjEUMBIGA1UECwwLQVNGIFByb2R1Y3QxHjAcBgNVBAMMFXd3dy5hcnJheW5ldHdvcmtzLm5ldDEoMCYGCSqGSIb3DQEJARYZc3VwcG9ydEBhcnJheW5ldHdvcmtzLm5ldDAeFw0yNjExMDYxMTE1MzhaFw0zNTAxMjMxMTE1MzhaMHIxCzAJBgNVBAYTAklOMRcwFQYDVQQIDA5NYWRoeWEgUHJhZGVzaDEPMA0GA1UEBwwGQmhvcGFsMQ4wDAYDVQQKDAVNUFNEQzEOMAwGA1UECwwFTVBTREMxGTAXBgNVBAMMECoudGVzdC5tcC5nb3YuaW4wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDRuBgtdjaEvbpsSjEJuakMTwD1F1BavfcIfFZZzMpqS8qu3Vu9bpEwd28IhRoAGGCyrR9ebT8NH/wq04APvsdDyQ2AH7aoEoWDAvPKQ/SF+jsQHXLhQmKynLSEx04p5RASz+R4ngw96l8pFajTVEqAfV2gfclrj81g43ChRZ0JgH11WC7za01vI3FMlB5NvQZVIFIGdIB9RuP1B1e46hphZICK7gP+yqTtVp0rlJJSW6V+HVOJG94yXllNf0z20309z8CLR7HN/YT2EUD9LxadZZGP/wlXLkJbZPXrUroQiGB4pJWJOeEXkgdcJWK39TGSO0ui4YBPvYNHMHfX2Xr5AgMBAAGjNTAzMDEGA1UdEQQqMCiCECoudGVzdC5tcC5nb3YuaW6CFHd3dy4qLnRlc3QubXAuZ292LmluMA0GCSqGSIb3DQEBCwUAA4GBAGaIm0RnJyFIZntfQr95/i22sAjXrHr5rf3AZnJMiMA0P68o2P0oEi7YwIJRBX+8FOMPi3qkaeGRlwkUlVHF6GhrdSqUGUNXeqvw6ObF/Lk8NqyOY6pQ92nA5PeA/HK2gYGmiYpqK24zcI1b6my00WeGdXWPOn3R/su5UnowKE8v -----END CERTIFICATE-----",
+    "id": "cert",
+    "severity": "INFO"
+  },
+  {
+    "finding": "www.arraynetworks.net (ArrayNetworks Inc. from US)",
+    "id": "cert_caIssuers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "cert_certificatePolicies_EV",
+    "severity": "INFO"
+  },
+  {
+    "finding": "failed (chain incomplete).",
+    "id": "cert_chain_of_trust",
+    "severity": "CRITICAL"
+  },
+  {
+    "finding": "*.test.mp.gov.in",
+    "id": "cert_commonName",
+    "severity": "OK"
+  },
+  {
+    "finding": "*.test.mp.gov.in",
+    "id": "cert_commonName_wo_SNI",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_crlDistributionPoints",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not present",
+    "id": "cert_eTLS",
+    "severity": "INFO"
+  },
+  {
+    "finding": "No server extended key usage information",
+    "id": "cert_extKeyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "3000 days",
+    "id": "cert_extlifeSpan",
+    "severity": "MEDIUM"
+  },
+  {
+    "finding": "E0BD4E2DAC86FD20573BDB3F20507C1F46CBACCB",
+    "id": "cert_fingerprintSHA1",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CF1026307D8BA886715370E94B87282F596C137A6B459F2C2028D58094FEBC31",
+    "id": "cert_fingerprintSHA256",
+    "severity": "INFO"
+  },
+  {
+    "finding": "RSA 2048 bits (exponent is 65537)",
+    "id": "cert_keySize",
+    "severity": "INFO"
+  },
+  {
+    "finding": "No server key usage information",
+    "id": "cert_keyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_mustStapleExtension",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2035-01-23 11:15",
+    "id": "cert_notAfter",
+    "severity": "OK"
+  },
+  {
+    "finding": "2026-11-06 11:15",
+    "id": "cert_notBefore",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1",
+    "id": "cert_numbers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_ocspURL",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Neither CRL nor OCSP URI provided",
+    "id": "cert_revocation",
+    "severity": "HIGH"
+  },
+  {
+    "finding": "DDE92175",
+    "id": "cert_serialNumber",
+    "severity": "INFO"
+  },
+  {
+    "finding": "4 is not enough entropy",
+    "id": "cert_serialNumberLen",
+    "severity": "LOW"
+  },
+  {
+    "finding": "SHA256 with RSA",
+    "id": "cert_signatureAlgorithm",
+    "severity": "OK"
+  },
+  {
+    "finding": "*.test.mp.gov.in www.*.test.mp.gov.in",
+    "id": "cert_subjectAltName",
+    "severity": "INFO"
+  },
+  {
+    "finding": "certificate does not match supplied URI (same w/o SNI)",
+    "id": "cert_trust",
+    "severity": "HIGH"
+  },
+  {
+    "finding": "trust is via wildcard",
+    "id": "cert_trust_wildcard",
+    "severity": "LOW"
+  },
+  {
+    "finding": "none",
+    "id": "certificate_compression",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "certificate_transparency",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1",
+    "id": "certs_countServer",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "certs_list_ordering_problem",
+    "severity": "INFO"
+  },
+  {
+    "finding": "intermediate certificate(s) is/are ok",
+    "id": "intermediate_cert_badOCSP",
+    "severity": "OK"
+  }
+]

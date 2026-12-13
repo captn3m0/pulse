@@ -1,0 +1,23 @@
+{
+  "dkim": [
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=reject; rua=mailto:admin@csp.res.in"
+  ],
+  "domain": "csp.res.in",
+  "mta_sts": [],
+  "mx": [
+    "galaxy.csp.res.in",
+    "mail.csp.res.in"
+  ],
+  "spf": [
+    "v=spf1 a:galaxy.csp.res.in ip4:117.244.254.50 mx -all"
+  ],
+  "tls_rpt": []
+}

@@ -1,0 +1,22 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "s1",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1;p=none;rua=mailto:dmarc@gridco.co.in;ruf=mailto:dmarc@gridco.co.in;fo=1"
+  ],
+  "domain": "gridco.co.in",
+  "mta_sts": [],
+  "mx": [
+    "smtp01.gridco.co.in"
+  ],
+  "spf": [
+    "v=spf1 a mx a:smtp01.gridco.co.in ip4:203.193.146.170 ~all"
+  ],
+  "tls_rpt": []
+}

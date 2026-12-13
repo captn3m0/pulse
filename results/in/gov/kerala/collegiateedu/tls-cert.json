@@ -1,0 +1,232 @@
+[
+  {
+    "finding": "not checked IP address scan, no domain to query",
+    "id": "DNS_CAArecord",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "OCSP_stapling",
+    "severity": "LOW"
+  },
+  {
+    "finding": "-----BEGIN CERTIFICATE----- MIIK0TCCCbmgAwIBAgIMXdCp115nY9z27LsuMA0GCSqGSIb3DQEBCwUAMFAxCzAJBgNVBAYTAkJFMRkwFwYDVQQKExBHbG9iYWxTaWduIG52LXNhMSYwJAYDVQQDEx1HbG9iYWxTaWduIFJTQSBPViBTU0wgQ0EgMjAxODAeFw0yNjAzMjQwNTQ3MDFaFw0yNjA3MjIwNjIxMDZaMIGPMQswCQYDVQQGEwJJTjEPMA0GA1UECBMGS2VyYWxhMRswGQYDVQQHExJUaGlydXZhbmFudGhhcHVyYW0xLDAqBgNVBAoTI0RJUkVDVE9SQVRFIE9GIENPTExFR0lBVEUgRURVQ0FUSU9OMSQwIgYDVQQDExtjb2xsZWdpYXRlZWR1LmtlcmFsYS5nb3YuaW4wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQC1jWrVndPfaIhLWJMlN4pzrZpBz0mL5GkyRBnI6GPzycMnWU2Ryx5o3vdTln+BW0A/Vb+mCxZoQxCVc+cgJpSCKNjgcyUl4FvQ1nddzqoVswIIOXlPIc0tdFfsXj1e4v5wRht00S+IvwRw2TVjg/W8jE/Mi0+0EQI6aR/lx33fvFimDpGlGh3mlmlxRrtfj/hHANcVuhKSJ9z44Sn4BWu+EioBDR7HTC6RzHgBi78KJodlA35yySqs4q3iy5EyrmpnnqpRR4z9ry+B5i+BBSBIFsqM5Hy2nV3EhPPXbaKVQ1pmnvx3pz0O4gKJ8hbb2KVEBwnyN/i4uTL7/rVter2rAgMBAAGjggdpMIIHZTAOBgNVHQ8BAf8EBAMCBaAwDAYDVR0TAQH/BAIwADCBjgYIKwYBBQUHAQEEgYEwfzBEBggrBgEFBQcwAoY4aHR0cDovL3NlY3VyZS5nbG9iYWxzaWduLmNvbS9jYWNlcnQvZ3Nyc2FvdnNzbGNhMjAxOC5jcnQwNwYIKwYBBQUHMAGGK2h0dHA6Ly9vY3NwLmdsb2JhbHNpZ24uY29tL2dzcnNhb3Zzc2xjYTIwMTgwVgYDVR0gBE8wTTBBBgkrBgEEAaAyARQwNDAyBggrBgEFBQcCARYmaHR0cHM6Ly93d3cuZ2xvYmFsc2lnbi5jb20vcmVwb3NpdG9yeS8wCAYGZ4EMAQICMIIEfAYDVR0RBIIEczCCBG+CG2NvbGxlZ2lhdGVlZHUua2VyYWxhLmdvdi5pboIUYmptZ292dGNvbGxlZ2UuYWMuaW6CGGNobWttZ2FzY2tvZHV2YWxseS5hYy5pboIUY2tnbWdvdmNvbGxlZ2UuYWMuaW6CE2NtZ21jcGFsYWtrYWQuYWMuaW6CDWVrbm1nY2UuYWMuaW6CDGdhY3R2bS5hYy5pboILZ2FzY2suYWMuaW6CGGdhc2NrYXJ1bmFnYXBwYWxseS5hYy5pboIXZ2FzY2t1bm5hbWFuZ2FsYW0uYWMuaW6CE2dhc2NuYWRhcHVyYW0uYWMuaW6CD2dhc2NvbGx1ci5hYy5pboISZ2FzY3RoYXZhbnVyLmFjLmlugg9nYXNjdWR1bWEuYWMuaW6CFWdiY3RldGhhbGFzc2VyeS5hYy5pboITZ2NhbWJhbGFwdXpoYS5hYy5pboILZ2NhdGwuYWMuaW6CEWdjYmFsdXNzZXJ5LmFjLmlughFnY2VsYW50aG9vci5hYy5pboITZ2NrYXJpbnRoYWxhbS5hYy5pboIQZ2NrdWxhdGh1ci5hYy5pboIUZ2NtYW5hbnRoYXZhZHkuYWMuaW6CD2djbWFua2FkYS5hYy5pboIQZ2NuaWxhbWJ1ci5hYy5pboIRZ2NwYXl5YW5udXIuYWMuaW6CEGdjcGVrZXJhbGEuYWMuaW6CDWdjdGFudXIuYWMuaW6CCmdjdGUuYWMuaW6CE2djdGVrb3poaWtvZGUuYWMuaW6CDmdjdGV0dnBtLmFjLmlugg1nY3Z5cGluLmFjLmlughNnb3Zza3RjbGd0cHJhLmFjLmlughtnb3Z0Y29sbGVnZWNoZWxha2thcmEuYWMuaW6CHGdvdnRjb2xsZWdla2FyaWF2YXR0b20uYWMuaW6CF2dvdnRjb2xsZWdlbW9rZXJpLmFjLmlughlnb3Z0Y29sbGVnZXRocmlzc3VyLmFjLmlughRnb3Z0Y29sbGVnZXRseS5hYy5pboIVZ292dGtrdG1jb2xsZWdlLmFjLmlughFncG1nY29sbGVnZS5hYy5pboINZ3NjdHZwbS5hYy5pboITZ3djbWFsYXBwdXJhbS5hYy5pboISaWFzZXRocmlzc3VyLmFjLmlughJrbW1nd2NrYW5udXIuYWMuaW6CF21hZGFwcGFsbHljb2xsZWdlLmFjLmlugg9tbXNnY2t0ZGEuYWMuaW6CC3B0bWdjLmFjLmlughlyZ21jb2xsZWdlYXR0YXBwYWRpLmFjLmlughBybHZjb2xsZWdlLmFjLmlughFzbmdzY29sbGVnZS5hYy5pboIWc3J2Z2NtcGF0aHJpc3N1ci5hYy5pboIPc3N0Y210dnBtLmFjLmlughp0aHJpdGhhbGFnb3Z0Y29sbGVnZS5hYy5pboIPdG1nY3RpcnVyLmFjLmlugg10bWptZ2NtLmFjLmlughd1bml2ZXJzaXR5Y29sbGVnZS5hYy5pboIVdmljdG9yaWFjb2xsZWdlLmFjLmluMB0GA1UdJQQWMBQGCCsGAQUFBwMBBggrBgEFBQcDAjAfBgNVHSMEGDAWgBT473/yzXhnqN5vjySNiPGHAwKz6zAdBgNVHQ4EFgQUfJpIw1PCLwsf4D+1eO9wIVlztzswggF7BgorBgEEAdZ5AgQCBIIBawSCAWcBZQB1AJROQ4f67MHvgfMZJCaoGGUBx9NfOAIBP3JnfVU3LhnYAAABnR5h7qkAAAQDAEYwRAIgB6YBH4C2m1tU9P0+jXxT74fGGtI3b5F/yVvpTs9XyT8CICOhJkMs4zEA1dK6UnTEOvNH+NldF4zr3jHkJGtFKuxnAHUAyzj3FYl8hKFEX1vB3fvJbvKaWc1HCmkFhbDLFMMUWOcAAAGdHmHsyAAABAMARjBEAiAiV4044SdDlnUKBKT0WkmAvuxT8nHGy6RTcjdURJ8GzAIgRLEaiXA86XCePBeLsvfyJZ74dn6TOLXytezo1RqYVFwAdQDCMX5XRRmjRe5/ON6ykEHrx8IhWiK/f9W1rXaa2Q5SzQAAAZ0eYe41AAAEAwBGMEQCIBX3UHngdKqsBEJ7XVQgvfrAllDLuN1S2GxmKWxtqBX7AiANRr5W0fwXtcBWrM9J+NCNOKf5lN/7tCseEm7mMdOcMzANBgkqhkiG9w0BAQsFAAOCAQEAenwK2q9VeGfy1VRU67KPfSeyx0/9YwRgllpqKzONhQ716UQ/o/ciTL1y7kjJgGDpfXSN5+MV28KR03qEFJIFiLoo7QI7HNiLV5sflL7SR3YlXWxfhKQQtvToYJi5x3uY5vuXutmSxtqXwcmyuIqCTMsML7cL8U6KMDXpVmnDgLzfEPNYTL3jT2Z9FtbkQIhAdh2gBQjmwV7J2hPfYji4Cm6PbK1rrnZsFJOlO/pE+3J+J2cCzJmJuIxz88CCJALlhu1hfrUmMabpMPkz7oFXkB8X3pS/4GvmbWfVW/mtfAA1rGdI6UfpbLoq80HrU8rOCXJOJzHxUxcS0a5jkzPNQw== -----END CERTIFICATE-----",
+    "id": "cert",
+    "severity": "INFO"
+  },
+  {
+    "finding": "GlobalSign RSA OV SSL CA 2018 (GlobalSign nv-sa from BE)",
+    "id": "cert_caIssuers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "cert_certificatePolicies_EV",
+    "severity": "INFO"
+  },
+  {
+    "finding": "failed (expired).",
+    "id": "cert_chain_of_trust",
+    "severity": "CRITICAL"
+  },
+  {
+    "finding": "collegiateedu.kerala.gov.in",
+    "id": "cert_commonName",
+    "severity": "OK"
+  },
+  {
+    "finding": "collegiateedu.kerala.gov.in",
+    "id": "cert_commonName_wo_SNI",
+    "severity": "INFO"
+  },
+  {
+    "finding": "N/A",
+    "id": "cert_compression",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_crlDistributionPoints",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not present",
+    "id": "cert_eTLS",
+    "severity": "INFO"
+  },
+  {
+    "finding": "TLS Web Server Authentication, TLS Web Client Authentication",
+    "id": "cert_extKeyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "certificate has no extended life time according to browser forum",
+    "id": "cert_extlifeSpan",
+    "severity": "OK"
+  },
+  {
+    "finding": "F55D79E2CCC1E9C751439DDC8E2A1BA764C22C96",
+    "id": "cert_fingerprintSHA1",
+    "severity": "INFO"
+  },
+  {
+    "finding": "5C9789359019782CAEFCFE1C918369C8EF4157435E6706D10FCB4DC5B35D6AFF",
+    "id": "cert_fingerprintSHA256",
+    "severity": "INFO"
+  },
+  {
+    "finding": "RSA 2048 bits (exponent is 65537)",
+    "id": "cert_keySize",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Digital Signature, Key Encipherment",
+    "id": "cert_keyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_mustStapleExtension",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2026-07-22 06:21",
+    "id": "cert_notAfter",
+    "severity": "CRITICAL"
+  },
+  {
+    "finding": "2026-03-24 05:47",
+    "id": "cert_notBefore",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1",
+    "id": "cert_numbers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "http://ocsp.globalsign.com/gsrsaovsslca2018",
+    "id": "cert_ocspURL",
+    "severity": "INFO"
+  },
+  {
+    "finding": "5DD0A9D75E6763DCF6ECBB2E",
+    "id": "cert_serialNumber",
+    "severity": "INFO"
+  },
+  {
+    "finding": "12",
+    "id": "cert_serialNumberLen",
+    "severity": "INFO"
+  },
+  {
+    "finding": "SHA256 with RSA",
+    "id": "cert_signatureAlgorithm",
+    "severity": "OK"
+  },
+  {
+    "finding": "collegiateedu.kerala.gov.in bjmgovtcollege.ac.in chmkmgasckoduvally.ac.in ckgmgovcollege.ac.in cmgmcpalakkad.ac.in eknmgce.ac.in gactvm.ac.in gasck.ac.in gasckarunagappally.ac.in gasckunnamangalam.ac.in gascnadapuram.ac.in gascollur.ac.in gascthavanur.ac.in gascuduma.ac.in gbctethalassery.ac.in gcambalapuzha.ac.in gcatl.ac.in gcbalussery.ac.in gcelanthoor.ac.in gckarinthalam.ac.in gckulathur.ac.in gcmananthavady.ac.in gcmankada.ac.in gcnilambur.ac.in gcpayyannur.ac.in gcpekerala.ac.in gctanur.ac.in gcte.ac.in gctekozhikode.ac.in gctetvpm.ac.in gcvypin.ac.in govsktclgtpra.ac.in govtcollegechelakkara.ac.in govtcollegekariavattom.ac.in govtcollegemokeri.ac.in govtcollegethrissur.ac.in govtcollegetly.ac.in govtkktmcollege.ac.in gpmgcollege.ac.in gsctvpm.ac.in gwcmalappuram.ac.in iasethrissur.ac.in kmmgwckannur.ac.in madappallycollege.ac.in mmsgcktda.ac.in ptmgc.ac.in rgmcollegeattappadi.ac.in rlvcollege.ac.in sngscollege.ac.in srvgcmpathrissur.ac.in sstcmtvpm.ac.in thrithalagovtcollege.ac.in tmgctirur.ac.in tmjmgcm.ac.in universitycollege.ac.in victoriacollege.ac.in",
+    "id": "cert_subjectAltName",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Ok via SAN and CN (same w/o SNI)",
+    "id": "cert_trust",
+    "severity": "OK"
+  },
+  {
+    "finding": "yes (certificate extension)",
+    "id": "certificate_transparency",
+    "severity": "OK"
+  },
+  {
+    "finding": "4",
+    "id": "certs_countServer",
+    "severity": "INFO"
+  },
+  {
+    "finding": "yes",
+    "id": "certs_list_ordering_problem",
+    "severity": "LOW"
+  },
+  {
+    "finding": "-----BEGIN CERTIFICATE----- MIIK0TCCCbmgAwIBAgIMXdCp115nY9z27LsuMA0GCSqGSIb3DQEBCwUAMFAxCzAJBgNVBAYTAkJFMRkwFwYDVQQKExBHbG9iYWxTaWduIG52LXNhMSYwJAYDVQQDEx1HbG9iYWxTaWduIFJTQSBPViBTU0wgQ0EgMjAxODAeFw0yNjAzMjQwNTQ3MDFaFw0yNjA3MjIwNjIxMDZaMIGPMQswCQYDVQQGEwJJTjEPMA0GA1UECBMGS2VyYWxhMRswGQYDVQQHExJUaGlydXZhbmFudGhhcHVyYW0xLDAqBgNVBAoTI0RJUkVDVE9SQVRFIE9GIENPTExFR0lBVEUgRURVQ0FUSU9OMSQwIgYDVQQDExtjb2xsZWdpYXRlZWR1LmtlcmFsYS5nb3YuaW4wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQC1jWrVndPfaIhLWJMlN4pzrZpBz0mL5GkyRBnI6GPzycMnWU2Ryx5o3vdTln+BW0A/Vb+mCxZoQxCVc+cgJpSCKNjgcyUl4FvQ1nddzqoVswIIOXlPIc0tdFfsXj1e4v5wRht00S+IvwRw2TVjg/W8jE/Mi0+0EQI6aR/lx33fvFimDpGlGh3mlmlxRrtfj/hHANcVuhKSJ9z44Sn4BWu+EioBDR7HTC6RzHgBi78KJodlA35yySqs4q3iy5EyrmpnnqpRR4z9ry+B5i+BBSBIFsqM5Hy2nV3EhPPXbaKVQ1pmnvx3pz0O4gKJ8hbb2KVEBwnyN/i4uTL7/rVter2rAgMBAAGjggdpMIIHZTAOBgNVHQ8BAf8EBAMCBaAwDAYDVR0TAQH/BAIwADCBjgYIKwYBBQUHAQEEgYEwfzBEBggrBgEFBQcwAoY4aHR0cDovL3NlY3VyZS5nbG9iYWxzaWduLmNvbS9jYWNlcnQvZ3Nyc2FvdnNzbGNhMjAxOC5jcnQwNwYIKwYBBQUHMAGGK2h0dHA6Ly9vY3NwLmdsb2JhbHNpZ24uY29tL2dzcnNhb3Zzc2xjYTIwMTgwVgYDVR0gBE8wTTBBBgkrBgEEAaAyARQwNDAyBggrBgEFBQcCARYmaHR0cHM6Ly93d3cuZ2xvYmFsc2lnbi5jb20vcmVwb3NpdG9yeS8wCAYGZ4EMAQICMIIEfAYDVR0RBIIEczCCBG+CG2NvbGxlZ2lhdGVlZHUua2VyYWxhLmdvdi5pboIUYmptZ292dGNvbGxlZ2UuYWMuaW6CGGNobWttZ2FzY2tvZHV2YWxseS5hYy5pboIUY2tnbWdvdmNvbGxlZ2UuYWMuaW6CE2NtZ21jcGFsYWtrYWQuYWMuaW6CDWVrbm1nY2UuYWMuaW6CDGdhY3R2bS5hYy5pboILZ2FzY2suYWMuaW6CGGdhc2NrYXJ1bmFnYXBwYWxseS5hYy5pboIXZ2FzY2t1bm5hbWFuZ2FsYW0uYWMuaW6CE2dhc2NuYWRhcHVyYW0uYWMuaW6CD2dhc2NvbGx1ci5hYy5pboISZ2FzY3RoYXZhbnVyLmFjLmlugg9nYXNjdWR1bWEuYWMuaW6CFWdiY3RldGhhbGFzc2VyeS5hYy5pboITZ2NhbWJhbGFwdXpoYS5hYy5pboILZ2NhdGwuYWMuaW6CEWdjYmFsdXNzZXJ5LmFjLmlughFnY2VsYW50aG9vci5hYy5pboITZ2NrYXJpbnRoYWxhbS5hYy5pboIQZ2NrdWxhdGh1ci5hYy5pboIUZ2NtYW5hbnRoYXZhZHkuYWMuaW6CD2djbWFua2FkYS5hYy5pboIQZ2NuaWxhbWJ1ci5hYy5pboIRZ2NwYXl5YW5udXIuYWMuaW6CEGdjcGVrZXJhbGEuYWMuaW6CDWdjdGFudXIuYWMuaW6CCmdjdGUuYWMuaW6CE2djdGVrb3poaWtvZGUuYWMuaW6CDmdjdGV0dnBtLmFjLmlugg1nY3Z5cGluLmFjLmlughNnb3Zza3RjbGd0cHJhLmFjLmlughtnb3Z0Y29sbGVnZWNoZWxha2thcmEuYWMuaW6CHGdvdnRjb2xsZWdla2FyaWF2YXR0b20uYWMuaW6CF2dvdnRjb2xsZWdlbW9rZXJpLmFjLmlughlnb3Z0Y29sbGVnZXRocmlzc3VyLmFjLmlughRnb3Z0Y29sbGVnZXRseS5hYy5pboIVZ292dGtrdG1jb2xsZWdlLmFjLmlughFncG1nY29sbGVnZS5hYy5pboINZ3NjdHZwbS5hYy5pboITZ3djbWFsYXBwdXJhbS5hYy5pboISaWFzZXRocmlzc3VyLmFjLmlughJrbW1nd2NrYW5udXIuYWMuaW6CF21hZGFwcGFsbHljb2xsZWdlLmFjLmlugg9tbXNnY2t0ZGEuYWMuaW6CC3B0bWdjLmFjLmlughlyZ21jb2xsZWdlYXR0YXBwYWRpLmFjLmlughBybHZjb2xsZWdlLmFjLmlughFzbmdzY29sbGVnZS5hYy5pboIWc3J2Z2NtcGF0aHJpc3N1ci5hYy5pboIPc3N0Y210dnBtLmFjLmlughp0aHJpdGhhbGFnb3Z0Y29sbGVnZS5hYy5pboIPdG1nY3RpcnVyLmFjLmlugg10bWptZ2NtLmFjLmlughd1bml2ZXJzaXR5Y29sbGVnZS5hYy5pboIVdmljdG9yaWFjb2xsZWdlLmFjLmluMB0GA1UdJQQWMBQGCCsGAQUFBwMBBggrBgEFBQcDAjAfBgNVHSMEGDAWgBT473/yzXhnqN5vjySNiPGHAwKz6zAdBgNVHQ4EFgQUfJpIw1PCLwsf4D+1eO9wIVlztzswggF7BgorBgEEAdZ5AgQCBIIBawSCAWcBZQB1AJROQ4f67MHvgfMZJCaoGGUBx9NfOAIBP3JnfVU3LhnYAAABnR5h7qkAAAQDAEYwRAIgB6YBH4C2m1tU9P0+jXxT74fGGtI3b5F/yVvpTs9XyT8CICOhJkMs4zEA1dK6UnTEOvNH+NldF4zr3jHkJGtFKuxnAHUAyzj3FYl8hKFEX1vB3fvJbvKaWc1HCmkFhbDLFMMUWOcAAAGdHmHsyAAABAMARjBEAiAiV4044SdDlnUKBKT0WkmAvuxT8nHGy6RTcjdURJ8GzAIgRLEaiXA86XCePBeLsvfyJZ74dn6TOLXytezo1RqYVFwAdQDCMX5XRRmjRe5/ON6ykEHrx8IhWiK/f9W1rXaa2Q5SzQAAAZ0eYe41AAAEAwBGMEQCIBX3UHngdKqsBEJ7XVQgvfrAllDLuN1S2GxmKWxtqBX7AiANRr5W0fwXtcBWrM9J+NCNOKf5lN/7tCseEm7mMdOcMzANBgkqhkiG9w0BAQsFAAOCAQEAenwK2q9VeGfy1VRU67KPfSeyx0/9YwRgllpqKzONhQ716UQ/o/ciTL1y7kjJgGDpfXSN5+MV28KR03qEFJIFiLoo7QI7HNiLV5sflL7SR3YlXWxfhKQQtvToYJi5x3uY5vuXutmSxtqXwcmyuIqCTMsML7cL8U6KMDXpVmnDgLzfEPNYTL3jT2Z9FtbkQIhAdh2gBQjmwV7J2hPfYji4Cm6PbK1rrnZsFJOlO/pE+3J+J2cCzJmJuIxz88CCJALlhu1hfrUmMabpMPkz7oFXkB8X3pS/4GvmbWfVW/mtfAA1rGdI6UfpbLoq80HrU8rOCXJOJzHxUxcS0a5jkzPNQw== -----END CERTIFICATE-----",
+    "id": "intermediate_cert <#1>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "-----BEGIN CERTIFICATE----- MIIETjCCAzagAwIBAgINAe5fIh38YjvUMzqFVzANBgkqhkiG9w0BAQsFADBMMSAwHgYDVQQLExdHbG9iYWxTaWduIFJvb3QgQ0EgLSBSMzETMBEGA1UEChMKR2xvYmFsU2lnbjETMBEGA1UEAxMKR2xvYmFsU2lnbjAeFw0xODExMjEwMDAwMDBaFw0yODExMjEwMDAwMDBaMFAxCzAJBgNVBAYTAkJFMRkwFwYDVQQKExBHbG9iYWxTaWduIG52LXNhMSYwJAYDVQQDEx1HbG9iYWxTaWduIFJTQSBPViBTU0wgQ0EgMjAxODCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAKdaydUMGCEAI9WXD+uu3Vxoa2uPUGATeoHLl+6OimGUSyZ59gSnKvuk2la77qCk8HuKf1UfR5NhDW5xUTolJAgvjOH3idaSz6+zpz8w7bXfIa7+9UQX/dhj2S/TgVprX9NHsKzyqzskeU8fxy7quRU6fBhMabO1IFkJXinDY+YuRluqlJBJDrnw9UqhCS98NE3QvADFBlV5Bs6i0BDxSEPouVq1lVW9MdIbPYa+oewNEtssmSStR8JvA+Z6cLVwzM0nLKWMjsIYPJLJLnNvBhBWk0Cqo8VS++XFBdZpaFwGue5RieGKDkFNm5KQConpFmvv73W+eka440eKHRwup08CAwEAAaOCASkwggElMA4GA1UdDwEB/wQEAwIBhjASBgNVHRMBAf8ECDAGAQH/AgEAMB0GA1UdDgQWBBT473/yzXhnqN5vjySNiPGHAwKz6zAfBgNVHSMEGDAWgBSP8Et/qC5FJK5NUPpjmove4t0bvDA+BggrBgEFBQcBAQQyMDAwLgYIKwYBBQUHMAGGImh0dHA6Ly9vY3NwMi5nbG9iYWxzaWduLmNvbS9yb290cjMwNgYDVR0fBC8wLTAroCmgJ4YlaHR0cDovL2NybC5nbG9iYWxzaWduLmNvbS9yb290LXIzLmNybDBHBgNVHSAEQDA+MDwGBFUdIAAwNDAyBggrBgEFBQcCARYmaHR0cHM6Ly93d3cuZ2xvYmFsc2lnbi5jb20vcmVwb3NpdG9yeS8wDQYJKoZIhvcNAQELBQADggEBAJmQyC1fQorUC2bbmANzEdSIhlIoU4r7rd/9c446ZwTbw1MUcBQJfMPg+NccmBqixD7b6QDjynCy8SIwIVbb0615XoFYC20UgDX1b10d65pHBf9ZjQCxQNqQmJYaumxtf4z1s4DfjGRzNpZ5eWl06r/4ngGPoJVpjemEuunl1Ig423g7mNA2eymw0lIYkN5SQwCuaifIFJ6GlazhgDEwfpolu4usBCOmmQDo8dIm7A9+O4orkjgTHY+GzYZSR+Y0fFukAj6KYXwidlNalFMzhriSqHKvoflShx8xpfywgVcvzfTO3PYkz6fiNJBonf6q8amaEsybwMbDqKWwIX7eSPY= -----END CERTIFICATE-----",
+    "id": "intermediate_cert <#2>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "-----BEGIN CERTIFICATE----- MIIDXzCCAkegAwIBAgILBAAAAAABIVhTCKIwDQYJKoZIhvcNAQELBQAwTDEgMB4GA1UECxMXR2xvYmFsU2lnbiBSb290IENBIC0gUjMxEzARBgNVBAoTCkdsb2JhbFNpZ24xEzARBgNVBAMTCkdsb2JhbFNpZ24wHhcNMDkwMzE4MTAwMDAwWhcNMjkwMzE4MTAwMDAwWjBMMSAwHgYDVQQLExdHbG9iYWxTaWduIFJvb3QgQ0EgLSBSMzETMBEGA1UEChMKR2xvYmFsU2lnbjETMBEGA1UEAxMKR2xvYmFsU2lnbjCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAMwldpB5BngiFvXAg7aEyiie/QV2EcWtiHL8RgJDx7KKnQRfJMsuS+FggkbhUqsMgUdwbN1k0ev1LKMPgj0MK66X17YUhhB5uzsTgHeMCOFJ0mpiLx9e+pZo34knlTifBtc+ycsmWQ1z3rDI6SYOgxXG71uL0gRgykmmKPZpO/bLyCiR5Z2KYVc3rHQU3HTgOu5yLy6c+9C7v/U9AOEGM+iCK65TpjoWc4zdQQ4gOsC0p6Hpsk+QLjJg6VfLuQSSaGjlOCZgdbKfd/+RFO+uIEn8rUAVSNECMWEZXriX7613t2Saer9fwRPvm2L7DWzgVGkWqQPabumDk3F2xmmFghcCAwEAAaNCMEAwDgYDVR0PAQH/BAQDAgEGMA8GA1UdEwEB/wQFMAMBAf8wHQYDVR0OBBYEFI/wS3+oLkUkrk1Q+mOai97i3Ru8MA0GCSqGSIb3DQEBCwUAA4IBAQBLQNvAUKr+yAzv95ZURUm7lgAJQayzE4aGKAczymvmdLm6AC2upArT9fHxD4q/c2dKg8dEe3jgr25sbwMpjjM5RcOO5LlXbKr8EpbsU8Yt5CRsuZRj+9xTaGdWPoO4zzUhw8lo/s7awlOqzJCK6fBdRoyV3XpYKBovHd7NADdBj+1EbddTKJd+82cEHhXXipa0095MJ6RMG3NzdvQXmcIfeg7jLQitChws/zyrVQ4PkX4268NXSb7hLi18YIvDQVETI53O9zJrlAGomecsMx86OyXShkDOOyyGeMlhLxS67ttVb9+E7gUJTb0o2HLO02JQZR7rkpeDMdmztcpHWD9f -----END CERTIFICATE-----",
+    "id": "intermediate_cert <#3>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "intermediate certificate(s) is/are ok",
+    "id": "intermediate_cert_badOCSP",
+    "severity": "OK"
+  },
+  {
+    "finding": "collegiateedu.kerala.gov.in <-- GlobalSign RSA OV SSL CA 2018",
+    "id": "intermediate_cert_chain <#1>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "GlobalSign RSA OV SSL CA 2018 <-- GlobalSign",
+    "id": "intermediate_cert_chain <#2>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "GlobalSign <-- GlobalSign",
+    "id": "intermediate_cert_chain <#3>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "5C9789359019782CAEFCFE1C918369C8EF4157435E6706D10FCB4DC5B35D6AFF",
+    "id": "intermediate_cert_fingerprintSHA256 <#1>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "B676FFA3179E8812093A1B5EAFEE876AE7A6AAF231078DAD1BFB21CD2893764A",
+    "id": "intermediate_cert_fingerprintSHA256 <#2>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CBB522D7B7F127AD6A0113865BDF1CD4102E7D0759AF635A7CF4720DC963C53B",
+    "id": "intermediate_cert_fingerprintSHA256 <#3>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2026-07-22 06:21",
+    "id": "intermediate_cert_notAfter <#1>",
+    "severity": "CRITICAL"
+  },
+  {
+    "finding": "2028-11-21 00:00",
+    "id": "intermediate_cert_notAfter <#2>",
+    "severity": "OK"
+  },
+  {
+    "finding": "2029-03-18 10:00",
+    "id": "intermediate_cert_notAfter <#3>",
+    "severity": "OK"
+  },
+  {
+    "finding": "2026-03-24 05:47",
+    "id": "intermediate_cert_notBefore <#1>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2018-11-21 00:00",
+    "id": "intermediate_cert_notBefore <#2>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2009-03-18 10:00",
+    "id": "intermediate_cert_notBefore <#3>",
+    "severity": "INFO"
+  }
+]

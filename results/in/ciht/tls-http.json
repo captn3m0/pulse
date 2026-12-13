@@ -1,0 +1,42 @@
+[
+  {
+    "finding": "No support for HTTP Public Key Pinning",
+    "id": "HPKP",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "HSTS",
+    "severity": "LOW"
+  },
+  {
+    "finding": "200 OK ('/')",
+    "id": "HTTP_status_code",
+    "severity": "INFO"
+  },
+  {
+    "finding": "private-state-token-redemption=(self 'https://www.google.com' 'https://www.gstatic.com' 'https://recaptcha.net' 'https://challenges.cloudflare.com' 'https://hcaptcha.com'), private-state-token-issuance=(self 'https://www.google.com' 'https://www.gstatic.com' 'https://recaptcha.net' 'https://challenges.cloudflare.com' 'https://hcaptcha.com')",
+    "id": "Permissions-Policy",
+    "severity": "OK"
+  },
+  {
+    "finding": "IE=edge",
+    "id": "X-UA-Compatible",
+    "severity": "INFO"
+  },
+  {
+    "finding": "X-Powered-By: PHP/7.4.33",
+    "id": "banner_application",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "banner_reverseproxy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Apache",
+    "id": "banner_server",
+    "severity": "INFO"
+  }
+]

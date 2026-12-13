@@ -1,0 +1,28 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    },
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "zmail",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [],
+  "domain": "dsrvsindia.ac.in",
+  "mta_sts": [],
+  "mx": [
+    "mx.mgovcloud.in",
+    "mx2.mgovcloud.in",
+    "mx3.mgovcloud.in"
+  ],
+  "spf": [
+    "v=spf1 include:mgovcloud.in ip4:192.177.75.159 ~all"
+  ],
+  "tls_rpt": []
+}

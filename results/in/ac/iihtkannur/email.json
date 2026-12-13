@@ -1,0 +1,16 @@
+{
+  "dkim": [],
+  "dmarc": [
+    "v=DMARC1;p=quarantine; rua=mailto:a97e55a7b857189@dmarcmonitor.net."
+  ],
+  "domain": "iihtkannur.ac.in",
+  "mta_sts": [],
+  "mx": [
+    "mx01.mailngx.com",
+    "mx02.mailngx.com"
+  ],
+  "spf": [
+    "v=spf1 a mx ip4:103.86.176.111 include:_spfnew.logix.in ~all"
+  ],
+  "tls_rpt": []
+}

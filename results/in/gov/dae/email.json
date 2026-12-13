@@ -1,0 +1,23 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1;p=none;rua=mailto:dmarcreports@dae.gov.in;ruf=mailto:dmarcreports@dae.gov.in"
+  ],
+  "domain": "dae.gov.in",
+  "mta_sts": [],
+  "mx": [
+    "mgwin-n.dae.gov.in",
+    "mgwin-t.dae.gov.in"
+  ],
+  "spf": [
+    "v=spf1 ip4:14.139.124.67/32 ip4:203.199.14.241/32 ip4:59.185.251.169/32 mx ptr -all"
+  ],
+  "tls_rpt": []
+}

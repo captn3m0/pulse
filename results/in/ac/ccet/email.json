@@ -1,0 +1,25 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [],
+  "domain": "ccet.ac.in",
+  "mta_sts": [],
+  "mx": [
+    "alt1.aspmx.l.google.com",
+    "alt2.aspmx.l.google.com",
+    "aspmx.l.google.com",
+    "aspmx2.googlemail.com",
+    "aspmx3.googlemail.com",
+    "ms64134486.msv1.invalid.outlook.com"
+  ],
+  "spf": [
+    "v=spf1 +mx +a +ip4:103.35.120.69 ~all"
+  ],
+  "tls_rpt": []
+}

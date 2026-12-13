@@ -1,0 +1,17 @@
+{
+  "dkim": [],
+  "dmarc": [
+    "v=DMARC1; p=none;"
+  ],
+  "domain": "icpe.in",
+  "mta_sts": [],
+  "mx": [
+    "fallbackmx.spamexperts.eu",
+    "lastmx.spamexperts.net",
+    "mx.spamexperts.com"
+  ],
+  "spf": [
+    "v=spf1 a mx ip4:144.76.104.62  include:spf.up99plus.com ~all"
+  ],
+  "tls_rpt": []
+}

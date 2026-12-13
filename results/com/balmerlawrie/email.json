@@ -1,0 +1,22 @@
+{
+  "dkim": [
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "selector1",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; fo=1;rua=mailto:sonata_ga@balmerlawrie.com;ruf=mailto:sonata_ga@balmerlawrie.com"
+  ],
+  "domain": "balmerlawrie.com",
+  "mta_sts": [],
+  "mx": [
+    "balmerlawrie-com.mail.protection.outlook.com"
+  ],
+  "spf": [
+    "v=spf1 include:spf.protection.outlook.com include:_relay.amadeus.com -all"
+  ],
+  "tls_rpt": []
+}

@@ -1,0 +1,167 @@
+[
+  {
+    "finding": "not checked IP address scan, no domain to query",
+    "id": "DNS_CAArecord",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "OCSP_stapling",
+    "severity": "INFO"
+  },
+  {
+    "finding": "-----BEGIN CERTIFICATE----- MIIEWjCCA0KgAwIBAgIFAjSltCIwDQYJKoZIhvcNAQELBQAwHTEbMBkGA1UEAwwSaGluZGFudGliaW90aWNzLmluMB4XDTIwMTAxMzEyNDkxNFoXDTIxMTAxMzEyNDkxNFowHTEbMBkGA1UEAwwSaGluZGFudGliaW90aWNzLmluMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA45KMOyNdxjjf+eVKx9BNZZRNhjlIHSdoBSTwBAEe4TKqmfDvTNnuvLWFzZEarKcE/GLlTPazYWBJ59tToIkqasXxlmFyQBuRMt9R+7jDJDtte2CGL+aUYZnMEuUyCmN1ptiuwvuKsv05kij4XBfaH0gkIC2TTmxc5tr3ioilGGUeGDw+UPkVwYGOhpxzSZU9A1dmTb57c7cnf9hXPPuGXqJP0zl5o/pbqedyI71ZCwEiXmJULEg5lqPO1uWAgngxvxNcDvhf03e3aiawmNSR1xKv2xHtzxxBB6C3dpgOLSYSxo0JrLaSoVQpGQkcP9awR6Q2lsE1M/vqCrAb49IMqQIDAQABo4IBnzCCAZswHQYDVR0OBBYEFFtughdtJ1de2KbYkZ+Lh5sSEXJaMAkGA1UdEwQCMAAwSQYDVR0jBEIwQIAUW26CF20nV17YptiRn4uHmxIRclqhIaQfMB0xGzAZBgNVBAMMEmhpbmRhbnRpYmlvdGljcy5pboIFAjSltCIwHQYDVR0lBBYwFAYIKwYBBQUHAwEGCCsGAQUFBwMCMIIBAwYDVR0RBIH7MIH4ghJoaW5kYW50aWJpb3RpY3MuaW6CF21haWwuaGluZGFudGliaW90aWNzLmlughZ3d3cuaGluZGFudGliaW90aWNzLmlughljcGFuZWwuaGluZGFudGliaW90aWNzLmlughp3ZWJtYWlsLmhpbmRhbnRpYmlvdGljcy5pboIad2ViZGlzay5oaW5kYW50aWJpb3RpY3MuaW6CHWNwY29udGFjdHMuaGluZGFudGliaW90aWNzLmlugh5jcGNhbGVuZGFycy5oaW5kYW50aWJpb3RpY3MuaW6CH2F1dG9kaXNjb3Zlci5oaW5kYW50aWJpb3RpY3MuaW4wDQYJKoZIhvcNAQELBQADggEBALeiXvBuG5nbnnec7r5zgpO7IMI3R6Yi5XkTtwdaL1yRwQgiKs5wD5zQEMiMQQ58wSzhvc43esWAL3ukVX5KOB3haWWaxzULG9V+HdSIz3/03FnBWlnTd/muT7tSSek8KNU+SvkEMa9pwsB63Ej8tBglfX+grQflxZWdyfS/crnqHHmwxqSPAE/p3M+ViKIfoyd8BaUPYxEg7W9EZO3L7dgsNPFYl+nJNm10OJmmJC96BXvb8b5T4DHya+Y+DBzuhX5aXpH9xAnr+EmPaHIkUQ6vrxWQ9Cn0qs3/yD+5nHZMeOk67hzwyksqvs8W+lZQjzLcoCxPhlTBiYCXA3lfNlY= -----END CERTIFICATE-----",
+    "id": "cert",
+    "severity": "INFO"
+  },
+  {
+    "finding": "hindantibiotics.in",
+    "id": "cert_caIssuers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "cert_certificatePolicies_EV",
+    "severity": "INFO"
+  },
+  {
+    "finding": "failed (self signed).",
+    "id": "cert_chain_of_trust",
+    "severity": "CRITICAL"
+  },
+  {
+    "finding": "hindantibiotics.in",
+    "id": "cert_commonName",
+    "severity": "OK"
+  },
+  {
+    "finding": "*.prod.sin2.secureserver.net",
+    "id": "cert_commonName_wo_SNI",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_crlDistributionPoints",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not present",
+    "id": "cert_eTLS",
+    "severity": "INFO"
+  },
+  {
+    "finding": "TLS Web Server Authentication, TLS Web Client Authentication",
+    "id": "cert_extKeyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "certificate has no extended life time according to browser forum",
+    "id": "cert_extlifeSpan",
+    "severity": "OK"
+  },
+  {
+    "finding": "B4E1181A519F80695826D5204E93A9D009EC81F4",
+    "id": "cert_fingerprintSHA1",
+    "severity": "INFO"
+  },
+  {
+    "finding": "6EB52C210354FF9E6BA00CE80D340E7DCDA820828AF667000DC47CE2113ED26E",
+    "id": "cert_fingerprintSHA256",
+    "severity": "INFO"
+  },
+  {
+    "finding": "RSA 2048 bits (exponent is 65537)",
+    "id": "cert_keySize",
+    "severity": "INFO"
+  },
+  {
+    "finding": "No server key usage information",
+    "id": "cert_keyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_mustStapleExtension",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2021-10-13 12:49",
+    "id": "cert_notAfter",
+    "severity": "CRITICAL"
+  },
+  {
+    "finding": "2020-10-13 12:49",
+    "id": "cert_notBefore",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1",
+    "id": "cert_numbers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_ocspURL",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Neither CRL nor OCSP URI provided",
+    "id": "cert_revocation",
+    "severity": "HIGH"
+  },
+  {
+    "finding": "0234A5B422",
+    "id": "cert_serialNumber",
+    "severity": "INFO"
+  },
+  {
+    "finding": "5 is not enough entropy",
+    "id": "cert_serialNumberLen",
+    "severity": "LOW"
+  },
+  {
+    "finding": "SHA256 with RSA",
+    "id": "cert_signatureAlgorithm",
+    "severity": "OK"
+  },
+  {
+    "finding": "hindantibiotics.in mail.hindantibiotics.in www.hindantibiotics.in cpanel.hindantibiotics.in webmail.hindantibiotics.in webdisk.hindantibiotics.in cpcontacts.hindantibiotics.in cpcalendars.hindantibiotics.in autodiscover.hindantibiotics.in",
+    "id": "cert_subjectAltName",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Ok via SAN and CN (SNI mandatory)",
+    "id": "cert_trust",
+    "severity": "OK"
+  },
+  {
+    "finding": "trust is via wildcard",
+    "id": "cert_trust_wildcard",
+    "severity": "LOW"
+  },
+  {
+    "finding": "none",
+    "id": "certificate_compression",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "certificate_transparency",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1",
+    "id": "certs_countServer",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "certs_list_ordering_problem",
+    "severity": "INFO"
+  },
+  {
+    "finding": "intermediate certificate(s) is/are ok",
+    "id": "intermediate_cert_badOCSP",
+    "severity": "OK"
+  }
+]

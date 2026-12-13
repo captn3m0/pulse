@@ -1,0 +1,162 @@
+[
+  {
+    "finding": "not checked IP address scan, no domain to query",
+    "id": "DNS_CAArecord",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "OCSP_stapling",
+    "severity": "LOW"
+  },
+  {
+    "finding": "-----BEGIN CERTIFICATE----- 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 -----END CERTIFICATE-----",
+    "id": "cert",
+    "severity": "INFO"
+  },
+  {
+    "finding": "DigiCert Global G2 TLS RSA SHA256 2020 CA1 (DigiCert Inc from US)",
+    "id": "cert_caIssuers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "cert_certificatePolicies_EV",
+    "severity": "INFO"
+  },
+  {
+    "finding": "failed (chain incomplete).",
+    "id": "cert_chain_of_trust",
+    "severity": "CRITICAL"
+  },
+  {
+    "finding": "*.ap.gov.in",
+    "id": "cert_commonName",
+    "severity": "OK"
+  },
+  {
+    "finding": "*.ap.gov.in",
+    "id": "cert_commonName_wo_SNI",
+    "severity": "INFO"
+  },
+  {
+    "finding": "http://crl3.digicert.com/DigiCertGlobalG2TLSRSASHA2562020CA1-1.crl http://crl4.digicert.com/DigiCertGlobalG2TLSRSASHA2562020CA1-1.crl",
+    "id": "cert_crlDistributionPoints",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not present",
+    "id": "cert_eTLS",
+    "severity": "INFO"
+  },
+  {
+    "finding": "TLS Web Server Authentication",
+    "id": "cert_extKeyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "certificate has no extended life time according to browser forum",
+    "id": "cert_extlifeSpan",
+    "severity": "OK"
+  },
+  {
+    "finding": "A5041BB6015975E66B08C196E4BBFFE1DDFBC869",
+    "id": "cert_fingerprintSHA1",
+    "severity": "INFO"
+  },
+  {
+    "finding": "252D64451D1BB72C98DC87010C134660169A07862B92FE445AF18D38B8071A64",
+    "id": "cert_fingerprintSHA256",
+    "severity": "INFO"
+  },
+  {
+    "finding": "RSA 2048 bits (exponent is 65537)",
+    "id": "cert_keySize",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Digital Signature, Key Encipherment",
+    "id": "cert_keyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_mustStapleExtension",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2026-10-20 23:59",
+    "id": "cert_notAfter",
+    "severity": "CRITICAL"
+  },
+  {
+    "finding": "2025-10-28 00:00",
+    "id": "cert_notBefore",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1",
+    "id": "cert_numbers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "http://ocsp.digicert.com",
+    "id": "cert_ocspURL",
+    "severity": "INFO"
+  },
+  {
+    "finding": "0EC256210D69AE096D7088BFC1F13E29",
+    "id": "cert_serialNumber",
+    "severity": "INFO"
+  },
+  {
+    "finding": "16",
+    "id": "cert_serialNumberLen",
+    "severity": "INFO"
+  },
+  {
+    "finding": "SHA256 with RSA",
+    "id": "cert_signatureAlgorithm",
+    "severity": "OK"
+  },
+  {
+    "finding": "*.ap.gov.in ap.gov.in",
+    "id": "cert_subjectAltName",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Ok via SAN wildcard and CN wildcard (same w/o SNI)",
+    "id": "cert_trust",
+    "severity": "OK"
+  },
+  {
+    "finding": "trust is via wildcard",
+    "id": "cert_trust_wildcard",
+    "severity": "LOW"
+  },
+  {
+    "finding": "none",
+    "id": "certificate_compression",
+    "severity": "INFO"
+  },
+  {
+    "finding": "yes (certificate extension)",
+    "id": "certificate_transparency",
+    "severity": "OK"
+  },
+  {
+    "finding": "1",
+    "id": "certs_countServer",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "certs_list_ordering_problem",
+    "severity": "INFO"
+  },
+  {
+    "finding": "intermediate certificate(s) is/are ok",
+    "id": "intermediate_cert_badOCSP",
+    "severity": "OK"
+  }
+]

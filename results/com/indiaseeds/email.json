@@ -1,0 +1,15 @@
+{
+  "dkim": [],
+  "dmarc": [],
+  "domain": "indiaseeds.com",
+  "mta_sts": [],
+  "mx": [
+    "mx.mgovcloud.in",
+    "mx2.mgovcloud.in",
+    "mx3.mgovcloud.in"
+  ],
+  "spf": [
+    "v=spf1 include:mgovcloud.in +a +mx +ip4:43.224.137.124 include:_spf.google.com ~all"
+  ],
+  "tls_rpt": []
+}

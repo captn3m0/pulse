@@ -1,0 +1,67 @@
+[
+  {
+    "finding": "default-src 'self' 'unsafe-inline' https://www.youtube.com https://*.gemorion.org https://gem.gov.in https://*.gem.gov.in https://www.facebook.com https://platform.twitter.com https://syndication.twitter.com; font-src 'self' 'unsafe-inline' https://*.gemorion.org https://*.gem.gov.in https://fonts.gstatic.com; script-src 'self' 'unsafe-inline' https://*.gemorion.org https://*.gem.gov.in https://unpkg.com; img-src 'self' 'unsafe-inline' https://*.gemorion.org https://gem.gov.in https://*.gem.gov.in https://*.xbotapps.com data:; frame-ancestors https://*.gem.gov.in https://gem.gov.in; style-src-elem 'self' 'unsafe-inline' https://*.gemorion.org https://gem.gov.in https://*.gem.gov.in https://code.jquery.com https://ajax.googleapis.com https://www.gstatic.com https://fonts.googleapis.com; script-src-elem 'self' 'unsafe-inline' https://*.gemorion.org https://gem.gov.in https://*.gem.gov.in https://code.jquery.com https://ajax.googleapis.com https://www.gstatic.com https://platform.twitter.com;",
+    "id": "Content-Security-Policy",
+    "severity": "OK"
+  },
+  {
+    "finding": "No support for HTTP Public Key Pinning",
+    "id": "HPKP",
+    "severity": "INFO"
+  },
+  {
+    "finding": "domain is NOT marked for preloading",
+    "id": "HSTS_preload",
+    "severity": "INFO"
+  },
+  {
+    "finding": "includes subdomains",
+    "id": "HSTS_subdomains",
+    "severity": "OK"
+  },
+  {
+    "finding": "365 days (=31536000 seconds) > 15552000 seconds",
+    "id": "HSTS_time",
+    "severity": "OK"
+  },
+  {
+    "finding": "200 OK ('/')",
+    "id": "HTTP_status_code",
+    "severity": "INFO"
+  },
+  {
+    "finding": "ALLOW-FROM https://fulfilment.gem.gov.in",
+    "id": "X-Frame-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "1; mode=block",
+    "id": "X-XSS-Protection",
+    "severity": "INFO"
+  },
+  {
+    "finding": "No application banner found",
+    "id": "banner_application",
+    "severity": "INFO"
+  },
+  {
+    "finding": "X-Varnish: 2361831 1414213Via: 1.1 varnish (Varnish/6.0)",
+    "id": "banner_reverseproxy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "No Server banner line in header, interesting!",
+    "id": "banner_server",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1/3 at '/' marked as HttpOnly",
+    "id": "cookie_httponly",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1/3 at '/' marked as secure",
+    "id": "cookie_secure",
+    "severity": "INFO"
+  }
+]

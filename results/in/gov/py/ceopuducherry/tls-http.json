@@ -1,0 +1,72 @@
+[
+  {
+    "finding": "script-src 'self' 'unsafe-inline' https://www.gstatic.com https://translate.googleapis.com platform.twitter.com cdn.jsdelivr.net/jquery.marquee/1.3.9/jquery.marquee.min.js https://www.google-analytics.com/analytics.js cdn.syndication.twimg.com/ ajax.googleapis.com https://cdn.jsdelivr.net/jquery.marquee/1.3.9/jquery.marquee.min.js ; script-src-elem 'self' 'unsafe-inline' https://translate-pa.googleapis.com/ https://www.gstatic.com https://translate.google.com https://www.google-analytics.com/analytics.js cdn.syndication.twimg.com/ ajax.googleapis.com platform.twitter.com https://cdn.jsdelivr.net/jquery.marquee/1.3.9/jquery.marquee.min.js; style-src 'self' 'unsafe-inline' platform.twitter.com ton.twimg.com/tfw/css/syndication_bundle_v1_73385286cca9d2256f6bf3993470820d4827b058.css https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css https://fonts.googleapis.com maxcdn.bootstrapcdn.com/; style-src-elem 'self' platform.twitter.com ton.twimg.com/tfw/css/syndication_bundle_v1_73385286cca9d2256f6bf3993470820d4827b058.css https://fonts.googleapis.com maxcdn.bootstrapcdn.com/ ; font-src 'self' fonts.gstatic.com maxcdn.bootstrapcdn.com/;",
+    "id": "Content-Security-Policy",
+    "severity": "OK"
+  },
+  {
+    "finding": "No support for HTTP Public Key Pinning",
+    "id": "HPKP",
+    "severity": "INFO"
+  },
+  {
+    "finding": "domain is NOT marked for preloading",
+    "id": "HSTS_preload",
+    "severity": "INFO"
+  },
+  {
+    "finding": "includes subdomains",
+    "id": "HSTS_subdomains",
+    "severity": "OK"
+  },
+  {
+    "finding": "365 days (=31536000 seconds) > 15552000 seconds",
+    "id": "HSTS_time",
+    "severity": "OK"
+  },
+  {
+    "finding": "200 OK ('/')",
+    "id": "HTTP_status_code",
+    "severity": "INFO"
+  },
+  {
+    "finding": "nosniff",
+    "id": "X-Content-Type-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "DENY",
+    "id": "X-Frame-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "1; mode=block",
+    "id": "X-XSS-Protection",
+    "severity": "INFO"
+  },
+  {
+    "finding": "No application banner found",
+    "id": "banner_application",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "banner_reverseproxy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Apache",
+    "id": "banner_server",
+    "severity": "INFO"
+  },
+  {
+    "finding": "All (2) at '/' marked as HttpOnly",
+    "id": "cookie_httponly",
+    "severity": "OK"
+  },
+  {
+    "finding": "All (2) at '/' marked as secure",
+    "id": "cookie_secure",
+    "severity": "OK"
+  }
+]

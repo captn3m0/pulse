@@ -1,0 +1,25 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [],
+  "domain": "csvtu.ac.in",
+  "mta_sts": [],
+  "mx": [
+    "alt1.aspmx.l.google.com",
+    "alt2.aspmx.l.google.com",
+    "alt3.aspmx.l.google.com",
+    "alt4.aspmx.l.google.com",
+    "aspmx.l.google.com",
+    "csvtu.ac.in"
+  ],
+  "spf": [
+    "v=spf1 ip4:103.21.59.149 a mx include:websitewelcome.com ~all"
+  ],
+  "tls_rpt": []
+}

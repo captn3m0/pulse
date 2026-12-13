@@ -1,0 +1,22 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "google",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=none; pct=50;"
+  ],
+  "domain": "hudco.org.in",
+  "mta_sts": [],
+  "mx": [
+    "hudco-org-in.mail.protection.outlook.com"
+  ],
+  "spf": [
+    "v=spf1 include:spf.protection.outlook.com -all"
+  ],
+  "tls_rpt": []
+}

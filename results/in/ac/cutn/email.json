@@ -1,0 +1,24 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "google",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1;p=quarantine;rua=mailto:mailsupport@cutn.ac.in;pct=100;aspf=r;adkim=r;"
+  ],
+  "domain": "cutn.ac.in",
+  "mta_sts": [],
+  "mx": [
+    "mx1.sixthstartech.com",
+    "mx2.sixthstartech.com",
+    "mx3.sixthstartech.com"
+  ],
+  "spf": [
+    "v=spf1 ip4:14.139.182.252 ip4:112.133.220.122 ip4:14.139.182.249 include:spf.antispamcloud.com ~all"
+  ],
+  "tls_rpt": []
+}

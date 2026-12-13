@@ -1,0 +1,162 @@
+[
+  {
+    "finding": "not checked IP address scan, no domain to query",
+    "id": "DNS_CAArecord",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "OCSP_stapling",
+    "severity": "LOW"
+  },
+  {
+    "finding": "-----BEGIN CERTIFICATE----- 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 -----END CERTIFICATE-----",
+    "id": "cert",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Sectigo Public Server Authentication CA DV R36 (Sectigo Limited from GB)",
+    "id": "cert_caIssuers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "cert_certificatePolicies_EV",
+    "severity": "INFO"
+  },
+  {
+    "finding": "failed (chain incomplete).",
+    "id": "cert_chain_of_trust",
+    "severity": "CRITICAL"
+  },
+  {
+    "finding": "*.odisha.gov.in",
+    "id": "cert_commonName",
+    "severity": "OK"
+  },
+  {
+    "finding": "*.odisha.gov.in",
+    "id": "cert_commonName_wo_SNI",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_crlDistributionPoints",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not present",
+    "id": "cert_eTLS",
+    "severity": "INFO"
+  },
+  {
+    "finding": "TLS Web Server Authentication, TLS Web Client Authentication",
+    "id": "cert_extKeyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "certificate has no extended life time according to browser forum",
+    "id": "cert_extlifeSpan",
+    "severity": "OK"
+  },
+  {
+    "finding": "84EE4BCACDECD592B096933368D90A5497B7B445",
+    "id": "cert_fingerprintSHA1",
+    "severity": "INFO"
+  },
+  {
+    "finding": "34E88585B54A012520E4E8195F16AC1B92BD47E9529669CB7CBADB7D5872EB95",
+    "id": "cert_fingerprintSHA256",
+    "severity": "INFO"
+  },
+  {
+    "finding": "RSA 2048 bits (exponent is 65537)",
+    "id": "cert_keySize",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Digital Signature, Key Encipherment",
+    "id": "cert_keyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_mustStapleExtension",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2027-01-30 23:59",
+    "id": "cert_notAfter",
+    "severity": "MEDIUM"
+  },
+  {
+    "finding": "2025-12-31 00:00",
+    "id": "cert_notBefore",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1",
+    "id": "cert_numbers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "http://ocsp.sectigo.com",
+    "id": "cert_ocspURL",
+    "severity": "INFO"
+  },
+  {
+    "finding": "9314ADC41EC843766DB4B6A44F9DB475",
+    "id": "cert_serialNumber",
+    "severity": "INFO"
+  },
+  {
+    "finding": "16",
+    "id": "cert_serialNumberLen",
+    "severity": "INFO"
+  },
+  {
+    "finding": "SHA256 with RSA",
+    "id": "cert_signatureAlgorithm",
+    "severity": "OK"
+  },
+  {
+    "finding": "*.odisha.gov.in odisha.gov.in",
+    "id": "cert_subjectAltName",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Ok via SAN wildcard and CN wildcard (same w/o SNI)",
+    "id": "cert_trust",
+    "severity": "OK"
+  },
+  {
+    "finding": "trust is via wildcard",
+    "id": "cert_trust_wildcard",
+    "severity": "LOW"
+  },
+  {
+    "finding": "none",
+    "id": "certificate_compression",
+    "severity": "INFO"
+  },
+  {
+    "finding": "yes (certificate extension)",
+    "id": "certificate_transparency",
+    "severity": "OK"
+  },
+  {
+    "finding": "1",
+    "id": "certs_countServer",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "certs_list_ordering_problem",
+    "severity": "INFO"
+  },
+  {
+    "finding": "intermediate certificate(s) is/are ok",
+    "id": "intermediate_cert_badOCSP",
+    "severity": "OK"
+  }
+]

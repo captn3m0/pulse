@@ -1,0 +1,157 @@
+[
+  {
+    "finding": "not checked IP address scan, no domain to query",
+    "id": "DNS_CAArecord",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "OCSP_stapling",
+    "severity": "LOW"
+  },
+  {
+    "finding": "-----BEGIN CERTIFICATE----- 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 -----END CERTIFICATE-----",
+    "id": "cert",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Sectigo Public Server Authentication CA OV R36 (Sectigo Limited from GB)",
+    "id": "cert_caIssuers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "cert_certificatePolicies_EV",
+    "severity": "INFO"
+  },
+  {
+    "finding": "failed (chain incomplete).",
+    "id": "cert_chain_of_trust",
+    "severity": "CRITICAL"
+  },
+  {
+    "finding": "eproc2.bihar.gov.in",
+    "id": "cert_commonName",
+    "severity": "OK"
+  },
+  {
+    "finding": "eproc2.bihar.gov.in",
+    "id": "cert_commonName_wo_SNI",
+    "severity": "INFO"
+  },
+  {
+    "finding": "http://crl.sectigo.com/SectigoPublicServerAuthenticationCAOVR36.crl",
+    "id": "cert_crlDistributionPoints",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not present",
+    "id": "cert_eTLS",
+    "severity": "INFO"
+  },
+  {
+    "finding": "TLS Web Server Authentication, TLS Web Client Authentication",
+    "id": "cert_extKeyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "certificate has no extended life time according to browser forum",
+    "id": "cert_extlifeSpan",
+    "severity": "OK"
+  },
+  {
+    "finding": "56C3228EFE5DF1FF378A5EA65B2ACCD2696FBEAF",
+    "id": "cert_fingerprintSHA1",
+    "severity": "INFO"
+  },
+  {
+    "finding": "8DE9E6BD4F2E18F26F05079FDB4F10DECC13E19CE948C8C5621EAED8F51F377B",
+    "id": "cert_fingerprintSHA256",
+    "severity": "INFO"
+  },
+  {
+    "finding": "RSA 4096 bits (exponent is 65537)",
+    "id": "cert_keySize",
+    "severity": "OK"
+  },
+  {
+    "finding": "Digital Signature, Key Encipherment",
+    "id": "cert_keyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_mustStapleExtension",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2027-02-27 23:59",
+    "id": "cert_notAfter",
+    "severity": "OK"
+  },
+  {
+    "finding": "2026-01-28 00:00",
+    "id": "cert_notBefore",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1",
+    "id": "cert_numbers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "http://ocsp.sectigo.com",
+    "id": "cert_ocspURL",
+    "severity": "INFO"
+  },
+  {
+    "finding": "890A042B1D5E92C00DB6C7F9419048BF",
+    "id": "cert_serialNumber",
+    "severity": "INFO"
+  },
+  {
+    "finding": "16",
+    "id": "cert_serialNumberLen",
+    "severity": "INFO"
+  },
+  {
+    "finding": "SHA256 with RSA",
+    "id": "cert_signatureAlgorithm",
+    "severity": "OK"
+  },
+  {
+    "finding": "eproc2.bihar.gov.in www.eproc2.bihar.gov.in",
+    "id": "cert_subjectAltName",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Ok via SAN and CN (same w/o SNI)",
+    "id": "cert_trust",
+    "severity": "OK"
+  },
+  {
+    "finding": "none",
+    "id": "certificate_compression",
+    "severity": "INFO"
+  },
+  {
+    "finding": "yes (certificate extension)",
+    "id": "certificate_transparency",
+    "severity": "OK"
+  },
+  {
+    "finding": "1",
+    "id": "certs_countServer",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "certs_list_ordering_problem",
+    "severity": "INFO"
+  },
+  {
+    "finding": "intermediate certificate(s) is/are ok",
+    "id": "intermediate_cert_badOCSP",
+    "severity": "OK"
+  }
+]

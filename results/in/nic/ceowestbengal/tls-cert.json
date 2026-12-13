@@ -1,0 +1,157 @@
+[
+  {
+    "finding": "not checked IP address scan, no domain to query",
+    "id": "DNS_CAArecord",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "OCSP_stapling",
+    "severity": "INFO"
+  },
+  {
+    "finding": "-----BEGIN CERTIFICATE----- MIIFBDCCA+ygAwIBAgISBsgNH1pf5SHoQFCtdSTp0zOPMA0GCSqGSIb3DQEBCwUAMDMxCzAJBgNVBAYTAlVTMRYwFAYDVQQKEw1MZXQncyBFbmNyeXB0MQwwCgYDVQQDEwNSMTIwHhcNMjUxMDMxMDg0NTQyWhcNMjYwMTI5MDg0NTQxWjAfMR0wGwYDVQQDExRjZW93ZXN0YmVuZ2FsLm5pYy5pbjCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBALz7XbPfkJ0jzC1ZVH2U4+wtHvwKBPir2hkhGg8b6T0dUyA11RoSj1C5SwLXr+EASd1T+s7YAQn6OzbGjS8dHbJN8QU72sHg+HhLWOKanlOz3UoQlPy6wB7ouAX+w9bVaYU/RWpYDG7jfVaM5I7eMr9JZ4QL6p6c2/nb/8TQwtzrs5NNFmGW/WOVX5ow2e7hJK9QsLL4RfDoHze2cU3kv4R4JRgIdp8I0T/l8XGP3bDhGAL4/4+y/o9ka+o8iKousjfANZEFXj07BSamv6P62o4E3qvGpHYJ73HNJUFz5I3lEJPOw/JHWutUx/c5IL+tir4B8bPQvloU0gwOtjSsLZkCAwEAAaOCAiQwggIgMA4GA1UdDwEB/wQEAwIFoDAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwDAYDVR0TAQH/BAIwADAdBgNVHQ4EFgQUqngtECBy46dP8HY5efFzOiIfdeowHwYDVR0jBBgwFoAUALUp8i2ObzHom0yteD763OkM0dIwMwYIKwYBBQUHAQEEJzAlMCMGCCsGAQUFBzAChhdodHRwOi8vcjEyLmkubGVuY3Iub3JnLzAfBgNVHREEGDAWghRjZW93ZXN0YmVuZ2FsLm5pYy5pbjATBgNVHSAEDDAKMAgGBmeBDAECATAuBgNVHR8EJzAlMCOgIaAfhh1odHRwOi8vcjEyLmMubGVuY3Iub3JnLzE2LmNybDCCAQQGCisGAQQB1nkCBAIEgfUEgfIA8AB1AEmcm2neHXzs/DbezYdkprhbrwqHgBnRVVL76esp3fjDAAABmjmnPbcAAAQDAEYwRAIgPibr2m3DFuY4ispGf/xzT4XolBgYrG0ocCgT/qHgQSkCIAD+qWnzwvF0r7yDl4L8IqEWJgtbZ5d4lM3WhLdEAc8hAHcADleUvPOuqT4zGyyZB7P3kN+bwj1xMiXdIaklrGHFTiEAAAGaOac9vQAABAMASDBGAiEAliSYTLTP05KR5azH3FhrXlCIvCIg0zSEEkHY8tHisH8CIQDJHlV5mxLA9h7TxDhYWHW0Ai4YW2bYjK9eMx6K58ZKfDANBgkqhkiG9w0BAQsFAAOCAQEAN008bQuQzU8ZPOx4wlh1ZoHGZHA3dYEAxuk8IqJeuBDA78WWFLgHsHeBDSZY4c093Ns7Sk6emzrl7Yv0gYmpI2uz8H0Swwv1lO3Y3nX8rD53jxdJ3tRfTHQF2B5Go5UGizHkpB+4mHh2VIjff2vpcL8s25ENJmNWfSTF3Jj6T7kas9MvMf6Zx5fgDLG97xU/utrQLzzfSiY+bWnxhbqNEjRuINZ/JUfgBL9Eltf209ERNm1jx7b5uUtahBX+kxyciOdhYSn/4t3b7eAmKRRglw3Vz/kupjvz7sD08/VqW6q/9pdBmMt3/sm5TTo+KoKcX4y3wGhgQMEJVUNhpHVgSQ== -----END CERTIFICATE-----",
+    "id": "cert",
+    "severity": "INFO"
+  },
+  {
+    "finding": "R12 (Let's Encrypt from US)",
+    "id": "cert_caIssuers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "cert_certificatePolicies_EV",
+    "severity": "INFO"
+  },
+  {
+    "finding": "failed (chain incomplete).",
+    "id": "cert_chain_of_trust",
+    "severity": "CRITICAL"
+  },
+  {
+    "finding": "ceowestbengal.nic.in",
+    "id": "cert_commonName",
+    "severity": "OK"
+  },
+  {
+    "finding": "ceowestbengal.nic.in",
+    "id": "cert_commonName_wo_SNI",
+    "severity": "INFO"
+  },
+  {
+    "finding": "N/A",
+    "id": "cert_compression",
+    "severity": "INFO"
+  },
+  {
+    "finding": "http://r12.c.lencr.org/16.crl",
+    "id": "cert_crlDistributionPoints",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not present",
+    "id": "cert_eTLS",
+    "severity": "INFO"
+  },
+  {
+    "finding": "TLS Web Server Authentication, TLS Web Client Authentication",
+    "id": "cert_extKeyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "certificate has no extended life time according to browser forum",
+    "id": "cert_extlifeSpan",
+    "severity": "OK"
+  },
+  {
+    "finding": "2DBD4E5CE7459D8B8BD49226BC38AAEECA032F86",
+    "id": "cert_fingerprintSHA1",
+    "severity": "INFO"
+  },
+  {
+    "finding": "DD4893E66F3C0B04C04D6E9BCDB4E697E8D730B7BF5B93F6EEA0B3813A2B4C21",
+    "id": "cert_fingerprintSHA256",
+    "severity": "INFO"
+  },
+  {
+    "finding": "RSA 2048 bits (exponent is 65537)",
+    "id": "cert_keySize",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Digital Signature, Key Encipherment",
+    "id": "cert_keyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_mustStapleExtension",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2026-01-29 08:45",
+    "id": "cert_notAfter",
+    "severity": "CRITICAL"
+  },
+  {
+    "finding": "2025-10-31 08:45",
+    "id": "cert_notBefore",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1",
+    "id": "cert_numbers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_ocspURL",
+    "severity": "INFO"
+  },
+  {
+    "finding": "06C80D1F5A5FE521E84050AD7524E9D3338F",
+    "id": "cert_serialNumber",
+    "severity": "INFO"
+  },
+  {
+    "finding": "18",
+    "id": "cert_serialNumberLen",
+    "severity": "INFO"
+  },
+  {
+    "finding": "SHA256 with RSA",
+    "id": "cert_signatureAlgorithm",
+    "severity": "OK"
+  },
+  {
+    "finding": "ceowestbengal.nic.in",
+    "id": "cert_subjectAltName",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Ok via SAN and CN (same w/o SNI)",
+    "id": "cert_trust",
+    "severity": "OK"
+  },
+  {
+    "finding": "yes (certificate extension)",
+    "id": "certificate_transparency",
+    "severity": "OK"
+  },
+  {
+    "finding": "1",
+    "id": "certs_countServer",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "certs_list_ordering_problem",
+    "severity": "INFO"
+  },
+  {
+    "finding": "intermediate certificate(s) is/are ok",
+    "id": "intermediate_cert_badOCSP",
+    "severity": "OK"
+  }
+]

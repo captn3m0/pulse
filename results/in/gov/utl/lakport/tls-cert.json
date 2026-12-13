@@ -1,0 +1,157 @@
+[
+  {
+    "finding": "not checked IP address scan, no domain to query",
+    "id": "DNS_CAArecord",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "OCSP_stapling",
+    "severity": "INFO"
+  },
+  {
+    "finding": "-----BEGIN CERTIFICATE----- MIIFfjCCBGagAwIBAgISBjsDVVZnY/SAOybUFrw345JpMA0GCSqGSIb3DQEBCwUAMDMxCzAJBgNVBAYTAlVTMRYwFAYDVQQKEw1MZXQncyBFbmNyeXB0MQwwCgYDVQQDEwNZUjEwHhcNMjYxMTE2MDQwMjQxWhcNMjcwMjE0MDQwMjQwWjAdMRswGQYDVQQDExJsYWtwb3J0LnV0bC5nb3YuaW4wggGiMA0GCSqGSIb3DQEBAQUAA4IBjwAwggGKAoIBgQCxW+FVd4i7hOcckzSwp2A9ZSBrzmSJ2Tu7jKOQ4p5MLwXjEeUn3+Sfet1lILtOcQZXtVihxuSLKWJLmb5D2efwoHBPFuC8v4TGO3coSOrPFpjziW7+LgvnlB0O8mH8KzeCdtqzxl07nfzSl0p55Ol5v2SFAWmUMUWysJrLGDNTbu+fVt9NG3SliHjmIm3bL4NDNGabXEL3CB0DRIJ5hTKUZsu9VJXEUNzBy0i+B5RikgjDmfnBRzzX+B1T20Cx2UM7IbqwioTZBVeJFtNa0xj/BbnTCIK75VeNOA1hZiLXf+qs+k+Ku9BBsltW0AuIhE98aUVIXVmt4thWmgWwwvbYL37/005ZaONKCNuJwvufZR0Y5lMQy214qqFLsCGgCP91hTnAJlCqNRW+UJo0Lb+ex++tX4LdMQeXurISI1JmiP/2BeLlTyo55lClPlfbnGeBjO2/tmitorferR0nFnm4QfevZCvdgFRcOke/UCn5UJpaZX4320KauSleSyfJ9R0CAwEAAaOCAiAwggIcMA4GA1UdDwEB/wQEAwIFoDATBgNVHSUEDDAKBggrBgEFBQcDATAMBgNVHRMBAf8EAjAAMB0GA1UdDgQWBBQQ6WRD7PIG3IDTyqYzB/yqxb4pszAfBgNVHSMEGDAWgBQfLzW+RhSCzUCxrnksVXj699Ro+zAzBggrBgEFBQcBAQQnMCUwIwYIKwYBBQUHMAKGF2h0dHA6Ly95cjEuaS5sZW5jci5vcmcvMB0GA1UdEQQWMBSCEmxha3BvcnQudXRsLmdvdi5pbjATBgNVHSAEDDAKMAgGBmeBDAECATAvBgNVHR8EKDAmMCSgIqAghh5odHRwOi8veXIxLmMubGVuY3Iub3JnLzEwNi5jcmwwggELBgorBgEEAdZ5AgQCBIH8BIH5APcAdgBGojlnxg22RofGbz35mZR2k6amESCEV9VV5+PQodm2RgAAAaHiuwrxAAAEAwBHMEUCIFIBLBIzxj8iP0JV0cWsfCbZmQEs87SjsbgGdkGZEH3+AiEArwlF1J/uEnb4LnIaUhZQO3Y/7h2nob8utIreib6SnNEAfQCigQAYc04Xbh1H4JVA84G6VGaXzWOoQ1BxbrgJTtrxDQAAAaHiuwvsAAgAAAUARv8cigQDAEYwRAIgd0ziRfZ5vh7lMWEK7UnqDb52MvTE/Slp5+IJwhXMktMCIDT489qc+3zM9aqAMU4IJxSzGZPIJof0Pmmf/B/H3qk+MA0GCSqGSIb3DQEBCwUAA4IBAQBbXNABDxLJMSAvkINq8l9kCsAK+Vo2SBj1xobCpZSw6rEqF+TEZ77qMiFqv+wQ48OywFZljJLrmmJf9sb99QsjFdMPpViqC//7jXxl4RNd5h9L6uu4BgmFTcLKMvgefyBwtFN1YjXr9tHyUms1ncE8tt1zwpUF3FQ59x2UI5h46HvYeYLDdwWXIfB5zyp1Sf8YuKjtpZwHlBp6VyXDlR5kfeH0s1Tstzo6E8V0cO6Ft0fQdQpCye3ELc5I8do9ns6/W9kcvPGzkwnIFFuwMp8Xn82wfpkhFWTEvkjyRnWtFMxV19jjNUIvIiPz4lIVW4jv+S7B5RBqpNCwC2+DdYbX -----END CERTIFICATE-----",
+    "id": "cert",
+    "severity": "INFO"
+  },
+  {
+    "finding": "YR1 (Let's Encrypt from US)",
+    "id": "cert_caIssuers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "cert_certificatePolicies_EV",
+    "severity": "INFO"
+  },
+  {
+    "finding": "failed (chain incomplete).",
+    "id": "cert_chain_of_trust",
+    "severity": "CRITICAL"
+  },
+  {
+    "finding": "lakport.utl.gov.in",
+    "id": "cert_commonName",
+    "severity": "OK"
+  },
+  {
+    "finding": "request w/o SNI didn't succeed",
+    "id": "cert_commonName_wo_SNI",
+    "severity": "INFO"
+  },
+  {
+    "finding": "N/A",
+    "id": "cert_compression",
+    "severity": "INFO"
+  },
+  {
+    "finding": "http://yr1.c.lencr.org/106.crl",
+    "id": "cert_crlDistributionPoints",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not present",
+    "id": "cert_eTLS",
+    "severity": "INFO"
+  },
+  {
+    "finding": "TLS Web Server Authentication",
+    "id": "cert_extKeyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "certificate has no extended life time according to browser forum",
+    "id": "cert_extlifeSpan",
+    "severity": "OK"
+  },
+  {
+    "finding": "329A0231C8FAA9AA78589F063B221A1CC0982AF1",
+    "id": "cert_fingerprintSHA1",
+    "severity": "INFO"
+  },
+  {
+    "finding": "7D0508E831DDC4C6DDFC9AC7364F8C1F355C9077565A06ACB2AA5BB4536BB529",
+    "id": "cert_fingerprintSHA256",
+    "severity": "INFO"
+  },
+  {
+    "finding": "RSA 3072 bits (exponent is 65537)",
+    "id": "cert_keySize",
+    "severity": "OK"
+  },
+  {
+    "finding": "Digital Signature, Key Encipherment",
+    "id": "cert_keyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_mustStapleExtension",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2027-02-14 04:02",
+    "id": "cert_notAfter",
+    "severity": "OK"
+  },
+  {
+    "finding": "2026-11-16 04:02",
+    "id": "cert_notBefore",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1",
+    "id": "cert_numbers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_ocspURL",
+    "severity": "INFO"
+  },
+  {
+    "finding": "063B0355566763F4803B26D416BC37E39269",
+    "id": "cert_serialNumber",
+    "severity": "INFO"
+  },
+  {
+    "finding": "18",
+    "id": "cert_serialNumberLen",
+    "severity": "INFO"
+  },
+  {
+    "finding": "SHA256 with RSA",
+    "id": "cert_signatureAlgorithm",
+    "severity": "OK"
+  },
+  {
+    "finding": "lakport.utl.gov.in",
+    "id": "cert_subjectAltName",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Ok via SAN and CN (SNI mandatory)",
+    "id": "cert_trust",
+    "severity": "OK"
+  },
+  {
+    "finding": "yes (certificate extension)",
+    "id": "certificate_transparency",
+    "severity": "OK"
+  },
+  {
+    "finding": "1",
+    "id": "certs_countServer",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "certs_list_ordering_problem",
+    "severity": "INFO"
+  },
+  {
+    "finding": "intermediate certificate(s) is/are ok",
+    "id": "intermediate_cert_badOCSP",
+    "severity": "OK"
+  }
+]

@@ -1,0 +1,52 @@
+[
+  {
+    "finding": "frame-ancestors 'self' https://apaims.ap.gov.in http://apaims.ap.gov.in http://apaims.vassarlabs.com/ http://localhost:8092 https://apagriculture.vassarlabs.com https://apaims2.0.vassarlabs.com https://agriculture.ap.gov.in https://apagriculture.vassarlabs.com https://apwrims2.0.vassarlabs.com http://apwrims2.0.vassarlabs.com https://forecast.vassarlabs.com http://forecast.vassarlabs.com http://apaims.staging.ap.gov.in https://apwrims2.0-staging.vassarlabs.com/ http://apwrims2.0-staging.vassarlabs.com/ https://aware.ap.gov.in/ https://dev.aware.vassarlabs.com/",
+    "id": "Content-Security-Policy",
+    "severity": "OK"
+  },
+  {
+    "finding": "No support for HTTP Public Key Pinning",
+    "id": "HPKP",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "HSTS",
+    "severity": "LOW"
+  },
+  {
+    "finding": "200 OK ('/')",
+    "id": "HTTP_status_code",
+    "severity": "INFO"
+  },
+  {
+    "finding": "nosniff",
+    "id": "X-Content-Type-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "ALLOW-FROM https://apaims.ap.gov.in http://apaims.ap.gov.in http://apaims.vassarlabs.com/ http://localhost:8092 https://apagriculture.vassarlabs.com https://apaims2.0.vassarlabs.com https://agriculture.ap.gov.in https://apagriculture.vassarlabs.com https://apwrims2.0.vassarlabs.com http://apwrims2.0.vassarlabs.com https://forecast.vassarlabs.com http://forecast.vassarlabs.com http://apaims.staging.ap.gov.in https://apwrims2.0-staging.vassarlabs.com/ http://apwrims2.0-staging.vassarlabs.com/ https://dev.aware.vassarlabs.com/ https://aware.ap.gov.in/",
+    "id": "X-Frame-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "1; mode=block",
+    "id": "X-XSS-Protection",
+    "severity": "INFO"
+  },
+  {
+    "finding": "X-Powered-By: Express",
+    "id": "banner_application",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "banner_reverseproxy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "nginx",
+    "id": "banner_server",
+    "severity": "INFO"
+  }
+]

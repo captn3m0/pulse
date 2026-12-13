@@ -1,0 +1,13 @@
+{
+  "dkim": [],
+  "dmarc": [
+    "v=DMARC1;p=reject;rua=mailto:alok.s@nic.in;pct=100;ruf=mailto:alok.s@nic.in;fo=0:d:s;aspf=s;adkim=s;"
+  ],
+  "domain": "edisha.gov.in",
+  "mta_sts": [],
+  "mx": [],
+  "spf": [
+    "v=spf1 a:edisha.gov.in ip4:164.100.137.95 -all"
+  ],
+  "tls_rpt": []
+}

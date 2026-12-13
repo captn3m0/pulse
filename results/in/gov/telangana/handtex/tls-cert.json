@@ -1,0 +1,157 @@
+[
+  {
+    "finding": "not checked IP address scan, no domain to query",
+    "id": "DNS_CAArecord",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "OCSP_stapling",
+    "severity": "INFO"
+  },
+  {
+    "finding": "-----BEGIN CERTIFICATE----- MIIFijCCBHKgAwIBAgISBa/Vi2Y54vrGyb3axI14ll3UMA0GCSqGSIb3DQEBCwUAMDMxCzAJBgNVBAYTAlVTMRYwFAYDVQQKEw1MZXQncyBFbmNyeXB0MQwwCgYDVQQDEwNZUjIwHhcNMjYxMjExMDYwMjAwWhcNMjcwMzExMDYwMTU5WjAjMSEwHwYDVQQDExhoYW5kdGV4LnRlbGFuZ2FuYS5nb3YuaW4wggGiMA0GCSqGSIb3DQEBAQUAA4IBjwAwggGKAoIBgQC8ibAAzfxKs8RQEVhX8ypalm73VEYVbxzOMqsrPo1h/mfOL8T/wJaoW9NgFN9GujhNLz/FTO1M7eg4wj51I/zdBy8Bd0UYGlrSC3Ui1sSK2gequUa79+muROn/ZXqTNIBFRzdIs1f9DpLytDx25aHbmsRqL5eGEdHZL/+HWPv1ZZBFLDSAHzHWLaUCrTV1cGrNqPpJa9MGuiE0m+HqUAi6nxQ/vv+Ky0v3Fbp0+dcYzpysG2AWT7FC71xWqY6fycuRbk2xtTQiuSSY59n+aWx8ei+jCWn3mjBfW0rTsdjiiHnnUAhGgiaZriunjg/gHGIDiRXUCkP7TYIbpgRT0DL9JmZIg91UUJtyfSMJJQ0x9pZnr+tQnp9RJqCwORlCc83pkUdFjAIJZYVoUHRe9ZRyRvJIhQaCJz5F+72SPMftOJWbL49nDEp6el/siVddVfVskVh+Yf4nrO3xv2y4e8bMqL2dZRwDrfLkV7+7ev0skxXsah8D/Ffxhy7JZDut5tECAwEAAaOCAiYwggIiMA4GA1UdDwEB/wQEAwIFoDATBgNVHSUEDDAKBggrBgEFBQcDATAMBgNVHRMBAf8EAjAAMB0GA1UdDgQWBBR4FeXAVnaqSxaqjZb3gH8NRmI60jAfBgNVHSMEGDAWgBRAFS0mee0yIJ7fmnId1jIfgQyBDDAzBggrBgEFBQcBAQQnMCUwIwYIKwYBBQUHMAKGF2h0dHA6Ly95cjIuaS5sZW5jci5vcmcvMCMGA1UdEQQcMBqCGGhhbmR0ZXgudGVsYW5nYW5hLmdvdi5pbjATBgNVHSAEDDAKMAgGBmeBDAECATAuBgNVHR8EJzAlMCOgIaAfhh1odHRwOi8veXIyLmMubGVuY3Iub3JnLzg1LmNybDCCAQwGCisGAQQB1nkCBAIEgf0EgfoA+AB+AI7KRwus3mrzogawpHqEt0b+H8a/lT4l5ptO5AJI88boAAABomPnRqcACAAABQBo6COIBAMARzBFAiEAl+9Gprr9jHuJEkrCmx0oDjHxxKe6/67+WQsFFlLUYsgCIDTOe0jH7TpzrePToJsklg+LDKOaGRpXbIepC1EM+VVsAHYATGPcmOWcHauI9h6KPd6uj6tEozd7X5uUw/uhnPzBviYAAAGiY+dNXgAABAMARzBFAiAPXfM/U9oJsCali4iMG/zMLBJNDZECMyOAIomxyJFEngIhAKWiazpkGQG17u5Z+HLtTYonzJoOThe/XB8TIhlcEVmsMA0GCSqGSIb3DQEBCwUAA4IBAQAgUqBiDvLo7Vwtk1HjShYKFtWLSn6ugjliGW+Koz4gO2wwaJ9TqQfE65wWs2vgLqDG2euDlq8P+LDNEuUxBw5p9uHRl/ftdNLk3tHtLk/eoEBlGykKtSz58WakU/XTFjGWEmS4PdZVIuWGQwy2sMtbUrB06SsYQFLxrLmvHQBpqSTtPzpSZFVlxhfjOU0O/f8ZCMpe7c0kheclYnmw+6apudvWJFnjbujxpCSsEIHNFiSCbc9iT+pQbh0t4NsFoaBJXkGa4k9FWJyoV8DI4nOjYPuoqgKtVhdaypiAHhclthf9M8jdQ74cENdZPBBr8xgHkthVSd41Jdoe1SbB5On+ -----END CERTIFICATE-----",
+    "id": "cert",
+    "severity": "INFO"
+  },
+  {
+    "finding": "YR2 (Let's Encrypt from US)",
+    "id": "cert_caIssuers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "cert_certificatePolicies_EV",
+    "severity": "INFO"
+  },
+  {
+    "finding": "failed (chain incomplete).",
+    "id": "cert_chain_of_trust",
+    "severity": "CRITICAL"
+  },
+  {
+    "finding": "handtex.telangana.gov.in",
+    "id": "cert_commonName",
+    "severity": "OK"
+  },
+  {
+    "finding": "handtex.telangana.gov.in",
+    "id": "cert_commonName_wo_SNI",
+    "severity": "INFO"
+  },
+  {
+    "finding": "N/A",
+    "id": "cert_compression",
+    "severity": "INFO"
+  },
+  {
+    "finding": "http://yr2.c.lencr.org/85.crl",
+    "id": "cert_crlDistributionPoints",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not present",
+    "id": "cert_eTLS",
+    "severity": "INFO"
+  },
+  {
+    "finding": "TLS Web Server Authentication",
+    "id": "cert_extKeyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "certificate has no extended life time according to browser forum",
+    "id": "cert_extlifeSpan",
+    "severity": "OK"
+  },
+  {
+    "finding": "D0ADF3EA7479C668EF0F97E2227F6F76B4C6EA4D",
+    "id": "cert_fingerprintSHA1",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2F76BFC43AFDD06D86A00457A20C018D01B312D86A03837278A6B70EDEFC0711",
+    "id": "cert_fingerprintSHA256",
+    "severity": "INFO"
+  },
+  {
+    "finding": "RSA 3072 bits (exponent is 65537)",
+    "id": "cert_keySize",
+    "severity": "OK"
+  },
+  {
+    "finding": "Digital Signature, Key Encipherment",
+    "id": "cert_keyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_mustStapleExtension",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2027-03-11 06:01",
+    "id": "cert_notAfter",
+    "severity": "OK"
+  },
+  {
+    "finding": "2026-12-11 06:02",
+    "id": "cert_notBefore",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1",
+    "id": "cert_numbers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_ocspURL",
+    "severity": "INFO"
+  },
+  {
+    "finding": "05AFD58B6639E2FAC6C9BDDAC48D78965DD4",
+    "id": "cert_serialNumber",
+    "severity": "INFO"
+  },
+  {
+    "finding": "18",
+    "id": "cert_serialNumberLen",
+    "severity": "INFO"
+  },
+  {
+    "finding": "SHA256 with RSA",
+    "id": "cert_signatureAlgorithm",
+    "severity": "OK"
+  },
+  {
+    "finding": "handtex.telangana.gov.in",
+    "id": "cert_subjectAltName",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Ok via SAN and CN (same w/o SNI)",
+    "id": "cert_trust",
+    "severity": "OK"
+  },
+  {
+    "finding": "yes (certificate extension)",
+    "id": "certificate_transparency",
+    "severity": "OK"
+  },
+  {
+    "finding": "1",
+    "id": "certs_countServer",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "certs_list_ordering_problem",
+    "severity": "INFO"
+  },
+  {
+    "finding": "intermediate certificate(s) is/are ok",
+    "id": "intermediate_cert_badOCSP",
+    "severity": "OK"
+  }
+]

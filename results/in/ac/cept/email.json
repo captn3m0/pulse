@@ -1,0 +1,35 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "google",
+      "type": "rsa"
+    },
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "k2",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=none;",
+    "v=DMARC1; p=none; rua=mailto:9f9a011ed318439dbb8b0c9dd7359073@dmarc-reports.cloudflare.net,mailto:dmarc@eims.co.in; ruf=mailto:dmarc@eims.co.in",
+    "v=DMARC1; p=none; rua=mailto:dmarc@cept.ac.in",
+    "v=DMARC1; p=none; rua=mailto:dmarc@eims.co.in; ruf=mailto:dmarc@eims.co.in"
+  ],
+  "domain": "cept.ac.in",
+  "mta_sts": [],
+  "mx": [
+    "alt1.aspmx.l.google.com",
+    "alt2.aspmx.l.google.com",
+    "aspmx.l.google.com",
+    "aspmx2.googlemail.com",
+    "aspmx3.googlemail.com"
+  ],
+  "spf": [
+    "v=spf1 include:_spf.google.com include:servers.mcsv.net  include:_spf.eims.co.in ~all"
+  ],
+  "tls_rpt": []
+}

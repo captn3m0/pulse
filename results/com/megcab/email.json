@@ -1,0 +1,22 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "mail",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; sp=none; rua=mailto:rua@megcab.com; ruf=mailto:ruf@megcab.com"
+  ],
+  "domain": "megcab.com",
+  "mta_sts": [],
+  "mx": [
+    "mail.rediffmailpro.com"
+  ],
+  "spf": [
+    "v=spf1 redirect=_spf.rediffmailpro.com"
+  ],
+  "tls_rpt": []
+}

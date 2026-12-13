@@ -1,0 +1,42 @@
+[
+  {
+    "finding": "max-age=0, must-revalidate, no-cache, no-store, post-check=0, pre-check=0, private",
+    "id": "Cache-Control",
+    "severity": "INFO"
+  },
+  {
+    "finding": "unsafe-none",
+    "id": "Cross-Origin-Embedder-Policy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "same-origin",
+    "id": "Cross-Origin-Opener-Policy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "same-origin",
+    "id": "Cross-Origin-Resource-Policy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no resource record found",
+    "id": "DNS_HTTPS_rrecord",
+    "severity": "INFO"
+  },
+  {
+    "finding": "h2,h2c",
+    "id": "Upgrade",
+    "severity": "INFO"
+  },
+  {
+    "finding": "none",
+    "id": "clientAuth",
+    "severity": "INFO"
+  },
+  {
+    "finding": "HTTP",
+    "id": "service",
+    "severity": "INFO"
+  }
+]

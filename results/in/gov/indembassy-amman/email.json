@@ -1,0 +1,24 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [],
+  "domain": "indembassy-amman.gov.in",
+  "mta_sts": [],
+  "mx": [
+    "indembassy-amman.gov.in",
+    "mxa.eu.mailgun.org",
+    "mxa.mailgun.org",
+    "mxb.eu.mailgun.org",
+    "mxb.mailgun.org"
+  ],
+  "spf": [
+    "v=spf1 include:mailgun.org ~all"
+  ],
+  "tls_rpt": []
+}

@@ -1,0 +1,82 @@
+[
+  {
+    "finding": "http/1.1",
+    "id": "ALPN",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "NPN",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "QUIC",
+    "severity": "INFO"
+  },
+  {
+    "finding": "yes",
+    "id": "SSL_sessionID_support",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "SSLv2",
+    "severity": "OK"
+  },
+  {
+    "finding": "not offered",
+    "id": "SSLv3",
+    "severity": "OK"
+  },
+  {
+    "finding": "not offered",
+    "id": "TLS1",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "TLS1_1",
+    "severity": "INFO"
+  },
+  {
+    "finding": "offered",
+    "id": "TLS1_2",
+    "severity": "OK"
+  },
+  {
+    "finding": "offered with final",
+    "id": "TLS1_3",
+    "severity": "OK"
+  },
+  {
+    "finding": "'supported_groups/#10' 'EC point formats/#11' 'application layer protocol negotiation/#16' 'supported versions/#43' 'key share/#51'",
+    "id": "TLS_extensions",
+    "severity": "INFO"
+  },
+  {
+    "finding": "No extended main secret extension, violates RFC 7627/9325 & may cause connection problems",
+    "id": "TLS_misses_extension_23",
+    "severity": "MEDIUM"
+  },
+  {
+    "finding": "no -- no lifetime advertised",
+    "id": "TLS_session_ticket",
+    "severity": "INFO"
+  },
+  {
+    "finding": "check failed (no session data)",
+    "id": "early_data",
+    "severity": "WARN"
+  },
+  {
+    "finding": "check failed because of connect problem",
+    "id": "sessionresumption_ID",
+    "severity": "WARN"
+  },
+  {
+    "finding": "not supported",
+    "id": "sessionresumption_ticket",
+    "severity": "INFO"
+  }
+]

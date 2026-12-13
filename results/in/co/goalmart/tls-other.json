@@ -1,0 +1,27 @@
+[
+  {
+    "finding": "*",
+    "id": "Access-Control-Allow-Origin",
+    "severity": "INFO"
+  },
+  {
+    "finding": "public, max-age=0, must-revalidate",
+    "id": "Cache-Control",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1 . alpn='h3,h2' ipv4hint=104.21.42.190,172.67.208.96 ech=AEX+DQBBVwAgACBcJhZ1W42pOQ+W7uqeZ7uAPtYj8skbQO6q2fGH2v2VUwAEAAEAAQASY2xvdWRmbGFyZS1lY2guY29tAAA= ipv6hint=2606:4700:3035::ac43:d060,2606:4700:3036::6815:2abe",
+    "id": "DNS_HTTPS_rrecord",
+    "severity": "OK"
+  },
+  {
+    "finding": "none",
+    "id": "clientAuth",
+    "severity": "INFO"
+  },
+  {
+    "finding": "HTTP",
+    "id": "service",
+    "severity": "INFO"
+  }
+]

@@ -1,0 +1,24 @@
+{
+  "dkim": [
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "mail",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; rua=mailto:rbehera@ceil.co.in; ruf=mailto:rbehera@ceil.co.in; sp=quarantine; adkim=r; aspf=r"
+  ],
+  "domain": "ceil.co.in",
+  "mta_sts": [],
+  "mx": [
+    "mx.mgovcloud.in",
+    "mx2.mgovcloud.in",
+    "mx3.mgovlcoud.in"
+  ],
+  "spf": [
+    "v=spf1 include:mgovcloud.in ~all"
+  ],
+  "tls_rpt": []
+}

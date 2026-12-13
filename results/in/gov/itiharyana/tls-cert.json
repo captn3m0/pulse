@@ -1,0 +1,162 @@
+[
+  {
+    "finding": "not checked IP address scan, no domain to query",
+    "id": "DNS_CAArecord",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "OCSP_stapling",
+    "severity": "LOW"
+  },
+  {
+    "finding": "-----BEGIN CERTIFICATE----- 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 -----END CERTIFICATE-----",
+    "id": "cert",
+    "severity": "INFO"
+  },
+  {
+    "finding": "GlobalSign GCC R46 AlphaSSL CA 2025 (GlobalSign nv-sa from BE)",
+    "id": "cert_caIssuers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "cert_certificatePolicies_EV",
+    "severity": "INFO"
+  },
+  {
+    "finding": "failed (chain incomplete).",
+    "id": "cert_chain_of_trust",
+    "severity": "CRITICAL"
+  },
+  {
+    "finding": "itiharyana.gov.in",
+    "id": "cert_commonName",
+    "severity": "OK"
+  },
+  {
+    "finding": "*.weexceldemo.com",
+    "id": "cert_commonName_wo_SNI",
+    "severity": "INFO"
+  },
+  {
+    "finding": "http://crl.globalsign.com/gsgccr46alphasslca2025.crl",
+    "id": "cert_crlDistributionPoints",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not present",
+    "id": "cert_eTLS",
+    "severity": "INFO"
+  },
+  {
+    "finding": "TLS Web Server Authentication",
+    "id": "cert_extKeyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "certificate has no extended life time according to browser forum",
+    "id": "cert_extlifeSpan",
+    "severity": "OK"
+  },
+  {
+    "finding": "49275DD484DBF49A58014B1486B52335039B324C",
+    "id": "cert_fingerprintSHA1",
+    "severity": "INFO"
+  },
+  {
+    "finding": "D7BA96D60EDBF10392889EEB466DB9BCC6616BCE8C6B895054D417EA2E8DD0A1",
+    "id": "cert_fingerprintSHA256",
+    "severity": "INFO"
+  },
+  {
+    "finding": "RSA 2048 bits (exponent is 65537)",
+    "id": "cert_keySize",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Digital Signature, Key Encipherment",
+    "id": "cert_keyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_mustStapleExtension",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2027-02-18 06:37",
+    "id": "cert_notAfter",
+    "severity": "OK"
+  },
+  {
+    "finding": "2026-08-03 06:37",
+    "id": "cert_notBefore",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1",
+    "id": "cert_numbers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "http://ocsp.globalsign.com/gsgccr46alphasslca2025",
+    "id": "cert_ocspURL",
+    "severity": "INFO"
+  },
+  {
+    "finding": "026DB00455BFB8D3E5DAE8C9",
+    "id": "cert_serialNumber",
+    "severity": "INFO"
+  },
+  {
+    "finding": "12",
+    "id": "cert_serialNumberLen",
+    "severity": "INFO"
+  },
+  {
+    "finding": "SHA256 with RSA",
+    "id": "cert_signatureAlgorithm",
+    "severity": "OK"
+  },
+  {
+    "finding": "itiharyana.gov.in",
+    "id": "cert_subjectAltName",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Ok via SAN and CN (SNI mandatory)",
+    "id": "cert_trust",
+    "severity": "OK"
+  },
+  {
+    "finding": "trust is via wildcard",
+    "id": "cert_trust_wildcard",
+    "severity": "LOW"
+  },
+  {
+    "finding": "none",
+    "id": "certificate_compression",
+    "severity": "INFO"
+  },
+  {
+    "finding": "yes (certificate extension)",
+    "id": "certificate_transparency",
+    "severity": "OK"
+  },
+  {
+    "finding": "1",
+    "id": "certs_countServer",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "certs_list_ordering_problem",
+    "severity": "INFO"
+  },
+  {
+    "finding": "intermediate certificate(s) is/are ok",
+    "id": "intermediate_cert_badOCSP",
+    "severity": "OK"
+  }
+]

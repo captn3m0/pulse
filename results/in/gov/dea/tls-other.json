@@ -1,0 +1,47 @@
+[
+  {
+    "finding": "false",
+    "id": "Access-Control-Allow-Credentials",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Multiple Access-Control-Allow-Credentials headers. Using first header: false",
+    "id": "Access-Control-Allow-Credentials_multiple",
+    "severity": "MEDIUM"
+  },
+  {
+    "finding": "https://dea.gov.in https://translation-plugin.bhashini.co.in https://www.instagram.com https://www.youtube.com core.service.elfsight.com https://widget-data.service.elfsight.com",
+    "id": "Access-Control-Allow-Origin",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Multiple Access-Control-Allow-Origin headers. Using first header: https://dea.gov.in https://translation-plugin.bhashini.co.in https://www.instagram.com https://www.youtube.com core.service.elfsight.com https://widget-data.service.elfsight.com",
+    "id": "Access-Control-Allow-Origin_multiple",
+    "severity": "MEDIUM"
+  },
+  {
+    "finding": "max-age=0, must-revalidate, no-cache, no-store, post-check=0, pre-check=0, private",
+    "id": "Cache-Control",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no resource record found",
+    "id": "DNS_HTTPS_rrecord",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no-cache",
+    "id": "Pragma",
+    "severity": "INFO"
+  },
+  {
+    "finding": "none",
+    "id": "clientAuth",
+    "severity": "INFO"
+  },
+  {
+    "finding": "HTTP",
+    "id": "service",
+    "severity": "INFO"
+  }
+]

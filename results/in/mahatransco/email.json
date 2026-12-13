@@ -1,0 +1,28 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "s1",
+      "type": "rsa"
+    },
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "s2",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=none; rua=mailto:o365admin@mahatransco.in; ruf=mailto:o365admin@mahatransco.in; fo=1"
+  ],
+  "domain": "mahatransco.in",
+  "mta_sts": [],
+  "mx": [
+    "mahatransco-in.mail.protection.outlook.com"
+  ],
+  "spf": [
+    "v=spf1 a ip4:115.124.97.26 ip4:115.124.97.67 ip4:115.124.97.22 ip4:115.124.97.24 ip4:115.124.97.25 ip4:115.124.97.134 include:spf.protection.outlook.com ~all"
+  ],
+  "tls_rpt": []
+}

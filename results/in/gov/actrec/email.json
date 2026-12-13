@@ -1,0 +1,19 @@
+{
+  "dkim": [],
+  "dmarc": [
+    "v=DMARC1; p=reject; rua=mailto:pkanvinde@actrec.gov.in,mailto:ajadhav@actrec.gov.in; ruf=mailto:pkanvinde@actrec.gov.in,mailto:ajadhav@actrec.gov.in; fo=1"
+  ],
+  "domain": "actrec.gov.in",
+  "mta_sts": [],
+  "mx": [
+    "cluster6.us.messagelabs.com",
+    "cluster6a.us.messagelabs.com",
+    "mx01.logixmx.com",
+    "mx02.logixmx.com",
+    "zoho-verification=zb89208041.zmverify.mgovcloud.in"
+  ],
+  "spf": [
+    "v=spf1 include:_spfnew.logix.in include:spf.messagelabs.com ip4:114.143.200.242 ip4:14.139.127.177 ~all"
+  ],
+  "tls_rpt": []
+}

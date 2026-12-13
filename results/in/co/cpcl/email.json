@@ -1,0 +1,22 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "selector1",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; rua=mailto:postmaster@cpcl.co.in; ruf=mailto:postmaster@cpcl.co.in;"
+  ],
+  "domain": "cpcl.co.in",
+  "mta_sts": [],
+  "mx": [
+    "cpcl-co-in.mail.protection.outlook.com"
+  ],
+  "spf": [
+    "v=spf1 include:spf.protection.outlook.com ~all"
+  ],
+  "tls_rpt": []
+}

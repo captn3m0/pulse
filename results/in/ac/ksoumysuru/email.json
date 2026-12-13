@@ -1,0 +1,22 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1;p=none;sp=none;adkim=r;aspf=r;pct=100;fo=0;rf=afrf;ri=86400"
+  ],
+  "domain": "ksoumysuru.ac.in",
+  "mta_sts": [],
+  "mx": [
+    "s3032.bom1.stableserver.net"
+  ],
+  "spf": [
+    "v=spf1 ip4:190.92.174.53 include:spf.mysecurecloudhost.com +a +mx +ip4:190.92.174.28 ~all"
+  ],
+  "tls_rpt": []
+}

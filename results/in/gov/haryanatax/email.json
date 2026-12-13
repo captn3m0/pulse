@@ -1,0 +1,22 @@
+{
+  "dkim": [
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "s1024",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=none; adkim=r; aspf=r; rua=mailto:postmaster@haryanatax.gov.in"
+  ],
+  "domain": "haryanatax.gov.in",
+  "mta_sts": [],
+  "mx": [
+    "mail.haryanatax.gov.in"
+  ],
+  "spf": [
+    "v=spf1 ip4:117.239.177.152 -all"
+  ],
+  "tls_rpt": []
+}

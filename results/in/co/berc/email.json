@@ -1,0 +1,23 @@
+{
+  "dkim": [
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=none"
+  ],
+  "domain": "berc.co.in",
+  "mta_sts": [],
+  "mx": [
+    "_dc-mx.281e14093e55.berc.co.in",
+    "alt4.aspmx.l.google.com"
+  ],
+  "spf": [
+    "v=spf1 +a +mx +a:eagle307.startdedicated.com -all"
+  ],
+  "tls_rpt": []
+}

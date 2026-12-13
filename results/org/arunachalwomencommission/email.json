@@ -1,0 +1,22 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=none;"
+  ],
+  "domain": "arunachalwomencommission.org",
+  "mta_sts": [],
+  "mx": [
+    "mail.arunachalwomencommission.org"
+  ],
+  "spf": [
+    "v=spf1 a mx include:websitewelcome.com ~all"
+  ],
+  "tls_rpt": []
+}

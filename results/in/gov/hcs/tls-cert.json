@@ -1,0 +1,162 @@
+[
+  {
+    "finding": "not checked IP address scan, no domain to query",
+    "id": "DNS_CAArecord",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "OCSP_stapling",
+    "severity": "LOW"
+  },
+  {
+    "finding": "-----BEGIN CERTIFICATE----- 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 -----END CERTIFICATE-----",
+    "id": "cert",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Go Daddy Secure Certificate Authority - G2 (GoDaddy.com, Inc. from US)",
+    "id": "cert_caIssuers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "cert_certificatePolicies_EV",
+    "severity": "INFO"
+  },
+  {
+    "finding": "failed (chain incomplete).",
+    "id": "cert_chain_of_trust",
+    "severity": "CRITICAL"
+  },
+  {
+    "finding": "*.hcs.gov.in",
+    "id": "cert_commonName",
+    "severity": "OK"
+  },
+  {
+    "finding": "*.hcs.gov.in",
+    "id": "cert_commonName_wo_SNI",
+    "severity": "INFO"
+  },
+  {
+    "finding": "http://crl.godaddy.com/gdig2s1-72079.crl",
+    "id": "cert_crlDistributionPoints",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not present",
+    "id": "cert_eTLS",
+    "severity": "INFO"
+  },
+  {
+    "finding": "TLS Web Server Authentication, TLS Web Client Authentication",
+    "id": "cert_extKeyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "certificate has no extended life time according to browser forum",
+    "id": "cert_extlifeSpan",
+    "severity": "OK"
+  },
+  {
+    "finding": "54883F346EC6A65DCC6BBD6B8A127823595359D1",
+    "id": "cert_fingerprintSHA1",
+    "severity": "INFO"
+  },
+  {
+    "finding": "79C8C893CEBF01E7006AC038F47C70BC4943B837292798076F3B1B6719DFCF37",
+    "id": "cert_fingerprintSHA256",
+    "severity": "INFO"
+  },
+  {
+    "finding": "RSA 2048 bits (exponent is 65537)",
+    "id": "cert_keySize",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Digital Signature, Key Encipherment",
+    "id": "cert_keyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_mustStapleExtension",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2027-02-19 11:29",
+    "id": "cert_notAfter",
+    "severity": "OK"
+  },
+  {
+    "finding": "2026-02-19 06:09",
+    "id": "cert_notBefore",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1",
+    "id": "cert_numbers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "http://ocsp.godaddy.com/",
+    "id": "cert_ocspURL",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CF40B98F72001254",
+    "id": "cert_serialNumber",
+    "severity": "INFO"
+  },
+  {
+    "finding": "8",
+    "id": "cert_serialNumberLen",
+    "severity": "INFO"
+  },
+  {
+    "finding": "SHA256 with RSA",
+    "id": "cert_signatureAlgorithm",
+    "severity": "OK"
+  },
+  {
+    "finding": "*.hcs.gov.in hcs.gov.in",
+    "id": "cert_subjectAltName",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Ok via SAN (same w/o SNI)",
+    "id": "cert_trust",
+    "severity": "OK"
+  },
+  {
+    "finding": "trust is via wildcard",
+    "id": "cert_trust_wildcard",
+    "severity": "LOW"
+  },
+  {
+    "finding": "",
+    "id": "certificate_compression",
+    "severity": "INFO"
+  },
+  {
+    "finding": "yes (certificate extension)",
+    "id": "certificate_transparency",
+    "severity": "OK"
+  },
+  {
+    "finding": "1",
+    "id": "certs_countServer",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "certs_list_ordering_problem",
+    "severity": "INFO"
+  },
+  {
+    "finding": "intermediate certificate(s) is/are ok",
+    "id": "intermediate_cert_badOCSP",
+    "severity": "OK"
+  }
+]

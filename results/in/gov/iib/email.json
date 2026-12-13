@@ -1,0 +1,35 @@
+{
+  "dkim": [
+    {
+      "bits": null,
+      "revoked": true,
+      "selector": "default",
+      "type": "rsa"
+    },
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "selector1",
+      "type": "rsa"
+    },
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "selector2",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=reject; rua=mailto:ar28m0422@progist.net,mailto:alerts@iib.gov.in; ruf=mailto:ruf.prodmarc@progist.in; fo=1"
+  ],
+  "domain": "iib.gov.in",
+  "mta_sts": [],
+  "mx": [
+    "d302501.a.ess.in.barracudanetworks.com",
+    "d302501.b.ess.in.barracudanetworks.com"
+  ],
+  "spf": [
+    "v=spf1 ip4:121.241.244.165 a mx ip4:223.31.98.29 ip4:223.31.98.30 ip4:223.31.98.31 ip4:223.31.98.85 ip4:223.31.98.26 ip4:223.31.98.27 ip4:223.31.98.28 ip4:1.6.79.73 include:spf.protection.outlook.com include:spf.ess.in.barracudanetworks.com -all"
+  ],
+  "tls_rpt": []
+}

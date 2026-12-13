@@ -1,0 +1,22 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; adkim=s; aspf=s"
+  ],
+  "domain": "iittmsouth.org",
+  "mta_sts": [],
+  "mx": [
+    "mail.iittmsouth.org"
+  ],
+  "spf": [
+    "v=spf1 a mx include:spf.mysecurecloudhost.com -all"
+  ],
+  "tls_rpt": []
+}

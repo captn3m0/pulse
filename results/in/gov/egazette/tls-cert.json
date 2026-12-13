@@ -1,0 +1,157 @@
+[
+  {
+    "finding": "not checked IP address scan, no domain to query",
+    "id": "DNS_CAArecord",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "OCSP_stapling",
+    "severity": "INFO"
+  },
+  {
+    "finding": "-----BEGIN CERTIFICATE----- MIIE+TCCA+GgAwIBAgISBmScTZO3Y+j8MreIjJ9dK3IRMA0GCSqGSIb3DQEBCwUAMDMxCzAJBgNVBAYTAlVTMRYwFAYDVQQKEw1MZXQncyBFbmNyeXB0MQwwCgYDVQQDEwNZUjEwHhcNMjYxMDE2MDc1MTE3WhcNMjcwMTE0MDc1MTE2WjAaMRgwFgYDVQQDEw9lZ2F6ZXR0ZS5nb3YuaW4wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDT/BoqCzlHZBqoWA02IaqpUKXdLFzHwxyq4PIJy0iEDaw4GfC9P083oykFnOZ+UKBUS/oqbHMvloC8CJswo7KKe2qkCm5fqoEY7+PGBl9Qz9PbzvQ7HlNEQjkUmamqSoUp8+bytlLTCYA6LG2sAKGE8fXLkGDMRWz2wpymSmAnb2N1HlQlMq+YcKgCx5CTu+i8+8ZZamWXEtJ2JOhW/x9U6+no7a7S1TXvsYb29WKG5iS/cGyqod8ZAjsb3ir3L9Z3XV8TlQvOQv/B3T+SBcXvK0BB2vicFUuWqnrMmgR1FJLrepnLsaV2TvwEkWU0g7bdpZ/TXrnA+3/M2/wchXllAgMBAAGjggIeMIICGjAOBgNVHQ8BAf8EBAMCBaAwEwYDVR0lBAwwCgYIKwYBBQUHAwEwDAYDVR0TAQH/BAIwADAdBgNVHQ4EFgQUWvmEG4g+2SP5268cWYKklHUMRNowHwYDVR0jBBgwFoAUHy81vkYUgs1Asa55LFV4+vfUaPswMwYIKwYBBQUHAQEEJzAlMCMGCCsGAQUFBzAChhdodHRwOi8veXIxLmkubGVuY3Iub3JnLzAaBgNVHREEEzARgg9lZ2F6ZXR0ZS5nb3YuaW4wEwYDVR0gBAwwCjAIBgZngQwBAgEwLgYDVR0fBCcwJTAjoCGgH4YdaHR0cDovL3lyMS5jLmxlbmNyLm9yZy8xOC5jcmwwggENBgorBgEEAdZ5AgQCBIH+BIH7APkAdgAcn2gs6frwRWlQ+BuWiofd2zIQ2EzmyLLjglJKxM9ZnwAAAaFD5zLuAAAEAwBHMEUCIQCfFWF41i0vAI8emt6hb5A3Oc2yHSxa2tIFg3umar/e2wIgNXs8+9LoZnXp0kO4scpSbf2FTvpF3V39H8dsYj+0ntEAfwBE6CL8K6sOku7Q6frWlmRgJ3bQF2DgiQUJySOhsD/DfwAAAaFD5yc0AAgAAAUACzjUZgQDAEgwRgIhAOe9rtNr20hwWWpW2+cPZedrzDqI/ks0/rAZdYiay/HoAiEAqTFrfHf7WbNkmRLz3zdQJVrtn8JR5bcKklVZy8sv2yEwDQYJKoZIhvcNAQELBQADggEBAHersZdB1n3rpjL47Hnrvv8VOSqVH8Cqmqd/J3RxAZwTWjAfl+MNyl1/VTlVql2HBP7ZKADcYOU8TR1nMRk4EoEqO5VJZCER++kLuvcBG2RRuiud1uAruahdelC07pCToD0jqQ1DMUId6MQ/Jf32QaeoQX9Ql1VVQ1778CnLpF0qdmVA8Izp/5fdxbzlac9Pwl5VNIAtCzPTCr80sJZk+mU4wlhqk+7JnuAw56BzbqegPSFUVOn3BLwRCS9OaZimYA4MB8Dnadq5CFa05YPUbD4JrFfuxE60vO5tgSL8TzjX/fLlDfz5sFm3zapVDvAQT8iZYf6eAAQTgHM9F5g6bTE= -----END CERTIFICATE-----",
+    "id": "cert",
+    "severity": "INFO"
+  },
+  {
+    "finding": "YR1 (Let's Encrypt from US)",
+    "id": "cert_caIssuers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "cert_certificatePolicies_EV",
+    "severity": "INFO"
+  },
+  {
+    "finding": "failed (chain incomplete).",
+    "id": "cert_chain_of_trust",
+    "severity": "CRITICAL"
+  },
+  {
+    "finding": "egazette.gov.in",
+    "id": "cert_commonName",
+    "severity": "OK"
+  },
+  {
+    "finding": "egazette.gov.in",
+    "id": "cert_commonName_wo_SNI",
+    "severity": "INFO"
+  },
+  {
+    "finding": "N/A",
+    "id": "cert_compression",
+    "severity": "INFO"
+  },
+  {
+    "finding": "http://yr1.c.lencr.org/18.crl",
+    "id": "cert_crlDistributionPoints",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not present",
+    "id": "cert_eTLS",
+    "severity": "INFO"
+  },
+  {
+    "finding": "TLS Web Server Authentication",
+    "id": "cert_extKeyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "certificate has no extended life time according to browser forum",
+    "id": "cert_extlifeSpan",
+    "severity": "OK"
+  },
+  {
+    "finding": "4DBB56A5F2A3DAD74426005ECF8D002071751B16",
+    "id": "cert_fingerprintSHA1",
+    "severity": "INFO"
+  },
+  {
+    "finding": "6431E58485FF011A739FD6779D5C16B7794AA2D6D99D7CB292C3E66804BC3067",
+    "id": "cert_fingerprintSHA256",
+    "severity": "INFO"
+  },
+  {
+    "finding": "RSA 2048 bits (exponent is 65537)",
+    "id": "cert_keySize",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Digital Signature, Key Encipherment",
+    "id": "cert_keyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_mustStapleExtension",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2027-01-14 07:51",
+    "id": "cert_notAfter",
+    "severity": "OK"
+  },
+  {
+    "finding": "2026-10-16 07:51",
+    "id": "cert_notBefore",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1",
+    "id": "cert_numbers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_ocspURL",
+    "severity": "INFO"
+  },
+  {
+    "finding": "06649C4D93B763E8FC32B7888C9F5D2B7211",
+    "id": "cert_serialNumber",
+    "severity": "INFO"
+  },
+  {
+    "finding": "18",
+    "id": "cert_serialNumberLen",
+    "severity": "INFO"
+  },
+  {
+    "finding": "SHA256 with RSA",
+    "id": "cert_signatureAlgorithm",
+    "severity": "OK"
+  },
+  {
+    "finding": "egazette.gov.in",
+    "id": "cert_subjectAltName",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Ok via SAN and CN (same w/o SNI)",
+    "id": "cert_trust",
+    "severity": "OK"
+  },
+  {
+    "finding": "yes (certificate extension)",
+    "id": "certificate_transparency",
+    "severity": "OK"
+  },
+  {
+    "finding": "1",
+    "id": "certs_countServer",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "certs_list_ordering_problem",
+    "severity": "INFO"
+  },
+  {
+    "finding": "intermediate certificate(s) is/are ok",
+    "id": "intermediate_cert_badOCSP",
+    "severity": "OK"
+  }
+]

@@ -1,0 +1,67 @@
+[
+  {
+    "finding": "base-uri 'self'; child-src *.gstatic.com *.google.com 'self' http://www/; connect-src 'self' https://translate.googleapis.com; default-src 'self'; font-src 'self' 'unsafe-inline' *.fontawesome.com; form-action 'self'; frame-ancestors *.gstatic.com *.google.com; img-src 'self' *.google.com https://www.google.com https://www.gstatic.com; object-src 'self'; script-src 'self' 'unsafe-inline' *.fontawesome.com *.google.com https://www.gstatic.com *.gstatic.com https://translate-pa.googleapis.com https://translate.googleapis.com; style-src 'self' 'unsafe-inline' *.fontawesome.com https://www.gstatic.com;",
+    "id": "Content-Security-Policy",
+    "severity": "OK"
+  },
+  {
+    "finding": "",
+    "id": "Content-Security-Policy-Report-Only",
+    "severity": "OK"
+  },
+  {
+    "finding": "No support for HTTP Public Key Pinning",
+    "id": "HPKP",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "HSTS",
+    "severity": "LOW"
+  },
+  {
+    "finding": "200 OK ('/')",
+    "id": "HTTP_status_code",
+    "severity": "INFO"
+  },
+  {
+    "finding": "nosniff",
+    "id": "X-Content-Type-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "SAMEORIGIN",
+    "id": "X-Frame-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "1; mode=block",
+    "id": "X-XSS-Protection",
+    "severity": "INFO"
+  },
+  {
+    "finding": "No application banner found",
+    "id": "banner_application",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "banner_reverseproxy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "",
+    "id": "banner_server",
+    "severity": "INFO"
+  },
+  {
+    "finding": "All (2) at '/' marked as HttpOnly",
+    "id": "cookie_httponly",
+    "severity": "OK"
+  },
+  {
+    "finding": "All (2) at '/' marked as secure",
+    "id": "cookie_secure",
+    "severity": "OK"
+  }
+]

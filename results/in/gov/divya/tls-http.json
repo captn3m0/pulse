@@ -1,0 +1,52 @@
+[
+  {
+    "finding": "connect-src 'self' wss://*.divya.divya.gov.in https://api-divya.divya.gov.in https://divya.gov.in wss://kurento-wave.sarv.com:8443 https://*.divya.gov.in https://www.gstatic.com https://ajax.googleapis.com https://api-divya.divya.gov.in https://cdn.syncfusion.com https://fonts.googleapis.com https://www.google.com https://www.google-analytics.com https://stats.g.doubleclick.net wss://*.divya.gov.in; default-src 'self' data: 'unsafe-inline' https://accounts.google.com wss://*.divya.divya.gov.in https://divya.gov.in wss://kurento-wave.sarv.com:8443 https://*.divya.gov.in https://www.gstatic.com https://ajax.googleapis.com https://api-divya.divya.gov.in https://cdn.syncfusion.com https://fonts.googleapis.com https://www.google.com https://www.google-analytics.com https://stats.g.doubleclick.net; img-src 'self' data: * blob: 'unsafe-inline' https://*.divya.gov.in https://www.google-analytics.com https://stats.g.doubleclick.net https://divya.gov.in; script-src 'self' data: 'unsafe-inline' 'unsafe-eval' https://apis.google.com https://www.gstatic.com https://www.google.com https://www.google-analytics.com https://cdnjs.cloudflare.com https://fonts.googleapis.com https://cdn.syncfusion.com; font-src 'self' data: 'unsafe-inline' https://fonts.googleapis.com https://fonts.gstatic.com; object-src 'none'",
+    "id": "Content-Security-Policy",
+    "severity": "OK"
+  },
+  {
+    "finding": "No support for HTTP Public Key Pinning",
+    "id": "HPKP",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "HSTS",
+    "severity": "LOW"
+  },
+  {
+    "finding": "200 OK ('/')",
+    "id": "HTTP_status_code",
+    "severity": "INFO"
+  },
+  {
+    "finding": "origin",
+    "id": "Referrer-Policy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "SAMEORIGIN",
+    "id": "X-Frame-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "1; mode=block",
+    "id": "X-XSS-Protection",
+    "severity": "INFO"
+  },
+  {
+    "finding": "No application banner found",
+    "id": "banner_application",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "banner_reverseproxy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Sarv",
+    "id": "banner_server",
+    "severity": "INFO"
+  }
+]

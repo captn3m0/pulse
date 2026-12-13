@@ -1,0 +1,187 @@
+[
+  {
+    "finding": "not checked IP address scan, no domain to query",
+    "id": "DNS_CAArecord",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "OCSP_stapling",
+    "severity": "INFO"
+  },
+  {
+    "finding": "-----BEGIN CERTIFICATE----- MIIE4TCCAsmgAwIBAgIIceb8EU8ZSPUwDQYJKoZIhvcNAQELBQAwgYcxCzAJBgNVBAYTAlVTMRQwEgYDVQQKDAtVbnNwZWNpZmllZDEfMB0GA1UECwwWY2EtNTY0MjU0MDM2Mzg3MjU4MzA5OTEaMBgGA1UEAwwRZ2F0ZS5paXRrZ3AuYWMuaW4xJTAjBgkqhkiG9w0BCQEWFnJvb3RAZ2F0ZS5paXRrZ3AuYWMuaW4wHhcNMjYwNzA0MDgwMjI2WhcNMjcwNzA0MDgwMjI2WjBmMQswCQYDVQQGEwJVUzEUMBIGA1UECgwLVW5zcGVjaWZpZWQxGjAYBgNVBAMMEWdhdGUuaWl0a2dwLmFjLmluMSUwIwYJKoZIhvcNAQkBFhZyb290QGdhdGUuaWl0a2dwLmFjLmluMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA0g1Zv5bVjEbtsUOyByh1ihOr/4t46+1vEOl+DD7ejQbjPn9R8h8Sf775vffJ7Tl89vIBXdOOBdLVT8zjqJfEnNf/unIR7dh1rWaqP8uhNPMZq6XhKneJ7cxIIc9O9xnoIYI1BjH0blyxh75Z2AHysLeEyrCf290nF3AW5QKodtDrAU8TD9DIX6CnmktZdk3AEqrfgyrDPpfi5LVxOuDoO25nDSCCz4Bh3m2eGyri3R6Yu/hLPZd9FH9aKtP/3rWFe3tg7mNytrldBvG+3+hO6wFSTde3c0/dH5gN/hPntoft5QzHAw7Ibx9zlilMs3C8Mho0G4Q7YR45elpt1ZbVmwIDAQABo3EwbzAOBgNVHQ8BAf8EBAMCBaAwEwYDVR0lBAwwCgYIKwYBBQUHAwEwCQYDVR0TBAIwADAcBgNVHREEFTATghFnYXRlLmlpdGtncC5hYy5pbjAfBgNVHSMEGDAWgBQ3kny9g3PAP2Y63ktqePrT6Pje6jANBgkqhkiG9w0BAQsFAAOCAgEASFjwIpsi7JRcLhL5ae+sMOKz8t2BisW8443d6jFvT+Sw0aLmA0/4GaIKD/jV/rpOlFbE1VRJKP6TN+AWfPGnsiXSIih+qrBRKbQUGf0KACJqw4QPdnc+P6XFYsMKe/4mDnSe1vtxq+u/s4Z93JaqjAP1SYGphvu0H1m5xn81eOILn8JQpLGQ+EeqtujpAcgg/B/x0O1NB3b9RMjvaxoByDbH1NdkCYnXw2bMJeLd4Jamhk8YgozjnX/G5JyJ6GC1JnWUyy3j460Wk/IXGaqjsV9FfPuZCGpPdJb0PRM+zNmE1uLBaFnAcyt6+iUoiyG65gfFPCQxGYc5Ccm/BK4ykb16i6BxqvpFjL9YwVenWufTFpalS9jCjCjuAQIH5oxi4JLLzmQIuvrj+F9Yhgy0XUKX5SXxnTW8wWQh2RihKZylcvUKPOanX9yaRmIOChoNq7Hgy/qvaqq6jGnujR0skOFdlzvSVjW5fsX5FYYHayYAX5A2ZnRX6JFIanGfFLXTWMenuYY/81uep+znRadcZlhEUcQgKkzOlzKe+mulEVd+JgOdW2lA9A+go2PbYEt7l8OH1hh7hZfrftrUvYGOuZm/vd7GV9w07RL2x6p1AbVJ7Ak94OcSQhW33WkObiZXApHY9aWqI8dhOr8hSSE4WG3CGG5SEWVxAoEj0bmq1zk= -----END CERTIFICATE-----",
+    "id": "cert",
+    "severity": "INFO"
+  },
+  {
+    "finding": "gate.iitkgp.ac.in (Unspecified from US)",
+    "id": "cert_caIssuers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "cert_certificatePolicies_EV",
+    "severity": "INFO"
+  },
+  {
+    "finding": "failed (self signed CA in chain).",
+    "id": "cert_chain_of_trust",
+    "severity": "CRITICAL"
+  },
+  {
+    "finding": "gate.iitkgp.ac.in",
+    "id": "cert_commonName",
+    "severity": "OK"
+  },
+  {
+    "finding": "gate.iitkgp.ac.in",
+    "id": "cert_commonName_wo_SNI",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_crlDistributionPoints",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not present",
+    "id": "cert_eTLS",
+    "severity": "INFO"
+  },
+  {
+    "finding": "TLS Web Server Authentication",
+    "id": "cert_extKeyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "certificate has no extended life time according to browser forum",
+    "id": "cert_extlifeSpan",
+    "severity": "OK"
+  },
+  {
+    "finding": "EC25F6ACDD462E673EF3EAEB595CBE4063DBAC04",
+    "id": "cert_fingerprintSHA1",
+    "severity": "INFO"
+  },
+  {
+    "finding": "4BE81089719185CE688FF9BFE169F95F3F66CA6447F85178B7E08E94D6EA8116",
+    "id": "cert_fingerprintSHA256",
+    "severity": "INFO"
+  },
+  {
+    "finding": "RSA 2048 bits (exponent is 65537)",
+    "id": "cert_keySize",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Digital Signature, Key Encipherment",
+    "id": "cert_keyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_mustStapleExtension",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2027-07-04 08:02",
+    "id": "cert_notAfter",
+    "severity": "OK"
+  },
+  {
+    "finding": "2026-07-04 08:02",
+    "id": "cert_notBefore",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1",
+    "id": "cert_numbers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_ocspURL",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Neither CRL nor OCSP URI provided",
+    "id": "cert_revocation",
+    "severity": "HIGH"
+  },
+  {
+    "finding": "71E6FC114F1948F5",
+    "id": "cert_serialNumber",
+    "severity": "INFO"
+  },
+  {
+    "finding": "8",
+    "id": "cert_serialNumberLen",
+    "severity": "INFO"
+  },
+  {
+    "finding": "SHA256 with RSA",
+    "id": "cert_signatureAlgorithm",
+    "severity": "OK"
+  },
+  {
+    "finding": "gate.iitkgp.ac.in",
+    "id": "cert_subjectAltName",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Ok via SAN and CN (same w/o SNI)",
+    "id": "cert_trust",
+    "severity": "OK"
+  },
+  {
+    "finding": "none",
+    "id": "certificate_compression",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "certificate_transparency",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2",
+    "id": "certs_countServer",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "certs_list_ordering_problem",
+    "severity": "INFO"
+  },
+  {
+    "finding": "-----BEGIN CERTIFICATE----- MIIGFjCCA/6gAwIBAgIITk5UkMNtvbswDQYJKoZIhvcNAQELBQAwgYcxCzAJBgNVBAYTAlVTMRQwEgYDVQQKDAtVbnNwZWNpZmllZDEfMB0GA1UECwwWY2EtNTY0MjU0MDM2Mzg3MjU4MzA5OTEaMBgGA1UEAwwRZ2F0ZS5paXRrZ3AuYWMuaW4xJTAjBgkqhkiG9w0BCQEWFnJvb3RAZ2F0ZS5paXRrZ3AuYWMuaW4wHhcNMjYwNzA0MDgwMjI2WhcNMjcwNzA0MDgwMjI2WjCBhzELMAkGA1UEBhMCVVMxFDASBgNVBAoMC1Vuc3BlY2lmaWVkMR8wHQYDVQQLDBZjYS01NjQyNTQwMzYzODcyNTgzMDk5MRowGAYDVQQDDBFnYXRlLmlpdGtncC5hYy5pbjElMCMGCSqGSIb3DQEJARYWcm9vdEBnYXRlLmlpdGtncC5hYy5pbjCCAiIwDQYJKoZIhvcNAQEBBQADggIPADCCAgoCggIBAJi46olXl3zSuBL+tslrnvqvxQPaSiijbE8BFweIi+76PwYZ+QuPs786mNJgLMuMfBdGiqxBOcIP1hsZyo33OtbJwfLDSLxoX4Bn6n1UMGSNf55JiYqkxMcu08kvzMrgcZl8/k/g4eDS9wIzGyeAYLFGUeMHad5DTgBa9H0DlOZprRDbb7MBzpCkwUootnTi60sgLaQZwtcroj7twJDkKgqVtdvo1U5NgGxQ9yks7DJvvkk+2p6a/xXbl/742ozrfv4j939iNUtg3eyE16aniKrYAU6KrUGBSNIq4qXu3l3W9KnwyasUaOYDGzRV0+YwJPm1fIHt/nLRZrN2+f2eqDNg4qc3oNt6wX5jmzdjrbuy5L3T48iGu4mBNXR/xsa2MUfyHPgRKEWGeyr7AThiRdY7WDxSYzVARbfYiJZT8jue9QS96I31AKc4R9HD5re+1veXKGvlw0/nV8E5F2wCUgA3+V4csGvtwyDRVkJ+vilJ0HBH9y47yah7TfNUHSZhkAP60WcplJWbA7OcOWRIC451J5O9XmouiZYmDYTBQcZZk1Xv4rjKF5kfpWUv6mm7uVNAnfHoOxa52e7ingi2zjtrMwFuVxKYu5/eEr/PgQXqMyGTWRun2MK8EY16P6Ll5ebKhPH42lZidMs+qRZF6W4zKOB3XPbKEsv31RbQuR6XAgMBAAGjgYMwgYAwDgYDVR0PAQH/BAQDAgKkMA8GA1UdEwEB/wQFMAMBAf8wIAYDVR0eBBkwF6AVMBOCEWdhdGUuaWl0a2dwLmFjLmluMBwGA1UdEQQVMBOCEWdhdGUuaWl0a2dwLmFjLmluMB0GA1UdDgQWBBQ3kny9g3PAP2Y63ktqePrT6Pje6jANBgkqhkiG9w0BAQsFAAOCAgEAKOE2UZgtNlrquaDarE4r6/GTIjX2NZWjFmSfJlLf5G8vPFhSKePlnTCMtVecXITAgXU4anDgbRY9FT4bLEbRqh49OJD29nS9lrYdPSOWpGaB5NhYdEuwT0CdDdh2miIcVLGPKdC01yo3nP1pZd4WVuz1czrdzSuv/qalGWji8Et3vwz3g7rZeUQ+5lDOumcLCu+cg6rai+OlZDcpcoG4ewsLBefi8uzBEOw9wPJPAj8tnSj3PeTvlE1M1Zid6ariUxi9hZCa5OEt2eHZ9yDP1JFZ9/Hzt1IvenOn94gmR4q8xg8VUYsSsKCOUyeIS9820sfiyZO8rBFCLuGrOZWinzkRdMma+bvJ1RZIp5pPIVKpTVcn9FVFayQBzl4TqiEdlb9M2L8lBTP9vACAFIWyCuT0HdVH4o3E82TBI/+y+SfCD+BoF0CfHNdLDfpe/8Rjajdwqgx0V+a96INeTA8KiewJJiyzEfC9oOufqVFBL99PBV6R861HKH0fc812sfeIHdWhPriBukaNsNJGWlBdQ/rhlB/XDF5PeMuk1ULVjxqevYN66sUZ3r/48fuXGOtWGCL0YL3n7eWcWzi3N+f2ZDIOOjGf+DVKDvPbRh8zyxfq7vtsolzzn+cKO8O61jzLm4tLts1KjrvzXycl/g6xtyfybYIMPqJxpRo/Cr07VDg= -----END CERTIFICATE-----",
+    "id": "intermediate_cert <#1>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "intermediate certificate(s) is/are ok",
+    "id": "intermediate_cert_badOCSP",
+    "severity": "OK"
+  },
+  {
+    "finding": "gate.iitkgp.ac.in <-- gate.iitkgp.ac.in",
+    "id": "intermediate_cert_chain <#1>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "0AE8D83374B372CC1ECB841E3AB185A5259C97B95FB9583AF8ECB596BB47F4ED",
+    "id": "intermediate_cert_fingerprintSHA256 <#1>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2027-07-04 08:02",
+    "id": "intermediate_cert_notAfter <#1>",
+    "severity": "OK"
+  },
+  {
+    "finding": "2026-07-04 08:02",
+    "id": "intermediate_cert_notBefore <#1>",
+    "severity": "INFO"
+  }
+]

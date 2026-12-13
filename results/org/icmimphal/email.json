@@ -1,0 +1,20 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [],
+  "domain": "icmimphal.org",
+  "mta_sts": [],
+  "mx": [
+    "icmimphal.org"
+  ],
+  "spf": [
+    "v=spf1 ip4:190.92.174.92 include:spf.mysecurecloudhost.com +a +mx +ip4:202.66.174.50 +ip4:202.66.174.152 +ip4:208.43.72.82 +ip4:174.36.204.204 ~all"
+  ],
+  "tls_rpt": []
+}

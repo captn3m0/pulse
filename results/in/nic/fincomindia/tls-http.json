@@ -1,0 +1,57 @@
+[
+  {
+    "finding": "default-src 'self' data: gap: http://fincomindia.nic.in; base-uri 'self'; block-all-mixed-content; connect-src 'self' http://fincomindia.nic.in; font-src 'self' https://fonts.gstatic.com data:; form-action 'self' http://fincomindia.nic.in; object-src 'self'; frame-src 'self' http://fincomindia.nic.in https://www.google.com https://maps.google.com/; img-src 'self' 'unsafe-inline' data:; script-src 'self' http://fincomindia.nic.in https://cdn.ckeditor.com/ 'unsafe-inline' 'unsafe-eval'; style-src 'self' http://fincomindia.nic.in https://fonts.googleapis.com/ 'unsafe-inline'; media-src http://fincomindia.nic.in;",
+    "id": "Content-Security-Policy",
+    "severity": "OK"
+  },
+  {
+    "finding": "Multiple Content-Security-Policy headers. Using first header: default-src 'self' data: gap: http://fincomindia.nic.in; base-uri 'self'; block-all-mixed-content; connect-src 'self' http://fincomindia.nic.in; font-src 'self' https://fonts.gstatic.com data:; form-action 'self' http://fincomindia.nic.in; object-src 'self'; frame-src 'self' http://fincomindia.nic.in https://www.google.com https://maps.google.com/; img-src 'self' 'unsafe-inline' data:; script-src 'self' http://fincomindia.nic.in https://cdn.ckeditor.com/ 'unsafe-inline' 'unsafe-eval'; style-src 'self' http://fincomindia.nic.in https://fonts.googleapis.com/ 'unsafe-inline'; media-src http://fincomindia.nic.in;",
+    "id": "Content-Security-Policy_multiple",
+    "severity": "MEDIUM"
+  },
+  {
+    "finding": "No support for HTTP Public Key Pinning",
+    "id": "HPKP",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "HSTS",
+    "severity": "LOW"
+  },
+  {
+    "finding": "200 OK ('/')",
+    "id": "HTTP_status_code",
+    "severity": "INFO"
+  },
+  {
+    "finding": "strict-origin-when-cross-origin",
+    "id": "Referrer-Policy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "nosniff",
+    "id": "X-Content-Type-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "SAMEORIGIN",
+    "id": "X-Frame-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "No application banner found",
+    "id": "banner_application",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "banner_reverseproxy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "No Server banner line in header, interesting!",
+    "id": "banner_server",
+    "severity": "INFO"
+  }
+]

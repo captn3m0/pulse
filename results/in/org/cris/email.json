@@ -1,0 +1,16 @@
+{
+  "dkim": [],
+  "dmarc": [
+    "v=DMARC1;p=quarantine;pct=100;rua=mailto:crismailadmin@cris.org.in;ri=86400;fo=1;"
+  ],
+  "domain": "cris.org.in",
+  "mta_sts": [],
+  "mx": [
+    "imss.cris.org.in",
+    "imss2.cris.org.in"
+  ],
+  "spf": [
+    "v=spf1 ip4:203.176.113.25 ip4:203.176.113.26 ~all"
+  ],
+  "tls_rpt": []
+}

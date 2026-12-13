@@ -1,0 +1,13 @@
+{
+  "dkim": [],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; fo=1;rua=mailto:pmaster-wlist@goa.mygov.in;ruf=mailto:pmaster-wlist@goa.mygov.in"
+  ],
+  "domain": "goa.mygov.in",
+  "mta_sts": [],
+  "mx": [],
+  "spf": [
+    "v=spf1 mx ip4:164.100.14.0/24 ip4:164.100.2.0/24 ip4:164.100.10.0/24 ip4:164.100.15.0/24 ~all"
+  ],
+  "tls_rpt": []
+}

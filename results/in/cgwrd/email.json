@@ -1,0 +1,25 @@
+{
+  "dkim": [
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "dkim",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; adkim=r; aspf=r; rua=mailto:dmarc_rua@onsecureserver.net;",
+    "v=DMARC1; p=quarantine; rua=mailto:postmaster@cgwrd.in; pct=100"
+  ],
+  "domain": "cgwrd.in",
+  "mta_sts": [],
+  "mx": [
+    "cgwrdmail.cgwrd.in",
+    "cgwrdmail1.cgwrd.in",
+    "cgwrdmail2.cgwrd.in"
+  ],
+  "spf": [
+    "v=spf1 a mx ptr:mis.cgwrd.in a:mis.cgwrd.in include:_spf.google.com ip4:59.145.218.178 +all"
+  ],
+  "tls_rpt": []
+}

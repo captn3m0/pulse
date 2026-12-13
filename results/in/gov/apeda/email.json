@@ -1,0 +1,17 @@
+{
+  "dkim": [],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; fo=1; rua=mailto:pmaster-rua@apeda.gov.in; ruf=mailto:pmaster-ruf@apeda.gov.in"
+  ],
+  "domain": "apeda.gov.in",
+  "mta_sts": [],
+  "mx": [
+    "mx.mgovcloud.in",
+    "mx2.mgovcloud.in",
+    "mx3.mgovcloud.in"
+  ],
+  "spf": [
+    "v=spf1 include:mgovcloud.in mx  ip4:164.100.172.0/24 ip4:164.100.13.0/24 ~all"
+  ],
+  "tls_rpt": []
+}

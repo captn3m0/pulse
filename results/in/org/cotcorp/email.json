@@ -1,0 +1,17 @@
+{
+  "dkim": [],
+  "dmarc": [
+    "v=DMARC1; p=none; rua=mailto:server-team@qlc.in"
+  ],
+  "domain": "cotcorp.org.in",
+  "mta_sts": [],
+  "mx": [
+    "mail1.qlc.co.in",
+    "mail2.qlc.co.in",
+    "mail3.qlc.co.in"
+  ],
+  "spf": [
+    "v=spf1 include:spf.qlc.co.in include:spf.maildirect.co.in ~all"
+  ],
+  "tls_rpt": []
+}

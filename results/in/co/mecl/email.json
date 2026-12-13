@@ -1,0 +1,20 @@
+{
+  "dkim": [
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "mail",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; fo=1; rua=mailto:pmaster-wlist@mecl.co.in; ruf=mailto:pmaster-wlist@mecl.co.in"
+  ],
+  "domain": "mecl.co.in",
+  "mta_sts": [],
+  "mx": [
+    "mx3.mgovcloud.in"
+  ],
+  "spf": [],
+  "tls_rpt": []
+}

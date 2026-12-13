@@ -1,0 +1,20 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [],
+  "domain": "icmdehradun.com",
+  "mta_sts": [],
+  "mx": [
+    "icmdehradun.com"
+  ],
+  "spf": [
+    "v=spf1 +a +mx +ip4:103.224.246.191 include:_spf.hostingcosmos.com +ip4:103.224.246.144 +include:antispamcloud.com +ip4:23.111.170.74 ~all"
+  ],
+  "tls_rpt": []
+}

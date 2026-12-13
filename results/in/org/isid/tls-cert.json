@@ -1,0 +1,402 @@
+[
+  {
+    "finding": "not checked IP address scan, no domain to query",
+    "id": "DNS_CAArecord <hostCert#1>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not checked IP address scan, no domain to query",
+    "id": "DNS_CAArecord <hostCert#2>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "OCSP_stapling <hostCert#1>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "OCSP_stapling <hostCert#2>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "-----BEGIN CERTIFICATE----- MIIFETCCA/mgAwIBAgIQW7uFUdlpVDwOIw5uzQEhbDANBgkqhkiG9w0BAQsFADA7MQswCQYDVQQGEwJVUzEeMBwGA1UEChMVR29vZ2xlIFRydXN0IFNlcnZpY2VzMQwwCgYDVQQDEwNXUjEwHhcNMjYxMTE0MDcwMzIzWhcNMjcwMjEyMDgwMzEzWjAWMRQwEgYDVQQDEwtpc2lkLm9yZy5pbjCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAMUzemcpiYs6thLUi7fKo9Alg3cIHB42Tox4GBlDlBHYkG5M037t+wcyViLo7do75sG/Oh58Z7wSKvbcLOtCkbNP37xZznnfoppPuXMakPeEMsPZfYGl1S1hB9aDnaWpeDJbKfHs61yVAs+lFpAyupVFseOzb0NdqFFwE3+udM+pCxBmjlIGEj5/hLRnjs+6h6F9YNtY2QhZVoXXbw1nUeOyfWOnBGsfp/9m3lvYlVN+pF2rkw85uz/lkZCBd8Ls3YuCk8k2YeWq9kkmHbZfYH8VeFUcWcLQZeGL9arhZpfuFHuyvaivqoLzBxKVUPdasonU6+ciBPZxaI5suHqW0CkCAwEAAaOCAjQwggIwMA4GA1UdDwEB/wQEAwIFoDATBgNVHSUEDDAKBggrBgEFBQcDATAMBgNVHRMBAf8EAjAAMB0GA1UdDgQWBBQU7fG8AV+if7nIPPtoYt8H9TEdnDAfBgNVHSMEGDAWgBRmaUnU3iqckQPPiQ4kuA4wA26ILjA1BggrBgEFBQcBAQQpMCcwJQYIKwYBBQUHMAKGGWh0dHA6Ly9pLnBraS5nb29nL3dyMS5jcnQwJQYDVR0RBB4wHIILaXNpZC5vcmcuaW6CDSouaXNpZC5vcmcuaW4wEwYDVR0gBAwwCjAIBgZngQwBAgEwNgYDVR0fBC8wLTAroCmgJ4YlaHR0cDovL2MucGtpLmdvb2cvd3IxL3owUzJVWHNSYU1NLmNybDCCAQ4GCisGAQQB1nkCBAIEgf8EgfwA+gB/AFlubDOGlLJZcqJWyKDo3ZBKdugIPdqHOwEIOCgUPO5ZAAABodkVJQwACAAABQAk7UvdBAMASDBGAiEAuhM4leD/hpwTHgRmBAHxhGqX+xMAd8PuRiGxQoBT/j0CIQDw7YNxuZaVBHID2BoIv2cDWqdn5iTNoj8q2Z4DrxUmjgB3AExj3JjlnB2riPYeij3ero+rRKM3e1+blMP7oZz8wb4mAAABodkVJqcAAAQDAEgwRgIhALE+XQCXROafoK3Akxk/BKQAG+qZSCtymwP5fpcPNx0PAiEA9qdtXoTv+/HM9/cn1r9l3xTZpX+fpuXlOy5Dlm8J614wDQYJKoZIhvcNAQELBQADggEBACWIblXNV2W8cCt0NAqJU9SY9tCRkgBfgJgSMRl0pliaVJeO5uQkNgvnCMPJKb+xw/uyvGaiY1MVtYIplrVVvs6CPrSLY0z95wYrLcUiYOB9YUNLP3J7ErFz3Pw/Fg2eAgmK3DksQIZjT47sxW6xURK+wuceQRzf7fRQfm48+Ow6bpRXM9sfaSxHHKkY5kp+7PCvKJSAv04YruoOJrxi+BJ0hOQKFEAR7LFnb5/hHaZ+ZD742W3OXD20JHxrkt6sjlXAGY1E4WKkx4lr0V3MagawDYlIJZZJslK2lnlx/8BguS4vuMwMNdaBc4XG8jkNlq/wIBHa9KJ/uTq1mbgxCNc= -----END CERTIFICATE-----",
+    "id": "cert <hostCert#1>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "-----BEGIN CERTIFICATE----- MIIDgTCCAyigAwIBAgIRAI6r9z48ykoxDlmz3QrY13cwCgYIKoZIzj0EAwIwOzELMAkGA1UEBhMCVVMxHjAcBgNVBAoTFUdvb2dsZSBUcnVzdCBTZXJ2aWNlczEMMAoGA1UEAxMDV0UxMB4XDTI2MTExNDA3MDM0MFoXDTI3MDIxMjA4MDMyOVowFjEUMBIGA1UEAxMLaXNpZC5vcmcuaW4wWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAAQPS8IXy3EdMxVdid32sepyQT9njs6mGFLZ4TmdirRnFtaFSvLfQlG9rIUKf1eUEX8DwDOWP5O3dc4DW2ieHH0Ao4ICMDCCAiwwDgYDVR0PAQH/BAQDAgeAMBMGA1UdJQQMMAoGCCsGAQUFBwMBMAwGA1UdEwEB/wQCMAAwHQYDVR0OBBYEFMEZLn2sitPJiQcenM03AzgRHC3kMB8GA1UdIwQYMBaAFJB3kjVnxP+ozKnme9mAeXvMk/k4MDUGCCsGAQUFBwEBBCkwJzAlBggrBgEFBQcwAoYZaHR0cDovL2kucGtpLmdvb2cvd2UxLmNydDAlBgNVHREEHjAcggtpc2lkLm9yZy5pboINKi5pc2lkLm9yZy5pbjATBgNVHSAEDDAKMAgGBmeBDAECATA2BgNVHR8ELzAtMCugKaAnhiVodHRwOi8vYy5wa2kuZ29vZy93ZTEvTzVEWF8tdmNmdEUuY3JsMIIBCgYKKwYBBAHWeQIEAgSB+wSB+AD2AHUATGPcmOWcHauI9h6KPd6uj6tEozd7X5uUw/uhnPzBviYAAAGh2RVnqAAABAMARjBEAiBjZo6IQPevvEHo5pcQMxp5D8WpnlmdTO/M9ZstLtF01gIgAQaj5Jr3gAZBwdpNmIxS8BIL+nDJaJPL4GrUCPl7GuEAfQCOykcLrN5q86IGsKR6hLdG/h/Gv5U+JeabTuQCSPPG6AAAAaHZFWrkAAgAAAUAR53McwQDAEYwRAIgKfezgUme8fA1UE0xE7KjM0EuomQ7rMuIz2t1uyPNnUoCIBZ9XeJ3BrM/zs4TzqBVtVSmUQlMXn2T5si431CGX7qYMAoGCCqGSM49BAMCA0cAMEQCIFRy476A6waRT+OWGqcrCmsCVu4ltgfr3d/bcZQ8ZYGoAiBycv1njLcygXnvpIS1lbjDg8ONMBmNfMlVBgJMAB6Rsw== -----END CERTIFICATE-----",
+    "id": "cert <hostCert#2>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "WR1 (Google Trust Services from US)",
+    "id": "cert_caIssuers <hostCert#1>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "WE1 (Google Trust Services from US)",
+    "id": "cert_caIssuers <hostCert#2>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "cert_certificatePolicies_EV <hostCert#1>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "cert_certificatePolicies_EV <hostCert#2>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "passed.",
+    "id": "cert_chain_of_trust <hostCert#1>",
+    "severity": "OK"
+  },
+  {
+    "finding": "passed.",
+    "id": "cert_chain_of_trust <hostCert#2>",
+    "severity": "OK"
+  },
+  {
+    "finding": "isid.org.in",
+    "id": "cert_commonName <hostCert#1>",
+    "severity": "OK"
+  },
+  {
+    "finding": "isid.org.in",
+    "id": "cert_commonName <hostCert#2>",
+    "severity": "OK"
+  },
+  {
+    "finding": "request w/o SNI didn't succeed",
+    "id": "cert_commonName_wo_SNI <hostCert#1>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "request w/o SNI didn't succeed, usual for EC certificates",
+    "id": "cert_commonName_wo_SNI <hostCert#2>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "http://c.pki.goog/wr1/z0S2UXsRaMM.crl",
+    "id": "cert_crlDistributionPoints <hostCert#1>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "http://c.pki.goog/we1/O5DX_-vcftE.crl",
+    "id": "cert_crlDistributionPoints <hostCert#2>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not present",
+    "id": "cert_eTLS <hostCert#1>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not present",
+    "id": "cert_eTLS <hostCert#2>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "TLS Web Server Authentication",
+    "id": "cert_extKeyUsage <hostCert#1>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "TLS Web Server Authentication",
+    "id": "cert_extKeyUsage <hostCert#2>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "certificate has no extended life time according to browser forum",
+    "id": "cert_extlifeSpan <hostCert#1>",
+    "severity": "OK"
+  },
+  {
+    "finding": "certificate has no extended life time according to browser forum",
+    "id": "cert_extlifeSpan <hostCert#2>",
+    "severity": "OK"
+  },
+  {
+    "finding": "9436A0AF275568BF2D793F6F52DB6FBA978AC7CE",
+    "id": "cert_fingerprintSHA1 <hostCert#1>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "5CF2AAF173741A05B1202EDFE57553B255B56CF7",
+    "id": "cert_fingerprintSHA1 <hostCert#2>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "628229A653A6E70A31B3F0E82F12837FC93CA232AE221E29D8009443F0B68272",
+    "id": "cert_fingerprintSHA256 <hostCert#1>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "5D50B795F40A292DCC092151A3091B146A976112A638EE63D756D5FC0C172ABC",
+    "id": "cert_fingerprintSHA256 <hostCert#2>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "RSA 2048 bits (exponent is 65537)",
+    "id": "cert_keySize <hostCert#1>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "EC 256 bits (curve P-256)",
+    "id": "cert_keySize <hostCert#2>",
+    "severity": "OK"
+  },
+  {
+    "finding": "Digital Signature, Key Encipherment",
+    "id": "cert_keyUsage <hostCert#1>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Digital Signature",
+    "id": "cert_keyUsage <hostCert#2>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_mustStapleExtension <hostCert#1>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_mustStapleExtension <hostCert#2>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2027-02-12 08:03",
+    "id": "cert_notAfter <hostCert#1>",
+    "severity": "OK"
+  },
+  {
+    "finding": "2027-02-12 08:03",
+    "id": "cert_notAfter <hostCert#2>",
+    "severity": "OK"
+  },
+  {
+    "finding": "2026-11-14 07:03",
+    "id": "cert_notBefore <hostCert#1>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2026-11-14 07:03",
+    "id": "cert_notBefore <hostCert#2>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2",
+    "id": "cert_numbers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_ocspURL <hostCert#1>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_ocspURL <hostCert#2>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "5BBB8551D969543C0E230E6ECD01216C",
+    "id": "cert_serialNumber <hostCert#1>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "8EABF73E3CCA4A310E59B3DD0AD8D777",
+    "id": "cert_serialNumber <hostCert#2>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "16",
+    "id": "cert_serialNumberLen <hostCert#1>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "16",
+    "id": "cert_serialNumberLen <hostCert#2>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "SHA256 with RSA",
+    "id": "cert_signatureAlgorithm <hostCert#1>",
+    "severity": "OK"
+  },
+  {
+    "finding": "ECDSA with SHA256",
+    "id": "cert_signatureAlgorithm <hostCert#2>",
+    "severity": "OK"
+  },
+  {
+    "finding": "isid.org.in *.isid.org.in",
+    "id": "cert_subjectAltName <hostCert#1>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "isid.org.in *.isid.org.in",
+    "id": "cert_subjectAltName <hostCert#2>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Ok via SAN and CN (SNI mandatory)",
+    "id": "cert_trust <hostCert#1>",
+    "severity": "OK"
+  },
+  {
+    "finding": "Ok via SAN and CN (SNI mandatory)",
+    "id": "cert_trust <hostCert#2>",
+    "severity": "OK"
+  },
+  {
+    "finding": "0002/Brotli",
+    "id": "certificate_compression",
+    "severity": "INFO"
+  },
+  {
+    "finding": "yes (certificate extension)",
+    "id": "certificate_transparency <hostCert#1>",
+    "severity": "OK"
+  },
+  {
+    "finding": "yes (certificate extension)",
+    "id": "certificate_transparency <hostCert#2>",
+    "severity": "OK"
+  },
+  {
+    "finding": "3",
+    "id": "certs_countServer <hostCert#1>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "3",
+    "id": "certs_countServer <hostCert#2>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "certs_list_ordering_problem <hostCert#1>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "certs_list_ordering_problem <hostCert#2>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "-----BEGIN CERTIFICATE----- MIIFCzCCAvOgAwIBAgIQf9niwtIEigR0tieibQhopzANBgkqhkiG9w0BAQsFADBHMQswCQYDVQQGEwJVUzEiMCAGA1UEChMZR29vZ2xlIFRydXN0IFNlcnZpY2VzIExMQzEUMBIGA1UEAxMLR1RTIFJvb3QgUjEwHhcNMjMxMjEzMDkwMDAwWhcNMjkwMjIwMTQwMDAwWjA7MQswCQYDVQQGEwJVUzEeMBwGA1UEChMVR29vZ2xlIFRydXN0IFNlcnZpY2VzMQwwCgYDVQQDEwNXUjEwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDPbjYWircr7kaYAx1TcA937qNLoHK+jyMtwkfGj1yN+T3mGo7uMyINyRFIuLBizvRpDXICfd7VJg/DbpvPfg7XIM/GkDujggbaOp3/bFa/3OlhlEXkabxPD8kTwK1hRHIggdAPK55oamJqj4oiV3lpK+IkM352YyxdvFFpfiMHsf92gfHuuFi1azUV76HmSCg5lzHZBx+Vp56uz5i8no2KA+Gwl01Qb5NMSh/4233xkJkVf+OW7e4xgepyPVId3yVkpQtwqp7oqLlHyKdaECVgb0Lh1z/njwzwwoNGMyDmS3cEdqFop10VGO/YKHc1rQ6tRuRibuKq+MzvN34PJrMHAgMBAAGjgf4wgfswDgYDVR0PAQH/BAQDAgGGMB0GA1UdJQQWMBQGCCsGAQUFBwMBBggrBgEFBQcDAjASBgNVHRMBAf8ECDAGAQH/AgEAMB0GA1UdDgQWBBRmaUnU3iqckQPPiQ4kuA4wA26ILjAfBgNVHSMEGDAWgBTkrysmcRorSCeFL1JmLO/wiRNxPjA0BggrBgEFBQcBAQQoMCYwJAYIKwYBBQUHMAKGGGh0dHA6Ly9pLnBraS5nb29nL3IxLmNydDArBgNVHR8EJDAiMCCgHqAchhpodHRwOi8vYy5wa2kuZ29vZy9yL3IxLmNybDATBgNVHSAEDDAKMAgGBmeBDAECATANBgkqhkiG9w0BAQsFAAOCAgEATuazCBEgkWAn+VGQTQIY7rjBidUihJfm1t/mTjo7KQR+3iDx4o2L06oeF0Q3wpKYpQgI/TeMqUlYMWQmZbWPE0PX8pfsVAE5E5tVOjh34bNAJwDPVnsZVJwzN3nw5BGQ7sxRspFzIcM/qbbTpNeXf9II4Wsk2+Tv6FSVFZUL3/0uHradbruDWjRQ4IZ7mYqKiEqk08dpOZ+TmBzwykEGy1/IXberb6Ap1SSnn2+RI7t6N/fqPCrwwFjp8kg1G6etRATGBaPYCx+GjJMFPX+k97Alvoj3/98SvqdegLPYEPjvxUclHpiKLD63NMmVarVQddIL6kOvTe5k0pnxRnR+mndGHIQc77TLbcZFeja56PynlSqmer578c7CBrPqo1BVmPyWUK+v6sGuzs7Mq7QQaxVs4710cI/MpPp1ovxMVt17ENKxLk34LpEKAKVmqwnzbHHRjhXNeCC984XDOwLEp0K4MzHl8ZOWJQAakCdVlFC+PyA3GP2JX/QLoqWNHGuN9c9vLObDhHVs/L+65De+OdnnjpFGI9xxtsNyRsyaHdFAf5z7ulOoXDXkHCCej/Ehs5docReNt16W2xbH/EBuirJrOzFE2rtALxksl1TdEjOfIKXOJfUqQeVI5+hA7V+n1+A/n7Npg0S+5ODytWh5XW54ccN1drJnMK54ttozh0c= -----END CERTIFICATE-----",
+    "id": "intermediate_cert <#1> <hostCert#1>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "-----BEGIN CERTIFICATE----- MIICnzCCAiWgAwIBAgIQf/MZd5csIkp2FV0TttaF4zAKBggqhkjOPQQDAzBHMQswCQYDVQQGEwJVUzEiMCAGA1UEChMZR29vZ2xlIFRydXN0IFNlcnZpY2VzIExMQzEUMBIGA1UEAxMLR1RTIFJvb3QgUjQwHhcNMjMxMjEzMDkwMDAwWhcNMjkwMjIwMTQwMDAwWjA7MQswCQYDVQQGEwJVUzEeMBwGA1UEChMVR29vZ2xlIFRydXN0IFNlcnZpY2VzMQwwCgYDVQQDEwNXRTEwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARvzTr+Z1dHTCEDhUDCR127WEcPQMFcF4XGGTfn1XzthkubgdnXGhOlCgP4mMTG6J7/EFmPLCaY9eYmJbsPAvpWo4H+MIH7MA4GA1UdDwEB/wQEAwIBhjAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwEgYDVR0TAQH/BAgwBgEB/wIBADAdBgNVHQ4EFgQUkHeSNWfE/6jMqeZ72YB5e8yT+TgwHwYDVR0jBBgwFoAUgEzW63T/STaj1dj8tT7FavCUHYwwNAYIKwYBBQUHAQEEKDAmMCQGCCsGAQUFBzAChhhodHRwOi8vaS5wa2kuZ29vZy9yNC5jcnQwKwYDVR0fBCQwIjAgoB6gHIYaaHR0cDovL2MucGtpLmdvb2cvci9yNC5jcmwwEwYDVR0gBAwwCjAIBgZngQwBAgEwCgYIKoZIzj0EAwMDaAAwZQIxAOcCq1HW90OVznX+0RGU1cxAQXomvtgM8zItPZCuFQ8jSBJSjz5keROv9aYsAm5VsQIwJonMaAFi54mrfhfoFNZEfuNMSQ6/bIBiNLiyoX46FohQvKeIoJ99cx7sUkFN7uJW -----END CERTIFICATE-----",
+    "id": "intermediate_cert <#1> <hostCert#2>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "-----BEGIN CERTIFICATE----- MIIFYjCCBEqgAwIBAgIQd70NbNs2+RrqIQ/E8FjTDTANBgkqhkiG9w0BAQsFADBXMQswCQYDVQQGEwJCRTEZMBcGA1UEChMQR2xvYmFsU2lnbiBudi1zYTEQMA4GA1UECxMHUm9vdCBDQTEbMBkGA1UEAxMSR2xvYmFsU2lnbiBSb290IENBMB4XDTIwMDYxOTAwMDA0MloXDTI4MDEyODAwMDA0MlowRzELMAkGA1UEBhMCVVMxIjAgBgNVBAoTGUdvb2dsZSBUcnVzdCBTZXJ2aWNlcyBMTEMxFDASBgNVBAMTC0dUUyBSb290IFIxMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAthECix7joXebO9y/lD63ladAPKH9gvl9MgaCcfb2jH/76Nu8ai6Xl6OMS/kr9rH5zoQdsfnFl97vufKj6bwSiV6nqlKr+CMny6SxnGPb15l+8Ape62im9MZaRw1NEDPjTrETo8gYbEvs/AmQ351kKSUjB6G00j0uYODP0gmHu81I8E3CwnqIiru6z1kZ1q+PsAewnjHxgsHA3y6mbWwZDrXYfiYaRQM9sHmklCitD38m5agI/pboPGiUU+6DOogrFZYJsuB6jC511pzrp1Zkj5ZPaK49l8KEj8C8QMALXL32h7M1bKwYUH+E4EzNktMg6TO8UpmvMrUpsyUqtEj5cuHKZPfmghCN6J3Cioj6OGaK/GP5Afl4/Xtcd/p2h/rs37EOeZVXtL0m79YB0esWCruOC7XFxYpVq9Os6pFLKcwZpDIlTirxZUTQAs6qzkm06p98g7BAe+dDq6dso499iYH6TKX/1Y7DzkvgtdizjkXPdsDtQCv9Uw+wp9U7DbGKogPeMa3Md+pvez7W35EiEua++tgy/BBjFFFy3l3WFpO9KWgz7zpm7AeKJt8T11dleCfeXkkUAKIAf5qoIbapsZWwpbkNFhHax2xIPEDgfg1azVY80ZcFuctL7TlLnMQ/0lUTbiSw1nH69MG6zO0b9f6BQdgAmD06yK56mDcYBZUCAwEAAaOCATgwggE0MA4GA1UdDwEB/wQEAwIBhjAPBgNVHRMBAf8EBTADAQH/MB0GA1UdDgQWBBTkrysmcRorSCeFL1JmLO/wiRNxPjAfBgNVHSMEGDAWgBRge2YaRQ2XyolQL30EzTSo//z9SzBgBggrBgEFBQcBAQRUMFIwJQYIKwYBBQUHMAGGGWh0dHA6Ly9vY3NwLnBraS5nb29nL2dzcjEwKQYIKwYBBQUHMAKGHWh0dHA6Ly9wa2kuZ29vZy9nc3IxL2dzcjEuY3J0MDIGA1UdHwQrMCkwJ6AloCOGIWh0dHA6Ly9jcmwucGtpLmdvb2cvZ3NyMS9nc3IxLmNybDA7BgNVHSAENDAyMAgGBmeBDAECATAIBgZngQwBAgIwDQYLKwYBBAHWeQIFAwIwDQYLKwYBBAHWeQIFAwMwDQYJKoZIhvcNAQELBQADggEBADSkHrEoo9C0dhemMXoh6dFSPsjbdBZBiLg9NR3t5P+T4Vxfq7vqfM/b5A3Ri1fyJm9bvhdGaJQ3b2t6yMAYN/olUazsaL+yyEn9WprKASOshIArAoyZl+tJaox118fessmXn1hIVw41oeQa1v1vg4Fv74zPl6/AhSrw9U5pCZEt4Wi4wStz6dTZ/CLANx8LZh1J7QJVj2fhMtfTJr9w4z30Z209fOU0iOMy+qduBmpvvYuR7hZL6Dupszfnw0Skfths18dG9ZKb59UhvmaSGZRVbNQpsg3BZlvid0lIKO2d1xozclOzgjXPYovJJIultzkMu34qQb9Sz/yilrbCgj8= -----END CERTIFICATE-----",
+    "id": "intermediate_cert <#2> <hostCert#1>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "-----BEGIN CERTIFICATE----- MIIDejCCAmKgAwIBAgIQf+UwvzMTQ77dghYQST2KGzANBgkqhkiG9w0BAQsFADBXMQswCQYDVQQGEwJCRTEZMBcGA1UEChMQR2xvYmFsU2lnbiBudi1zYTEQMA4GA1UECxMHUm9vdCBDQTEbMBkGA1UEAxMSR2xvYmFsU2lnbiBSb290IENBMB4XDTIzMTExNTAzNDMyMVoXDTI4MDEyODAwMDA0MlowRzELMAkGA1UEBhMCVVMxIjAgBgNVBAoTGUdvb2dsZSBUcnVzdCBTZXJ2aWNlcyBMTEMxFDASBgNVBAMTC0dUUyBSb290IFI0MHYwEAYHKoZIzj0CAQYFK4EEACIDYgAE83Rzp2iLYK5DuDXFgTB7S0md+8FhzubeRr1r1WEYNa5A3XP3iZEwWus87oV8okB2O6nGuEfYKueSkWpz6bFyOZ8pn6KY019eWIZlD6GEZQbR3IvJx3PIjGov5cSr0R2Ko4H/MIH8MA4GA1UdDwEB/wQEAwIBhjAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwDwYDVR0TAQH/BAUwAwEB/zAdBgNVHQ4EFgQUgEzW63T/STaj1dj8tT7FavCUHYwwHwYDVR0jBBgwFoAUYHtmGkUNl8qJUC99BM00qP/8/UswNgYIKwYBBQUHAQEEKjAoMCYGCCsGAQUFBzAChhpodHRwOi8vaS5wa2kuZ29vZy9nc3IxLmNydDAtBgNVHR8EJjAkMCKgIKAehhxodHRwOi8vYy5wa2kuZ29vZy9yL2dzcjEuY3JsMBMGA1UdIAQMMAowCAYGZ4EMAQIBMA0GCSqGSIb3DQEBCwUAA4IBAQAYQrsPBtYDh5bjP2OBDwmkoWhIDDkic574y04tfzHpn+cJodI2D4SseesQ6bDrarZ7C30ddLibZatoKiws3UL9xnELz4ct92vID24FfVbiI1hY+SW6FoVHkNeWIP0GCbaM4C6uVdF5dTUsMVs/ZbzNnIdCp5Gxmx5ejvEau8otR/CskGN+hr/W5GvT1tMBjgWKZ1i4//emhA1JG1BbPzoLJQvyEotc03lXjTaCzv8mEbep8RqZ7a2CPsgRbuvTPBwcOMBBmuFeU88+FSBX6+7iP0il8b4Z0QFqIwwMHfs/L6K1vepuoxtGzi4CZ68zJpiq1UvSqTbFJjtbD4seiMHl -----END CERTIFICATE-----",
+    "id": "intermediate_cert <#2> <hostCert#2>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "intermediate certificate(s) is/are ok",
+    "id": "intermediate_cert_badOCSP <hostCert#1>",
+    "severity": "OK"
+  },
+  {
+    "finding": "intermediate certificate(s) is/are ok",
+    "id": "intermediate_cert_badOCSP <hostCert#2>",
+    "severity": "OK"
+  },
+  {
+    "finding": "WR1 <-- GTS Root R1",
+    "id": "intermediate_cert_chain <#1> <hostCert#1>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "WE1 <-- GTS Root R4",
+    "id": "intermediate_cert_chain <#1> <hostCert#2>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "GTS Root R1 <-- GlobalSign Root CA",
+    "id": "intermediate_cert_chain <#2> <hostCert#1>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "GTS Root R4 <-- GlobalSign Root CA",
+    "id": "intermediate_cert_chain <#2> <hostCert#2>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "B10B6F00E609509E8700F6D34687A2BFCE38EA05A8FDF1CDC40C3A2A0D0D0E45",
+    "id": "intermediate_cert_fingerprintSHA256 <#1> <hostCert#1>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1DFC1605FBAD358D8BC844F76D15203FAC9CA5C1A79FD4857FFAF2864FBEBF96",
+    "id": "intermediate_cert_fingerprintSHA256 <#1> <hostCert#2>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "3EE0278DF71FA3C125C4CD487F01D774694E6FC57E0CD94C24EFD769133918E5",
+    "id": "intermediate_cert_fingerprintSHA256 <#2> <hostCert#1>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "76B27B80A58027DC3CF1DA68DAC17010ED93997D0B603E2FADBE85012493B5A7",
+    "id": "intermediate_cert_fingerprintSHA256 <#2> <hostCert#2>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2029-02-20 14:00",
+    "id": "intermediate_cert_notAfter <#1> <hostCert#1>",
+    "severity": "OK"
+  },
+  {
+    "finding": "2029-02-20 14:00",
+    "id": "intermediate_cert_notAfter <#1> <hostCert#2>",
+    "severity": "OK"
+  },
+  {
+    "finding": "2028-01-28 00:00",
+    "id": "intermediate_cert_notAfter <#2> <hostCert#1>",
+    "severity": "OK"
+  },
+  {
+    "finding": "2028-01-28 00:00",
+    "id": "intermediate_cert_notAfter <#2> <hostCert#2>",
+    "severity": "OK"
+  },
+  {
+    "finding": "2023-12-13 09:00",
+    "id": "intermediate_cert_notBefore <#1> <hostCert#1>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2023-12-13 09:00",
+    "id": "intermediate_cert_notBefore <#1> <hostCert#2>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2020-06-19 00:00",
+    "id": "intermediate_cert_notBefore <#2> <hostCert#1>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2023-11-15 03:43",
+    "id": "intermediate_cert_notBefore <#2> <hostCert#2>",
+    "severity": "INFO"
+  }
+]

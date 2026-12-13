@@ -1,0 +1,16 @@
+{
+  "dkim": [],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; rua=mailto:dmarc-ru@cmogujarat.gov.in; ruf=mailto:dmarc-ru@cmogujarat.gov.in; fo=1; ri=60"
+  ],
+  "domain": "cmogujarat.gov.in",
+  "mta_sts": [],
+  "mx": [
+    "postmaster.cmogujarat.gov.in",
+    "postmaster1.cmogujarat.gov.in"
+  ],
+  "spf": [
+    "v=spf1 ip4:103.234.162.153 ip4:103.234.162.140 ip4:103.234.162.180 mx -all"
+  ],
+  "tls_rpt": []
+}

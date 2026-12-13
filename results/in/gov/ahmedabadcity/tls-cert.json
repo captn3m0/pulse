@@ -1,0 +1,162 @@
+[
+  {
+    "finding": "not checked IP address scan, no domain to query",
+    "id": "DNS_CAArecord",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "OCSP_stapling",
+    "severity": "LOW"
+  },
+  {
+    "finding": "-----BEGIN CERTIFICATE----- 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 -----END CERTIFICATE-----",
+    "id": "cert",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Sectigo Public Server Authentication CA OV R36 (Sectigo Limited from GB)",
+    "id": "cert_caIssuers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "cert_certificatePolicies_EV",
+    "severity": "INFO"
+  },
+  {
+    "finding": "failed (chain incomplete).",
+    "id": "cert_chain_of_trust",
+    "severity": "CRITICAL"
+  },
+  {
+    "finding": "*.ahmedabadcity.gov.in",
+    "id": "cert_commonName",
+    "severity": "OK"
+  },
+  {
+    "finding": "request w/o SNI didn't succeed",
+    "id": "cert_commonName_wo_SNI",
+    "severity": "INFO"
+  },
+  {
+    "finding": "N/A",
+    "id": "cert_compression",
+    "severity": "INFO"
+  },
+  {
+    "finding": "http://crl.sectigo.com/SectigoPublicServerAuthenticationCAOVR36.crl",
+    "id": "cert_crlDistributionPoints",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not present",
+    "id": "cert_eTLS",
+    "severity": "INFO"
+  },
+  {
+    "finding": "TLS Web Server Authentication",
+    "id": "cert_extKeyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "certificate has no extended life time according to browser forum",
+    "id": "cert_extlifeSpan",
+    "severity": "OK"
+  },
+  {
+    "finding": "B343A8A20AC7861849E4B475B552F7EBA99580DD",
+    "id": "cert_fingerprintSHA1",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1F7C7900AE8657870FD2FEC775F09D319A61B5F0BF40662EB0FE595EE8A3883C",
+    "id": "cert_fingerprintSHA256",
+    "severity": "INFO"
+  },
+  {
+    "finding": "RSA 4096 bits (exponent is 65537)",
+    "id": "cert_keySize",
+    "severity": "OK"
+  },
+  {
+    "finding": "Digital Signature, Key Encipherment",
+    "id": "cert_keyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_mustStapleExtension",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2027-01-17 23:59",
+    "id": "cert_notAfter",
+    "severity": "MEDIUM"
+  },
+  {
+    "finding": "2026-07-03 00:00",
+    "id": "cert_notBefore",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1",
+    "id": "cert_numbers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "http://ocsp.sectigo.com",
+    "id": "cert_ocspURL",
+    "severity": "INFO"
+  },
+  {
+    "finding": "6EE6603779B375638DAAAB9274D56988",
+    "id": "cert_serialNumber",
+    "severity": "INFO"
+  },
+  {
+    "finding": "16",
+    "id": "cert_serialNumberLen",
+    "severity": "INFO"
+  },
+  {
+    "finding": "SHA256 with RSA",
+    "id": "cert_signatureAlgorithm",
+    "severity": "OK"
+  },
+  {
+    "finding": "*.ahmedabadcity.gov.in ahmedabadcity.gov.in",
+    "id": "cert_subjectAltName",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Ok via SAN (SNI mandatory)",
+    "id": "cert_trust",
+    "severity": "OK"
+  },
+  {
+    "finding": "trust is via wildcard",
+    "id": "cert_trust_wildcard",
+    "severity": "LOW"
+  },
+  {
+    "finding": "yes (certificate extension)",
+    "id": "certificate_transparency",
+    "severity": "OK"
+  },
+  {
+    "finding": "1",
+    "id": "certs_countServer",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "certs_list_ordering_problem",
+    "severity": "INFO"
+  },
+  {
+    "finding": "intermediate certificate(s) is/are ok",
+    "id": "intermediate_cert_badOCSP",
+    "severity": "OK"
+  }
+]
