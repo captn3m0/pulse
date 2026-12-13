@@ -66,6 +66,7 @@ def summarise(r, meta):
         "emsign": sorted({x for c in chain for x in re.findall(r"emSign (?:ECC )?Root CA - [A-Z]\d", c)}),
         "hsts": any(f[:1].isdigit() for f in finding(r, "HSTS_time")),
         "hsts_preload": any("IS marked for preloading" in f for f in finding(r, "HSTS_preload")),
+        "hsts_sub": any("includes subdomains" in f for f in finding(r, "HSTS_subdomains")),
         "preloaded": in_hsts_preload(r["host"]),
         "dnssec": r["dns"]["dnssec"], "caa": bool(caa_recs),
         "mx": bool(r["email"]["mx"]), "spf": bool(r["email"]["spf"]),
@@ -304,6 +305,22 @@ def _hsts(r):
     return f'{r["hsts_age"]} days' + (" · preload" if r["hsts_preload"] else "") if r["hsts_age"] else "—"
 
 
+def submittable(r):
+    # hstspreload.org's static requirements we can see: directive, 1y max-age,
+    # includeSubDomains, HTTP->HTTPS redirect, a valid cert. Subdomains aren't verified.
+    return (r["hsts_preload"] and not r["preloaded"] and r["hsts_age"] >= 365 and r["hsts_sub"]
+            and r["checks"].get("redirect") == PASS and r["checks"].get("cert") == PASS and r["https"])
+
+
+def _preload_status(r):
+    if r["preloaded"]:
+        return "✅ on the list"
+    if submittable(r):
+        return (f'🟢 <a href="https://hstspreload.org/?domain={escape(r["h"])}#submission-form" '
+                f'rel="noopener">submittable to hstspreload.org</a>')
+    return "❌ not eligible"
+
+
 def _caa(r):
     return escape(", ".join("none" if c == ";" else c for c in r["caa_list"])) or "any CA"
 
@@ -321,7 +338,7 @@ DETAIL = {
     "broken-ciphers": ("Broken ciphers", _detail("ciphers")),
     "no-hsts": ("HSTS", _detail("hsts")),
     "hsts": ("max-age", _hsts),
-    "hsts-preload": ("Chrome preload list", lambda r: "✅ on the list" if r["preloaded"] else "❌ not listed (directive only)"),
+    "hsts-preload": ("Preload status", _preload_status),
     "caa": ("Allowed CAs", _caa),
     "dmarc-weak": ("DMARC", lambda r: escape("p=" + r["dmarc"] if r["dmarc"] else "no DMARC record")),
     "weak-dkim": ("Weak selectors", lambda r: escape(", ".join(r["dkim_weak"])) or "—"),
