@@ -3,6 +3,7 @@ import json
 import os
 import re
 import shutil
+import sys
 from collections import Counter, defaultdict
 from html import escape
 from pathlib import Path
@@ -15,6 +16,13 @@ root = Path(__file__).resolve().parent.parent
 out = root / "public"
 base = os.environ.get("URL", "https://pulse.example.invalid").rstrip("/")
 repo = "https://github.com/captn3m0/pulse"
+
+sys.path.insert(0, str(root / "vendor" / "hstspreload"))
+try:
+    from hstspreload import in_hsts_preload
+except Exception:
+    def in_hsts_preload(host):
+        return False
 
 
 def slug(s):
@@ -58,6 +66,7 @@ def summarise(r, meta):
         "emsign": sorted({x for c in chain for x in re.findall(r"emSign (?:ECC )?Root CA - [A-Z]\d", c)}),
         "hsts": any(f[:1].isdigit() for f in finding(r, "HSTS_time")),
         "hsts_preload": any("IS marked for preloading" in f for f in finding(r, "HSTS_preload")),
+        "preloaded": in_hsts_preload(r["host"]),
         "dnssec": r["dns"]["dnssec"], "caa": bool(caa_recs),
         "mx": bool(r["email"]["mx"]), "spf": bool(r["email"]["spf"]),
         "dmarc": m.group(1).lower() if m else ("none" if dmarc else ""),
@@ -312,7 +321,7 @@ DETAIL = {
     "broken-ciphers": ("Broken ciphers", _detail("ciphers")),
     "no-hsts": ("HSTS", _detail("hsts")),
     "hsts": ("max-age", _hsts),
-    "hsts-preload": ("max-age", _hsts),
+    "hsts-preload": ("Chrome preload list", lambda r: "✅ on the list" if r["preloaded"] else "❌ not listed (directive only)"),
     "caa": ("Allowed CAs", _caa),
     "dmarc-weak": ("DMARC", lambda r: escape("p=" + r["dmarc"] if r["dmarc"] else "no DMARC record")),
     "weak-dkim": ("Weak selectors", lambda r: escape(", ".join(r["dkim_weak"])) or "—"),
