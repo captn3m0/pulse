@@ -178,6 +178,7 @@ VIEWS = [
     ("broken-ciphers", "Broken cipher suites", "offer NULL, export, DES or RC4 ciphers", False, "tls", lambda r: r["checks"]["ciphers"] == "fail"),
     ("emsign", "eMudhra emSign roots", "chain to an emSign G1 or G3 root", False, "tls", lambda r: bool(r["emsign"])),
     ("no-hsts", "No HSTS", "miss HSTS or set it under 6 months", False, "tls", lambda r: r["checks"]["hsts"] == "fail"),
+    ("hsts", "HSTS enabled", "set HSTS to 6 months or more", True, "tls", lambda r: r["checks"]["hsts"] == "pass"),
     ("ipv6", "Loads over IPv6", "answer over IPv6", True, "live", lambda r: r["v6"]),
     ("broken-ipv6", "Broken IPv6", "have an AAAA record but do not answer over IPv6", False, "aaaa", lambda r: not r["v6"]),
     ("dnssec", "DNSSEC", "sign their DNS with DNSSEC", True, "all", lambda r: r["dnssec"]),
