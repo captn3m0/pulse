@@ -309,7 +309,7 @@ DETAIL = {
 }
 
 # Per-view row order; the rest sort by host. Preload sorts on-list and submittable first.
-VIEW_SORT = {"hsts-preload": _preload_rank,
+VIEW_SORT = {"hsts-preload": _preload_rank, "no-hsts": lambda r: (-r["hsts_secs"], r["h"]),
              "prefers-pqc": lambda r: (not r["pq_hrr"], r["h"])}
 
 

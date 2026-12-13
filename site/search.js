@@ -2,7 +2,7 @@
 (() => {
   const q = document.getElementById("q"), list = document.getElementById("results"), count = document.getElementById("count");
   if (!q) return;
-  let data = null;
+  let data = null, gen = 0;
   const load = () => data || (data = fetch("/search.json").then((r) => r.json()));
   const el = (tag, attrs, text) => {
     const e = document.createElement(tag);
@@ -11,10 +11,11 @@
     return e;
   };
   const render = async () => {
-    const terms = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
-    list.replaceChildren();
-    if (!terms.length) { count.hidden = false; count.firstChild.textContent = "Type to search. Each site shows a few good signals and every problem."; return; }
+    const terms = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean), mine = ++gen;
+    if (!terms.length) { list.replaceChildren(); count.hidden = false; count.firstChild.textContent = "Type to search. Each site shows a few good signals and every problem."; return; }
     const { s, r } = await load();
+    if (mine !== gen) return;  // a newer keystroke owns the list
+    list.replaceChildren();
     const hits = r.filter(([h, n]) => { const t = (h + " " + n).toLowerCase(); return terms.every((w) => t.includes(w)); });
     count.firstChild.textContent = hits.length > 50 ? `${hits.length} sites, showing 50. Keep typing to narrow.` : `${hits.length} sites`;
     for (const [h, n, b] of hits.slice(0, 50)) {

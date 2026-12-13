@@ -63,7 +63,7 @@ def mail_page(raws, rows, page, site_cell):
                         for d in doms)
         return (f'<tr><td><details><summary>{escape(p)}</summary><table>'
                 f'<thead><tr><th>Site</th><th>MX</th></tr></thead><tbody>{items}</tbody></table></details></td>'
-                f'<td>{c}</td><td><progress value="{c}" max="{n}"></progress> {round(100 * c / n)}%</td></tr>')
+                f'<td class="share">{c} <small>{round(100 * c / n)}%</small><progress value="{c}" max="{n}"></progress></td></tr>')
 
     body = f"""<h1>Mail providers</h1>
 <p>{len(provs)} mail domains publish MX records, which name the servers that receive their mail. Grouped by the
@@ -71,7 +71,7 @@ operator behind each MX host; <em>{SELF}</em> means the MX sits under the domain
 <em>{INVALID}</em> an MX that is an IP address, not a hostname. {multi} domains split mail across more than one provider.
 Open a provider to see its domains.</p>
 <input type="search" data-filter="mail" placeholder="Filter providers">
-<table id="mail"><thead><tr><th>Provider</th><th>Domains</th><th>Share</th></tr></thead>
+<table id="mail"><thead><tr><th>Provider</th><th>Domains</th></tr></thead>
 <tbody>{"".join(prow(p, c) for p, c in cnt.most_common())}</tbody></table>"""
     return page("meta/mail", "Mail providers · Pulse",
                 "Which email providers receive mail for Indian government domains, from their MX records.", body)
