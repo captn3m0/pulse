@@ -1,0 +1,40 @@
+name: caa-tree
+on:
+  schedule:
+    - cron: "17 2 * * *"
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: push
+  cancel-in-progress: false
+jobs:
+  caa:
+    # DNS is the same from anywhere, so this runs GitHub-hosted rather than on the India vantage.
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+        with:
+          persist-credentials: false
+      - name: Install dig
+        run: sudo apt-get update && sudo apt-get install -y dnsutils
+      - name: Resolve CAA tree
+        run: python3 scripts/caa-tree.py
+      - name: Commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add domains/caa.json
+          git diff --cached --quiet && { echo "No changes"; exit 0; }
+          git diff --cached --shortstat
+          git commit -q -m "[caa] Refresh CAA authorization tree"
+          remote="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}"
+          for _ in 1 2 3; do
+            git pull -q --rebase "$remote" master && git push -q "$remote" HEAD:master && exit 0
+            sleep 10
+          done
+          exit 1

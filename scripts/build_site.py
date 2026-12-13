@@ -24,6 +24,17 @@ except Exception:
     def in_hsts_preload(host):
         return False
 
+_caaf = root / "domains" / "caa.json"
+CAA_TREE = json.loads(_caaf.read_text()) if _caaf.exists() else {}
+
+
+def effective_caa(host, leaf):
+    # caa-tree.py resolves this CNAME-aware; fall back to the host's own record if it hasn't run.
+    e = CAA_TREE.get(host)
+    if e:
+        return e["caa"], ("self" if e["from"] == host else e["from"])
+    return (leaf, "self") if leaf else ([], None)
+
 
 def slug(s):
     return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
@@ -47,9 +58,10 @@ def summarise(r, meta):
             ("TLS1", "TLS 1.0"), ("SSLv3", "SSLv3"), ("SSLv2", "SSLv2")]
     hsts_secs = [int(m.group(1)) for f in finding(r, "HSTS_time")
                  for m in [re.search(r"=(\d+) seconds", f)] if m]
-    caa_recs = [c for c in (r["dns"]["caa"] or []) if re.match(r"\s*\d+\s+(issue|issuewild|iodef)\b", c, re.I)]
-    caa_list = sorted({m.group(1) for c in caa_recs
-                       for m in [re.search(r'issue\w*\s+"?([^"\s]+)"?', c, re.I)] if m})
+    leaf_caa = [c for c in (r["dns"]["caa"] or []) if re.match(r"\s*\d+\s+(issue|issuewild|iodef)\b", c, re.I)]
+    caa_recs, caa_from = effective_caa(r["host"], leaf_caa)
+    caa_list = sorted({m.group(1).split(";")[0] or ";" for c in caa_recs
+                       for m in [re.search(r'\bissue\w*\s+"?([^"\s]+)', c, re.I)] if m})
     return {
         "h": r["host"], "n": meta.get("n", ""), "g": meta.get("g", "Other"),
         "v4": ok(r["http"]["v4"]), "v6": ok(r["http"]["v6"]), "aaaa": bool(r["dns"]["aaaa"]),
@@ -68,7 +80,7 @@ def summarise(r, meta):
         "hsts_preload": any("IS marked for preloading" in f for f in finding(r, "HSTS_preload")),
         "hsts_sub": any("includes subdomains" in f for f in finding(r, "HSTS_subdomains")),
         "preloaded": in_hsts_preload(r["host"]),
-        "dnssec": r["dns"]["dnssec"], "caa": bool(caa_recs),
+        "dnssec": r["dns"]["dnssec"], "caa": bool(caa_recs), "caa_from": caa_from,
         "mx": bool(r["email"]["mx"]), "spf": bool(r["email"]["spf"]),
         "dmarc": m.group(1).lower() if m else ("none" if dmarc else ""),
         "mta_sts": bool(r["email"]["mta_sts"]),
@@ -118,7 +130,7 @@ def page(path, title, desc, body, jsonld=None):
 {body}
 </main>
 <footer class="container"><p><small>Scanned from Bengaluru with <a href="https://testssl.sh/">testssl.sh</a> and OpenSSL.
-Raw data on <a href="{repo}">GitHub</a>. <a href="/about/">About</a> · <a href="/meta/ca/">CA chains</a> · <a href="/meta/geofencing/">Geofencing</a> · <a href="/corrections/">Report a correction</a>.</small></p></footer>
+Raw data on <a href="{repo}">GitHub</a>. <a href="/about/">About</a> · <a href="/meta/ca/">CA chains</a> · <a href="/meta/caa/">CAA</a> · <a href="/meta/geofencing/">Geofencing</a> · <a href="/corrections/">Report a correction</a>.</small></p></footer>
 </body>
 </html>
 """
@@ -242,7 +254,7 @@ VIEWS = [
     ("ipv6", "Loads over IPv6", "answer over IPv6", True, "live", lambda r: r["v6"]),
     ("broken-ipv6", "Broken IPv6", "answer on IPv4 and have an AAAA record but fail over IPv6", False, "v4aaaa", lambda r: not r["v6"]),
     ("dnssec", "DNSSEC", "sign their DNS with DNSSEC", True, "live", lambda r: r["dnssec"]),
-    ("caa", "CAA record", "publish a CAA record", True, "live", lambda r: r["caa"]),
+    ("caa", "CAA record", "are covered by a CAA record, their own or a parent's", True, "live", lambda r: r["caa"]),
     ("no-spf", "No SPF", "publish no SPF record", False, "mail", lambda r: not r["spf"]),
     ("dmarc-weak", "DMARC not enforced", "have no DMARC p=reject policy", False, "mail", lambda r: r["dmarc"] != "reject"),
     ("weak-dkim", "Weak DKIM keys", "use an RSA DKIM key under 2048 bits", False, "dkim", lambda r: bool(r["dkim_weak"])),
@@ -324,7 +336,9 @@ def _preload_status(r):
 
 
 def _caa(r):
-    return escape(", ".join("none" if c == ";" else c for c in r["caa_list"])) or "any CA"
+    cas = ", ".join("none" if c == ";" else c for c in r["caa_list"]) or "any CA"
+    via = f" (via {r['caa_from']})" if r.get("caa_from") and r["caa_from"] != "self" else ""
+    return escape(cas + via)
 
 
 # slug -> (column header, cell(r)->html). Views with no entry, or whose column
@@ -439,6 +453,40 @@ appear under <a href="/check/cert-problems/">certificate problems</a> instead.</
 <table id="inters"><thead><tr><th>Intermediate CA</th><th>Sites</th><th>Key</th><th>Signed by</th></tr></thead><tbody>{interrows}</tbody></table>"""
     return page("meta/ca", "Certificate authority chains · Pulse",
                 "Where Indian government certificates chain: issuing CAs, intermediates, root CAs and their key algorithms.", body)
+
+
+CAA_ORG = {
+    "letsencrypt.org": "Let's Encrypt", "digicert.com": "DigiCert", "sectigo.com": "Sectigo",
+    "comodoca.com": "Sectigo", "globalsign.com": "GlobalSign", "godaddy.com": "GoDaddy",
+    "starfieldtech.com": "Starfield", "pki.goog": "Google Trust Services", "google.com": "Google Trust Services",
+    "amazon.com": "Amazon", "amazontrust.com": "Amazon", "amazonaws.com": "Amazon", "awstrust.com": "Amazon",
+    "entrust.net": "Entrust", "ssl.com": "SSL.com", "actalis.it": "Actalis", "certum.pl": "Certum",
+    "buypass.com": "Buypass", "zerossl.com": "ZeroSSL", "emsign.com": "eMudhra emSign", "emudhra.com": "eMudhra",
+    "quovadisglobal.com": "DigiCert",
+}
+
+
+def caa_page(rows):
+    with_caa = [r for r in rows if r["caa_list"]]
+    inherited = sum(1 for r in with_caa if r["caa_from"] and r["caa_from"] != "self")
+    single = sum(1 for r in with_caa if len(r["caa_list"]) == 1)
+    cnt = Counter(c for r in with_caa for c in r["caa_list"])
+    n = len(with_caa) or 1
+
+    def crow(dom, c):
+        label = "No CA — issuance blocked" if dom == ";" else (
+            f'{escape(dom)} <small>({escape(CAA_ORG[dom])})</small>' if dom in CAA_ORG else escape(dom))
+        return (f'<tr><td>{label}</td><td>{c}</td>'
+                f'<td><progress value="{c}" max="{n}"></progress> {pct(c, n)}</td></tr>')
+    body = f"""<h1>Authorized certificate authorities</h1>
+<p>{len(with_caa)} of {len(rows)} sites are covered by a <abbr title="Certification Authority Authorization">CAA</abbr>
+record naming which CAs may issue certificates for them; {inherited} inherit it from a parent domain and
+{single} name a single CA. <a href="/check/caa/">Which sites are covered →</a></p>
+<input type="search" data-filter="caa" placeholder="Filter certificate authorities">
+<table id="caa"><thead><tr><th>Authorized CA</th><th>Sites</th><th>Share</th></tr></thead>
+<tbody>{"".join(crow(d, c) for d, c in cnt.most_common())}</tbody></table>"""
+    return page("meta/caa", "Authorized certificate authorities · Pulse",
+                "Which certificate authorities Indian government sites authorize to issue, from their CAA records.", body)
 
 
 def kv(rows):
@@ -579,6 +627,7 @@ def main():
     urls.append(about_page())
     urls.append(corrections_page())
     urls.append(ca_page(raws))
+    urls.append(caa_page(rows))
     urls.append(geo.geo_page(rows, page, host_table))
     total = stats(rows)
     groups = "".join(f'<tr><td><a href="/g/{slug(g)}/">{escape(g)}</a></td>{stat_cells(stats(rs))}</tr>'
