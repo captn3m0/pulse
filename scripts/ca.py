@@ -171,7 +171,7 @@ def analyze(raws):
         return out
 
     roots, inters, orgs = Counter(), Counter(), Counter()
-    e_oi, e_ir, e_ro, iparent, hosts_by_root = Counter(), Counter(), Counter(), {}, {}
+    e_oi, e_ir, e_ro, iparent, hosts_by_root, paths = Counter(), Counter(), Counter(), {}, {}, {}
     scanned = 0
     for raw in raws.values():
         ca = _caissuer(raw["testssl"])
@@ -194,6 +194,7 @@ def analyze(raws):
         e_ir[(p[0], root)] += 1
         e_ro[(root, o)] += 1
         hosts_by_root.setdefault(root, []).append(raw["host"])
+        paths[raw["host"]] = p
         for cn in p[:-1]:
             if _is_ca(cn):
                 inters[cn] += 1
@@ -211,7 +212,7 @@ def analyze(raws):
     root_org = dominant(e_ro, 0, 1)  # root -> its organisation
     return {"roots": roots, "inters": inters, "orgs": orgs, "iparent": iparent,
             "e_oi": e_oi, "e_ir": e_ir, "e_ro": e_ro, "int_org": int_org, "root_org": root_org,
-            "scanned": scanned, "hosts_by_root": hosts_by_root}
+            "scanned": scanned, "hosts_by_root": hosts_by_root, "paths": paths}
 
 
 PALETTE = ["#4e79a7", "#f28e2b", "#59a14f", "#e15759", "#b07aa1",

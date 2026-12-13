@@ -1,30 +1,33 @@
-"""Pass/fail checks per host, grouped into categories a site passes only if every check in it passes."""
+"""Pass/fail checks per host; signals.py turns them into good and bad signals."""
 import re
 
 PASS, FAIL, NA, INFO = "pass", "fail", "n/a", "info"
-HSTS_MIN = 15552000
-CATEGORIES = ["HTTPS", "Modern", "Email", "DNS"]
+# Browsers honour any max-age above 0; under a day it lapses between most visits, so it counts as missing.
+HSTS_MIN = 86400
 
-CHECKS = [
-    ("https", "Serves HTTPS", "HTTPS", "Without HTTPS, anyone on the network path can read or change the page."),
-    ("redirect", "Redirects HTTP to HTTPS", "HTTPS", "Someone typing the bare domain should still land on HTTPS."),
-    ("cert", "Trusted, unexpired certificate", "HTTPS", "Browsers block or warn on an untrusted or expired certificate."),
-    ("tls13", "Offers TLS 1.3", "Modern", "TLS 1.3 drops weak options, and post-quantum key exchange needs it."),
-    ("legacy", "No SSL, TLS 1.0 or TLS 1.1", "HTTPS", "These versions are deprecated (RFC 8996)."),
-    ("ciphers", "No broken cipher suites", "HTTPS", "NULL, anonymous, export, DES and RC4 are broken; 3DES and plain CBC are only weak, so they do not fail."),
-    ("pqc", "Post-quantum key exchange", "Modern", "X25519MLKEM768 keeps recorded traffic safe from later quantum decryption."),
-    ("pqc_pref", "Prefers post-quantum", "Info", "The server picks the hybrid group even when the client leads with X25519."),
-    ("emsign", "No emSign G1 or G3 root", "HTTPS", "eMudhra's emSign G1 and G3 roots are being dropped from trust stores."),
-    ("hsts", "HSTS for 6 months or more", "HTTPS", "HSTS stops downgrades to plain HTTP on later visits."),
-    ("testssl", "No high or critical testssl.sh findings", "HTTPS", "testssl.sh rates these as serious weaknesses."),
-    ("ipv6", "Loads over IPv6", "Modern", "IPv6-only and mobile networks need it; a broken AAAA record is worse than none."),
-    ("dnssec", "DNSSEC", "DNS", "Signed DNS stops forged answers."),
-    ("caa", "CAA record", "DNS", "CAA limits which certificate authorities may issue for the domain."),
-    ("spf", "SPF record", "Email", "SPF lists the servers allowed to send mail as the domain."),
-    ("dmarc", "DMARC policy is reject", "Email", "DMARC reject stops others sending mail that claims to be from the domain."),
-    ("dkim", "No weak DKIM keys", "Email", "RSA keys under 2048 bits can be factored and used to forge mail."),
-    ("mta_sts", "MTA-STS", "Email", "MTA-STS makes other mail servers require TLS when delivering here."),
-]
+
+def human(secs):
+    """Short duration: 5min, 2h, 12d, 6mo, 2y."""
+    for unit, n in (("y", 31536000), ("mo", 2592000), ("d", 86400), ("h", 3600), ("min", 60)):
+        if secs >= n:
+            return f"{secs // n}{unit}"
+    return f"{secs}s"
+
+
+# Public suffixes present in our data; the registrable domain is one label below one of these.
+PUBLIC_SUFFIXES = {
+    "in", "gov.in", "nic.in", "ac.in", "co.in", "org.in", "res.in", "edu.in",
+    "net.in", "mil.in", "gen.in", "firm.in", "ind.in",
+    "com", "org", "net", "edu", "info", "aero", "ac", "pk", "xn--h2brj9c",
+}
+
+
+def registrable(host):
+    labels = host.split(".")
+    for i in range(len(labels)):
+        if ".".join(labels[i:]) in PUBLIC_SUFFIXES:
+            return ".".join(labels[max(i - 1, 0):])
+    return host
 
 
 TLS_PROTOS = ("SSLv2", "SSLv3", "TLS1", "TLS1_1", "TLS1_2", "TLS1_3")
@@ -90,7 +93,11 @@ def evaluate(r, s):
         c["pqc_pref"] = (INFO, "yes, forces a retry to hybrid" if s["pqc_pref"] else "no, chooses X25519 when offered" if s["pqc"] else "no post-quantum support")
         c["emsign"] = (FAIL, ", ".join(s["emsign"])) if s["emsign"] else (PASS, "")
         secs = [int(m.group(1)) for t in items(r, "HSTS_time") for m in [re.search(r"=(\d+) seconds", t["finding"])] if m]
-        c["hsts"] = (PASS, "") if secs and max(secs) >= HSTS_MIN else (FAIL, "max-age under 6 months") if secs else (FAIL, "not set")
+        bad_age = any("not a number" in t["finding"] for t in items(r, "HSTS_time"))
+        if secs:
+            c["hsts"] = (PASS if max(secs) >= HSTS_MIN else FAIL, f"max-age={max(secs)} ({human(max(secs))})")
+        else:
+            c["hsts"] = (FAIL, "max-age is not a number, so browsers ignore it" if bad_age else "not sent")
         bad = sorted({t["id"].split(" ")[0] for t in r["testssl"] if t["severity"] in ("HIGH", "CRITICAL")})
         c["testssl"] = (FAIL, ", ".join(bad)) if bad else (PASS, "")
     if not s["aaaa"]:
@@ -112,12 +119,3 @@ def evaluate(r, s):
         c["dkim"] = (FAIL, ", ".join(s["dkim_weak"])) if s["dkim_weak"] else (PASS, "") if keys else (NA, "no key on common selectors")
         c["mta_sts"] = (PASS, "") if s["mta_sts"] else (FAIL, "")
     return c
-
-
-def verdict(c):
-    """{category: pass, fail or n/a}: a category passes only if all its applicable checks pass."""
-    out = {}
-    for cat in CATEGORIES:
-        sts = [c[k][0] for k, _, kc, _ in CHECKS if kc == cat and c[k][0] != NA]
-        out[cat] = NA if not sts else PASS if all(x == PASS for x in sts) else FAIL
-    return out

@@ -10,7 +10,9 @@ from pathlib import Path
 
 import ca as camod
 import geo
-from checks import CATEGORIES, CHECKS, NA, PASS, evaluate, served_tls, verdict
+import mail
+import signals as sg
+from checks import PASS, evaluate, human, registrable, served_tls
 
 root = Path(__file__).resolve().parent.parent
 out = root / "public"
@@ -50,22 +52,16 @@ def ok(h):
     return bool(h) and (h["https"]["status"] > 0 or h["http"]["status"] > 0)
 
 
-def summarise(r, meta):
+def summarise(r, meta, ca_path=None):
     pqc = r.get("pqc") or {}
     kems = " ".join(finding(r, "FS_KEMs"))
     dmarc = (r["email"]["dmarc"] or [""])[0]
     m = re.search(r"\bp=([a-z]+)", dmarc, re.I)
-    chain = finding(r, "intermediate_cert_chain") + finding(r, "cert_caIssuers")
     vers = [("TLS1_3", "TLS 1.3"), ("TLS1_2", "TLS 1.2"), ("TLS1_1", "TLS 1.1"),
             ("TLS1", "TLS 1.0"), ("SSLv3", "SSLv3"), ("SSLv2", "SSLv2")]
     offered = [lbl for fid, lbl in vers if any(f.startswith("offered") for f in finding(r, fid))]
-    emseen = []
-    for c in chain:
-        subj = c.split(" <-- ")[0].strip()
-        if "emSign" in subj and subj not in emseen:
-            emseen.append(subj)
-    is_root = lambda x: bool(re.search(r"emSign (?:ECC )?Root CA - [A-Z]\d", x))
-    emsign_chain = [x for x in emseen if not is_root(x)] + [x for x in emseen if is_root(x)]
+    # emSign is judged on the resolved issuer path (as on /meta/ca), not on stray certs a server sends.
+    emsign_chain = list(ca_path) if ca_path and "emSign" in ca_path[-1] else []
     bk = BADKEYS.get(r["host"], {})
     bk_all = sorted(list(bk.get("tls", [])) + list(bk.get("dnssec", []))
                     + [c for cs in bk.get("dkim", {}).values() for c in cs])
@@ -83,14 +79,14 @@ def summarise(r, meta):
         "tls10": any(f.startswith("offered") for f in finding(r, "TLS1")),
         "tls_max": next((lbl for fid, lbl in vers if any(f.startswith("offered") for f in finding(r, fid))), ""),
         "kems": kems,
-        "hsts_age": max(hsts_secs) // 86400 if hsts_secs else 0,
+        "hsts_age": max(hsts_secs) // 86400 if hsts_secs else 0, "hsts_secs": max(hsts_secs, default=0),
         "caa_list": caa_list,
         "pqc": bool(pqc.get("X25519MLKEM768")) or "MLKEM" in kems,
         "pqc_pref": bool(pqc.get("hrr_to_hybrid")) or "MLKEM" in (pqc.get("browser_offer") or ""),
         "pq_groups": [g for g in ("X25519MLKEM768", "SecP256r1MLKEM768") if pqc.get(g)],
         "pq_hrr": bool(pqc.get("hrr_to_hybrid")), "pq_browser": pqc.get("browser_offer") or "",
         "kyber_draft": "Kyber" in kems,
-        "emsign": sorted({x for c in chain for x in re.findall(r"emSign (?:ECC )?Root CA - [A-Z]\d", c)}),
+        "emsign": emsign_chain[-1:],
         "emsign_chain": emsign_chain, "tls_offered": offered,
         "badkeys": bk_all, "badkeys_detail": bk, "dkim_n": len(r["email"]["dkim"]),
         "hsts": any(f[:1].isdigit() for f in finding(r, "HSTS_time")),
@@ -98,7 +94,7 @@ def summarise(r, meta):
         "hsts_sub": any("includes subdomains" in f for f in finding(r, "HSTS_subdomains")),
         "preloaded": in_hsts_preload(r["host"]),
         "dnssec": r["dns"]["dnssec"], "caa": bool(caa_recs), "caa_from": caa_from,
-        "mx": bool(r["email"]["mx"]), "spf": bool(r["email"]["spf"]),
+        "mx": any("." in m for m in r["email"]["mx"]), "spf": bool(r["email"]["spf"]),
         "dmarc": m.group(1).lower() if m else ("none" if dmarc else ""),
         "mta_sts": bool(r["email"]["mta_sts"]),
         "dkim_weak": [d["selector"] for d in r["email"]["dkim"] if d["type"] == "rsa" and (d["bits"] or 4096) < 2048],
@@ -148,7 +144,7 @@ def page(path, title, desc, body, jsonld=None):
 {body}
 </main>
 <footer class="container"><p><small>Scanned from Bengaluru with <a href="https://testssl.sh/">testssl.sh</a> and OpenSSL.
-Raw data on <a href="{repo}">GitHub</a>. <a href="/about/">About</a> · <a href="/meta/ca/">CA chains</a> · <a href="/meta/caa/">CAA</a> · <a href="/meta/badkeys/">Bad keys</a> · <a href="/meta/geofencing/">Geofencing</a> · <a href="/corrections/">Report a correction</a>.</small></p></footer>
+Raw data on <a href="{repo}">GitHub</a>. <a href="/about/">About</a> · <a href="/meta/ca/">CA chains</a> · <a href="/meta/caa/">CAA</a> · <a href="/meta/badkeys/">Bad keys</a> · <a href="/meta/mail/">Mail</a> · <a href="/meta/geofencing/">Geofencing</a> · <a href="/corrections/">Report a correction</a>.</small></p></footer>
 </body>
 </html>
 """
@@ -163,66 +159,21 @@ def pct(n, d):
     return f"{round(100 * n / d)}%" if d else "–"
 
 
-def stats(rows):
-    live = [r for r in rows if r["v4"] or r["v6"]]
-    d = len(live)
-    return {
-        "sites": len(rows), "live": d,
-        "https": pct(sum(r["https"] for r in live), d), "tls13": pct(sum(r["tls13"] for r in live), d),
-        "pqc": pct(sum(r["pqc"] for r in live), d), "v6": pct(sum(r["v6"] for r in live), d),
-        "emsign": sum(bool(r["emsign"]) for r in rows), "dmarc": pct(sum(r["dmarc"] == "reject" for r in rows), len(rows)),
-        **{cat: pct(sum(r["verdict"][cat] == PASS for r in live), sum(r["verdict"][cat] != NA for r in live)) for cat in CATEGORIES},
-    }
+def card(sig, rows, link=True):
+    u = [r for r in rows if sg.applies(sig, r)]
+    n = sum(1 for r in u if sig.member(r))
+    inner = (f'<article class="metric"><header>{escape(sig.label)}</header><p class="big">{n}</p>'
+             f'<progress value="{n}" max="{len(u) or 1}" class="{"good" if sig.good else "bad"}"></progress>'
+             f'<small>{pct(n, len(u))} of {len(u)} {escape(sig.note)}</small></article>')
+    return f'<a class="metric-link" href="/check/{sig.slug}/">{inner}</a>' if link else inner
 
 
-STAT_HEAD = "<th>Sites</th><th>Reachable</th>" + "".join(f"<th>{c}</th>" for c in CATEGORIES)
-
-
-def stat_cells(s):
-    return "".join(f"<td>{s[k]}</td>" for k in ("sites", "live", *CATEGORIES))
-
-
-def meter(label, n, d, good=True):
-    return (f'<article class="metric"><header>{escape(label)}</header><p class="big">{pct(n, d)}</p>'
-            f'<progress value="{n}" max="{d or 1}" class="{"" if good else "bad"}"></progress>'
-            f'<small>{n} of {d}</small></article>')
-
-
-def group_summary(rows):
-    live = [r for r in rows if r["v4"] or r["v6"]]
-    tls = [r for r in live if r["checks"]["tls13"] != NA]
-    cards = [meter(f"Pass {c}", sum(r["verdict"][c] == PASS for r in live if r["verdict"][c] != NA),
-                   sum(r["verdict"][c] != NA for r in live)) for c in CATEGORIES]
-    cards += [meter("Post-quantum", sum(r["pqc"] for r in tls), len(tls)),
-              meter("Loads over IPv6", sum(r["v6"] for r in live), len(live)),
-              meter("HSTS 6 months+", sum(r["checks"]["hsts"] == "pass" for r in tls), len(tls)),
-              meter("DNSSEC", sum(r["dnssec"] for r in live), len(live))]
-    return f'<div class="grid metrics">{"".join(cards)}</div>'
-
-
-# One ✅/❌ cell per category; absent cells cost nothing, so extra signals live in one cell.
-def vbadge(st, cat):
-    sym = {"pass": "✅", "fail": "❌"}.get(st, "·")
-    return f'<td class="{st.replace("/", "")}" title="{escape(cat)}: {escape(st)}">{sym}</td>'
-
-
-def signals(r):
-    out = []
-    if r["pqc"]:
-        out.append(("🔐", "Post-quantum key exchange (X25519MLKEM768)"))
-    if r["v6"]:
-        out.append(("🌐", "Answers over IPv6"))
-    if r["hsts_preload"]:
-        out.append(("📌", "HSTS preload directive"))
-    elif r["checks"]["hsts"] == "pass":
-        out.append(("🔒", "HSTS, 6 months or more"))
-    if r["emsign"]:
-        out.append(("⚠️", "Chains to eMudhra emSign root (" + ", ".join(r["emsign"]) + "), being distrusted"))
-    if r["dkim_weak"]:
-        out.append(("🔑", "Weak RSA DKIM key, under 2048 bits"))
-    if r["badkeys"]:
-        out.append(("☣️", "Key flagged by badkeys: " + ", ".join(r["badkeys"])))
-    return " ".join(f'<span title="{escape(t)}">{e}</span>' for e, t in out)
+def card_grids(rows, link=True):
+    out = ""
+    for head, sigs in (("Good signals", sg.GOOD), ("Problems", sg.BAD)):
+        cards = "".join(card(s, rows, link) for s in sigs if s.card)
+        out += f'<h2>{head}</h2><div class="grid metrics">{cards}</div>'
+    return out
 
 
 def ext_link(host):
@@ -236,95 +187,15 @@ def site_cell(r):
     return f'<td><a href="/h/{r["h"]}/">{escape(r["h"])}</a>{ext_link(r["h"])}{name}</td>'
 
 
-def host_row(r):
-    return (f'<tr>{site_cell(r)}'
-            + "".join(vbadge(r["verdict"][c], c) for c in CATEGORIES)
-            + f'<td class="signals">{signals(r)}</td></tr>')
-
-
-HOST_HEAD = "<tr><th>Site</th>" + "".join(f"<th>{c}</th>" for c in CATEGORIES) + "<th>Signals</th></tr>"
-
-
 def subset(rows, which):
-    if which == "live":
-        return [r for r in rows if r["v4"] or r["v6"]]
-    if which == "tls":
-        return [r for r in rows if r["checks"]["tls13"] != NA]
-    if which == "aaaa":
-        return [r for r in rows if r["aaaa"]]
-    if which == "v4aaaa":
-        return [r for r in rows if r["v4"] and r["aaaa"]]
-    if which == "dkim":
-        return [r for r in rows if r["checks"]["dkim"] != NA]
-    if which == "mail":
-        return [r for r in rows if r["checks"]["spf"] != NA]
-    if which.startswith("cat:"):
-        return [r for r in rows if r["verdict"][which[4:]] != NA]
-    return rows
+    return [r for r in rows if sg.UNIVERSE[which](r)]
 
 
-# CAA identity domains each CA operator issues under (brands included), to match a domain's CAA.
-ORG_CAA = {
-    "Let's Encrypt": {"letsencrypt.org"},
-    "DigiCert": {"digicert.com", "geotrust.com", "thawte.com", "rapidssl.com", "digicert.ne.jp"},
-    "Sectigo": {"sectigo.com", "comodoca.com", "trust-provider.com", "usertrust.com"},
-    "GlobalSign": {"globalsign.com"}, "GoDaddy": {"godaddy.com", "starfieldtech.com"},
-    "Entrust": {"entrust.net", "affirmtrust.com"}, "SSL.com": {"ssl.com"},
-    "Google Trust Services": {"pki.goog", "google.com"},
-    "Amazon": {"amazon.com", "amazontrust.com", "amazonaws.com", "awstrust.com"},
-    "eMudhra": {"emsign.com", "emudhra.com"}, "ZeroSSL": {"zerossl.com", "sectigo.com"},
-}
-
-
-def caa_violation(r):
-    # The live cert's CA is not among the CAs the domain's CAA record authorizes.
-    if not r["https"] or not r["caa_list"]:
-        return False
-    authorized = {c for c in r["caa_list"] if c != ";"}
-    if not authorized:
-        return True  # CAA says no CA may issue, yet a certificate is served
-    issuer = ORG_CAA.get(r["ca_org"])
-    return issuer is not None and issuer.isdisjoint(authorized)
-
-
-# Each view is one clickable home-page card and one /check/<slug>/ page listing its members.
-# good=True cards celebrate adopters; good=False cards collect the sites with a problem.
-# fields: slug, label, note (verb phrase), good, universe subset, member predicate.
-VIEWS = [
-    ("pqc", "Post-quantum key exchange", "offer X25519MLKEM768", True, "tls", lambda r: r["pqc"]),
-    ("prefers-pqc", "Prefer post-quantum", "pick the hybrid group first", True, "tls", lambda r: r["pqc_pref"]),
-    ("no-tls13", "No TLS 1.3", "do not offer TLS 1.3", False, "tls", lambda r: not r["tls13"]),
-    ("legacy-tls", "Legacy TLS offered", "offer SSL, TLS 1.0 or TLS 1.1", False, "tls", lambda r: r["checks"]["legacy"] == "fail"),
-    ("cert-problems", "Certificate problems", "serve an expired, untrusted or mismatched certificate", False, "tls", lambda r: r["checks"]["cert"] == "fail"),
-    ("broken-ciphers", "Broken cipher suites", "offer NULL, export, DES or RC4 ciphers", False, "tls", lambda r: r["checks"]["ciphers"] == "fail"),
-    ("emsign", "eMudhra emSign roots", "chain to an emSign G1 or G3 root", False, "tls", lambda r: bool(r["emsign"])),
-    ("no-hsts", "No HSTS", "miss HSTS or set it under 6 months", False, "tls", lambda r: r["checks"]["hsts"] == "fail"),
-    ("hsts", "HSTS enabled", "set HSTS to 6 months or more", True, "tls", lambda r: r["checks"]["hsts"] == "pass"),
-    ("hsts-preload", "HSTS preload", "send HSTS with the preload directive", True, "tls", lambda r: r["hsts_preload"]),
-    ("ipv6", "Loads over IPv6", "answer over IPv6", True, "live", lambda r: r["v6"]),
-    ("broken-ipv6", "Broken IPv6", "answer on IPv4 and have an AAAA record but fail over IPv6", False, "v4aaaa", lambda r: not r["v6"]),
-    ("dnssec", "DNSSEC", "sign their DNS with DNSSEC", True, "live", lambda r: r["dnssec"]),
-    ("caa", "CAA record", "are covered by a CAA record, their own or a parent's", True, "live", lambda r: r["caa"]),
-    ("caa-mismatch", "CAA mismatch", "serve a certificate from a CA their CAA record does not authorize", False, "tls", caa_violation),
-    ("no-spf", "No SPF", "publish no SPF record", False, "mail", lambda r: not r["spf"]),
-    ("dmarc-weak", "DMARC not enforced", "have no DMARC p=reject policy", False, "mail", lambda r: r["dmarc"] != "reject"),
-    ("weak-dkim", "Weak DKIM keys", "use an RSA DKIM key under 2048 bits", False, "dkim", lambda r: bool(r["dkim_weak"])),
-    ("p256-root", "ECDSA P-256 CA in chain", "chain through a CA key on ECDSA P-256, which Chrome stops trusting on 15 Mar 2027", False, "tls", lambda r: bool(r["p256_cas"])),
-]
-
-
-def card(v, rows):
-    slug_, label, note, good, universe, member = v
-    u = subset(rows, universe)
-    n = sum(1 for r in u if member(r))
-    return (f'<a class="metric-link" href="/check/{slug_}/"><article class="metric">'
-            f'<header>{escape(label)}</header><p class="big">{n}</p>'
-            f'<progress value="{n}" max="{len(u) or 1}" class="{"" if good else "bad"}"></progress>'
-            f'<small>{pct(n, len(u))} of {len(u)} {escape(note)}</small></article></a>')
-
-
-def card_grid(rows):
-    return f'<div class="grid metrics">{"".join(card(v, rows) for v in VIEWS)}</div>'
+def site_item(r):
+    name = f' <small>{escape(r["n"])}</small>' if r["n"] else ""
+    sigs = sg.badges(r) if scanned(r) else '<span class="sig na">Unreachable</span>'
+    return (f'<li><div><a href="/h/{r["h"]}/">{escape(r["h"])}</a>{ext_link(r["h"])}{name}</div>'
+            f'<div class="sigs">{sigs}</div></li>')
 
 
 def scanned(r):
@@ -341,16 +212,12 @@ def unreachable_section(unreach):
             f'<p class="hostlist">{links}</p></section>')
 
 
-def host_table(members):
+def host_list(members):
     reach = [r for r in members if scanned(r)]
     unreach = [r for r in members if not scanned(r)]
     return (f'<input type="search" data-filter="hosts" placeholder="Filter by domain or title">'
-            f'<table id="hosts"><thead>{HOST_HEAD}</thead><tbody>'
-            + ("".join(host_row(r) for r in reach) or '<tr><td colspan="99">No reachable sites.</td></tr>')
-            + "</tbody></table>" + unreachable_section(unreach))
-
-
-LBL_OF = {cid: lbl for cid, lbl, _, _ in CHECKS}
+            f'<ul class="sites" id="hosts">' + ("".join(site_item(r) for r in reach) or "<li>No reachable sites.</li>")
+            + "</ul>" + unreachable_section(unreach))
 
 
 def _detail(check):
@@ -358,7 +225,8 @@ def _detail(check):
 
 
 def _hsts(r):
-    return f'{r["hsts_age"]} days' + (" · preload" if r["hsts_preload"] else "") if r["hsts_age"] else "—"
+    s = r["hsts_secs"]
+    return f'max-age={s} ({human(s)})' + (" · preload" if r["hsts_preload"] else "") if s else "—"
 
 
 def _pq_pref(r):
@@ -368,22 +236,6 @@ def _pq_pref(r):
     if r["pq_browser"]:
         return escape(f"negotiates {g} when a browser offers it")
     return escape(f"offers {g}")
-
-
-# Public suffixes present in our data; the registrable domain is one label below one of these.
-PUBLIC_SUFFIXES = {
-    "in", "gov.in", "nic.in", "ac.in", "co.in", "org.in", "res.in", "edu.in",
-    "net.in", "mil.in", "gen.in", "firm.in", "ind.in",
-    "com", "org", "net", "edu", "info", "aero", "ac", "pk", "xn--h2brj9c",
-}
-
-
-def registrable(host):
-    labels = host.split(".")
-    for i in range(len(labels)):
-        if ".".join(labels[i:]) in PUBLIC_SUFFIXES:
-            return ".".join(labels[max(i - 1, 0):])
-    return host
 
 
 def submittable(r):
@@ -440,12 +292,13 @@ DETAIL = {
     "pqc": ("Hybrid group", lambda r: escape(", ".join(r["pq_groups"])) or "—"),
     "prefers-pqc": ("How it prefers PQ", _pq_pref),
     "no-tls13": ("Versions offered", lambda r: escape(", ".join(r["tls_offered"])) or "—"),
-    "emsign": ("emSign chain (intermediate ← root)", lambda r: escape(" ← ".join(r["emsign_chain"])) or "—"),
+    "emsign": ("Chain (issuer ← root)", lambda r: escape(" ← ".join(r["emsign_chain"])) or "—"),
     "legacy-tls": ("Legacy offered", _detail("legacy")),
     "cert-problems": ("Problem", _detail("cert")),
     "broken-ciphers": ("Broken ciphers", _detail("ciphers")),
-    "no-hsts": ("HSTS", _detail("hsts")),
+    "no-hsts": ("HSTS header", _detail("hsts")),
     "hsts": ("max-age", _hsts),
+    "tls13": ("Versions offered", lambda r: escape(", ".join(r["tls_offered"])) or "—"),
     "hsts-preload": ("Preload status", _preload_status),
     "caa": ("Allowed CAs", _caa),
     "caa-mismatch": ("CAA vs issuer", lambda r: escape(
@@ -464,40 +317,61 @@ def focus_row(r, cell):
     return f'<tr>{site_cell(r)}{("<td>" + cell(r) + "</td>") if cell else ""}</tr>'
 
 
-def focus_table(members, header, cell):
+def focus_table(members, header, cell, tid="hosts"):
     reach = [r for r in members if scanned(r)]
     unreach = [r for r in members if not scanned(r)]
     head = "<tr><th>Site</th>" + (f"<th>{escape(header)}</th>" if header else "") + "</tr>"
-    return (f'<input type="search" data-filter="hosts" placeholder="Filter by domain or title">'
-            f'<table id="hosts"><thead>{head}</thead><tbody>'
+    return (f'<input type="search" data-filter="{tid}" placeholder="Filter by domain or title">'
+            f'<table id="{tid}"><thead>{head}</thead><tbody>'
             + ("".join(focus_row(r, cell) for r in reach) or '<tr><td colspan="99">No reachable sites.</td></tr>')
             + "</tbody></table>" + unreachable_section(unreach))
 
 
-def check_page(v, rows):
-    slug_, label, note, good, universe, member = v
-    u = subset(rows, universe)
-    members = sorted((r for r in u if member(r)), key=VIEW_SORT.get(slug_, lambda r: r["h"]))
-    header, cell = DETAIL.get(slug_, (None, None))
-    body = (f"<h1>{escape(label)}</h1>"
-            f"<p>{len(members)} of {len(u)} sites {escape(note)} ({pct(len(members), len(u))}).</p>"
-            + focus_table(members, header, cell))
-    return page(f"check/{slug_}", f"{label} · Pulse", f"Indian government sites that {note}.", body)
+# Low-adoption views get a second tab for the sites without: slug -> (tab, other tab, anchor, detail).
+TABS = {
+    "pqc": ("Post-quantum", "Classical only", "classical",
+            ("Highest TLS", lambda r: escape(r["tls_max"]) or "—")),
+    "ipv6": ("Loads over IPv6", "IPv4 only", "ipv4-only",
+             ("Why not", lambda r: escape(r["detail"].get("ipv6", "")) or "—")),
+}
+
+
+def check_page(sig, rows):
+    u = subset(rows, sig.universe)
+    key = VIEW_SORT.get(sig.slug, lambda r: r["h"])
+    members = sorted((r for r in u if sig.member(r)), key=key)
+    header, cell = DETAIL.get(sig.slug, (None, None))
+    intro = f"<p>{len(members)} of {len(u)} sites {escape(sig.note)} ({pct(len(members), len(u))}).</p>"
+    if sig.slug in TABS:
+        tab, other_tab, anchor, (oh, oc) = TABS[sig.slug]
+        rest = sorted((r for r in u if not sig.member(r)), key=lambda r: r["h"])
+        lists = (f'<div class="tabs"><nav><a href="#with">{escape(tab)} ({len(members)})</a>'
+                 f'<a href="#{anchor}">{escape(other_tab)} ({len(rest)})</a></nav>'
+                 f'<section id="with">{focus_table(members, header, cell)}</section>'
+                 f'<section id="{anchor}">{focus_table(rest, oh, oc, "rest")}</section></div>')
+    else:
+        lists = focus_table(members, header, cell)
+    body = f"<h1>{escape(sig.label)}</h1><p><small>{escape(sig.why)}</small></p>" + intro + lists
+    return page(f"check/{sig.slug}", f"{sig.label} · Pulse", f"Indian government sites that {sig.note}.", body)
 
 
 def about_page():
-    checks = "".join(f"<tr><td>{escape(c)}</td><td>{escape(l)}</td><td><small>{escape(y)}</small></td></tr>" for _, l, c, y in CHECKS)
+    sigs = "".join(f'<tr><td>{"Good" if x.good else "Problem"}</td><td><a href="{sg.href(x)}">{escape(x.label)}</a></td>'
+                   f"<td><small>{escape(x.why)}</small></td></tr>" for x in sg.SIGNALS)
     body = f"""<h1>About Pulse</h1>
 <p>Every site gets a <a href="https://testssl.sh/">testssl.sh</a> scan (protocols, certificates, cipher lists,
 key exchange, headers) and four OpenSSL probes: X25519MLKEM768 only, SecP256r1MLKEM768 only, a browser-like offer,
 and a hybrid offer carrying only an X25519 key share (a hybrid result there means the server prefers post-quantum and
 forced a HelloRetryRequest). "Loads over IPv6" means an HTTP response over IPv6, not just an AAAA record. emSign G1 and
 G3 roots are flagged from the served chain. DKIM is checked on common selectors only. Scans run daily from Bengaluru.</p>
-<h2>Checks</h2>
-<p>Every check passes or fails; there is no score. A site passes a category only if every applicable check in it passes.
-Checks that do not apply, such as MTA-STS for a domain without MX, are skipped. Unreachable sites are not rated.</p>
-<table><thead><tr><th>Category</th><th>Check</th><th>Why it matters</th></tr></thead><tbody>{checks}</tbody></table>"""
-    return page("about", "About · Pulse", "How Pulse scans Indian government websites and what each check means.", body)
+<h2>Signals</h2>
+<p>There is no score or grade. Each site shows the good signals it has and the problems it has; a signal is only
+counted where it applies, so mail signals skip domains without MX and TLS signals skip sites without HTTPS.</p>
+<p>HSTS: browsers honour any max-age above zero, so there is no browser minimum. A max-age under a day lapses
+between most visits and is listed with the problems; the <a href="https://hstspreload.org/">preload list</a>
+needs a year.</p>
+<table><thead><tr><th>Kind</th><th>Signal</th><th>Why it matters</th></tr></thead><tbody>{sigs}</tbody></table>"""
+    return page("about", "About · Pulse", "How Pulse scans Indian government websites and what each signal means.", body)
 
 
 def corrections_page():
@@ -512,8 +386,7 @@ def corrections_page():
     return page("corrections", "Report a correction · Pulse", "Report a wrong group or missing Indian government website.", body)
 
 
-def ca_page(raws):
-    d = camod.analyze(raws)
+def ca_page(raws, d):
     roots, inters = d["roots"], d["inters"]
     algo = Counter()
     for r, c in roots.items():
@@ -616,15 +489,21 @@ def kv(rows):
     return "<dl>" + "".join(f"<dt>{escape(k)}</dt><dd>{v}</dd>" for k, v in rows) + "</dl>"
 
 
-def checklist(c, v):
-    out = []
-    for cat in CATEGORIES + ["Info"]:
-        rows = "".join(f'<tr><td class="{c[k][0].replace("/", "")}">{c[k][0]}</td><td>{escape(label)}'
-                       f'{"<br><small>" + escape(c[k][1]) + "</small>" if c[k][1] else ""}</td><td><small>{escape(why)}</small></td></tr>'
-                       for k, label, kc, why in CHECKS if kc == cat)
-        head = f'{cat} <span class="{v[cat].replace("/", "")}">{v[cat]}</span>' if cat in v else "For information"
-        out.append(f'<h3>{head}</h3><table><thead><tr><th>Result</th><th>Check</th><th>Why it matters</th></tr></thead><tbody>{rows}</tbody></table>')
-    return "".join(out)
+def signal_table(r):
+    rows = []
+    for x in sg.SIGNALS:
+        if not sg.applies(x, r) or not x.member(r):
+            continue
+        cell = DETAIL.get(x.slug, (None, None))[1]
+        detail = cell(r) if cell else ""
+        rows.append(f'<tr><td>{sg.badge(x, r)}</td><td>{escape(x.label)}'
+                    f'{"<br><small>" + detail + "</small>" if detail and detail != "—" else ""}</td>'
+                    f"<td><small>{escape(x.why)}</small></td></tr>")
+    missing = [x.label for x in sg.GOOD if sg.applies(x, r) and not x.member(r)]
+    miss = f"<p><small>Missing: {escape(', '.join(missing))}.</small></p>" if missing else ""
+    table = (f'<table><thead><tr><th>Signal</th><th>Detail</th><th>Why it matters</th></tr></thead>'
+             f'<tbody>{"".join(rows)}</tbody></table>') if rows else "<p>No signals: not scanned.</p>"
+    return table + miss
 
 
 def pem(one_line):
@@ -662,6 +541,20 @@ def certs(raw):
     return "".join(out) if by.get(f"cert {tags[0]}".strip()) else "<p>No certificate data.</p>"
 
 
+def write_search_index(rows):
+    # Home search index: signals once, then [host, title, badges]; a badge is an index, or [index, text] if dynamic.
+    idx = {x.slug: i for i, x in enumerate(sg.SIGNALS)}
+    sigs = [[sg.href(x), int(x.good), x.why, x.badge if isinstance(x.badge, str) else ""] for x in sg.SIGNALS]
+    items = []
+    for r in sorted(rows, key=lambda r: r["h"]):
+        if scanned(r):
+            b = [idx[x.slug] if isinstance(x.badge, str) else [idx[x.slug], x.badge(r)] for x in sg.shown(r)]
+        else:
+            b = None
+        items.append([r["h"], r["n"], b])
+    (out / "search.json").write_text(json.dumps({"s": sigs, "r": items}, separators=(",", ":")))
+
+
 def host_page(raw, s, c):
     h = s["h"]
 
@@ -679,9 +572,9 @@ def host_page(raw, s, c):
                        + "</td></tr>" for t in raw["testssl"])
     body = f"""<h1>{escape(h)}{ext_link(h)}</h1>
 <p>{escape(s["n"]) + " · " if s["n"] else ""}<a href="/g/{slug(s["g"])}/">{escape(s["g"])}</a></p>
-<p class="verdict">{" ".join(f'<span class="tag {s["verdict"][cat].replace("/", "")}">{cat}: {s["verdict"][cat]}</span>' for cat in CATEGORIES)}</p>
-<h2>Checks</h2>
-{checklist(c, s["verdict"])}
+<p class="sigs">{"".join(sg.badge(x, s) for x in sg.present(s) if x.badge)}</p>
+<h2>Signals</h2>
+{signal_table(s)}
 <h2>Reachability</h2>
 {kv([("IPv4", escape(", ".join(raw["dns"]["a"])) or "none"), ("IPv6", escape(", ".join(raw["dns"]["aaaa"])) or "none"),
      ("Over IPv4", http("v4")), ("Over IPv6", http("v6")), ("DNSSEC", "yes" if raw["dns"]["dnssec"] else "no"),
@@ -707,7 +600,7 @@ def host_page(raw, s, c):
 <a href="{repo}/commits/master/results/{rel(h)}">History</a></p>
 <input type="search" data-filter="findings" placeholder="Filter findings">
 <table id="findings"><thead><tr><th>Id</th><th>Severity</th><th>Finding</th></tr></thead><tbody>{findings}</tbody></table>"""
-    desc = (", ".join(f'{k} {v}' for k, v in s["verdict"].items()) + f'. TLS 1.3 {"yes" if s["tls13"] else "no"}, post-quantum key exchange {"yes" if s["pqc"] else "no"}, '
+    desc = (", ".join(sg.badge_text(x, s) for x in sg.present(s) if x.badge) + f'. TLS 1.3 {"yes" if s["tls13"] else "no"}, post-quantum key exchange {"yes" if s["pqc"] else "no"}, '
             f'IPv6 {"yes" if s["v6"] else "no"}, DMARC {s["dmarc"] or "none"}.')
     return page(f"h/{h}", f"{h} security scan · Pulse", desc, body)
 
@@ -723,16 +616,20 @@ def main():
     for d in sorted(p.parent for p in (root / "results").rglob("dns.json")):
         raw = load(d)
         raws[raw["host"]] = raw
-        s = summarise(raw, meta.get(raw["host"], {}))
+    ca_data = camod.analyze(raws)
+    for raw in raws.values():
+        s = summarise(raw, meta.get(raw["host"], {}), ca_data["paths"].get(raw["host"]))
         c = evaluate(raw, s)
         s["checks"] = {k: v[0] for k, v in c.items()}
         s["detail"] = {k: v[1] for k, v in c.items()}
-        s["verdict"] = verdict(c) if (s["v4"] or s["v6"] or s["https"]) else {cat: NA for cat in CATEGORIES}
         raw["checks"] = c
         rows.append(s)
+    for r in rows:
+        r["signals"] = [x.slug for x in sg.present(r)]
     (out / "data.json").write_text(json.dumps(
         [{k: v for k, v in r.items() if k != "detail"} for r in rows],
         sort_keys=True, separators=(",", ":")))
+    write_search_index(rows)
     by = defaultdict(list)
     for r in rows:
         by[r["g"]].append(r)
@@ -740,30 +637,36 @@ def main():
     for g, rs in sorted(by.items()):
         glive = sum(1 for r in rs if r["v4"] or r["v6"])
         body = (f"<h1>{escape(g)}</h1><p>{len(rs)} sites, {glive} reachable.</p>"
-                + group_summary(rs) + host_table(sorted(rs, key=lambda r: r["h"])))
+                + card_grids(rs, link=False) + "<h2>Sites</h2>" + host_list(sorted(rs, key=lambda r: r["h"])))
         urls.append(page(f"g/{slug(g)}", f"{g}: government website security · Pulse",
                          f"TLS 1.3, post-quantum, IPv6 and email security for {len(rs)} {g} websites.", body))
     for r in rows:
         urls.append(host_page(raws[r["h"]], r, raws[r["h"]]["checks"]))
-    for v in VIEWS:
-        urls.append(check_page(v, rows))
+    for x in sg.SIGNALS:
+        if not x.href:
+            urls.append(check_page(x, rows))
     urls.append(about_page())
     urls.append(corrections_page())
-    urls.append(ca_page(raws))
+    urls.append(ca_page(raws, ca_data))
     urls.append(caa_page(rows))
     urls.append(badkeys_page(rows))
-    urls.append(geo.geo_page(rows, page, host_table, site_cell))
-    total = stats(rows)
-    groups = "".join(f'<tr><td><a href="/g/{slug(g)}/">{escape(g)}</a></td>{stat_cells(stats(rs))}</tr>'
-                     for g, rs in sorted(by.items(), key=lambda x: -len(x[1])))
+    urls.append(mail.mail_page(raws, rows, page, site_cell))
+    urls.append(geo.geo_page(rows, page, host_list, site_cell))
+    live = sum(1 for r in rows if r["v4"] or r["v6"])
+    groups = " · ".join(f'<a href="/g/{slug(g)}/">{escape(g)}</a> <small>{len(rs)}</small>'
+                        for g, rs in sorted(by.items(), key=lambda x: -len(x[1])))
     body = f"""<h1>Pulse</h1>
 <p>How Indian government websites do on TLS 1.3, post-quantum hybrid key exchange (X25519MLKEM768),
-IPv6, eMudhra emSign certificate chains and email authentication. {total["sites"]} sites, {total["live"]} reachable.
-Each card opens the list of sites behind it. <a href="/about/">How this works</a>.</p>
-{card_grid(rows)}
+IPv6, eMudhra emSign certificate chains and email authentication. {len(rows)} sites, {live} reachable.
+<a href="/about/">How this works</a>.</p>
+<input type="search" id="q" placeholder="Search {len(rows)} sites by domain or title" autocomplete="off" aria-controls="results">
+<p id="count"><small>Type to search. Each site shows a few good signals and every problem.</small></p>
+<ul class="sites" id="results"></ul>
+<noscript><p>Search needs JavaScript; browse by group below.</p></noscript>
+<script src="/search.js" defer></script>
+{card_grids(rows)}
 <h2>By group</h2>
-<input type="search" data-filter="groups" placeholder="Filter by group">
-<table id="groups"><thead><tr><th>Group</th>{STAT_HEAD}</tr></thead><tbody>{groups}</tbody></table>"""
+<p class="hostlist">{groups}</p>"""
     dataset = {"@context": "https://schema.org", "@type": "Dataset", "name": "Pulse: Indian government website security",
                "description": "Daily TLS, post-quantum, IPv6 and email security scans of Indian government websites.",
                "url": base + "/", "license": "https://creativecommons.org/publicdomain/zero/1.0/",

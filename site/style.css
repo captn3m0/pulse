@@ -15,13 +15,14 @@ nav li:nth-child(2) { color: var(--pico-muted-color); }
 .pass { color: var(--pico-ins-color); } .fail { color: var(--pico-del-color); }
 .warn { color: var(--warn); } .na { color: var(--pico-muted-color); }
 td.pass, td.warn, td.fail, td.na { font-weight: 600; text-transform: uppercase; font-size: .8em; white-space: nowrap; }
-.verdict .tag { display: inline-block; padding: .25rem .75rem; margin: 0 .5rem .5rem 0; border: 2px solid currentColor; border-radius: 1rem; font-weight: 700; }
 td.info { color: var(--pico-muted-color); }
 .metrics { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 1rem; margin-bottom: 1rem; }
 .metric { margin: 0; } .metric header { margin-bottom: .5rem; font-weight: 600; }
 .metric .big { font-size: 2rem; font-weight: 700; margin: 0; }
 progress.bad::-webkit-progress-value { background: var(--pico-del-color); }
 progress.bad::-moz-progress-bar { background: var(--pico-del-color); }
+progress.good::-webkit-progress-value { background: var(--pico-ins-color); }
+progress.good::-moz-progress-bar { background: var(--pico-ins-color); }
 #findings td:first-child { white-space: nowrap; }
 #findings td:last-child { min-width: 20rem; }
 pre { font-size: .75rem; max-height: 24rem; }
@@ -30,14 +31,25 @@ a.metric-link { text-decoration: none; color: inherit; display: block; }
 a.metric-link article { height: 100%; margin: 0; }
 a.metric-link:hover article, a.metric-link:focus-visible article { outline: 2px solid var(--pico-primary); outline-offset: 2px; }
 a.metric-link .big { color: var(--pico-color); }
-/* Compact host tables: narrow category columns, emoji signals, relegated unreachable list */
-#hosts { width: auto; min-width: min(100%, 36rem); }
+/* Site lists with signal badges */
+#hosts:is(table) { width: auto; min-width: min(100%, 36rem); }
 #hosts th, #hosts td { padding: .3rem .55rem; }
-#hosts td.pass, #hosts td.fail, #hosts td.na { text-align: center; }
-#hosts td.na { color: var(--pico-muted-color); }
-#hosts th:not(:first-child) { text-align: center; white-space: nowrap; }
-td.signals { white-space: nowrap; font-size: 1.05em; }
-td.signals span { cursor: help; }
+ul.sites { list-style: none; padding: 0; margin: 0 0 1rem; }
+ul.sites li { list-style: none; display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1rem;
+  padding: .45rem 0; margin: 0; border-bottom: 1px solid var(--pico-muted-border-color); }
+.sigs { display: flex; flex-wrap: wrap; gap: .25rem; align-items: center; }
+.sig { display: inline-block; font-size: .72rem; line-height: 1.5; padding: 0 .5rem; border-radius: .7rem;
+  border: 1px solid currentColor; text-decoration: none; white-space: nowrap; }
+.sig.good { color: var(--pico-ins-color); background: color-mix(in srgb, var(--pico-ins-color) 10%, transparent); }
+.sig.bad { color: var(--pico-del-color); background: color-mix(in srgb, var(--pico-del-color) 10%, transparent); }
+.sig.na { color: var(--pico-muted-color); }
+a.sig:hover { text-decoration: underline; }
+/* Two-tab check pages: the :target section shows, else the first */
+.tabs nav { justify-content: flex-start; gap: .5rem; margin-bottom: 1rem; border-bottom: 1px solid var(--pico-muted-border-color); }
+.tabs nav a { padding: .4rem .9rem; text-decoration: none; border-bottom: 3px solid transparent; }
+.tabs nav a[aria-current] { border-bottom-color: currentColor; font-weight: 600; }
+.tabs > section { display: none; scroll-margin-top: 50vh; }
+.tabs > section:target, .tabs:not(:has(> section:target)) > section:first-of-type { display: block; }
 .unreachable { margin-top: 2.5rem; }
 .unreachable .hostlist { line-height: 2; word-break: break-word; }
 .metric .big { font-size: 2rem; font-weight: 700; margin: 0; }
