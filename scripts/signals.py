@@ -75,7 +75,7 @@ def _cert_badge(r):
 
 def _domain_badge(r):
     b = _b("domain-expiring")
-    return b["soon"].format(days=r["domain_days"]) if r["domain_days"] >= 0 else b["expired"]
+    return b["soon"].format(days=r["domain_days"]) if r["domain_state"] == "soon" else b[r["domain_state"]]
 
 
 def _cert_exp_badge(r):
@@ -112,7 +112,7 @@ GOOD = [
 BAD = [
     S("no-https", False, "live", lambda r: not r["https"]),
     S("cert-problems", False, "tls", lambda r: r["checks"]["cert"] == FAIL, _cert_badge),
-    S("domain-expiring", False, "all", lambda r: r["domain_days"] is not None and r["domain_days"] <= 7, _domain_badge),
+    S("domain-expiring", False, "all", lambda r: r["domain_state"] is not None, _domain_badge),
     S("cert-expiring", False, "tls", lambda r: r["cert_days"] is not None and 0 <= r["cert_days"] <= 7, _cert_exp_badge),
     S("legacy-tls", False, "tls", lambda r: r["checks"]["legacy"] == FAIL),
     S("broken-ciphers", False, "tls", lambda r: r["checks"]["ciphers"] == FAIL),

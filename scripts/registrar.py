@@ -32,7 +32,7 @@ def registrar_page(rows, rdap, page, site_cell):
         if d in nic:
             continue
         e = rdap.get(d)
-        groups[name(e["registrar"]) if e else t("registrar.no_data")].append(d)
+        groups[name(e.get("registrar", "")) if e else t("registrar.no_data")].append(d)
     total = len(hosts) or 1
 
     def rep(d):

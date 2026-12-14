@@ -263,13 +263,15 @@ signals:
       mismatch: Wrong-host cert
       untrusted: Untrusted cert
   domain-expiring:
-    label: Domain expiring
-    note: domains expiring in 7 days.
+    label: Domain lapsed or expiring
+    note: domains unregistered, expired, on hold or expiring within 30 days.
     why: A lapsed domain can be re-registered by anyone, who then controls the site and its mail.
     column: Registration
     badge:
       soon: "Domain expires in {days}d"
       expired: Domain expired
+      hold: Domain on hold
+      unregistered: Domain unregistered
   cert-expiring:
     label: Certificate expiring
     note: certificates expiring in 7 days.

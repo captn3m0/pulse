@@ -58,6 +58,37 @@ def domain_days(host):
     return (datetime.strptime(e, "%Y-%m-%d").replace(tzinfo=timezone.utc) - datetime.now(timezone.utc)).days
 
 
+LAPSED = {"redemption period", "pending delete", "pending restore"}
+HOLD = {"client hold", "server hold"}
+DOMAIN_RANK = {"unregistered": 0, "expired": 1, "hold": 2, "soon": 3}
+
+
+def domain_state(host):
+    """unregistered, expired (past date, redemption or pending delete), hold, soon (30 days) or None."""
+    e = RDAP.get(registrable(host))
+    if not e:
+        return None
+    if e.get("registered") is False:
+        return "unregistered"
+    days, status = domain_days(host), set(e.get("status", []))
+    if status & LAPSED or (days is not None and days < 0):
+        return "expired"
+    if status & HOLD:
+        return "hold"
+    return "soon" if days is not None and days <= 30 else None
+
+
+def domain_detail(r):
+    d = registrable(r["h"])
+    e, days, state = RDAP[d], r["domain_days"], r["domain_state"]
+    if state == "unregistered":
+        return f"{d} is not registered: anyone can buy it"
+    n = lambda k: f"{k} day" + ("s" if k != 1 else "")
+    when = ("expires today" if days == 0 else f"expires in {n(days)}" if days > 0 else f"expired {n(-days)} ago") if days is not None else "no expiry date"
+    flags = sorted(set(e.get("status", [])) & (LAPSED | HOLD))
+    return f'{d} {when}' + (f', {", ".join(flags)}' if flags else "") + f' ({e.get("expires", "?")}, {e.get("registrar") or "registrar unknown"})'
+
+
 def slug(s):
     return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
 
@@ -139,6 +170,7 @@ def summarise(r, meta, ca_path=None):
         "dkim_min": min((d["bits"] for d in r["email"]["dkim"] if d["type"] == "rsa" and d["bits"]), default=0),
         "p256_cas": camod.chain_p256_cas(r), "cert_days": cert_days_left(r),
         "domain_days": domain_days(r["host"]),
+        "domain_state": domain_state(r["host"]),
         "ca_org": camod.issuer_org(r),
     }
 
@@ -376,10 +408,7 @@ DETAIL = {
     "dmarc-weak": lambda r: escape(("p=" + r["dmarc"] + (f" (sp= inherited from {r['dmarc_from']})" if r["dmarc_from"] else ""))
                                    if r["dmarc"] else "no DMARC record, here or on the organisational domain"),
     "bad-spf": _detail("spf"),
-    "domain-expiring": (lambda r: escape(
-        f'{registrable(r["h"])} ' + (("expires today" if not r["domain_days"] else f'expires in {r["domain_days"]} days') if r["domain_days"] >= 0
-                                     else f'expired {-r["domain_days"]} days ago')
-        + f' ({RDAP[registrable(r["h"])]["expires"]}, {RDAP[registrable(r["h"])]["registrar"] or "registrar unknown"})')),
+    "domain-expiring": lambda r: escape(domain_detail(r)),
     "cert-expiring": lambda r: f'in {r["cert_days"]} days' if r["cert_days"] else "today",
     "geofenced": lambda r: escape(", ".join(r["geo_blocked"])),
     "weak-dkim": lambda r: escape(", ".join(r["dkim_weak"])) or "—",
@@ -387,7 +416,7 @@ DETAIL = {
 }
 
 # Per-view row order; the rest sort by host. Preload sorts on-list and submittable first.
-VIEW_SORT = {"domain-expiring": lambda r: (r["domain_days"], r["h"]),
+VIEW_SORT = {"domain-expiring": lambda r: (DOMAIN_RANK[r["domain_state"]], r["domain_days"] or 0, r["h"]),
              "cert-expiring": lambda r: (r["cert_days"], r["h"]),
              "hsts-preload": _preload_rank,
              "prefers-pqc": lambda r: (not r["pq_hrr"], r["h"])}
