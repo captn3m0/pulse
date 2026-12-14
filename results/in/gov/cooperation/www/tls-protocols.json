@@ -1,0 +1,72 @@
+[
+  {
+    "finding": "http/1.1",
+    "id": "ALPN",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not possible for TLS 1.3-only hosts",
+    "id": "NPN",
+    "severity": "WARN"
+  },
+  {
+    "finding": "yes",
+    "id": "SSL_sessionID_support",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "SSLv2",
+    "severity": "OK"
+  },
+  {
+    "finding": "not offered",
+    "id": "SSLv3",
+    "severity": "OK"
+  },
+  {
+    "finding": "not offered",
+    "id": "TLS1",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "TLS1_1",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "TLS1_2",
+    "severity": "INFO"
+  },
+  {
+    "finding": "offered with final",
+    "id": "TLS1_3",
+    "severity": "OK"
+  },
+  {
+    "finding": "'supported_groups/#10' 'supported versions/#43' 'key share/#51'",
+    "id": "TLS_extensions",
+    "severity": "INFO"
+  },
+  {
+    "finding": "valid for 300 seconds only (<daily)",
+    "id": "TLS_session_ticket",
+    "severity": "INFO"
+  },
+  {
+    "finding": "No early data",
+    "id": "early_data",
+    "severity": "OK"
+  },
+  {
+    "finding": "supported",
+    "id": "sessionresumption_ID",
+    "severity": "INFO"
+  },
+  {
+    "finding": "supported",
+    "id": "sessionresumption_ticket",
+    "severity": "INFO"
+  }
+]

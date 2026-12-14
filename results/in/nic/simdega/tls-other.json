@@ -1,7 +1,22 @@
 [
   {
-    "finding": "couldn't identify supplied 'CMDLINE_IP'",
-    "id": "scanProblem",
-    "severity": "FATAL"
+    "finding": "max-age=3, must-revalidate",
+    "id": "Cache-Control",
+    "severity": "INFO"
+  },
+  {
+    "finding": "s30fcbc61acd0479dc77e3cccc0f5ffca7.s3waas.gov.in.",
+    "id": "DNS_HTTPS_rrecord",
+    "severity": "OK"
+  },
+  {
+    "finding": "none",
+    "id": "clientAuth",
+    "severity": "INFO"
+  },
+  {
+    "finding": "HTTP",
+    "id": "service",
+    "severity": "INFO"
   }
 ]

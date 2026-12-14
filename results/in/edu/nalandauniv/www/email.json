@@ -1,0 +1,19 @@
+{
+  "dkim": [],
+  "dmarc": [
+    "v=DMARC1; p=none"
+  ],
+  "domain": "nalandauniv.edu.in",
+  "mta_sts": [],
+  "mx": [
+    "alt1.aspmx.l.google.com",
+    "alt2.aspmx.l.google.com",
+    "alt3.aspmx.l.google.com",
+    "alt4.aspmx.l.google.com",
+    "aspmx.l.google.com"
+  ],
+  "spf": [
+    "v=spf1 a mx ip4:51.254.70.12 ip4:51.38.210.100 ip4:51.178.153.254 ip4:165.22.219.155 include:_spf.google.com ip4:51.38.210.70 ~all"
+  ],
+  "tls_rpt": []
+}

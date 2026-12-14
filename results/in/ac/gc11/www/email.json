@@ -1,0 +1,32 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    },
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "google",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=none; rua=mailto:dmarc-admin@gc11.ac.in"
+  ],
+  "domain": "gc11.ac.in",
+  "mta_sts": [],
+  "mx": [
+    "alt1.aspmx.l.google.com",
+    "alt2.aspmx.l.google.com",
+    "alt3.aspmx.l.google.com",
+    "alt4.aspmx.l.google.com",
+    "aspmx.l.google.com"
+  ],
+  "spf": [
+    "v=spf1 include:_spf.google.com ip4:162.144.59.236 a:gc11.ac.in ip6:2409:4055:10b:3f34:d1a8:2ad:9306:8714 ~all"
+  ],
+  "tls_rpt": []
+}

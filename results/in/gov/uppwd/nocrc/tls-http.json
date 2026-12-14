@@ -1,0 +1,57 @@
+[
+  {
+    "finding": "No support for HTTP Public Key Pinning",
+    "id": "HPKP",
+    "severity": "INFO"
+  },
+  {
+    "finding": "domain is NOT marked for preloading",
+    "id": "HSTS_preload",
+    "severity": "INFO"
+  },
+  {
+    "finding": "only for this domain",
+    "id": "HSTS_subdomains",
+    "severity": "INFO"
+  },
+  {
+    "finding": "misconfiguration, specified not a number for max-age",
+    "id": "HSTS_time",
+    "severity": "MEDIUM"
+  },
+  {
+    "finding": "200 OK ('/')",
+    "id": "HTTP_status_code",
+    "severity": "INFO"
+  },
+  {
+    "finding": "SAMEORIGIN",
+    "id": "X-Frame-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "X-AspNet-Version: 4.0.30319, X-Powered-By: ASP.NET",
+    "id": "banner_application",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "banner_reverseproxy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Microsoft-IIS/10.0",
+    "id": "banner_server",
+    "severity": "INFO"
+  },
+  {
+    "finding": "All (3) at '/' marked as HttpOnly",
+    "id": "cookie_httponly",
+    "severity": "OK"
+  },
+  {
+    "finding": "0/3 at '/' marked as secure",
+    "id": "cookie_secure",
+    "severity": "INFO"
+  }
+]

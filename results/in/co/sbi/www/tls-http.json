@@ -1,0 +1,52 @@
+[
+  {
+    "finding": "connect-src 'self' https://www.google-analytics.com https://*.sbi.bank.in https://maps.googleapis.com https://translation-plugin.bhashini.co.in/v2/translate-text https://mardiscpr.dwhmartr.sbi.bank.in/DiscoverUIPost.php; default-src 'self' https://*.sbi.bank.in; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://maps.googleapis.com https://www.google-analytics.com https://translation-plugin.bhashini.co.in/v2/website_translation_utility.js https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://translation-plugin.bhashini.co.in/v2/website_translation_utility.js https://translation-plugin.bhashini.co.in/v2/website_translation_utility.css; img-src 'self' data: https://translation-plugin.bhashini.co.in https://*.sbi.bank.in; font-src 'self' https://fonts.gstatic.com; frame-src 'self' https://www.youtube.com; object-src 'none';",
+    "id": "Content-Security-Policy",
+    "severity": "OK"
+  },
+  {
+    "finding": "No support for HTTP Public Key Pinning",
+    "id": "HPKP",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "HSTS",
+    "severity": "LOW"
+  },
+  {
+    "finding": "301 Moved Permanently ('/')",
+    "id": "HTTP_status_code",
+    "severity": "INFO"
+  },
+  {
+    "finding": "camera=(),microphone=(),autoplay=(),language-detector=(self),geolocation=(self),fullscreen=(self)",
+    "id": "Permissions-Policy",
+    "severity": "OK"
+  },
+  {
+    "finding": "No application banner found",
+    "id": "banner_application",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "banner_reverseproxy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "No Server banner line in header, interesting!",
+    "id": "banner_server",
+    "severity": "INFO"
+  },
+  {
+    "finding": "0/2 at '/' marked as HttpOnly (30x detected, better try target URL of 30x)",
+    "id": "cookie_httponly",
+    "severity": "INFO"
+  },
+  {
+    "finding": "0/2 at '/' marked as secure",
+    "id": "cookie_secure",
+    "severity": "INFO"
+  }
+]

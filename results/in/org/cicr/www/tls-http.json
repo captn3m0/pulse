@@ -1,0 +1,47 @@
+[
+  {
+    "finding": "upgrade-insecure-requests",
+    "id": "Content-Security-Policy",
+    "severity": "OK"
+  },
+  {
+    "finding": "No support for HTTP Public Key Pinning",
+    "id": "HPKP",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "HSTS",
+    "severity": "LOW"
+  },
+  {
+    "finding": "301 Moved Permanently ('/')",
+    "id": "HTTP_status_code",
+    "severity": "INFO"
+  },
+  {
+    "finding": "X-Powered-By: PHP/8.3.37",
+    "id": "banner_application",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "banner_reverseproxy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "hcdn",
+    "id": "banner_server",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1/1 at '/' marked as HttpOnly (30x detected, better try target URL of 30x)",
+    "id": "cookie_httponly",
+    "severity": "INFO"
+  },
+  {
+    "finding": "All (1) at '/' marked as secure",
+    "id": "cookie_secure",
+    "severity": "OK"
+  }
+]

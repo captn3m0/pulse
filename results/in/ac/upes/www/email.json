@@ -1,0 +1,35 @@
+{
+  "dkim": [
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "selector1",
+      "type": "rsa"
+    },
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "s1",
+      "type": "rsa"
+    },
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "s2",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; pct=100; rua=mailto:2sewbn31o9@rua.powerdmarc.com; ruf=mailto:2sewbn31o9@ruf.powerdmarc.com; fo=1;"
+  ],
+  "domain": "upes.ac.in",
+  "mta_sts": [],
+  "mx": [
+    "mx1.hc223-81.ap.iphmx.com",
+    "mx2.hc223-81.ap.iphmx.com"
+  ],
+  "spf": [
+    "v=spf1 include:zcsend.net include:spf.protection.outlook.com include:spf.mandrillapp.com include:ncapp02.com include:1278314a1.spf2.netcorecloud.net -all"
+  ],
+  "tls_rpt": []
+}

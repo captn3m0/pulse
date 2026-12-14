@@ -1,0 +1,22 @@
+{
+  "dkim": [
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "google",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=reject; rua=mailto:arul@andhrauniversity.edu.in; pct=100; adkim=s; aspf=s"
+  ],
+  "domain": "andhrauniversity.edu.in",
+  "mta_sts": [],
+  "mx": [
+    "smtp.google.com"
+  ],
+  "spf": [
+    "v=spf1 include:_spf.google.com include:28719562.spf2.netcorecloud.net ~all"
+  ],
+  "tls_rpt": []
+}

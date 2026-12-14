@@ -1,0 +1,22 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [],
+  "domain": "jkpcc.com",
+  "mta_sts": [],
+  "mx": [
+    "alt2.aspmx.l.google111.com",
+    "aspmx.l.google111.com",
+    "aspmx2.googlemail111.com"
+  ],
+  "spf": [
+    "v=spf1 ip4:49.50.115.188 +a +mx +ip4:182.18.176.183 +ip4:120.138.10.214 +ip4:182.18.129.189 +ip4:72.18.142.18 +ip4:72.18.158.178 ~all"
+  ],
+  "tls_rpt": []
+}

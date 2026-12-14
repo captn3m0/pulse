@@ -1,0 +1,37 @@
+[
+  {
+    "finding": "no-store, no-cache, must-revalidate",
+    "id": "Cache-Control",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Multiple Cache-Control headers. Using first header: no-store, no-cache, must-revalidate",
+    "id": "Cache-Control_multiple",
+    "severity": "MEDIUM"
+  },
+  {
+    "finding": "projectexports.com.",
+    "id": "DNS_HTTPS_rrecord",
+    "severity": "OK"
+  },
+  {
+    "finding": "no-cache",
+    "id": "Pragma",
+    "severity": "INFO"
+  },
+  {
+    "finding": "h2,h2c",
+    "id": "Upgrade",
+    "severity": "INFO"
+  },
+  {
+    "finding": "none",
+    "id": "clientAuth",
+    "severity": "INFO"
+  },
+  {
+    "finding": "HTTP",
+    "id": "service",
+    "severity": "INFO"
+  }
+]

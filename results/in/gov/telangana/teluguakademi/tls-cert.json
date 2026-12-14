@@ -1,0 +1,157 @@
+[
+  {
+    "finding": "not checked IP address scan, no domain to query",
+    "id": "DNS_CAArecord",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "OCSP_stapling",
+    "severity": "INFO"
+  },
+  {
+    "finding": "-----BEGIN CERTIFICATE----- MIIFGDCCBACgAwIBAgISBYW3KobrAzM6W79/mNKuxS49MA0GCSqGSIb3DQEBCwUAMDMxCzAJBgNVBAYTAlVTMRYwFAYDVQQKEw1MZXQncyBFbmNyeXB0MQwwCgYDVQQDEwNZUjIwHhcNMjYxMDE1MDkwNjMzWhcNMjcwMTEzMDkwNjMyWjApMScwJQYDVQQDEx50ZWx1Z3Vha2FkZW1pLnRlbGFuZ2FuYS5nb3YuaW4wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQCqQ7ph4dzso+n2G/1XP0rbCjnWsUAyUM6HEbvD83UIxRWy8fgFdqrJ1ANcm7LEjOhjc/jbSUtjq89Q4x5I7eA3yv6X58kEwz0PljDRb4emeRJHl94MR1+aXUy+au+xyRUslBT2pL9XsM4P3SZCxR1ZIioVRjXvp4+S926dJCJXJPDKzTeDrAbZtexDusdBfEWh36rRVYu4y7BunY1VktiOujceqkM10SOLAn+chjI4Xx9sXem4fNsUyEwN83/sFpspBSrEWp7qGcIW/3Ha+xDTdzE407awjMqkyV4+bouGL+wFzbDFPiDHVm9Hnx9lN6xeHwxKTv0vfH786t7VW5y3AgMBAAGjggIuMIICKjAOBgNVHQ8BAf8EBAMCBaAwEwYDVR0lBAwwCgYIKwYBBQUHAwEwDAYDVR0TAQH/BAIwADAdBgNVHQ4EFgQU2x9HJwvG/PDyQB+eOXv3+UeqafEwHwYDVR0jBBgwFoAUQBUtJnntMiCe35pyHdYyH4EMgQwwMwYIKwYBBQUHAQEEJzAlMCMGCCsGAQUFBzAChhdodHRwOi8veXIyLmkubGVuY3Iub3JnLzApBgNVHREEIjAggh50ZWx1Z3Vha2FkZW1pLnRlbGFuZ2FuYS5nb3YuaW4wEwYDVR0gBAwwCjAIBgZngQwBAgEwLgYDVR0fBCcwJTAjoCGgH4YdaHR0cDovL3lyMi5jLmxlbmNyLm9yZy82Mi5jcmwwggEOBgorBgEEAdZ5AgQCBIH/BIH8APoAdwBgTJqven93XwHUBvySDciZ6wscffjJUhv6+hd3O5eLyQAAAaE/Bb8GAAAEAwBIMEYCIQDpa4wdN+wBr9lw2APBDbpbbMvS3zKZ4mcZHFAwMc4GvAIhAJ9cHAvZV7gXMOtdDI07FmqIG0mkZ4/GQ0mDHkYfI6XfAH8AjspHC6zeavOiBrCkeoS3Rv4fxr+VPiXmm07kAkjzxugAAAGhPwW/dQAIAAAFACR+pzgEAwBIMEYCIQCu0rfbaXPx02Uhp53tFV9OFqiKtBpdIukzlb/iRCljqwIhAKtuHDURjhZYXFVaJIf/s2lsxPyUAEQACUGyFGWeeYbsMA0GCSqGSIb3DQEBCwUAA4IBAQAr+seUgyKqyzxCf9gHy6m57LgCYj/tCjVHTbd3RD9+JL9wVaKCQA0+brHeszgL4v41+pMJ9vfrO68doJqAx9fWhv0K95sDI3jOanS+nADkQuW7NwuPPpQvzhx9ZmnA9DjaFdnGKXtwuxd8IXqXCpnXg5pMGaaH9vYq8lI2Ax/mQaqBXm5Zrpt0fzEGemdUYsR3gUCKf9HAqUUu+KSZikMbAlmokBOJCLVVGOP4XX79pOydYRiO0YEBqonRnqeuhyMkJuXBw41mao2i+Di3WuWvA9gBo2Xv0puRFm16Z5g2dS3Y3ZxdI6QKXgMxfG+3fMi3tvlEzu7uJkXSa5UwRTj2 -----END CERTIFICATE-----",
+    "id": "cert",
+    "severity": "INFO"
+  },
+  {
+    "finding": "YR2 (Let's Encrypt from US)",
+    "id": "cert_caIssuers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "cert_certificatePolicies_EV",
+    "severity": "INFO"
+  },
+  {
+    "finding": "failed (chain incomplete).",
+    "id": "cert_chain_of_trust",
+    "severity": "CRITICAL"
+  },
+  {
+    "finding": "teluguakademi.telangana.gov.in",
+    "id": "cert_commonName",
+    "severity": "OK"
+  },
+  {
+    "finding": "teluguakademi.telangana.gov.in",
+    "id": "cert_commonName_wo_SNI",
+    "severity": "INFO"
+  },
+  {
+    "finding": "N/A",
+    "id": "cert_compression",
+    "severity": "INFO"
+  },
+  {
+    "finding": "http://yr2.c.lencr.org/62.crl",
+    "id": "cert_crlDistributionPoints",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not present",
+    "id": "cert_eTLS",
+    "severity": "INFO"
+  },
+  {
+    "finding": "TLS Web Server Authentication",
+    "id": "cert_extKeyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "certificate has no extended life time according to browser forum",
+    "id": "cert_extlifeSpan",
+    "severity": "OK"
+  },
+  {
+    "finding": "383AE78C96E47537E40A24A9B2A3F98E8A69FD71",
+    "id": "cert_fingerprintSHA1",
+    "severity": "INFO"
+  },
+  {
+    "finding": "7AAD3F4777DF7453E695687947C57AA68886663F0DF1E17B660DFB2219741D8C",
+    "id": "cert_fingerprintSHA256",
+    "severity": "INFO"
+  },
+  {
+    "finding": "RSA 2048 bits (exponent is 65537)",
+    "id": "cert_keySize",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Digital Signature, Key Encipherment",
+    "id": "cert_keyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_mustStapleExtension",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2027-01-13 09:06",
+    "id": "cert_notAfter",
+    "severity": "OK"
+  },
+  {
+    "finding": "2026-10-15 09:06",
+    "id": "cert_notBefore",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1",
+    "id": "cert_numbers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_ocspURL",
+    "severity": "INFO"
+  },
+  {
+    "finding": "0585B72A86EB03333A5BBF7F98D2AEC52E3D",
+    "id": "cert_serialNumber",
+    "severity": "INFO"
+  },
+  {
+    "finding": "18",
+    "id": "cert_serialNumberLen",
+    "severity": "INFO"
+  },
+  {
+    "finding": "SHA256 with RSA",
+    "id": "cert_signatureAlgorithm",
+    "severity": "OK"
+  },
+  {
+    "finding": "teluguakademi.telangana.gov.in",
+    "id": "cert_subjectAltName",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Ok via SAN and CN (same w/o SNI)",
+    "id": "cert_trust",
+    "severity": "OK"
+  },
+  {
+    "finding": "yes (certificate extension)",
+    "id": "certificate_transparency",
+    "severity": "OK"
+  },
+  {
+    "finding": "1",
+    "id": "certs_countServer",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "certs_list_ordering_problem",
+    "severity": "INFO"
+  },
+  {
+    "finding": "intermediate certificate(s) is/are ok",
+    "id": "intermediate_cert_badOCSP",
+    "severity": "OK"
+  }
+]

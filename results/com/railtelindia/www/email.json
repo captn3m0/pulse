@@ -1,0 +1,24 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "s1",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; pct=100; rua=mailto:abuse@railtel.in; ruf=mailto:abuse@railtel.in"
+  ],
+  "domain": "railtelindia.com",
+  "mta_sts": [],
+  "mx": [
+    "mx.zoho.in",
+    "mx2.zoho.in",
+    "mx3.zoho.in"
+  ],
+  "spf": [
+    "v=spf1  include:one.zoho.in +a +mx +ip4:203.153.43.55 +ip4:10.31.141.36 +ip4:103.127.140.55 +ip4:103.208.108.225 +ip4:103.208.108.231  +ip4:103.127.140.225 -all"
+  ],
+  "tls_rpt": []
+}

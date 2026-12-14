@@ -1,0 +1,28 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "mail",
+      "type": "rsa"
+    },
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "s1",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1;p=reject;rua=mailto:dmarc@optcl.co.in;ruf=mailto:dmarc@optcl.co.in;fo=1"
+  ],
+  "domain": "optcl.co.in",
+  "mta_sts": [],
+  "mx": [
+    "mail.rediffmailpro.com"
+  ],
+  "spf": [
+    "v=spf1 redirect=_spf.rediffmailpro.com"
+  ],
+  "tls_rpt": []
+}

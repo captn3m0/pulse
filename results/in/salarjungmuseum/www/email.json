@@ -1,0 +1,15 @@
+{
+  "dkim": [],
+  "dmarc": [
+    "v=DMARC1;p=quarantine;sp=none;adkim=r;aspf=r;pct=100;fo=0;rf=afrf;ri=86400"
+  ],
+  "domain": "salarjungmuseum.in",
+  "mta_sts": [],
+  "mx": [
+    "mail.salarjungmuseum.in"
+  ],
+  "spf": [
+    "v=spf1 +a +mx include:relay.mailbaby.net  ~all"
+  ],
+  "tls_rpt": []
+}

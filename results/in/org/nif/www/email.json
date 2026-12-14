@@ -1,0 +1,24 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [],
+  "domain": "nif.org.in",
+  "mta_sts": [],
+  "mx": [
+    "alt1.aspmx.l.google.com",
+    "alt2.aspmx.l.google.com",
+    "alt3.aspmx.l.google.com",
+    "alt4.aspmx.l.google.com",
+    "aspmx.l.google.com"
+  ],
+  "spf": [
+    "v=spf1 ip4:216.10.250.246 ip4:43.225.54.151 +a +mx ~all"
+  ],
+  "tls_rpt": []
+}

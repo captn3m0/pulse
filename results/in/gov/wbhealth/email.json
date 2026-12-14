@@ -1,0 +1,22 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "dkim",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1;p=quarantine;rua=mailto:admin@wbhealth.gov.in;ruf=mailto:admin@wbhealth.gov.in;fo=1"
+  ],
+  "domain": "wbhealth.gov.in",
+  "mta_sts": [],
+  "mx": [
+    "mail.wbhealth.gov.in"
+  ],
+  "spf": [
+    "v=spf1 ip4:117.250.96.111 ip4:117.250.96.0/26 ip4:14.139.216.60 ~all"
+  ],
+  "tls_rpt": []
+}

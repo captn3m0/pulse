@@ -1,0 +1,162 @@
+[
+  {
+    "finding": "not checked IP address scan, no domain to query",
+    "id": "DNS_CAArecord",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "OCSP_stapling",
+    "severity": "LOW"
+  },
+  {
+    "finding": "-----BEGIN CERTIFICATE----- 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 -----END CERTIFICATE-----",
+    "id": "cert",
+    "severity": "INFO"
+  },
+  {
+    "finding": "GlobalSign RSA OV SSL CA 2018 (GlobalSign nv-sa from BE)",
+    "id": "cert_caIssuers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "cert_certificatePolicies_EV",
+    "severity": "INFO"
+  },
+  {
+    "finding": "failed (chain incomplete).",
+    "id": "cert_chain_of_trust",
+    "severity": "CRITICAL"
+  },
+  {
+    "finding": "*.amu.ac.in",
+    "id": "cert_commonName",
+    "severity": "OK"
+  },
+  {
+    "finding": "*.amu.ac.in",
+    "id": "cert_commonName_wo_SNI",
+    "severity": "INFO"
+  },
+  {
+    "finding": "http://crl.globalsign.com/gsrsaovsslca2018.crl",
+    "id": "cert_crlDistributionPoints",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not present",
+    "id": "cert_eTLS",
+    "severity": "INFO"
+  },
+  {
+    "finding": "TLS Web Server Authentication, TLS Web Client Authentication",
+    "id": "cert_extKeyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "certificate has no extended life time according to browser forum",
+    "id": "cert_extlifeSpan",
+    "severity": "OK"
+  },
+  {
+    "finding": "1F645C8F7B8DEF2BF95F7232704C80D6D3C0F731",
+    "id": "cert_fingerprintSHA1",
+    "severity": "INFO"
+  },
+  {
+    "finding": "712FD9C541FC37F1BA9858F6FB986035F90F9E4711D88C654B6D48DD6AF9ADB5",
+    "id": "cert_fingerprintSHA256",
+    "severity": "INFO"
+  },
+  {
+    "finding": "RSA 4096 bits (exponent is 65537)",
+    "id": "cert_keySize",
+    "severity": "OK"
+  },
+  {
+    "finding": "Digital Signature, Key Encipherment",
+    "id": "cert_keyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_mustStapleExtension",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2026-12-16 15:26",
+    "id": "cert_notAfter",
+    "severity": "HIGH"
+  },
+  {
+    "finding": "2025-11-19 05:52",
+    "id": "cert_notBefore",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1",
+    "id": "cert_numbers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "http://ocsp.globalsign.com/gsrsaovsslca2018",
+    "id": "cert_ocspURL",
+    "severity": "INFO"
+  },
+  {
+    "finding": "4EDC7DA88771F12724DD7705",
+    "id": "cert_serialNumber",
+    "severity": "INFO"
+  },
+  {
+    "finding": "12",
+    "id": "cert_serialNumberLen",
+    "severity": "INFO"
+  },
+  {
+    "finding": "SHA256 with RSA",
+    "id": "cert_signatureAlgorithm",
+    "severity": "OK"
+  },
+  {
+    "finding": "*.amu.ac.in amu.ac.in",
+    "id": "cert_subjectAltName",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Ok via SAN wildcard and CN wildcard (same w/o SNI)",
+    "id": "cert_trust",
+    "severity": "OK"
+  },
+  {
+    "finding": "trust is via wildcard",
+    "id": "cert_trust_wildcard",
+    "severity": "LOW"
+  },
+  {
+    "finding": "none",
+    "id": "certificate_compression",
+    "severity": "INFO"
+  },
+  {
+    "finding": "yes (certificate extension)",
+    "id": "certificate_transparency",
+    "severity": "OK"
+  },
+  {
+    "finding": "1",
+    "id": "certs_countServer",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "certs_list_ordering_problem",
+    "severity": "INFO"
+  },
+  {
+    "finding": "intermediate certificate(s) is/are ok",
+    "id": "intermediate_cert_badOCSP",
+    "severity": "OK"
+  }
+]

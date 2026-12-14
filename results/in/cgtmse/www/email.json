@@ -1,0 +1,28 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "selector1",
+      "type": "rsa"
+    },
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "selector2",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; fo=0; pct=100;  rua=mailto:harishg@cgtmse.in,mailto:95PBzrvSuI@rua.kdmarc.com;  ruf=mailto:harishg@cgtmse.in,mailto:95PBzrvSuI@ruf.kdmarc.com;"
+  ],
+  "domain": "cgtmse.in",
+  "mta_sts": [],
+  "mx": [
+    "cgtmse-in.mail.protection.outlook.com"
+  ],
+  "spf": [
+    "v=spf1 include:spf.protection.outlook.com ip4:144.24.116.73 ip4:144.24.101.114 ip4:140.245.19.114 ip4:168.245.74.19 -all"
+  ],
+  "tls_rpt": []
+}

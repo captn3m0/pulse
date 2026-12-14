@@ -10,17 +10,17 @@
     "severity": "LOW"
   },
   {
-    "finding": "Unexpected 503 Service Unavailable @ '/'",
+    "finding": "302 Found ('/')",
     "id": "HTTP_status_code",
-    "severity": "WARN"
+    "severity": "INFO"
   },
   {
-    "finding": "No application banner found",
+    "finding": "X-Powered-By: JSP/2.3",
     "id": "banner_application",
     "severity": "INFO"
   },
   {
-    "finding": "--",
+    "finding": "Via: 1.1 ID-7716077376310423 uproxy-5",
     "id": "banner_reverseproxy",
     "severity": "INFO"
   },
@@ -28,6 +28,16 @@
     "finding": "No Server banner line in header, interesting!",
     "id": "banner_server",
     "severity": "INFO"
+  },
+  {
+    "finding": "1/1 at '/' marked as HttpOnly (30x detected, better try target URL of 30x)",
+    "id": "cookie_httponly",
+    "severity": "INFO"
+  },
+  {
+    "finding": "All (1) at '/' marked as secure",
+    "id": "cookie_secure",
+    "severity": "OK"
   },
   {
     "finding": "--",

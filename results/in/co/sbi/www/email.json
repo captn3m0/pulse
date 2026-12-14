@@ -1,0 +1,32 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "selector1",
+      "type": "rsa"
+    },
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "selector2",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1;p=reject;rua=mailto:dmarc.alerts@sbi.co.in;ruf=mailto:dmarc.ruf@sbi.co.in;fo=1"
+  ],
+  "domain": "sbi.co.in",
+  "mta_sts": [
+    "v=STSv1; id=20260703"
+  ],
+  "mx": [
+    "sbi-co-in.mail.protection.outlook.com"
+  ],
+  "spf": [
+    "v=spf1 ip4:175.158.69.0/19 ip4:175.158.69.32/29 ip4:175.158.67.62/29 ip4:202.162.236.62/29 include:spf.protection.outlook.com -all"
+  ],
+  "tls_rpt": [
+    "v=TLSRPTv1;rua=mailto:office365.l2@sbi.co.in"
+  ]
+}

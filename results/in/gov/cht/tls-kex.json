@@ -1,8 +1,8 @@
 [
   {
-    "finding": "offered",
+    "finding": "No ciphers supporting Forward Secrecy offered",
     "id": "FS",
-    "severity": "OK"
+    "severity": "MEDIUM"
   },
   {
     "finding": "",
@@ -15,14 +15,44 @@
     "severity": "MEDIUM"
   },
   {
-    "finding": "",
-    "id": "FS_TLS12_sig_algs",
-    "severity": "CRITICAL"
+    "finding": "not offered",
+    "id": "cipherlist_3DES_IDEA",
+    "severity": "INFO"
   },
   {
-    "finding": "ECDHE-RSA-AES256-GCM-SHA384 ECDHE-RSA-AES256-SHA384 ECDHE-RSA-AES256-SHA DHE-RSA-AES256-GCM-SHA384 ECDHE-RSA-CHACHA20-POLY1305 DHE-RSA-CHACHA20-POLY1305",
-    "id": "FS_ciphers",
+    "finding": "not offered",
+    "id": "cipherlist_EXPORT",
+    "severity": "OK"
+  },
+  {
+    "finding": "not offered",
+    "id": "cipherlist_LOW",
+    "severity": "OK"
+  },
+  {
+    "finding": "not offered",
+    "id": "cipherlist_NULL",
+    "severity": "OK"
+  },
+  {
+    "finding": "not offered",
+    "id": "cipherlist_OBSOLETED",
     "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "cipherlist_STRONG_FS",
+    "severity": "MEDIUM"
+  },
+  {
+    "finding": "not offered",
+    "id": "cipherlist_STRONG_NOFS",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "cipherlist_aNULL",
+    "severity": "OK"
   },
   {
     "finding": "No 128 cipher limit bug",

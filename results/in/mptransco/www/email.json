@@ -1,0 +1,16 @@
+{
+  "dkim": [],
+  "dmarc": [
+    "v=DMARC1; p=reject; rua=mailto:pmaster-wlist@mptransco.in; ruf=mailto:pmaster-wlist@mptransco.in; pct=100; adkim=s; aspf=s"
+  ],
+  "domain": "mptransco.in",
+  "mta_sts": [],
+  "mx": [
+    "mailstore1.secureserver.net",
+    "smtp.secureserver.net"
+  ],
+  "spf": [
+    "v=spf1 a:mptransco.nic.in ~all"
+  ],
+  "tls_rpt": []
+}

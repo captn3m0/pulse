@@ -1,0 +1,62 @@
+[
+  {
+    "finding": "style-src 'self' 'unsafe-inline' https://translation-plugin.bhashini.co.in https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https://translation-plugin.bhashini.co.in https://api.twitter.com https://syndication.twitter.com; frame-src 'self' https://www.youtube.com https://www.google.com https://platform.twitter.com; object-src 'none'; img-src 'self' data: https://translation-plugin.bhashini.co.in https://pbs.twimg.com https://abs.twimg.com; frame-ancestors 'self'; form-action 'self'; default-src 'self'; script-src 'self' https://translation-plugin.bhashini.co.in https://www.youtube.com https://www.google.com https://platform.twitter.com https://cdn.syndication.twimg.com 'nonce-pwm97UbDkKhkgMXOUu9i1Q=='; base-uri 'self'",
+    "id": "Content-Security-Policy",
+    "severity": "OK"
+  },
+  {
+    "finding": "No support for HTTP Public Key Pinning",
+    "id": "HPKP",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "HSTS",
+    "severity": "LOW"
+  },
+  {
+    "finding": "200 OK ('/')",
+    "id": "HTTP_status_code",
+    "severity": "INFO"
+  },
+  {
+    "finding": "same-origin",
+    "id": "Referrer-Policy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "nosniff",
+    "id": "X-Content-Type-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "DENY",
+    "id": "X-Frame-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "No application banner found",
+    "id": "banner_application",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "banner_reverseproxy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "nginx",
+    "id": "banner_server",
+    "severity": "INFO"
+  },
+  {
+    "finding": "All (1) at '/' marked as HttpOnly",
+    "id": "cookie_httponly",
+    "severity": "OK"
+  },
+  {
+    "finding": "All (1) at '/' marked as secure",
+    "id": "cookie_secure",
+    "severity": "OK"
+  }
+]

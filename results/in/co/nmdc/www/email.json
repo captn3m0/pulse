@@ -1,0 +1,22 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "selector1",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; rua=mailto:hohelpdesk@nmdc.co.in; ruf=mailto:hohelpdesk@nmdc.co.in;"
+  ],
+  "domain": "nmdc.co.in",
+  "mta_sts": [],
+  "mx": [
+    "mail.nmdc.co.in"
+  ],
+  "spf": [
+    "v=spf1 ip4:14.143.12.11 ip4:47.29.69.66 ip4:14.143.12.26 include:spf.protection.outlook.com ~all"
+  ],
+  "tls_rpt": []
+}

@@ -1,0 +1,38 @@
+{
+  "dkim": [],
+  "dmarc": [
+    "v=DMARC1; p=reject; sp=reject; adkim=s; aspf=s; rua=mailto:mailreports@incometax.gov.in"
+  ],
+  "domain": "incometax.gov.in",
+  "mta_sts": [],
+  "mx": [
+    "bcpsmtp01.incometax.gov.in",
+    "bcpsmtp02.incometax.gov.in",
+    "bcpsmtp03.incometax.gov.in",
+    "bcpsmtp04.incometax.gov.in",
+    "bcpsmtp05.incometax.gov.in",
+    "bcpsmtp06.incometax.gov.in",
+    "dc1smtp01.incometax.gov.in",
+    "dc1smtp02.incometax.gov.in",
+    "dc1smtp03.incometax.gov.in",
+    "dc1smtp04.incometax.gov.in",
+    "dc1smtp05.incometax.gov.in",
+    "dc1smtp06.incometax.gov.in",
+    "dc2smtp01.incometax.gov.in",
+    "dc2smtp02.incometax.gov.in",
+    "dc2smtp03.incometax.gov.in",
+    "dc2smtp04.incometax.gov.in",
+    "dc2smtp05.incometax.gov.in",
+    "dc2smtp06.incometax.gov.in",
+    "pdcsmtp12.incometax.gov.in",
+    "pdcsmtp13.incometax.gov.in",
+    "pdcsmtp14.incometax.gov.in",
+    "pdcsmtp15.incometax.gov.in",
+    "pdcsmtp16.incometax.gov.in",
+    "pdcsmtp17.incometax.gov.in"
+  ],
+  "spf": [
+    "v=spf1 ip4:115.113.240.236  ip4:115.113.240.237  ip4:115.113.240.238  ip4:182.73.78.12  ip4:182.73.78.13  ip4:182.73.78.14 ip4:202.54.84.196  ip4:202.54.84.197  ip4:202.54.84.198 ip4:125.18.72.180  ip4:125.18.72.181  ip4:125.18.72.182  -all"
+  ],
+  "tls_rpt": []
+}

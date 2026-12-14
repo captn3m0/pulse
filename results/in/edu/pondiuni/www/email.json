@@ -1,0 +1,22 @@
+{
+  "dkim": [
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "google",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=reject; rua=mailto:dmarc@pondiuni.edu.in; pct=100; adkim=s; aspf=s"
+  ],
+  "domain": "pondiuni.edu.in",
+  "mta_sts": [],
+  "mx": [
+    "smtp.google.com"
+  ],
+  "spf": [
+    "v=spf1 include:_spf.google.com ~all"
+  ],
+  "tls_rpt": []
+}

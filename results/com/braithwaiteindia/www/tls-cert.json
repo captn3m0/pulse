@@ -1,0 +1,212 @@
+[
+  {
+    "finding": "not checked IP address scan, no domain to query",
+    "id": "DNS_CAArecord",
+    "severity": "INFO"
+  },
+  {
+    "finding": "offered",
+    "id": "OCSP_stapling",
+    "severity": "OK"
+  },
+  {
+    "finding": "-----BEGIN CERTIFICATE----- MIIE9zCCBJ2gAwIBAgIQLobJulla0fTkq+5UmMH83DAKBggqhkjOPQQDAjBdMQswCQYDVQQGEwJVUzEUMBIGA1UEChMLY1BhbmVsLCBMTEMxODA2BgNVBAMTL2NQYW5lbCBFQ0MgRG9tYWluIFZhbGlkYXRpb24gU2VjdXJlIFNlcnZlciBDQSAzMB4XDTI2MTAxOTAwMDAwMFoXDTI3MDExNzIzNTk1OVowHzEdMBsGA1UEAxMUYnJhaXRod2FpdGVpbmRpYS5jb20wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDLDOUNCxpT1nJbtnMu0OT1WLhPc9rjigNmFSYEwdtD7cOBqOFP/9CmyuukrTM95km46soa9cw3tmitJRG4dJT1chHW3JJ9cJCgtF0vNFRRyEAV6/u+ZTKwXJ5yOLMoUnRNLMOxTDfLTltS/2pBFs/JZtsCJ+Y+r9HTxx6z+b+gKqRhxgaGE6vwuyOBCRrq0rOVK9CkyKf2lQfoAzV5bWdg7tm/YPiKOLwg4X8eJhAJxBp3iwPHBueqgUj9vey9SZ9m1ekwqFQUUB/ceJKAfm362/j0el6aCnoEelb8ftzhbGNF86GqUMgG34VIrFKgX2vZFgPqrHULdhyXDWRIOjvbAgMBAAGjggKwMIICrDAfBgNVHSMEGDAWgBSX2c9adqnTNsIStIYCYTKNFsBaETAdBgNVHQ4EFgQU7Msqg2/mqA8M9rKVHG79uXSehCYwDgYDVR0PAQH/BAQDAgWgMAwGA1UdEwEB/wQCMAAwEwYDVR0lBAwwCgYIKwYBBQUHAwEwEwYDVR0gBAwwCjAIBgZngQwBAgEwgYQGCCsGAQUFBwEBBHgwdjBPBggrBgEFBQcwAoZDaHR0cDovL2NydC5zZWN0aWdvLmNvbS9jUGFuZWxFQ0NEb21haW5WYWxpZGF0aW9uU2VjdXJlU2VydmVyQ0EzLmNydDAjBggrBgEFBQcwAYYXaHR0cDovL29jc3Auc2VjdGlnby5jb20wgYsGA1UdEQSBgzCBgIIUYnJhaXRod2FpdGVpbmRpYS5jb22CJGJyYWl0aHdhaXRlaW5kaWEuYnJhaXRod2FpdGVpbmRpYS5pboIod3d3LmJyYWl0aHdhaXRlaW5kaWEuYnJhaXRod2FpdGVpbmRpYS5pboIYd3d3LmJyYWl0aHdhaXRlaW5kaWEuY29tMIIBCwYKKwYBBAHWeQIEAgSB/ASB+QD3AHUAABpdGhwtk3W2SFV4+C9xoa5u7zl9KXyK4xV7yt7hoB4AAAGhVXuVWAAABAMARjBEAiAhGkNul/my8FgRj36f+RJNjZpfJWaRW5Dn2q6hie0idwIga8hM3qh/4q5cLDJFmb5wn5NQlvwFsV6Rukq7UW5fX2oAfgBZbmwzhpSyWXKiVsig6N2QSnboCD3ahzsBCDgoFDzuWQAAAaFVe5gCAAgAAAUAEJsBiwQDAEcwRQIgcocTVs80kEUiQ1a+kva2YzbqoEPQdcDNYgIf3RQyNcwCIQDCgn5usLA0UuNNEMbPzlzN3L+8M5xPYZgTLiNclFXR3DAKBggqhkjOPQQDAgNIADBFAiEAmVJS4dDXtf8cJxsP4CY7mLLx3slwzxNBUmQ0JSY+IK4CIEg/cjmwm1jwqLnIYGWduHumXTzizugq6VBbjHrhbw7u -----END CERTIFICATE-----",
+    "id": "cert",
+    "severity": "INFO"
+  },
+  {
+    "finding": "cPanel ECC Domain Validation Secure Server CA 3 (cPanel, LLC from US)",
+    "id": "cert_caIssuers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "cert_certificatePolicies_EV",
+    "severity": "INFO"
+  },
+  {
+    "finding": "passed.",
+    "id": "cert_chain_of_trust",
+    "severity": "OK"
+  },
+  {
+    "finding": "braithwaiteindia.com",
+    "id": "cert_commonName",
+    "severity": "OK"
+  },
+  {
+    "finding": "myadmin.braithwaiteindia.in",
+    "id": "cert_commonName_wo_SNI",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_crlDistributionPoints",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not present",
+    "id": "cert_eTLS",
+    "severity": "INFO"
+  },
+  {
+    "finding": "TLS Web Server Authentication",
+    "id": "cert_extKeyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "certificate has no extended life time according to browser forum",
+    "id": "cert_extlifeSpan",
+    "severity": "OK"
+  },
+  {
+    "finding": "6BA4F0E79EEEC8D610FE3B563023B406503C2783",
+    "id": "cert_fingerprintSHA1",
+    "severity": "INFO"
+  },
+  {
+    "finding": "9C7F5F157F2D1CC61E8E38099C888473544AFAF8C48DB6BCF8543163942FC151",
+    "id": "cert_fingerprintSHA256",
+    "severity": "INFO"
+  },
+  {
+    "finding": "RSA 2048 bits (exponent is 65537)",
+    "id": "cert_keySize",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Digital Signature, Key Encipherment",
+    "id": "cert_keyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_mustStapleExtension",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2027-01-17 23:59",
+    "id": "cert_notAfter",
+    "severity": "MEDIUM"
+  },
+  {
+    "finding": "2026-10-19 00:00",
+    "id": "cert_notBefore",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1",
+    "id": "cert_numbers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not revoked",
+    "id": "cert_ocspRevoked",
+    "severity": "OK"
+  },
+  {
+    "finding": "http://ocsp.sectigo.com",
+    "id": "cert_ocspURL",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2E86C9BA595AD1F4E4ABEE5498C1FCDC",
+    "id": "cert_serialNumber",
+    "severity": "INFO"
+  },
+  {
+    "finding": "16",
+    "id": "cert_serialNumberLen",
+    "severity": "INFO"
+  },
+  {
+    "finding": "ECDSA with SHA256",
+    "id": "cert_signatureAlgorithm",
+    "severity": "OK"
+  },
+  {
+    "finding": "braithwaiteindia.com braithwaiteindia.braithwaiteindia.in www.braithwaiteindia.braithwaiteindia.in www.braithwaiteindia.com",
+    "id": "cert_subjectAltName",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Ok via SAN (SNI mandatory)",
+    "id": "cert_trust",
+    "severity": "OK"
+  },
+  {
+    "finding": "none",
+    "id": "certificate_compression",
+    "severity": "INFO"
+  },
+  {
+    "finding": "yes (certificate extension)",
+    "id": "certificate_transparency",
+    "severity": "OK"
+  },
+  {
+    "finding": "3",
+    "id": "certs_countServer",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "certs_list_ordering_problem",
+    "severity": "INFO"
+  },
+  {
+    "finding": "-----BEGIN CERTIFICATE----- MIIDVzCCAtygAwIBAgIRAPOc6DzbAxj7pcvQwmVLd5EwCgYIKoZIzj0EAwMwXzELMAkGA1UEBhMCR0IxGDAWBgNVBAoTD1NlY3RpZ28gTGltaXRlZDE2MDQGA1UEAxMtU2VjdGlnbyBQdWJsaWMgU2VydmVyIEF1dGhlbnRpY2F0aW9uIFJvb3QgRTQ2MB4XDTI0MDEzMTAwMDAwMFoXDTM0MDEzMDIzNTk1OVowXTELMAkGA1UEBhMCVVMxFDASBgNVBAoTC2NQYW5lbCwgTExDMTgwNgYDVQQDEy9jUGFuZWwgRUNDIERvbWFpbiBWYWxpZGF0aW9uIFNlY3VyZSBTZXJ2ZXIgQ0EgMzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABK5UO8GB+wMjQpDWcSKxCXP5vBjZhTd51S9Hogop6Vf3mweGzcOBJAnm8OYSEeeC7+pdwIl7msh7CPst31p+N2KjggF5MIIBdTAfBgNVHSMEGDAWgBTRItpMWfFLXyY4qp3W7usNw/upYTAdBgNVHQ4EFgQUl9nPWnap0zbCErSGAmEyjRbAWhEwDgYDVR0PAQH/BAQDAgGGMBIGA1UdEwEB/wQIMAYBAf8CAQAwHQYDVR0lBBYwFAYIKwYBBQUHAwEGCCsGAQUFBwMCMBMGA1UdIAQMMAowCAYGZ4EMAQIBMFQGA1UdHwRNMEswSaBHoEWGQ2h0dHA6Ly9jcmwuc2VjdGlnby5jb20vU2VjdGlnb1B1YmxpY1NlcnZlckF1dGhlbnRpY2F0aW9uUm9vdEU0Ni5jcmwwgYQGCCsGAQUFBwEBBHgwdjBPBggrBgEFBQcwAoZDaHR0cDovL2NydC5zZWN0aWdvLmNvbS9TZWN0aWdvUHVibGljU2VydmVyQXV0aGVudGljYXRpb25Sb290RTQ2LnA3YzAjBggrBgEFBQcwAYYXaHR0cDovL29jc3Auc2VjdGlnby5jb20wCgYIKoZIzj0EAwMDaQAwZgIxAMEwP/HaIUsz03N7M0JX1BvvPNUUsK9jiLzPZg+4dVTdJAvQh29ScHgx8L67SC1jVQIxAJwPM7f+BKARnw2spNgq3JaJ2HkDopkYcpHmNuncbnINBGUktiV9AN8nshssv4wG3g== -----END CERTIFICATE-----",
+    "id": "intermediate_cert <#1>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "-----BEGIN CERTIFICATE----- MIIDMjCCArmgAwIBAgIQISwvcEiCRbT5279gJRk3ejAKBggqhkjOPQQDAzCBhTELMAkGA1UEBhMCR0IxGzAZBgNVBAgTEkdyZWF0ZXIgTWFuY2hlc3RlcjEQMA4GA1UEBxMHU2FsZm9yZDEaMBgGA1UEChMRQ09NT0RPIENBIExpbWl0ZWQxKzApBgNVBAMTIkNPTU9ETyBFQ0MgQ2VydGlmaWNhdGlvbiBBdXRob3JpdHkwHhcNMjEwMzIyMDAwMDAwWhcNMzgwMTE4MjM1OTU5WjBfMQswCQYDVQQGEwJHQjEYMBYGA1UEChMPU2VjdGlnbyBMaW1pdGVkMTYwNAYDVQQDEy1TZWN0aWdvIFB1YmxpYyBTZXJ2ZXIgQXV0aGVudGljYXRpb24gUm9vdCBFNDYwdjAQBgcqhkjOPQIBBgUrgQQAIgNiAAR2+pmpbiDt+dd34wc7qNs9Xzjoq1WmVk/WSOrsfy2qw7LFeeyZYX8QeccCWvkEN/U0NSt3zn8gj1KjAIns1aeibVvjS5KToID1AZTc8GgHHs3u/iVStSBDHBv+6xnOQ6OjggERMIIBDTAfBgNVHSMEGDAWgBR1cacZSBm8nZ3qQUfflMRId5nTeTAdBgNVHQ4EFgQU0SLaTFnxS18mOKqd1u7rDcP7qWEwDgYDVR0PAQH/BAQDAgGGMA8GA1UdEwEB/wQFMAMBAf8wEwYDVR0lBAwwCgYIKwYBBQUHAwEwEQYDVR0gBAowCDAGBgRVHSAAMEwGA1UdHwRFMEMwQaA/oD2GO2h0dHA6Ly9jcmwuY29tb2RvY2EuY29tL0NPTU9ET0VDQ0NlcnRpZmljYXRpb25BdXRob3JpdHkuY3JsMDQGCCsGAQUFBwEBBCgwJjAkBggrBgEFBQcwAYYYaHR0cDovL29jc3AuY29tb2RvY2EuY29tMAoGCCqGSM49BAMDA2cAMGQCMDNIwp7EGyzcbQQ8iEEjfm8QZMOpt8aqwdAPo3cE4m0x4wLuO8iPiFA/2l0KWmIhYAIwJk97+kteNkjA5D9R2r5Lt8Nu7ZzQ/3LyGlOLXf+k7kAwM53pporSFcyBZ1PK5yO3 -----END CERTIFICATE-----",
+    "id": "intermediate_cert <#2>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "intermediate certificate(s) is/are ok",
+    "id": "intermediate_cert_badOCSP",
+    "severity": "OK"
+  },
+  {
+    "finding": "cPanel ECC Domain Validation Secure Server CA 3 <-- Sectigo Public Server Authentication Root E46",
+    "id": "intermediate_cert_chain <#1>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Sectigo Public Server Authentication Root E46 <-- COMODO ECC Certification Authority",
+    "id": "intermediate_cert_chain <#2>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "51BD8C23F31269463859C1D5BA099A26BA965D94A0F6AF573F95E1976F1C67E0",
+    "id": "intermediate_cert_fingerprintSHA256 <#1>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "81C46F95EEF5683EF15ACDDD9AEC5A20BF22B6B5C048FE1AC95297FBED949F2A",
+    "id": "intermediate_cert_fingerprintSHA256 <#2>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2034-01-30 23:59",
+    "id": "intermediate_cert_notAfter <#1>",
+    "severity": "OK"
+  },
+  {
+    "finding": "2038-01-18 23:59",
+    "id": "intermediate_cert_notAfter <#2>",
+    "severity": "OK"
+  },
+  {
+    "finding": "2024-01-31 00:00",
+    "id": "intermediate_cert_notBefore <#1>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2021-03-22 00:00",
+    "id": "intermediate_cert_notBefore <#2>",
+    "severity": "INFO"
+  }
+]

@@ -1,0 +1,24 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [],
+  "domain": "suniv.ac.in",
+  "mta_sts": [],
+  "mx": [
+    "alt1.aspmx.l.google.com",
+    "alt2.aspmx.l.google.com",
+    "alt3.aspmx.l.google.com",
+    "alt4.aspmx.l.google.com",
+    "aspmx.l.google.com"
+  ],
+  "spf": [
+    "v=spf1 ip4:65.20.83.42 +a +mx +ip4:65.20.73.59 +ip4:13.200.32.57 +ip4:13.127.217.39 +ip4:13.127.217.39 +ip4:68.178.160.201 +ip4:148.72.247.214 +ip4:148.66.135.232 +ip4:10.217.130.244 +ip4:166.62.101.60 ~all"
+  ],
+  "tls_rpt": []
+}

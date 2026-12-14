@@ -1,0 +1,16 @@
+{
+  "dkim": [],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; rua=mailto:it@wapcos.co.in; ruf=mailto:it@wapcos.co.in; fo=1"
+  ],
+  "domain": "wapcos.co.in",
+  "mta_sts": [],
+  "mx": [
+    "mail01.wapcos.co.in",
+    "webmail.wapcos.co.in"
+  ],
+  "spf": [
+    "v=spf1 mx ip4:49.249.224.53 ip4:180.151.0.253 ip4:49.249.224.51 ip4:180.151.0.251 ~all"
+  ],
+  "tls_rpt": []
+}

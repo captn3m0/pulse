@@ -1,0 +1,28 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "selector1",
+      "type": "rsa"
+    },
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "selector2",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; pct=100; rua=mailto:sonata_ga@wbsedcl.in; ruf=mailto:sonata_ga@wbsedcl.in"
+  ],
+  "domain": "wbsedcl.in",
+  "mta_sts": [],
+  "mx": [
+    "wbsedcl-in.mail.protection.outlook.com"
+  ],
+  "spf": [
+    "v=spf1 a:smtpavpr.wbsedcl.in mx ip4:1.7.209.205 ip4:122.15.179.10 include:spf.protection.outlook.com ~all"
+  ],
+  "tls_rpt": []
+}

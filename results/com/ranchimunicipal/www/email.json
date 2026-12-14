@@ -1,0 +1,19 @@
+{
+  "dkim": [],
+  "dmarc": [
+    "v=DMARC1; p=none"
+  ],
+  "domain": "ranchimunicipal.com",
+  "mta_sts": [],
+  "mx": [
+    "alt1.aspmx.l.google.com",
+    "alt2.aspmx.l.google.com",
+    "alt3.aspmx.l.google.com",
+    "alt4.aspmx.l.google.com",
+    "aspmx.l.google.com"
+  ],
+  "spf": [
+    "v=spf1 +a +mx +a:host1.dnscake.net -all"
+  ],
+  "tls_rpt": []
+}

@@ -1,0 +1,22 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=none; rua=mailto:e8f82e9e@mxtoolbox.dmarc-report.com; ruf=mailto:e8f82e9e@forensics.dmarc-report.com; fo=1"
+  ],
+  "domain": "ihmctan.edu",
+  "mta_sts": [],
+  "mx": [
+    "ihmctan.edu"
+  ],
+  "spf": [
+    "v=spf1 ip4:69.46.29.54 include:spf-c.mailbaby.net a mx ~all"
+  ],
+  "tls_rpt": []
+}

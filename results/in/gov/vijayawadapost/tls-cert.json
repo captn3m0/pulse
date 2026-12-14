@@ -1,0 +1,167 @@
+[
+  {
+    "finding": "not checked IP address scan, no domain to query",
+    "id": "DNS_CAArecord",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "OCSP_stapling",
+    "severity": "INFO"
+  },
+  {
+    "finding": "-----BEGIN CERTIFICATE----- MIIDYDCCAkigAwIBAgIUU3Zu9HbzByjp5SWqrDravq46nc4wDQYJKoZIhvcNAQELBQAwIDEeMBwGA1UEAwwVdmlqYXlhd2FkYXBvc3QuZ292LmluMB4XDTI2MTExNzA2NDgzM1oXDTI3MTExNzA2NDgzM1owIDEeMBwGA1UEAwwVdmlqYXlhd2FkYXBvc3QuZ292LmluMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEApeZ3hNqDUp2SAtmdVtpZwEaJcfFOMp4T2I57EPFyuQ+IRkCb3GodHJDYs5HI5sh0WzPfzfphK8V6a25XNnVmfwkJHuTzNK+omd03p5DZqYhhggN9NlECwefITv8Phkc76nOoF8R2zy4EEAGAQ4IjQqBmMnI3vioiVbHZnoRd/+FvVO5SGe+CsHy+iwuJJgsLFH04YoGf/6ii2U4FwT4QPWZSj1l26YerrYJC8jV9j7905P2jB3PVpuYuh0UC1FtMpQ2Nb8EE+LKmstEIEBYjsPj1Wcs7F9nftVnLHep13v6OBi1A/GSetv3ONOtl9p56EPmZ1kkpRJa7Go05p/Vo+wIDAQABo4GRMIGOMB0GA1UdDgQWBBQhp6vR1pRqYMa7olYmHBFO08LbyDAfBgNVHSMEGDAWgBQhp6vR1pRqYMa7olYmHBFO08LbyDAPBgNVHRMBAf8EBTADAQH/MDsGA1UdEQQ0MDKCFXZpamF5YXdhZGFwb3N0Lmdvdi5pboIZd3d3LnZpamF5YXdhZGFwb3N0Lmdvdi5pbjANBgkqhkiG9w0BAQsFAAOCAQEAdo5niuZ90CVPUzMNmM4F3Pi1PlxNZ9x9Q0lvFWpWymcWbd8YOctaTyxwmcfvpEhYgqnM+gVRir9HJmnJh4/quTERKSt7do3iubMBAXUXMH4dPKIw4mv+AaPM88VBMHBINfgxsG4ifDuXQI8npWITfNmuPOT8CKlXt0u5gFV/Oou6n0/q5ZZQQlXSRS2yQsj5+Jfnf93ABoHPUEBv81KsgYrdktkLGMXqXH9sXNtLlMg7fkkjEE6b+X6ehXQmuGscUat9xpEY8ZTcdeNtKR34axWGOefjaTEW5ySkEZ5SWdyw8ytN4tYA5ZmqAXk39+tsMB3voWtVSqvJ0j/aeQPgpA== -----END CERTIFICATE-----",
+    "id": "cert",
+    "severity": "INFO"
+  },
+  {
+    "finding": "vijayawadapost.gov.in",
+    "id": "cert_caIssuers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "cert_certificatePolicies_EV",
+    "severity": "INFO"
+  },
+  {
+    "finding": "failed (self signed).",
+    "id": "cert_chain_of_trust",
+    "severity": "CRITICAL"
+  },
+  {
+    "finding": "vijayawadapost.gov.in",
+    "id": "cert_commonName",
+    "severity": "OK"
+  },
+  {
+    "finding": "*.cept.gov.in",
+    "id": "cert_commonName_wo_SNI",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_crlDistributionPoints",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not present",
+    "id": "cert_eTLS",
+    "severity": "INFO"
+  },
+  {
+    "finding": "No server extended key usage information",
+    "id": "cert_extKeyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "certificate has no extended life time according to browser forum",
+    "id": "cert_extlifeSpan",
+    "severity": "OK"
+  },
+  {
+    "finding": "D41F782CFAA4050B42114EAF149E0BF38F34AE12",
+    "id": "cert_fingerprintSHA1",
+    "severity": "INFO"
+  },
+  {
+    "finding": "9C0F2E949682B33429D6FCDF203FB153774E11124F3181525092291019DB63E1",
+    "id": "cert_fingerprintSHA256",
+    "severity": "INFO"
+  },
+  {
+    "finding": "RSA 2048 bits (exponent is 65537)",
+    "id": "cert_keySize",
+    "severity": "INFO"
+  },
+  {
+    "finding": "No server key usage information",
+    "id": "cert_keyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_mustStapleExtension",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2027-11-17 06:48",
+    "id": "cert_notAfter",
+    "severity": "OK"
+  },
+  {
+    "finding": "2026-11-17 06:48",
+    "id": "cert_notBefore",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1",
+    "id": "cert_numbers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_ocspURL",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Neither CRL nor OCSP URI provided",
+    "id": "cert_revocation",
+    "severity": "HIGH"
+  },
+  {
+    "finding": "53766EF476F30728E9E525AAAC3ADABEAE3A9DCE",
+    "id": "cert_serialNumber",
+    "severity": "INFO"
+  },
+  {
+    "finding": "20",
+    "id": "cert_serialNumberLen",
+    "severity": "INFO"
+  },
+  {
+    "finding": "SHA256 with RSA",
+    "id": "cert_signatureAlgorithm",
+    "severity": "OK"
+  },
+  {
+    "finding": "vijayawadapost.gov.in www.vijayawadapost.gov.in",
+    "id": "cert_subjectAltName",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Ok via SAN and CN (SNI mandatory)",
+    "id": "cert_trust",
+    "severity": "OK"
+  },
+  {
+    "finding": "trust is via wildcard",
+    "id": "cert_trust_wildcard",
+    "severity": "LOW"
+  },
+  {
+    "finding": "none",
+    "id": "certificate_compression",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "certificate_transparency",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1",
+    "id": "certs_countServer",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "certs_list_ordering_problem",
+    "severity": "INFO"
+  },
+  {
+    "finding": "intermediate certificate(s) is/are ok",
+    "id": "intermediate_cert_badOCSP",
+    "severity": "OK"
+  }
+]

@@ -1,0 +1,182 @@
+[
+  {
+    "finding": "not checked IP address scan, no domain to query",
+    "id": "DNS_CAArecord",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "OCSP_stapling",
+    "severity": "LOW"
+  },
+  {
+    "finding": "-----BEGIN CERTIFICATE----- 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 -----END CERTIFICATE-----",
+    "id": "cert",
+    "severity": "INFO"
+  },
+  {
+    "finding": "emSign EV SSL CA - G1 (eMudhra Technologies Limited from IN)",
+    "id": "cert_caIssuers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "yes",
+    "id": "cert_certificatePolicies_EV",
+    "severity": "OK"
+  },
+  {
+    "finding": "Some certificate trust checks failed -> Java (chain incomplete) , OK -> Mozilla Microsoft Linux Apple",
+    "id": "cert_chain_of_trust",
+    "severity": "CRITICAL"
+  },
+  {
+    "finding": "ebelaku.karnataka.gov.in",
+    "id": "cert_commonName",
+    "severity": "OK"
+  },
+  {
+    "finding": "ebelaku.karnataka.gov.in",
+    "id": "cert_commonName_wo_SNI",
+    "severity": "INFO"
+  },
+  {
+    "finding": "http://crl.emsign.com?emSignEVSSLCAG1.crl",
+    "id": "cert_crlDistributionPoints",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not present",
+    "id": "cert_eTLS",
+    "severity": "INFO"
+  },
+  {
+    "finding": "TLS Web Server Authentication, TLS Web Client Authentication",
+    "id": "cert_extKeyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "certificate has no extended life time according to browser forum",
+    "id": "cert_extlifeSpan",
+    "severity": "OK"
+  },
+  {
+    "finding": "E405CCDBE36364C4F97971448DB8FC3763AF5F37",
+    "id": "cert_fingerprintSHA1",
+    "severity": "INFO"
+  },
+  {
+    "finding": "B26D89B508E9A16E2717F46787212B173FAF9EA77826FBCB369A42E4976C748A",
+    "id": "cert_fingerprintSHA256",
+    "severity": "INFO"
+  },
+  {
+    "finding": "RSA 2048 bits (exponent is 65537)",
+    "id": "cert_keySize",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Digital Signature, Key Encipherment",
+    "id": "cert_keyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_mustStapleExtension",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2027-01-03 10:50",
+    "id": "cert_notAfter",
+    "severity": "HIGH"
+  },
+  {
+    "finding": "2025-12-09 10:50",
+    "id": "cert_notBefore",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1",
+    "id": "cert_numbers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "http://ocsp.emSign.com",
+    "id": "cert_ocspURL",
+    "severity": "INFO"
+  },
+  {
+    "finding": "473C3614E807D6C59CA5C01415BD4E",
+    "id": "cert_serialNumber",
+    "severity": "INFO"
+  },
+  {
+    "finding": "15",
+    "id": "cert_serialNumberLen",
+    "severity": "INFO"
+  },
+  {
+    "finding": "SHA256 with RSA",
+    "id": "cert_signatureAlgorithm",
+    "severity": "OK"
+  },
+  {
+    "finding": "ebelaku.karnataka.gov.in",
+    "id": "cert_subjectAltName",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Ok via SAN and CN (same w/o SNI)",
+    "id": "cert_trust",
+    "severity": "OK"
+  },
+  {
+    "finding": "none",
+    "id": "certificate_compression",
+    "severity": "INFO"
+  },
+  {
+    "finding": "yes (certificate extension)",
+    "id": "certificate_transparency",
+    "severity": "OK"
+  },
+  {
+    "finding": "2",
+    "id": "certs_countServer",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "certs_list_ordering_problem",
+    "severity": "INFO"
+  },
+  {
+    "finding": "-----BEGIN CERTIFICATE----- MIIEhTCCA22gAwIBAgIKYmy5KyN/+C4/UDANBgkqhkiG9w0BAQsFADBnMQswCQYDVQQGEwJJTjETMBEGA1UECxMKZW1TaWduIFBLSTElMCMGA1UEChMcZU11ZGhyYSBUZWNobm9sb2dpZXMgTGltaXRlZDEcMBoGA1UEAxMTZW1TaWduIFJvb3QgQ0EgLSBHMTAeFw0xODAyMTgxODMwMDBaFw0zMzAyMTgxODMwMDBaMGkxCzAJBgNVBAYTAklOMRMwEQYDVQQLEwplbVNpZ24gUEtJMSUwIwYDVQQKExxlTXVkaHJhIFRlY2hub2xvZ2llcyBMaW1pdGVkMR4wHAYDVQQDExVlbVNpZ24gRVYgU1NMIENBIC0gRzEwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQCWF1wRluuWpE1fd8hS/hP6IeRs/pHB1dFbSzlWKMXxgfd5l71liosvLmJAXPxaky2dVfV3wa/5ObUOwk9mbg2eZvZoMAtoU5UguN/iotBHycy2Z4wg2p9JM6UKd4/W1Hgue091XhBpQOpgIHNC6VuLzP0GKWQirZQkZysfXwXbwfhPSbjkbCzQvI5la6px9vr6asPejkhN6rAco7/Z0GdpHOKDKi86UlrZXKi46unqV+VtLaaQz0lI+Vk0FCevISrriH3CWCbzwD1U0/f0o/2L60+wHZ+9Busk8UTXkyEjkWOPN/8rHDXOO78fFtFL5nKTuiOInM7XlRQ/v2hv+pg7AgMBAAGjggEvMIIBKzAfBgNVHSMEGDAWgBT77w2GnrDj3am58SEXfz788HcrGjAdBgNVHQ4EFgQUsp3PQafpw+CFVkCYS/aPfFUp534wDgYDVR0PAQH/BAQDAgEGMB0GA1UdJQQWMBQGCCsGAQUFBwMBBggrBgEFBQcDAjA9BgNVHSAENjA0MDIGBFUdIAAwKjAoBggrBgEFBQcCARYcaHR0cDovL3JlcG9zaXRvcnkuZW1zaWduLmNvbTASBgNVHRMBAf8ECDAGAQH/AgEAMDIGCCsGAQUFBwEBBCYwJDAiBggrBgEFBQcwAYYWaHR0cDovL29jc3AuZW1zaWduLmNvbTAzBgNVHR8ELDAqMCigJqAkhiJodHRwOi8vY3JsLmVtc2lnbi5jb20/Um9vdENBRzEuY3JsMA0GCSqGSIb3DQEBCwUAA4IBAQAk8oWFJ3nWTZ1ssW1PBGFYXjGLURdZ7/q+Zu8cQlbZE0fygEp4bYEwrr9gXekwE8qutiHEbQau71JuR2X/s7rAaLT0a3FZEg1h6+lpqy+WyJaEYgR0HLOkoynkm5ZgbxR/LgJMazOmfSGEgVFRxBU6Tj3/llL9c0dBJ9VeDfad4FlUMtx8Wz60lVuH953C1+MuiiS2MRgbW+zxJO/RZEq7uPNdXhlhERZiLJ4odAMNHrWItmOIgFafs+FCz2jCHRB6Bjt/DNBh7kh2Zh9M63/1sTtIAVN7ZCOEFUOXrJfQAQM4RJrZV8ufIGTPCosO9KcAlLUEasN5SNEuIgkDS1Pu -----END CERTIFICATE-----",
+    "id": "intermediate_cert <#1>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "intermediate certificate(s) is/are ok",
+    "id": "intermediate_cert_badOCSP",
+    "severity": "OK"
+  },
+  {
+    "finding": "emSign EV SSL CA - G1 <-- emSign Root CA - G1",
+    "id": "intermediate_cert_chain <#1>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "4334EEB2CC114F82BEE6F8A7E5AEA03A42EB2E1F70CBD66102E414D72F0033B9",
+    "id": "intermediate_cert_fingerprintSHA256 <#1>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2033-02-18 18:30",
+    "id": "intermediate_cert_notAfter <#1>",
+    "severity": "OK"
+  },
+  {
+    "finding": "2018-02-18 18:30",
+    "id": "intermediate_cert_notBefore <#1>",
+    "severity": "INFO"
+  }
+]

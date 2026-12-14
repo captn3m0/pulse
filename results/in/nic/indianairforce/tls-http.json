@@ -1,0 +1,77 @@
+[
+  {
+    "finding": "default-src 'self';script-src 'self' blob: https://translate-pa.googleapis.com https://translation-plugin.bhashini.co.in 'nonce-q5YbXfnqFD7eZ4/qiz5nw9fQojyYJM0O/T4j1LjrjfE=';script-src-elem 'self' https://cbpssubscriber.mygov.in https://translate-pa.googleapis.com https://translation-plugin.bhashini.co.in 'nonce-q5YbXfnqFD7eZ4/qiz5nw9fQojyYJM0O/T4j1LjrjfE=';style-src 'self' https://fonts.googleapis.com https://translation-plugin.bhashini.co.in 'nonce-q5YbXfnqFD7eZ4/qiz5nw9fQojyYJM0O/T4j1LjrjfE=';style-src-elem 'self' https://translation-plugin.bhashini.co.in https://fonts.googleapis.com 'nonce-q5YbXfnqFD7eZ4/qiz5nw9fQojyYJM0O/T4j1LjrjfE=';font-src 'self' https://fonts.gstatic.com data:;connect-src 'self' https: https://translate.googleapis.com https://translate-pa.googleapis.com https://translation-plugin.bhashini.co.in data: blob: 'nonce-q5YbXfnqFD7eZ4/qiz5nw9fQojyYJM0O/T4j1LjrjfE=';img-src 'self' https://cbpssubscriber.mygov.in https://www.gstatic.com https://translate.googleapis.com https://translation-plugin.bhashini.co.in blob: data: 'nonce-q5YbXfnqFD7eZ4/qiz5nw9fQojyYJM0O/T4j1LjrjfE=';frame-src 'self' https://translation-plugin.bhashini.co.in data: blob:;object-src 'self' blob: 'nonce-q5YbXfnqFD7eZ4/qiz5nw9fQojyYJM0O/T4j1LjrjfE='; base-uri 'self';media-src 'self' data: blob: 'nonce-q5YbXfnqFD7eZ4/qiz5nw9fQojyYJM0O/T4j1LjrjfE=';manifest-src 'self' 'nonce-q5YbXfnqFD7eZ4/qiz5nw9fQojyYJM0O/T4j1LjrjfE=';frame-ancestors 'self'",
+    "id": "Content-Security-Policy",
+    "severity": "OK"
+  },
+  {
+    "finding": "No support for HTTP Public Key Pinning",
+    "id": "HPKP",
+    "severity": "INFO"
+  },
+  {
+    "finding": "domain IS marked for preloading",
+    "id": "HSTS_preload",
+    "severity": "OK"
+  },
+  {
+    "finding": "includes subdomains",
+    "id": "HSTS_subdomains",
+    "severity": "OK"
+  },
+  {
+    "finding": "730 days (=63072000 seconds) > 15552000 seconds",
+    "id": "HSTS_time",
+    "severity": "OK"
+  },
+  {
+    "finding": "200 OK ('/')",
+    "id": "HTTP_status_code",
+    "severity": "INFO"
+  },
+  {
+    "finding": "geolocation=(self), microphone=()",
+    "id": "Permissions-Policy",
+    "severity": "OK"
+  },
+  {
+    "finding": "nosniff",
+    "id": "X-Content-Type-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "DENY",
+    "id": "X-Frame-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "0",
+    "id": "X-XSS-Protection",
+    "severity": "INFO"
+  },
+  {
+    "finding": "No application banner found",
+    "id": "banner_application",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Via: 1.1 ID-7716077341203407 uproxy-13",
+    "id": "banner_reverseproxy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "No Server banner line in header, interesting!",
+    "id": "banner_server",
+    "severity": "INFO"
+  },
+  {
+    "finding": "All (1) at '/' marked as HttpOnly",
+    "id": "cookie_httponly",
+    "severity": "OK"
+  },
+  {
+    "finding": "All (1) at '/' marked as secure",
+    "id": "cookie_secure",
+    "severity": "OK"
+  }
+]

@@ -1,0 +1,47 @@
+[
+  {
+    "finding": "true",
+    "id": "Access-Control-Allow-Credentials",
+    "severity": "INFO"
+  },
+  {
+    "finding": "www.smartcitybhubaneswar.gov.in",
+    "id": "Access-Control-Allow-Origin",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Multiple Access-Control-Allow-Origin headers. Using first header: www.smartcitybhubaneswar.gov.in",
+    "id": "Access-Control-Allow-Origin_multiple",
+    "severity": "MEDIUM"
+  },
+  {
+    "finding": "no-store, no-cache, must-revalidate",
+    "id": "Cache-Control",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Multiple Cache-Control headers. Using first header: no-store, no-cache, must-revalidate",
+    "id": "Cache-Control_multiple",
+    "severity": "MEDIUM"
+  },
+  {
+    "finding": "smartcitybhubaneswar.gov.in.",
+    "id": "DNS_HTTPS_rrecord",
+    "severity": "OK"
+  },
+  {
+    "finding": "no-cache",
+    "id": "Pragma",
+    "severity": "INFO"
+  },
+  {
+    "finding": "none",
+    "id": "clientAuth",
+    "severity": "INFO"
+  },
+  {
+    "finding": "HTTP",
+    "id": "service",
+    "severity": "INFO"
+  }
+]

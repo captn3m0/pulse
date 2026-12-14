@@ -1,0 +1,22 @@
+{
+  "dkim": [
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; rua=mailto:admin@lisc.iucaa.in"
+  ],
+  "domain": "lisc.iucaa.in",
+  "mta_sts": [],
+  "mx": [
+    "daak.lisc.iucaa.in"
+  ],
+  "spf": [
+    "v=spf1 mx a include:_spf.daak.lisc.iucaa.in include:_spf.lisc.iucaa.in  ip4:202.52.53.163 ~all"
+  ],
+  "tls_rpt": []
+}

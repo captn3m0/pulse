@@ -1,0 +1,22 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=none;"
+  ],
+  "domain": "cbda.in",
+  "mta_sts": [],
+  "mx": [
+    "cbda.in"
+  ],
+  "spf": [
+    "v=spf1 +a +mx +ip4:65.60.39.38 include:spf.websitehostserver.net +ip4:67.208.36.178 ~all"
+  ],
+  "tls_rpt": []
+}

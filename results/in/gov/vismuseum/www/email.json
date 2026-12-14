@@ -1,0 +1,21 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [],
+  "domain": "vismuseum.gov.in",
+  "mta_sts": [],
+  "mx": [
+    "mailstore1.secureserver.net",
+    "smtp.secureserver.net"
+  ],
+  "spf": [
+    "v=spf1 include:secureserver.net ~all"
+  ],
+  "tls_rpt": []
+}

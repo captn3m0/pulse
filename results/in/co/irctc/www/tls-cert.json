@@ -1,0 +1,362 @@
+[
+  {
+    "finding": "not checked IP address scan, no domain to query",
+    "id": "DNS_CAArecord <hostCert#1>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not checked IP address scan, no domain to query",
+    "id": "DNS_CAArecord <hostCert#2>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "offered",
+    "id": "OCSP_stapling <hostCert#1>",
+    "severity": "OK"
+  },
+  {
+    "finding": "offered",
+    "id": "OCSP_stapling <hostCert#2>",
+    "severity": "OK"
+  },
+  {
+    "finding": "-----BEGIN CERTIFICATE----- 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 -----END CERTIFICATE-----",
+    "id": "cert <hostCert#1>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "-----BEGIN CERTIFICATE----- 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 -----END CERTIFICATE-----",
+    "id": "cert <hostCert#2>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "DigiCert Global G2 TLS RSA SHA256 2020 CA1 (DigiCert Inc from US)",
+    "id": "cert_caIssuers <hostCert#1>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "DigiCert Global G3 TLS ECC SHA384 2020 CA1 (DigiCert Inc from US)",
+    "id": "cert_caIssuers <hostCert#2>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "cert_certificatePolicies_EV <hostCert#1>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "cert_certificatePolicies_EV <hostCert#2>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "passed.",
+    "id": "cert_chain_of_trust <hostCert#1>",
+    "severity": "OK"
+  },
+  {
+    "finding": "passed.",
+    "id": "cert_chain_of_trust <hostCert#2>",
+    "severity": "OK"
+  },
+  {
+    "finding": "www.irctc.co.in",
+    "id": "cert_commonName <hostCert#1>",
+    "severity": "OK"
+  },
+  {
+    "finding": "www.irctc.co.in",
+    "id": "cert_commonName <hostCert#2>",
+    "severity": "OK"
+  },
+  {
+    "finding": "request w/o SNI didn't succeed",
+    "id": "cert_commonName_wo_SNI <hostCert#1>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "request w/o SNI didn't succeed, usual for EC certificates",
+    "id": "cert_commonName_wo_SNI <hostCert#2>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "http://crl3.digicert.com/DigiCertGlobalG2TLSRSASHA2562020CA1-1.crl http://crl4.digicert.com/DigiCertGlobalG2TLSRSASHA2562020CA1-1.crl",
+    "id": "cert_crlDistributionPoints <hostCert#1>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "http://crl3.digicert.com/DigiCertGlobalG3TLSECCSHA3842020CA1-2.crl http://crl4.digicert.com/DigiCertGlobalG3TLSECCSHA3842020CA1-2.crl",
+    "id": "cert_crlDistributionPoints <hostCert#2>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not present",
+    "id": "cert_eTLS <hostCert#1>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not present",
+    "id": "cert_eTLS <hostCert#2>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "TLS Web Server Authentication",
+    "id": "cert_extKeyUsage <hostCert#1>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "TLS Web Server Authentication",
+    "id": "cert_extKeyUsage <hostCert#2>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "certificate has no extended life time according to browser forum",
+    "id": "cert_extlifeSpan <hostCert#1>",
+    "severity": "OK"
+  },
+  {
+    "finding": "certificate has no extended life time according to browser forum",
+    "id": "cert_extlifeSpan <hostCert#2>",
+    "severity": "OK"
+  },
+  {
+    "finding": "9FB90590798C7FC8BA3CD7B85FBD2E3EDC0CBD42",
+    "id": "cert_fingerprintSHA1 <hostCert#1>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "C3AA6E2C5221B5EF7BDCC3D18C2F1FB5EB5CF3E8",
+    "id": "cert_fingerprintSHA1 <hostCert#2>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "A7FA7959B85EE394D9A103115FE94AB2B503006890333FDD8F062DFD7CF0DB58",
+    "id": "cert_fingerprintSHA256 <hostCert#1>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "A91B1A11065C696CDC7085F6A625B870451C5ED3B08B73AE617C6E23886A2CAA",
+    "id": "cert_fingerprintSHA256 <hostCert#2>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "RSA 2048 bits (exponent is 65537)",
+    "id": "cert_keySize <hostCert#1>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "EC 256 bits (curve P-256)",
+    "id": "cert_keySize <hostCert#2>",
+    "severity": "OK"
+  },
+  {
+    "finding": "Digital Signature, Key Encipherment",
+    "id": "cert_keyUsage <hostCert#1>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Digital Signature, Key Agreement",
+    "id": "cert_keyUsage <hostCert#2>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_mustStapleExtension <hostCert#1>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_mustStapleExtension <hostCert#2>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2027-01-19 23:59",
+    "id": "cert_notAfter <hostCert#1>",
+    "severity": "MEDIUM"
+  },
+  {
+    "finding": "2027-01-20 23:59",
+    "id": "cert_notAfter <hostCert#2>",
+    "severity": "MEDIUM"
+  },
+  {
+    "finding": "2026-01-20 00:00",
+    "id": "cert_notBefore <hostCert#1>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2026-01-20 00:00",
+    "id": "cert_notBefore <hostCert#2>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2",
+    "id": "cert_numbers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not revoked",
+    "id": "cert_ocspRevoked <hostCert#1>",
+    "severity": "OK"
+  },
+  {
+    "finding": "not revoked",
+    "id": "cert_ocspRevoked <hostCert#2>",
+    "severity": "OK"
+  },
+  {
+    "finding": "http://ocsp.digicert.com",
+    "id": "cert_ocspURL <hostCert#1>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "http://ocsp.digicert.com",
+    "id": "cert_ocspURL <hostCert#2>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "09D97CCAA3D9F695515FE4A95105FFE3",
+    "id": "cert_serialNumber <hostCert#1>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "0C1E89FC3C1E9680E76D31C48D162417",
+    "id": "cert_serialNumber <hostCert#2>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "16",
+    "id": "cert_serialNumberLen <hostCert#1>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "16",
+    "id": "cert_serialNumberLen <hostCert#2>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "SHA256 with RSA",
+    "id": "cert_signatureAlgorithm <hostCert#1>",
+    "severity": "OK"
+  },
+  {
+    "finding": "ECDSA with SHA384",
+    "id": "cert_signatureAlgorithm <hostCert#2>",
+    "severity": "OK"
+  },
+  {
+    "finding": "www.irctc.co.in contents.irctc.co.in www.aps.irctc.co.in www.contents.irctc.co.in www.mps.irctc.co.in www.operations.irctc.co.in www.wps.irctc.co.in www.ws.irctc.co.in",
+    "id": "cert_subjectAltName <hostCert#1>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "www.irctc.co.in contents.irctc.co.in www.aps.irctc.co.in www.contents.irctc.co.in www.mps.irctc.co.in www.operations.irctc.co.in www.wps.irctc.co.in www.ws.irctc.co.in",
+    "id": "cert_subjectAltName <hostCert#2>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Ok via SAN and CN (SNI mandatory)",
+    "id": "cert_trust <hostCert#1>",
+    "severity": "OK"
+  },
+  {
+    "finding": "Ok via SAN and CN (SNI mandatory)",
+    "id": "cert_trust <hostCert#2>",
+    "severity": "OK"
+  },
+  {
+    "finding": "none",
+    "id": "certificate_compression",
+    "severity": "INFO"
+  },
+  {
+    "finding": "yes (certificate extension)",
+    "id": "certificate_transparency <hostCert#1>",
+    "severity": "OK"
+  },
+  {
+    "finding": "yes (certificate extension)",
+    "id": "certificate_transparency <hostCert#2>",
+    "severity": "OK"
+  },
+  {
+    "finding": "2",
+    "id": "certs_countServer <hostCert#1>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2",
+    "id": "certs_countServer <hostCert#2>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "certs_list_ordering_problem <hostCert#1>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "certs_list_ordering_problem <hostCert#2>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "-----BEGIN CERTIFICATE----- MIIEyDCCA7CgAwIBAgIQDPW9BitWAvR6uFAsI8zwZjANBgkqhkiG9w0BAQsFADBhMQswCQYDVQQGEwJVUzEVMBMGA1UEChMMRGlnaUNlcnQgSW5jMRkwFwYDVQQLExB3d3cuZGlnaWNlcnQuY29tMSAwHgYDVQQDExdEaWdpQ2VydCBHbG9iYWwgUm9vdCBHMjAeFw0yMTAzMzAwMDAwMDBaFw0zMTAzMjkyMzU5NTlaMFkxCzAJBgNVBAYTAlVTMRUwEwYDVQQKEwxEaWdpQ2VydCBJbmMxMzAxBgNVBAMTKkRpZ2lDZXJ0IEdsb2JhbCBHMiBUTFMgUlNBIFNIQTI1NiAyMDIwIENBMTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAMz3EGJPprtjb+2QUlbFbSd7ehJWivH0+dbn4Y+9lavyYEEVcNsSAPonCrVXOFt9slGTcZUOakGUWzUb+nv6u8W+JDD+Vu/E832X4xT1FE3LpxDyFuqrIvAxIhFhaZAmunjZlx/jfWardUSVc8is/+9dCopZQ+GssjoP80j812s3wWPc3kbW20X+fSP9kOhRBx5Ro1/tSUZUfyyIxfQTnJcVPAPooTncaQwywa8WV0yUR0J8osicfebUTVSvQpmowQTCd5zWSOTOEeAqgJnwQ3DPP3Zr0UxJqyRewg2C/Uaoq2yTzGJSQnWS+Jr6Xl6ysGHlHx+5fwmY6D36g39HaaECAwEAAaOCAYIwggF+MBIGA1UdEwEB/wQIMAYBAf8CAQAwHQYDVR0OBBYEFHSFgMBmx9833s+9KTeqAx2+7c0XMB8GA1UdIwQYMBaAFE4iVCAYlebjbuYP+vq5Eu0GF485MA4GA1UdDwEB/wQEAwIBhjAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwdgYIKwYBBQUHAQEEajBoMCQGCCsGAQUFBzABhhhodHRwOi8vb2NzcC5kaWdpY2VydC5jb20wQAYIKwYBBQUHMAKGNGh0dHA6Ly9jYWNlcnRzLmRpZ2ljZXJ0LmNvbS9EaWdpQ2VydEdsb2JhbFJvb3RHMi5jcnQwQgYDVR0fBDswOTA3oDWgM4YxaHR0cDovL2NybDMuZGlnaWNlcnQuY29tL0RpZ2lDZXJ0R2xvYmFsUm9vdEcyLmNybDA9BgNVHSAENjA0MAsGCWCGSAGG/WwCATAHBgVngQwBATAIBgZngQwBAgEwCAYGZ4EMAQICMAgGBmeBDAECAzANBgkqhkiG9w0BAQsFAAOCAQEAkPFwyyiXaZd8dP3A+iZ7U6utzWX9upwGnIrXWkOH7U1MVl+twcW1BSAuWdH/SvWgKtiwla3JLko716f2b4gp/DA/JIS7w7d7kwcsr4drdjPtAFVSslme5LnQ89/nD/7d+MS5EHKBCQRfz5eeLjJ1js+aWNJXMX43AYGyZm0pGrFmCW3RbpD0ufovARTFXFZkAdl9h6g4U5+LXUZtXMYnhIHUfoyMo5tS58aI7Dd8KvvwVVo4chDYABPPTHPbqjc1qCmBaZx2vN4Ye5DUys/vZwP9BFohFrH/6j/f3IL16/RZkiMNJCqVJUzKoZHm1Lesh3Sz8W2jmdv51b2EQJ8HmA== -----END CERTIFICATE-----",
+    "id": "intermediate_cert <#1> <hostCert#1>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "-----BEGIN CERTIFICATE----- MIIDeTCCAv+gAwIBAgIQCwDpLU1tcx/KMFnHyx4YhjAKBggqhkjOPQQDAzBhMQswCQYDVQQGEwJVUzEVMBMGA1UEChMMRGlnaUNlcnQgSW5jMRkwFwYDVQQLExB3d3cuZGlnaWNlcnQuY29tMSAwHgYDVQQDExdEaWdpQ2VydCBHbG9iYWwgUm9vdCBHMzAeFw0yMTA0MTQwMDAwMDBaFw0zMTA0MTMyMzU5NTlaMFkxCzAJBgNVBAYTAlVTMRUwEwYDVQQKEwxEaWdpQ2VydCBJbmMxMzAxBgNVBAMTKkRpZ2lDZXJ0IEdsb2JhbCBHMyBUTFMgRUNDIFNIQTM4NCAyMDIwIENBMTB2MBAGByqGSM49AgEGBSuBBAAiA2IABHipnHWuiF1jpK1dhtgQSdavklljQyOF9EhlMM1KNJWmDj7ZfAjXVwUoSJ4Lq+vC05ae7UXSi4rOAUsXQ+Fzz21zSDTcAEYJtVZUyV96xxMH0GwYF2zK28cLJlYujQf1Z6OCAYIwggF+MBIGA1UdEwEB/wQIMAYBAf8CAQAwHQYDVR0OBBYEFIoj655r1/k3XfltITl2mqFn3hCoMB8GA1UdIwQYMBaAFLPbSKT5ocXYrjZBzBFjaWIpvEvGMA4GA1UdDwEB/wQEAwIBhjAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwdgYIKwYBBQUHAQEEajBoMCQGCCsGAQUFBzABhhhodHRwOi8vb2NzcC5kaWdpY2VydC5jb20wQAYIKwYBBQUHMAKGNGh0dHA6Ly9jYWNlcnRzLmRpZ2ljZXJ0LmNvbS9EaWdpQ2VydEdsb2JhbFJvb3RHMy5jcnQwQgYDVR0fBDswOTA3oDWgM4YxaHR0cDovL2NybDMuZGlnaWNlcnQuY29tL0RpZ2lDZXJ0R2xvYmFsUm9vdEczLmNybDA9BgNVHSAENjA0MAsGCWCGSAGG/WwCATAHBgVngQwBATAIBgZngQwBAgEwCAYGZ4EMAQICMAgGBmeBDAECAzAKBggqhkjOPQQDAwNoADBlAjB+Jlhu7ojsDN0VQe56uJmZcNFiZU+gIJ5HsVvBsmcxHcxyeq8ickBCbmWE/odLDxkCMQDmv9auNIdbP2fHHahv1RJ4teaHMUSpXca4eMzP79QyWBH/OoUGPB2Eb9P1+dozHKQ= -----END CERTIFICATE-----",
+    "id": "intermediate_cert <#1> <hostCert#2>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "intermediate certificate(s) is/are ok",
+    "id": "intermediate_cert_badOCSP <hostCert#1>",
+    "severity": "OK"
+  },
+  {
+    "finding": "intermediate certificate(s) is/are ok",
+    "id": "intermediate_cert_badOCSP <hostCert#2>",
+    "severity": "OK"
+  },
+  {
+    "finding": "DigiCert Global G2 TLS RSA SHA256 2020 CA1 <-- DigiCert Global Root G2",
+    "id": "intermediate_cert_chain <#1> <hostCert#1>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "DigiCert Global G3 TLS ECC SHA384 2020 CA1 <-- DigiCert Global Root G3",
+    "id": "intermediate_cert_chain <#1> <hostCert#2>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "C8025F9FC65FDFC95B3CA8CC7867B9A587B5277973957917463FC813D0B625A9",
+    "id": "intermediate_cert_fingerprintSHA256 <#1> <hostCert#1>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "0587D6BD2819587AB90FB596480A5793BD9F7506A3EACE73F5EAB366017FE259",
+    "id": "intermediate_cert_fingerprintSHA256 <#1> <hostCert#2>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2031-03-29 23:59",
+    "id": "intermediate_cert_notAfter <#1> <hostCert#1>",
+    "severity": "OK"
+  },
+  {
+    "finding": "2031-04-13 23:59",
+    "id": "intermediate_cert_notAfter <#1> <hostCert#2>",
+    "severity": "OK"
+  },
+  {
+    "finding": "2021-03-30 00:00",
+    "id": "intermediate_cert_notBefore <#1> <hostCert#1>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2021-04-14 00:00",
+    "id": "intermediate_cert_notBefore <#1> <hostCert#2>",
+    "severity": "INFO"
+  }
+]

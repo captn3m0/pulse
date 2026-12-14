@@ -1,0 +1,27 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "google",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=none; rua=mailto:dmarc@nimsuniversity.org"
+  ],
+  "domain": "nimsuniversity.org",
+  "mta_sts": [],
+  "mx": [
+    "_dc-mx.cb2e7a837593.nimsuniversity.org",
+    "alt1.aspmx.l.google.com",
+    "alt2.aspmx.l.google.com",
+    "alt3.aspmx.l.google.com",
+    "alt4.aspmx.l.google.com",
+    "aspmx.l.google.com"
+  ],
+  "spf": [
+    "v=spf1 include:spf.em.secureserver.net ?all"
+  ],
+  "tls_rpt": []
+}

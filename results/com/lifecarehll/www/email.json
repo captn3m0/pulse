@@ -1,0 +1,26 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "google",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=none; rua=mailto:dmarc-reports@lifecarehll.com; ruf=mailto:dmarc-reports@lifecarehll.com; fo=1"
+  ],
+  "domain": "lifecarehll.com",
+  "mta_sts": [],
+  "mx": [
+    "alt1.aspmx.l.google.com",
+    "alt2.aspmx.l.google.com",
+    "alt3.aspmx.l.google.com",
+    "alt4.aspmx.l.google.com",
+    "aspmx.l.google.com"
+  ],
+  "spf": [
+    "v=spf1 include:_spf.google.com a:mail.lifecarehll.com ip4:182.18.174.120 ip4:192.168.174.120 ~all"
+  ],
+  "tls_rpt": []
+}

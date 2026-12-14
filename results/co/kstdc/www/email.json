@@ -1,0 +1,24 @@
+{
+  "dkim": [
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "mail",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=none; rua=mailto:tours@kstdc.co"
+  ],
+  "domain": "kstdc.co",
+  "mta_sts": [],
+  "mx": [
+    "mx.zoho.com",
+    "mx2.zoho.com",
+    "mx3.zoho.com"
+  ],
+  "spf": [
+    "v=spf1 include:zeptomail.net +a +mx +ip4:85.187.128.35 +ip4:190.92.138.101 include:spf.supercp.com include:zoho.com ~all"
+  ],
+  "tls_rpt": []
+}

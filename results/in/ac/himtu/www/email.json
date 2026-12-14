@@ -1,0 +1,20 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "google",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=none; rua=mailto:de6564080d1d4dbbaa10fcc08ef0e359@dmarc-reports.cloudflare.net"
+  ],
+  "domain": "himtu.ac.in",
+  "mta_sts": [],
+  "mx": [
+    "smtp.google.com"
+  ],
+  "spf": [],
+  "tls_rpt": []
+}

@@ -1,0 +1,23 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "selector1",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=none",
+    "v=DMARC1; p=none; rua=mailto:dmarcreport@bescom.co.in; ruf=mailto:dmarcreport@bescom.co.in; fo=1; aspf=s; sp=quarantine"
+  ],
+  "domain": "hescom.co.in",
+  "mta_sts": [],
+  "mx": [
+    "hescom-co-in.mail.protection.outlook.com"
+  ],
+  "spf": [
+    "v=spf1 a mx ip4:115.249.189.154 ip4:115.249.236.254 ip4:59.114.45.222 ip4:182.72.145.106 ip4:125.16.151.45 ip4:182.72.145.108 include:spf.protection.outlook.com -all"
+  ],
+  "tls_rpt": []
+}

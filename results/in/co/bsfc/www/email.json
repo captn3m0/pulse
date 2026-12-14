@@ -1,0 +1,22 @@
+{
+  "dkim": [
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=none;"
+  ],
+  "domain": "bsfc.co.in",
+  "mta_sts": [],
+  "mx": [
+    "mail.bsfc.co.in"
+  ],
+  "spf": [
+    "v=spf1 a mx mx:bsfc.co.in ip4:103.148.156.184 ~all"
+  ],
+  "tls_rpt": []
+}

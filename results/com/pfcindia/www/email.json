@@ -1,0 +1,21 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1;p=reject;pct=100;rua=mailto:alert.dmarc@pfcindia.com;ruf=mailto:alert.dmarc@pfcindia.com;ri=86400;aspf=s;adkim=s;fo=1"
+  ],
+  "domain": "pfcindia.com",
+  "mta_sts": [],
+  "mx": [
+    "mx1.pfcindia.com",
+    "mx2.pfcindia.com"
+  ],
+  "spf": [],
+  "tls_rpt": []
+}

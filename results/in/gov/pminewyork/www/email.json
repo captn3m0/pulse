@@ -1,0 +1,24 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=reject; rua=mailto:dmarc@ardhas.com; ruf=mailto:dmarc@ardhas.com; rf=afrf; sp=reject; fo=1"
+  ],
+  "domain": "pminewyork.gov.in",
+  "mta_sts": [],
+  "mx": [
+    "mxa.mailgun.org",
+    "mxb.mailgun.org",
+    "pminewyork.gov.in"
+  ],
+  "spf": [
+    "v=spf1 include:mailgun.org ~all"
+  ],
+  "tls_rpt": []
+}

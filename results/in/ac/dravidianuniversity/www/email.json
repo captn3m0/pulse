@@ -1,0 +1,22 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "dkim",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; rua=mailto:postmaster@dravidianuniversity.ac.in"
+  ],
+  "domain": "dravidianuniversity.ac.in",
+  "mta_sts": [],
+  "mx": [
+    "mail.digitalkuppam.in"
+  ],
+  "spf": [
+    "v=spf1 mx a ip4:109.199.126.29 ip6:2a02:c207:2332:8691::1 ~all"
+  ],
+  "tls_rpt": []
+}

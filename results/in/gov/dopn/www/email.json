@@ -1,0 +1,16 @@
+{
+  "dkim": [],
+  "dmarc": [
+    "v=DMARC1; p=none; rua=mailto:dmarc_agg@ibesecurity.com;"
+  ],
+  "domain": "dopn.gov.in",
+  "mta_sts": [],
+  "mx": [
+    "mgwt1.dopn.gov.in",
+    "mgwt2.dopn.gov.in"
+  ],
+  "spf": [
+    "v=spf1 include:email-messaging.com ~all"
+  ],
+  "tls_rpt": []
+}

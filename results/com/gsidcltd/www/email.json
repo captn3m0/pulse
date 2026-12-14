@@ -1,0 +1,22 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=none; rua=mailto:40ac8adf@mxtoolbox.dmarc-report.com; ruf=mailto:40ac8adf@forensics.dmarc-report.com; fo=1"
+  ],
+  "domain": "gsidcltd.com",
+  "mta_sts": [],
+  "mx": [
+    "mail.gsidcltd.com"
+  ],
+  "spf": [
+    "v=spf1 ip4:142.132.204.222 ip4:142.132.204.234 ip4:192.185.81.147 a mx include:websitewelcome.com ~all"
+  ],
+  "tls_rpt": []
+}

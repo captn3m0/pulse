@@ -1,0 +1,157 @@
+[
+  {
+    "finding": "not checked IP address scan, no domain to query",
+    "id": "DNS_CAArecord",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "OCSP_stapling",
+    "severity": "LOW"
+  },
+  {
+    "finding": "-----BEGIN CERTIFICATE----- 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 -----END CERTIFICATE-----",
+    "id": "cert",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Go Daddy Secure Certificate Authority - G2 (GoDaddy.com, Inc. from US)",
+    "id": "cert_caIssuers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "cert_certificatePolicies_EV",
+    "severity": "INFO"
+  },
+  {
+    "finding": "failed (chain incomplete).",
+    "id": "cert_chain_of_trust",
+    "severity": "CRITICAL"
+  },
+  {
+    "finding": "tamilnadunursingcouncil.com",
+    "id": "cert_commonName",
+    "severity": "OK"
+  },
+  {
+    "finding": "171.167.178.68.host.secureserver.net",
+    "id": "cert_commonName_wo_SNI",
+    "severity": "INFO"
+  },
+  {
+    "finding": "http://crl.godaddy.com/gdig2s1-72078.crl",
+    "id": "cert_crlDistributionPoints",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not present",
+    "id": "cert_eTLS",
+    "severity": "INFO"
+  },
+  {
+    "finding": "TLS Web Server Authentication, TLS Web Client Authentication",
+    "id": "cert_extKeyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "certificate has no extended life time according to browser forum",
+    "id": "cert_extlifeSpan",
+    "severity": "OK"
+  },
+  {
+    "finding": "52A4DBBA72A6D79461AC982C0827DE7EB19CD3ED",
+    "id": "cert_fingerprintSHA1",
+    "severity": "INFO"
+  },
+  {
+    "finding": "A15845B5CA271BF87D2B5CE5C9BFA39671BF241BDE96F8C8852CF5A615DD15DF",
+    "id": "cert_fingerprintSHA256",
+    "severity": "INFO"
+  },
+  {
+    "finding": "RSA 2048 bits (exponent is 65537)",
+    "id": "cert_keySize",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Digital Signature, Key Encipherment",
+    "id": "cert_keyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_mustStapleExtension",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2027-01-28 16:32",
+    "id": "cert_notAfter",
+    "severity": "MEDIUM"
+  },
+  {
+    "finding": "2026-01-28 01:40",
+    "id": "cert_notBefore",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1",
+    "id": "cert_numbers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "http://ocsp.godaddy.com/",
+    "id": "cert_ocspURL",
+    "severity": "INFO"
+  },
+  {
+    "finding": "8FBD46D30D0CB720",
+    "id": "cert_serialNumber",
+    "severity": "INFO"
+  },
+  {
+    "finding": "8",
+    "id": "cert_serialNumberLen",
+    "severity": "INFO"
+  },
+  {
+    "finding": "SHA256 with RSA",
+    "id": "cert_signatureAlgorithm",
+    "severity": "OK"
+  },
+  {
+    "finding": "tamilnadunursingcouncil.com www.tamilnadunursingcouncil.com",
+    "id": "cert_subjectAltName",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Ok via SAN (SNI mandatory)",
+    "id": "cert_trust",
+    "severity": "OK"
+  },
+  {
+    "finding": "none",
+    "id": "certificate_compression",
+    "severity": "INFO"
+  },
+  {
+    "finding": "yes (certificate extension)",
+    "id": "certificate_transparency",
+    "severity": "OK"
+  },
+  {
+    "finding": "1",
+    "id": "certs_countServer",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "certs_list_ordering_problem",
+    "severity": "INFO"
+  },
+  {
+    "finding": "intermediate certificate(s) is/are ok",
+    "id": "intermediate_cert_badOCSP",
+    "severity": "OK"
+  }
+]

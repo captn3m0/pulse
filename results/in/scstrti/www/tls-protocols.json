@@ -1,0 +1,52 @@
+[
+  {
+    "finding": "http/1.1",
+    "id": "ALPN",
+    "severity": "INFO"
+  },
+  {
+    "finding": "h2",
+    "id": "ALPN_HTTP2",
+    "severity": "OK"
+  },
+  {
+    "finding": "offered with h2, http/1.1 (advertised)",
+    "id": "NPN",
+    "severity": "INFO"
+  },
+  {
+    "finding": "offered, as advertised in DNS HTTPS RR",
+    "id": "QUIC",
+    "severity": "OK"
+  },
+  {
+    "finding": "not offered",
+    "id": "SSLv2",
+    "severity": "OK"
+  },
+  {
+    "finding": "not offered",
+    "id": "SSLv3",
+    "severity": "OK"
+  },
+  {
+    "finding": "offered (deprecated)",
+    "id": "TLS1",
+    "severity": "LOW"
+  },
+  {
+    "finding": "offered (deprecated)",
+    "id": "TLS1_1",
+    "severity": "LOW"
+  },
+  {
+    "finding": "offered",
+    "id": "TLS1_2",
+    "severity": "OK"
+  },
+  {
+    "finding": "offered with final",
+    "id": "TLS1_3",
+    "severity": "OK"
+  }
+]

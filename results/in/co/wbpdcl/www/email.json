@@ -1,0 +1,22 @@
+{
+  "dkim": [
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "google",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; rua=mailto:admin@wbpdcl.co.in; pct=100; adkim=r; aspf=r"
+  ],
+  "domain": "wbpdcl.co.in",
+  "mta_sts": [],
+  "mx": [
+    "wbpdcl.in.tmes.trendmicro.com"
+  ],
+  "spf": [
+    "v=spf1 include:spf.em.secureserver.net include:spf.hes.trendmicro.com include:spf.tmes.trendmicro.com include:_spf.google.com ~all"
+  ],
+  "tls_rpt": []
+}

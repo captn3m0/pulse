@@ -1,0 +1,15 @@
+{
+  "dkim": [],
+  "dmarc": [
+    "v=DMARC1; p=reject; pct=100; rua=mailto:dmarc_info@cert-in.org.in; ruf=mailto:dmarc_info@cert-in.org.in"
+  ],
+  "domain": "cert-in.org.in",
+  "mta_sts": [],
+  "mx": [
+    "mail.cert-in.org.in"
+  ],
+  "spf": [
+    "v=spf1 mx ip4:59.176.167.107 ip4:103.218.109.199 ip4:14.139.54.227  -all"
+  ],
+  "tls_rpt": []
+}

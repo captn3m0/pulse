@@ -1,0 +1,15 @@
+{
+  "dkim": [],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; adkim=s; aspf=s"
+  ],
+  "domain": "mamcollegejammu.in",
+  "mta_sts": [],
+  "mx": [
+    "host1.dnswind.com"
+  ],
+  "spf": [
+    "v=spf1 +a +mx +ip4:103.235.104.148 +ip4:103.235.104.149 ~all"
+  ],
+  "tls_rpt": []
+}

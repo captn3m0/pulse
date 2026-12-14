@@ -1,0 +1,17 @@
+{
+  "dkim": [],
+  "dmarc": [
+    "v=DMARC1;p=quarantine;rua=mailto:dmarc@cc.iitd.ac.in;"
+  ],
+  "domain": "iitd.ac.in",
+  "mta_sts": [],
+  "mx": [
+    "smtp1.iitd.ac.in",
+    "smtp2.iitd.ac.in",
+    "smtp3.iitd.ac.in"
+  ],
+  "spf": [
+    "v=spf1 mx -all"
+  ],
+  "tls_rpt": []
+}

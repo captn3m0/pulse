@@ -1,0 +1,15 @@
+{
+  "dkim": [],
+  "dmarc": [
+    "v=DMARC1;p=quarantine;pct=100;rua=mailto:dmarc@ncode.in;ruf=mailto:dmarc@ncode.in;sp=quarantine"
+  ],
+  "domain": "ncode.in",
+  "mta_sts": [],
+  "mx": [
+    "mail.ncode.in"
+  ],
+  "spf": [
+    "v=spf1 mx ip4:103.20.105.44 ip4:103.20.105.45 ip4:103.20.105.105 ip4:103.161.43.112 ip4:103.20.104.197/32 ~all"
+  ],
+  "tls_rpt": []
+}

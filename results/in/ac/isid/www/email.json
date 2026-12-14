@@ -1,0 +1,23 @@
+{
+  "dkim": [
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=none; sp=none; rua=mailto:tbssupport@isid.ac.in; ruf=mailto:tbssupport@isid.ac.in; rf=afrf; pct=100; ri=86400"
+  ],
+  "domain": "isid.ac.in",
+  "mta_sts": [],
+  "mx": [
+    "isid.isid.ac.in",
+    "isid2.isid.ac.in"
+  ],
+  "spf": [
+    "v=spf1 mx a ip4:14.139.226.52 ip4:101.53.139.214 -all"
+  ],
+  "tls_rpt": []
+}

@@ -1,0 +1,23 @@
+{
+  "dkim": [
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "mail",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1;p=quarantine;sp=quarantine;rua=mailto:hostmaster@narl.gov.in; ruf=mailto:hostmaster@narl.gov.in;"
+  ],
+  "domain": "narl.gov.in",
+  "mta_sts": [],
+  "mx": [
+    "mail.narl.gov.in",
+    "smtp.narl.gov.in"
+  ],
+  "spf": [
+    "v=spf1 mx ip4:14.139.92.180 ip4:14.139.92.182 ip4:103.225.15.45 ip4:103.225.15.34 -all"
+  ],
+  "tls_rpt": []
+}

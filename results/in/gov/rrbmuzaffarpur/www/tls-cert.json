@@ -1,0 +1,162 @@
+[
+  {
+    "finding": "not checked IP address scan, no domain to query",
+    "id": "DNS_CAArecord",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "OCSP_stapling",
+    "severity": "INFO"
+  },
+  {
+    "finding": "-----BEGIN CERTIFICATE----- MIID2DCCAsCgAwIBAgIIGOuzBubDnDUwDQYJKoZIhvcNAQELBQAwdDELMAkGA1UEBhMCVVMxCzAJBgNVBAgTAkNBMRQwEgYDVQQHEwtTYW50YSBDbGFyYTEQMA4GA1UEChMHVHJlbGxpeDEwMC4GA1UEAxMnRGVmYXVsdCAyMDQ4LWJpdCBSZS1TaWduaW5nIENlcnRpZmljYXRlMB4XDTI2MDEzMDAwMDAwMFoXDTI3MDIyMDIzNTk1OVowJDEiMCAGA1UEAxMZd3d3LnJyYm11emFmZmFycHVyLmdvdi5pbjCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAPSkVTqS60l2AiBJkfl76vyfaZALqHUDkE8ZDPdkgxk3ZFC/IONRF44qYQPwPocmkWCgfErKGRIPm5B+c9ib4x7VRnK1XdaSJJoRdnzCDs0Cu6sjlvUYJe4gk+eEJWp1fwViBF3PUJs5/tyjHUNBMIJPgCvLdL0sTUQhRt1oQCGos0MlJ6j9pUvk9DO6oF+nh/cSmV7en8xNXys2aCJxWTsTPs0OcTmqLavy4Xo4fgL8pdK4H+uu4fUP5O4T/prmXms1BH9Z/DY48A5Ga+jDswhkknP3DX7cJlV/r0+C8rqkKUJ7QPKATy7uVWS4E0rrbXe5p/W/pMPFJ4n/O5c0soMCAwEAAaOBvTCBujAOBgNVHQ8BAf8EBAMCBaAwDAYDVR0TAQH/BAIwADAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwOwYDVR0RBDQwMoIZd3d3LnJyYm11emFmZmFycHVyLmdvdi5pboIVcnJibXV6YWZmYXJwdXIuZ292LmluMB0GA1UdDgQWBBQsPtKwT7oTKVhRlHhCEwp9JrrgYjAfBgNVHSMEGDAWgBQh6RIegW3AwpVdfrL9EPmZUeN9QDANBgkqhkiG9w0BAQsFAAOCAQEAQLWxhZb0UQ2RmJ70WTORmLAWaf0Q/VT8NAKhq9zNYn8NVGNDsmqcHx3efSw+nXLcTZZq4C+veS1k1DUyf2zrukr6yDvJGwff94zSLR+vrAN8+umV23ZeRbm2V4gytAxZ+v5U4rx0CUfqe2IqqNUQV7GDHaZsc0Dfq2Vx4bGUXKoFesojEkzLEbwycVOIRUKmlJ8LGuCOOiM8Fuf5gzOyhIXU4wKfVm7wP1cQaD2qnORNuj1JC0LOxRKO66MuYCotPvE9oVFyqgZEim2rMzetshPLR3vOlYC55E/WquxggMlZcrs9FxByO9ZmEzFNX2i0lVa33cFkN/IkvwX3erAvkQ== -----END CERTIFICATE-----",
+    "id": "cert",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Default 2048-bit Re-Signing Certificate (Trellix from US)",
+    "id": "cert_caIssuers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "cert_certificatePolicies_EV",
+    "severity": "INFO"
+  },
+  {
+    "finding": "failed (chain incomplete).",
+    "id": "cert_chain_of_trust",
+    "severity": "CRITICAL"
+  },
+  {
+    "finding": "www.rrbmuzaffarpur.gov.in",
+    "id": "cert_commonName",
+    "severity": "OK"
+  },
+  {
+    "finding": "www.rrbmuzaffarpur.gov.in",
+    "id": "cert_commonName_wo_SNI",
+    "severity": "INFO"
+  },
+  {
+    "finding": "N/A",
+    "id": "cert_compression",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_crlDistributionPoints",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not present",
+    "id": "cert_eTLS",
+    "severity": "INFO"
+  },
+  {
+    "finding": "TLS Web Server Authentication, TLS Web Client Authentication",
+    "id": "cert_extKeyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "certificate has no extended life time according to browser forum",
+    "id": "cert_extlifeSpan",
+    "severity": "OK"
+  },
+  {
+    "finding": "B72F47DBD455C8841B6435CF133414729A8476D0",
+    "id": "cert_fingerprintSHA1",
+    "severity": "INFO"
+  },
+  {
+    "finding": "E6E69C35D2A715180EBF38D4B910E399876FD38CC9825AEBC51B03EE39648B22",
+    "id": "cert_fingerprintSHA256",
+    "severity": "INFO"
+  },
+  {
+    "finding": "RSA 2048 bits (exponent is 65537)",
+    "id": "cert_keySize",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Digital Signature, Key Encipherment",
+    "id": "cert_keyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_mustStapleExtension",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2027-02-20 23:59",
+    "id": "cert_notAfter",
+    "severity": "OK"
+  },
+  {
+    "finding": "2026-01-30 00:00",
+    "id": "cert_notBefore",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1",
+    "id": "cert_numbers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_ocspURL",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Neither CRL nor OCSP URI provided",
+    "id": "cert_revocation",
+    "severity": "HIGH"
+  },
+  {
+    "finding": "18EBB306E6C39C35",
+    "id": "cert_serialNumber",
+    "severity": "INFO"
+  },
+  {
+    "finding": "8",
+    "id": "cert_serialNumberLen",
+    "severity": "INFO"
+  },
+  {
+    "finding": "SHA256 with RSA",
+    "id": "cert_signatureAlgorithm",
+    "severity": "OK"
+  },
+  {
+    "finding": "www.rrbmuzaffarpur.gov.in rrbmuzaffarpur.gov.in",
+    "id": "cert_subjectAltName",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Ok via SAN and CN (same w/o SNI)",
+    "id": "cert_trust",
+    "severity": "OK"
+  },
+  {
+    "finding": "--",
+    "id": "certificate_transparency",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1",
+    "id": "certs_countServer",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "certs_list_ordering_problem",
+    "severity": "INFO"
+  },
+  {
+    "finding": "intermediate certificate(s) is/are ok",
+    "id": "intermediate_cert_badOCSP",
+    "severity": "OK"
+  }
+]

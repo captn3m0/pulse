@@ -1,0 +1,15 @@
+{
+  "dkim": [],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; rua=mailto:info@adsinmedia.com; ruf=mailto:info@adsinmedia.com; sp=none; aspf=s; ri=86400"
+  ],
+  "domain": "ruraluniv.ac.in",
+  "mta_sts": [],
+  "mx": [
+    "mail.ruraluniv.ac.in"
+  ],
+  "spf": [
+    "v=spf1 +a +mx +ip4:103.231.43.231 +ip4:103.231.43.163 +include:host.adsinmedia.co.in +ip4:182.18.162.174 ~all"
+  ],
+  "tls_rpt": []
+}

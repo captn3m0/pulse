@@ -1,0 +1,20 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [],
+  "domain": "wbuafscl.ac.in",
+  "mta_sts": [],
+  "mx": [
+    "wbuafscl.ac.in"
+  ],
+  "spf": [
+    "v=spf1 a mx include:webhostbox.net include:amazonses.com ~all"
+  ],
+  "tls_rpt": []
+}

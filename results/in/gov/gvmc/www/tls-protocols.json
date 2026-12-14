@@ -1,0 +1,82 @@
+[
+  {
+    "finding": "not offered",
+    "id": "ALPN",
+    "severity": "INFO"
+  },
+  {
+    "finding": "offered with http/1.1 (advertised)",
+    "id": "NPN",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "QUIC",
+    "severity": "INFO"
+  },
+  {
+    "finding": "yes",
+    "id": "SSL_sessionID_support",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "SSLv2",
+    "severity": "OK"
+  },
+  {
+    "finding": "not offered",
+    "id": "SSLv3",
+    "severity": "OK"
+  },
+  {
+    "finding": "not offered",
+    "id": "TLS1",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "TLS1_1",
+    "severity": "INFO"
+  },
+  {
+    "finding": "offered",
+    "id": "TLS1_2",
+    "severity": "OK"
+  },
+  {
+    "finding": "connection failed rather than downgrading to TLSv1.2",
+    "id": "TLS1_3",
+    "severity": "CRITICAL"
+  },
+  {
+    "finding": "(none)",
+    "id": "TLS_extensions",
+    "severity": "INFO"
+  },
+  {
+    "finding": "No extended main secret extension, violates RFC 7627/9325 & may cause connection problems",
+    "id": "TLS_misses_extension_23",
+    "severity": "MEDIUM"
+  },
+  {
+    "finding": "valid for 600 seconds only (<daily)",
+    "id": "TLS_session_ticket",
+    "severity": "INFO"
+  },
+  {
+    "finding": "No TLS 1.3 offered",
+    "id": "early_data",
+    "severity": "INFO"
+  },
+  {
+    "finding": "supported",
+    "id": "sessionresumption_ID",
+    "severity": "INFO"
+  },
+  {
+    "finding": "supported",
+    "id": "sessionresumption_ticket",
+    "severity": "INFO"
+  }
+]

@@ -1,0 +1,22 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; adkim=s; aspf=s"
+  ],
+  "domain": "kvkbaramati.com",
+  "mta_sts": [],
+  "mx": [
+    "mail.kvkbaramati.com"
+  ],
+  "spf": [
+    "v=spf1 +a +mx +a:plesk2-india.advancedserverdns.com -all"
+  ],
+  "tls_rpt": []
+}

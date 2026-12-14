@@ -1,0 +1,25 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=none; pct=100; fo=1; ri=3600; rua=mailto:da680f95@dmarc.mailgun.org,mailto:99e1f52c@inbox.ondmarc.com; ruf=mailto:da680f95@dmarc.mailgun.org,mailto:99e1f52c@inbox.ondmarc.com;"
+  ],
+  "domain": "pmindiaun.gov.in",
+  "mta_sts": [],
+  "mx": [
+    "mxa.mailgun.org",
+    "mxb.mailgun.org",
+    "pmindiaun.gov.in"
+  ],
+  "spf": [
+    "v=spf1 +a +mx +ip4:104.211.158.27~all",
+    "v=spf1 include:mailgun.org ~all"
+  ],
+  "tls_rpt": []
+}

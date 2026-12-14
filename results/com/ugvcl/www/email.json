@@ -1,0 +1,23 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=none; rua=mailto:dmarc@ugvcl.com;"
+  ],
+  "domain": "ugvcl.com",
+  "mta_sts": [],
+  "mx": [
+    "mail.gebmail.com",
+    "mail2.gebmail.com"
+  ],
+  "spf": [
+    "v=spf1 mx ip4:103.160.190.12 ip4:103.160.190.13 -all"
+  ],
+  "tls_rpt": []
+}

@@ -1,0 +1,157 @@
+[
+  {
+    "finding": "not checked IP address scan, no domain to query",
+    "id": "DNS_CAArecord",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "OCSP_stapling",
+    "severity": "INFO"
+  },
+  {
+    "finding": "-----BEGIN CERTIFICATE----- MIIFDzCCA/egAwIBAgISBZ3T4Xoc+ClFKwmInbQI4MCmMA0GCSqGSIb3DQEBCwUAMDMxCzAJBgNVBAYTAlVTMRYwFAYDVQQKEw1MZXQncyBFbmNyeXB0MQwwCgYDVQQDEwNZUjEwHhcNMjYxMjExMTgzNTM4WhcNMjcwMzExMTgzNTM3WjAbMRkwFwYDVQQDExB0bm12bWQudG4uZ292LmluMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAv2dvE45VWauhPDqzGg0trj8lJd4P6XK5GmAMiBxTj2oHBlCYjJNpITdXGRcPjBenIVsNjPXUNEsfFeZ/pNG5C/I2kO77ZJm3p4/uUAvYkUhuclBqKfRfyxM1xVpZUmbnSY/aSQSpvztV41Rxtvpo0N6eYNPQR3QhbKEJzlb2IvsWnUuI2jt5R5BwUDsj+dixFbFpAMlKE3aF90NPHdpbMm+2qqu2OUyKiodfCOyOnSjMSujJgxZ5m5f/v5AEyxHpP3Sv+jeAlhlikzaH+u9mkuWsANPXXexahimLsTmrj7ICjWVSEy49lu8QrJqSfTpFEoXdegT1IoxD2u2tE7owiwIDAQABo4ICMzCCAi8wDgYDVR0PAQH/BAQDAgWgMBMGA1UdJQQMMAoGCCsGAQUFBwMBMAwGA1UdEwEB/wQCMAAwHQYDVR0OBBYEFMfNs+f3NCsToXZuDnDno4H11xiiMB8GA1UdIwQYMBaAFB8vNb5GFILNQLGueSxVePr31Gj7MDMGCCsGAQUFBwEBBCcwJTAjBggrBgEFBQcwAoYXaHR0cDovL3lyMS5pLmxlbmNyLm9yZy8wMQYDVR0RBCowKIIQdG5tdm1kLnRuLmdvdi5pboIUd3d3LnRubXZtZC50bi5nb3YuaW4wEwYDVR0gBAwwCjAIBgZngQwBAgEwLgYDVR0fBCcwJTAjoCGgH4YdaHR0cDovL3lyMS5jLmxlbmNyLm9yZy8zOS5jcmwwggELBgorBgEEAdZ5AgQCBIH8BIH5APcAdgAcn2gs6frwRWlQ+BuWiofd2zIQ2EzmyLLjglJKxM9ZnwAAAaJmmT3GAAAEAwBHMEUCIQC25/kA4SYcF3LKn75tPg7vH/FBupRXJeHMkol41rSN/AIgY47L4T4U9g+UmcBZR4UBt5RcUPctt/CJaKUTLIzqMOcAfQCigQAYc04Xbh1H4JVA84G6VGaXzWOoQ1BxbrgJTtrxDQAAAaJmmT5HAAgAAAUAZYiZggQDAEYwRAIgS8EBEiFzshsHWeXdRLx6Vr9XbdreI5U2J9RpvL52IdYCIGvJqBffgcC43DqmZUgL5cAJ8W2xts+A1wiAHTw8clrtMA0GCSqGSIb3DQEBCwUAA4IBAQCBZd2It1q1d7JwHkmuCwOmJdmDo1y1QDRGt/IAGYBb7tykg3dLNRiPs4EQAWJk5ymuSUI0HQPbC271Zm8s0wgD7baPZBbdLGptK3RMYtO8F+TGElrofkb4Mag/rx7YHrPlA7j3LEzq6hV4S5XZajmoN1AoJmwo1y7wroU/lnBadxPhu//zkHqpQEvlKui6bRrUkg5eW6PgZ+cIcSj+qPbJY+WyWzmFBpoXShVpcj+K2CwDyd+VwOooWCTl9YIVc8rVSx7JqZVAZkgIhg5evXIuBFepMKPbV9mfyaW8UQaWEWXJPmbN4XcIpZQ+XmrJhwMXqxxuG3yZyMHPckrNEENW -----END CERTIFICATE-----",
+    "id": "cert",
+    "severity": "INFO"
+  },
+  {
+    "finding": "YR1 (Let's Encrypt from US)",
+    "id": "cert_caIssuers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "cert_certificatePolicies_EV",
+    "severity": "INFO"
+  },
+  {
+    "finding": "failed (chain incomplete).",
+    "id": "cert_chain_of_trust",
+    "severity": "CRITICAL"
+  },
+  {
+    "finding": "tnmvmd.tn.gov.in",
+    "id": "cert_commonName",
+    "severity": "OK"
+  },
+  {
+    "finding": "tnsectdemo.tn.gov.in",
+    "id": "cert_commonName_wo_SNI",
+    "severity": "INFO"
+  },
+  {
+    "finding": "http://yr1.c.lencr.org/39.crl",
+    "id": "cert_crlDistributionPoints",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not present",
+    "id": "cert_eTLS",
+    "severity": "INFO"
+  },
+  {
+    "finding": "TLS Web Server Authentication",
+    "id": "cert_extKeyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "certificate has no extended life time according to browser forum",
+    "id": "cert_extlifeSpan",
+    "severity": "OK"
+  },
+  {
+    "finding": "92636F2262ECBC0504AC9331D1C5843450226B3D",
+    "id": "cert_fingerprintSHA1",
+    "severity": "INFO"
+  },
+  {
+    "finding": "F7881C7A6B76E0ACC5616C304CB1CAD9F09DF171AE9A58B33D88F2D29F8504DB",
+    "id": "cert_fingerprintSHA256",
+    "severity": "INFO"
+  },
+  {
+    "finding": "RSA 2048 bits (exponent is 65537)",
+    "id": "cert_keySize",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Digital Signature, Key Encipherment",
+    "id": "cert_keyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_mustStapleExtension",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2027-03-11 18:35",
+    "id": "cert_notAfter",
+    "severity": "OK"
+  },
+  {
+    "finding": "2026-12-11 18:35",
+    "id": "cert_notBefore",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1",
+    "id": "cert_numbers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_ocspURL",
+    "severity": "INFO"
+  },
+  {
+    "finding": "059DD3E17A1CF829452B09889DB408E0C0A6",
+    "id": "cert_serialNumber",
+    "severity": "INFO"
+  },
+  {
+    "finding": "18",
+    "id": "cert_serialNumberLen",
+    "severity": "INFO"
+  },
+  {
+    "finding": "SHA256 with RSA",
+    "id": "cert_signatureAlgorithm",
+    "severity": "OK"
+  },
+  {
+    "finding": "tnmvmd.tn.gov.in www.tnmvmd.tn.gov.in",
+    "id": "cert_subjectAltName",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Ok via SAN (SNI mandatory)",
+    "id": "cert_trust",
+    "severity": "OK"
+  },
+  {
+    "finding": "none",
+    "id": "certificate_compression",
+    "severity": "INFO"
+  },
+  {
+    "finding": "yes (certificate extension)",
+    "id": "certificate_transparency",
+    "severity": "OK"
+  },
+  {
+    "finding": "1",
+    "id": "certs_countServer",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "certs_list_ordering_problem",
+    "severity": "INFO"
+  },
+  {
+    "finding": "intermediate certificate(s) is/are ok",
+    "id": "intermediate_cert_badOCSP",
+    "severity": "OK"
+  }
+]

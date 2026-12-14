@@ -1,0 +1,24 @@
+{
+  "dkim": [
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "zoho",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; rua=mailto:admin@antrix.co.in; ruf=mailto:admin@antrix.co.in; sp=quarantine; adkim=r; aspf=r; pct=100"
+  ],
+  "domain": "antrix.co.in",
+  "mta_sts": [],
+  "mx": [
+    "mx.zoho.in",
+    "mx2.zoho.in",
+    "mx3.zoho.in"
+  ],
+  "spf": [
+    "v=spf1 include:dc-8e814c8572._spfm.antrix.co.in ~all"
+  ],
+  "tls_rpt": []
+}

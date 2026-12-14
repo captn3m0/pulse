@@ -1,0 +1,16 @@
+{
+  "dkim": [],
+  "dmarc": [
+    "v=DMARC1;p=quarantine;pct=100;rua=mailto:dmarc_agg@sctimst.ac.in;ruf=mailto:dmarc_afrf@sctimst.ac.in;ri=86400;fo=1;"
+  ],
+  "domain": "sctimst.ac.in",
+  "mta_sts": [],
+  "mx": [
+    "mail.sctimst.ac.in",
+    "mail1.sctimst.ac.in"
+  ],
+  "spf": [
+    "v=spf1 ip4:210.212.236.36 ip4:210.212.236.44 ip4:14.139.190.68  ip4:14.139.190.66  ip4:14.139.190.73 ~all "
+  ],
+  "tls_rpt": []
+}

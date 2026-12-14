@@ -1,0 +1,15 @@
+{
+  "dkim": [],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; fo=1; rua=mailto:pmaster-wlist@pmjay.gov.in; ruf=mailto:pmaster-wlist@pmjay.gov.in"
+  ],
+  "domain": "pmjay.gov.in",
+  "mta_sts": [],
+  "mx": [
+    "mailgw.nic.in"
+  ],
+  "spf": [
+    "v=spf1 mx ip4:164.100.14.0/24 ip4:164.100.2.0/24 ip4:164.100.10.0/24 ip4:164.100.15.0/24 ~all"
+  ],
+  "tls_rpt": []
+}

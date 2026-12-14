@@ -1,0 +1,28 @@
+{
+  "dkim": [
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    },
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "dkim",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; rua=mailto:admin@wdra.gov.in;"
+  ],
+  "domain": "wdra.gov.in",
+  "mta_sts": [],
+  "mx": [
+    "mail.wdra.gov.in"
+  ],
+  "spf": [
+    "v=spf1 ip4:220.156.189.221 -all"
+  ],
+  "tls_rpt": []
+}

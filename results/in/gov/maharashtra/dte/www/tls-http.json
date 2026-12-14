@@ -1,0 +1,107 @@
+[
+  {
+    "finding": "upgrade-insecure-requests",
+    "id": "Content-Security-Policy",
+    "severity": "OK"
+  },
+  {
+    "finding": "default-src 'self' https://dte.maharashtra.gov.in/; script-src 'self' https://dte.maharashtra.gov.in/; style-src 'self' https://dte.maharashtra.gov.in/; img-src 'self' data: https://dte.maharashtra.gov.in/; connect-src 'self' https://dte.maharashtra.gov.in/; font-src 'self' https://dte.maharashtra.gov.in/; media-src 'self' https://dte.maharashtra.gov.in/; frame-ancestors 'self'; frame-src 'none' https://dte.maharashtra.gov.in/; worker-src https://dte.maharashtra.gov.in/; manifest-src https://dte.maharashtra.gov.in/",
+    "id": "Content-Security-Policy-Report-Only",
+    "severity": "OK"
+  },
+  {
+    "finding": "No support for HTTP Public Key Pinning",
+    "id": "HPKP",
+    "severity": "INFO"
+  },
+  {
+    "finding": "domain is NOT marked for preloading",
+    "id": "HSTS_preload",
+    "severity": "INFO"
+  },
+  {
+    "finding": "includes subdomains",
+    "id": "HSTS_subdomains",
+    "severity": "OK"
+  },
+  {
+    "finding": "max-age too short. 10 days (=864000 seconds) < 15552000 seconds",
+    "id": "HSTS_time",
+    "severity": "MEDIUM"
+  },
+  {
+    "finding": "301 Moved Permanently ('/')",
+    "id": "HTTP_status_code",
+    "severity": "INFO"
+  },
+  {
+    "finding": "geolocation=(), microphone=(self), camera=()",
+    "id": "Permissions-Policy",
+    "severity": "OK"
+  },
+  {
+    "finding": "strict-origin-when-cross-origin",
+    "id": "Referrer-Policy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Multiple Referrer-Policy headers. Using first header: strict-origin-when-cross-origin",
+    "id": "Referrer-Policy_multiple",
+    "severity": "MEDIUM"
+  },
+  {
+    "finding": "nosniff",
+    "id": "X-Content-Type-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "Multiple X-Content-Type-Options headers. Using first header: nosniff",
+    "id": "X-Content-Type-Options_multiple",
+    "severity": "MEDIUM"
+  },
+  {
+    "finding": "SAMEORIGIN",
+    "id": "X-Frame-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "none",
+    "id": "X-Permitted-Cross-Domain-Policies",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1; mode=block",
+    "id": "X-XSS-Protection",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Multiple X-XSS-Protection headers. Using first header: 1; mode=block",
+    "id": "X-XSS-Protection_multiple",
+    "severity": "MEDIUM"
+  },
+  {
+    "finding": "No application banner found",
+    "id": "banner_application",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "banner_reverseproxy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Apache",
+    "id": "banner_server",
+    "severity": "INFO"
+  },
+  {
+    "finding": "All (11) at '/' marked as HttpOnly (30x detected, better try target URL of 30x)",
+    "id": "cookie_httponly",
+    "severity": "OK"
+  },
+  {
+    "finding": "All (11) at '/' marked as secure",
+    "id": "cookie_secure",
+    "severity": "OK"
+  }
+]

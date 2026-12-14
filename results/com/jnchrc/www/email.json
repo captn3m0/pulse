@@ -1,0 +1,35 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "dkim",
+      "type": "rsa"
+    },
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "smtp",
+      "type": "rsa"
+    },
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "email",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; rua=mailto:admin@jnchrc.com"
+  ],
+  "domain": "jnchrc.com",
+  "mta_sts": [],
+  "mx": [
+    "mail.jnchrc.com",
+    "mx.yandex.net"
+  ],
+  "spf": [
+    "v=spf1 include:mailgun.org a mx ip4:38.49.212.73 ~all"
+  ],
+  "tls_rpt": []
+}

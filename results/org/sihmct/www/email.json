@@ -1,0 +1,20 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=none;"
+  ],
+  "domain": "sihmct.org",
+  "mta_sts": [],
+  "mx": [],
+  "spf": [
+    "v=spf1 +a +mx +ip4:109.110.188.195 include:relay.mailbaby.net ~all"
+  ],
+  "tls_rpt": []
+}

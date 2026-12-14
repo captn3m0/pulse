@@ -1,0 +1,33 @@
+{
+  "dkim": [
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "dkim",
+      "type": "rsa"
+    },
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "email",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=none; rua=mailto:mflmisengg@madrasfert.co.in; ruf=mailto:mflmisengg@madrasfert.co.in; sp=none; adkim=r; aspf=r; pct=20"
+  ],
+  "domain": "madrasfert.co.in",
+  "mta_sts": [],
+  "mx": [
+    "mail.madrasfert.co.in",
+    "mail1.madrasfert.co.in",
+    "mail2.madrasfert.co.in",
+    "mx.zoho.in",
+    "mx2.zoho.in",
+    "mx3.zoho.in"
+  ],
+  "spf": [
+    "v=spf1 include:one.zoho.in a mx ip4:111.93.230.90/32 ip4:111.93.230.91/32 ip4:182.73.97.114/32 include:spf.tmes-in.trendmicro.com ~all"
+  ],
+  "tls_rpt": []
+}

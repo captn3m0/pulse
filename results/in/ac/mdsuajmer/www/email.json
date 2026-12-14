@@ -1,0 +1,22 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [],
+  "domain": "mdsuajmer.ac.in",
+  "mta_sts": [],
+  "mx": [
+    "alt1.aspmx.l.google.com",
+    "alt2.aspmx.l.google.com",
+    "aspmx.l.google.com"
+  ],
+  "spf": [
+    "v=spf1 ip4:154.210.160.224 +a +mx +ip4:103.35.123.237 +ip4:103.116.81.114 +ip4:103.116.81.106 +ip4:45.114.142.245 +ip4:78.142.63.65 ~all"
+  ],
+  "tls_rpt": []
+}

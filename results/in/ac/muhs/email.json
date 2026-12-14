@@ -1,0 +1,35 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    },
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "google",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; sp=quarantine; adkim=r; aspf=r; fo=1; pct=100; rf=afrf; ri=86400; rua=mailto:admin@muhs.ac.in ; ruf=mailto:admin@muhs.ac.in"
+  ],
+  "domain": "muhs.ac.in",
+  "mta_sts": [
+    "v=STSv1; id=173217299578Z;"
+  ],
+  "mx": [
+    "alt1.aspmx.l.google.com",
+    "alt2.aspmx.l.google.com",
+    "alt3.aspmx.l.google.com",
+    "alt4.aspmx.l.google.com",
+    "aspmx.l.google.com",
+    "mail.muhs.ac.in"
+  ],
+  "spf": [
+    "v=spf1 include:_spf.google.com include:spf.m3c.in ip4:220.156.189.151 ip4:203.112.134.249 ~all"
+  ],
+  "tls_rpt": []
+}

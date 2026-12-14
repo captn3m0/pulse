@@ -1,0 +1,15 @@
+{
+  "dkim": [],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; rua=mailto:admin@citdindia.org"
+  ],
+  "domain": "citdindia.org",
+  "mta_sts": [],
+  "mx": [
+    "citdindia-org.mail.protection.outlook.com"
+  ],
+  "spf": [
+    "v=spf1 include:spf.protection.outlook.com -all"
+  ],
+  "tls_rpt": []
+}

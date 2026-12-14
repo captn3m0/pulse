@@ -1,0 +1,16 @@
+{
+  "dkim": [],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; rua=mailto:btdmarc@barc.gov.in; ruf=mailto:btdmarc@barc.gov.in; fo=0; adkim=r; aspf=r; pct=100; rf=afrf; ri=86400; sp=reject"
+  ],
+  "domain": "barc.gov.in",
+  "mta_sts": [],
+  "mx": [
+    "garuda.barc.gov.in",
+    "kaveri.barc.gov.in"
+  ],
+  "spf": [
+    "v=spf1 ip4:14.139.119.130/32 ip4:59.185.236.21/32 mx -all"
+  ],
+  "tls_rpt": []
+}

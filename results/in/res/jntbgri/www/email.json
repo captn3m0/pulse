@@ -1,0 +1,23 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=none; rua=mailto:a97c8b6f@mxtoolbox.dmarc-report.com; ruf=mailto:a97c8b6f@forensics.dmarc-report.com; fo=1"
+  ],
+  "domain": "jntbgri.res.in",
+  "mta_sts": [],
+  "mx": [
+    "jntbgri.res.in",
+    "mail.jntbgri.res.in"
+  ],
+  "spf": [
+    "v=spf1 a mx include:websitewelcome.com ~all"
+  ],
+  "tls_rpt": []
+}

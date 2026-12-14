@@ -1,0 +1,25 @@
+{
+  "dkim": [
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "mail",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=reject; rua=mailto:dmarc@iitb.ac.in,mailto:rua28m0421@progist.in; ruf=mailto:dmarc@iitb.ac.in,mailto:postmaster@iit b.ac.in,mailto:ruf28m0421@progist.in;  fo=1; pct=100"
+  ],
+  "domain": "iitb.ac.in",
+  "mta_sts": [],
+  "mx": [
+    "fmlr1.iitb.ac.in",
+    "fmlr2.iitb.ac.in",
+    "fmlr3.iitb.ac.in",
+    "fmlr4.iitb.ac.in"
+  ],
+  "spf": [
+    "v=spf1 include:_spf.iitb.ac.in -all"
+  ],
+  "tls_rpt": []
+}

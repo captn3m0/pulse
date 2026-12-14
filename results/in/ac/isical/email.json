@@ -1,0 +1,28 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "s1",
+      "type": "rsa"
+    },
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "s2",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; rua=mailto:dmarc@isical.ac.in; ruf=mailto:dmarc@isical.ac.in; adkim=r; aspf=r"
+  ],
+  "domain": "isical.ac.in",
+  "mta_sts": [],
+  "mx": [
+    "mailt.isical.ac.in"
+  ],
+  "spf": [
+    "v=spf1 mx ~all"
+  ],
+  "tls_rpt": []
+}

@@ -1,0 +1,72 @@
+[
+  {
+    "finding": "default-src 'self'; script-src 'self' 'sha256-go96vqEFaQd9x+fng6SI3AR55DxT8CTCOyD8Jl/2Wl0=' 'sha256-46S6ZK/CKITs0Hcfa+IjPAFMPSikzTRAk9rNSvTQpRg=' 'sha256-WLwI5hz/A5hcuixkTVOscd7F4s/O33jQqVqr3LmwOgQ=' 'sha256-H7EuQQ3AZOJimtwQAg2gNVdF9I4eFykDLlI7MFZSX0M=' 'sha256-0xFDaM4925/F9gHARjxKyvD3IAEaQlggQoKFT/qT/Go=' 'sha256-ELkInZ4AK6/l0bYEfspm30YexvMOrNfCe7Csd0/qbRs=' 'sha256-gY40bWLhNcAhEL5f9p6gGjpr5Hy3V71/qJ/9AU8nLx0=' 'sha256-VdJtwzwDIlC3xwLTc7i8zvTt8u0IagtMtIe9JEUXQ3w=' 'sha256-hplJb4aRKBBxHnS6oeau9OKgGfF6TKSxwZ7IsKgrcUI=' 'sha256-39ftEmP2Iu2eZbzHphlJvxWxRQp797UY72sNKOjVe4g=' 'sha256-qBRW+mEDwGWTS6169H3v02jabHBBwe2G/4lM8Kq5bMI=' 'sha256-e2VhoRkVaCmXP9E76jH46hOh9W9/lILCROyS+ei2LEI=' 'sha256-akLdoEq0W/JM6ZC5+zrL6bse1MDOvoKSKpe2v2spEGc=' 'sha256-x+V6sMO4fUEF9dsxMZGcBvBxdPZrf4SNNxdIKIqDRl0=' 'sha256-RnTzugtJ5RTDiy6OqrwMaukjqC7UmLlYbfFOwr6YUVU=' 'sha256-8//zSBdstORCAlBMo1/Cig3gKc7QlPCh9QfWbRu0OjU=' 'sha256-EHlVdf8RLPY7iNA80bdESnygIbFWElUk2bstQxLKfQo=' 'sha256-BaGluG49KGe3CxFzbhRgr9+dLdAipit9X36Kfxh/UYI=' 'sha256-34oD8yO2JM3WiRBHznzb/NsL5Sm8LWblHtY010tTe+8=' 'sha256-McPCWDpjRWR+uVDatrjR4rOIvJqEXA9Qgoi7CL5yMEM=' 'sha256-sGkU36yPVzCUKlTeZIjnr7RWuSBDnDrBTjdgZHo9iIs=' https://translate.google.com https://translate.googleapis.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://www.googletagmanager.com https://www.google.com https://*.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://stackpath.bootstrapcdn.com https://translate.googleapis.com https://www.gstatic.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://ajax.googleapis.com; font-src 'self' data: https://fonts.gstatic.com https://*.gstatic.com https://stackpath.bootstrapcdn.com; img-src 'self' data: blob: https:; media-src 'self' blob:; connect-src 'self' https://translate.googleapis.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src https://www.google.com https://translate.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests",
+    "id": "Content-Security-Policy",
+    "severity": "OK"
+  },
+  {
+    "finding": "No support for HTTP Public Key Pinning",
+    "id": "HPKP",
+    "severity": "INFO"
+  },
+  {
+    "finding": "domain IS marked for preloading",
+    "id": "HSTS_preload",
+    "severity": "OK"
+  },
+  {
+    "finding": "includes subdomains",
+    "id": "HSTS_subdomains",
+    "severity": "OK"
+  },
+  {
+    "finding": "730 days (=63072000 seconds) > 15552000 seconds",
+    "id": "HSTS_time",
+    "severity": "OK"
+  },
+  {
+    "finding": "200 OK ('/')",
+    "id": "HTTP_status_code",
+    "severity": "INFO"
+  },
+  {
+    "finding": "geolocation=(),midi=(),sync-xhr=(),microphone=(),camera=(),magnetometer=(),gyroscope=(),fullscreen=(self),payment=()",
+    "id": "Permissions-Policy",
+    "severity": "OK"
+  },
+  {
+    "finding": "strict-origin-when-cross-origin",
+    "id": "Referrer-Policy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "nosniff",
+    "id": "X-Content-Type-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "sameorigin",
+    "id": "X-Frame-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "none",
+    "id": "X-Permitted-Cross-Domain-Policies",
+    "severity": "INFO"
+  },
+  {
+    "finding": "No application banner found",
+    "id": "banner_application",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "banner_reverseproxy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "",
+    "id": "banner_server",
+    "severity": "INFO"
+  }
+]

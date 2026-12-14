@@ -1,0 +1,22 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "dkim",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=reject; sp=none; rua=mailto:postmaster@jhpolice.gov.in; ruf=mailto:postmaster@jhpolice.gov.in; adkim=r; aspf=r; rf=afrf"
+  ],
+  "domain": "jhpolice.gov.in",
+  "mta_sts": [],
+  "mx": [
+    "mail.jhpolice.gov.in"
+  ],
+  "spf": [
+    "v=spf1 ip4:103.70.61.69 ip4:117.239.114.232 include:spf.protection.outlook.com mx ~all"
+  ],
+  "tls_rpt": []
+}

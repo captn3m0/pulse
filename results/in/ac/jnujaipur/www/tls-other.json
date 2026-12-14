@@ -1,0 +1,32 @@
+[
+  {
+    "finding": "https://www.jnujaipur.ac.in",
+    "id": "Access-Control-Allow-Origin",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no-cache,must-revalidate",
+    "id": "Cache-Control",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1 . alpn='h3,h2' ipv4hint=104.21.1.221,172.67.128.26 ech=AEX+DQBB0gAgACDbbX8YSHjFQvDCiYS0PNjiZup5EyHosEhjlMZ+gKsuVwAEAAEAAQASY2xvdWRmbGFyZS1lY2guY29tAAA= ipv6hint=2606:4700:3036::ac43:801a,2606:4700:3037::6815:1dd",
+    "id": "DNS_HTTPS_rrecord",
+    "severity": "OK"
+  },
+  {
+    "finding": "enforce,max-age=2592000",
+    "id": "Expect-CT",
+    "severity": "INFO"
+  },
+  {
+    "finding": "none",
+    "id": "clientAuth",
+    "severity": "INFO"
+  },
+  {
+    "finding": "HTTP",
+    "id": "service",
+    "severity": "INFO"
+  }
+]

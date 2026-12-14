@@ -1,0 +1,87 @@
+[
+  {
+    "finding": "default-src 'self';frame-src 'self' https://lic.corover.ai https://services.licindia.in https://securepubads.g.doubleclick.net https://cm.g.doubleclick.net; style-src 'self' 'unsafe-inline' https://cdn.datatables.net https://www.googletagmanager.com https:; style-src-elem 'self' 'unsafe-inline' https:; script-src 'self' https://cdn.jsdelivr.net https://code.jquery.com https://cdn.datatables.net 'unsafe-inline' 'unsafe-eval' https:; img-src 'self' https://analytics.google.com data: https:; font-src 'self' https: data:; connect-src 'self' https://cdn.jsdelivr.net https://analytics.google.com https://www.googletagmanager.com https://www.google.com https://securepubads.g.doubleclick.net; media-src 'self' data: blob:;child-src 'self'; base-uri 'self'; object-src 'none';",
+    "id": "Content-Security-Policy",
+    "severity": "OK"
+  },
+  {
+    "finding": "No support for HTTP Public Key Pinning",
+    "id": "HPKP",
+    "severity": "INFO"
+  },
+  {
+    "finding": "domain IS marked for preloading",
+    "id": "HSTS_preload",
+    "severity": "OK"
+  },
+  {
+    "finding": "includes subdomains",
+    "id": "HSTS_subdomains",
+    "severity": "OK"
+  },
+  {
+    "finding": "376 days (=32536000 seconds) > 15552000 seconds",
+    "id": "HSTS_time",
+    "severity": "OK"
+  },
+  {
+    "finding": "200 OK ('/')",
+    "id": "HTTP_status_code",
+    "severity": "INFO"
+  },
+  {
+    "finding": "geolocation=(), microphone=(*), camera=(), midi=(), notifications=()",
+    "id": "Permissions-Policy",
+    "severity": "OK"
+  },
+  {
+    "finding": "strict-origin-when-cross-origin",
+    "id": "Referrer-Policy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "nosniff",
+    "id": "X-Content-Type-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "SAMEORIGIN",
+    "id": "X-Frame-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "Multiple X-Frame-Options headers. Using first header: SAMEORIGIN",
+    "id": "X-Frame-Options_multiple",
+    "severity": "MEDIUM"
+  },
+  {
+    "finding": "1; mode=block",
+    "id": "X-XSS-Protection",
+    "severity": "INFO"
+  },
+  {
+    "finding": "liferay-portal: Liferay Digital Experience Platform, X-Version: licin1acdM1atz01_V65",
+    "id": "banner_application",
+    "severity": "INFO"
+  },
+  {
+    "finding": "X-Cache: HIT,v107blr1",
+    "id": "banner_reverseproxy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "v/7.0.6/6.6.9/v107blr1-www",
+    "id": "banner_server",
+    "severity": "INFO"
+  },
+  {
+    "finding": "3/4 at '/' marked as HttpOnly",
+    "id": "cookie_httponly",
+    "severity": "INFO"
+  },
+  {
+    "finding": "3/4 at '/' marked as secure",
+    "id": "cookie_secure",
+    "severity": "INFO"
+  }
+]

@@ -1,0 +1,22 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=reject; sp=none; rf=afrf; pct=100; ri=86400"
+  ],
+  "domain": "haldiamunicipality.org",
+  "mta_sts": [],
+  "mx": [
+    "mail.haldiamunicipality.org"
+  ],
+  "spf": [
+    "v=spf1 +a +mx +ip4:122.248.229.151 -all"
+  ],
+  "tls_rpt": []
+}

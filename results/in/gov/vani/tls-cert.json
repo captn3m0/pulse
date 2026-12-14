@@ -1,0 +1,162 @@
+[
+  {
+    "finding": "not checked IP address scan, no domain to query",
+    "id": "DNS_CAArecord",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "OCSP_stapling",
+    "severity": "INFO"
+  },
+  {
+    "finding": "-----BEGIN CERTIFICATE----- MIIFfzCCA2egAwIBAgIJAMTu3qtN2pfUMA0GCSqGSIb3DQEBCwUAMIGGMQswCQYDVQQGEwJJTjESMBAGA1UECAwJTkVXIERFTEhJMRIwEAYDVQQHDAlORVcgREVMSEkxDTALBgNVBAoMBENET1QxDzANBgNVBAsMBlNBTVZBRDEQMA4GA1UEAwwHY2RvdC5pbjEdMBsGCSqGSIb3DQEJARYOc2FtdmFkQGNkb3QuaW4wHhcNMjUwNjI1MDQ1NDI1WhcNMjcwOTAzMDQ1NDI1WjBGMQswCQYDVQQGEwJJTjESMBAGA1UEBxMJTmV3IERlbGhpMQ0wCwYDVQQKEwRDRE9UMRQwEgYDVQQDEwt2YW5pLmdvdi5pbjCCAiIwDQYJKoZIhvcNAQEBBQADggIPADCCAgoCggIBAK5eYdD87x6mAKBSau0B+0HEA+0jRLaxDIucZlgieJVwW2z2n/Hkf3p79oCCIH/ycoGFbu6Z7rdmLKxgDQqdE8sOoUsTnz+J9MAWHGR+o6NnbjM2Jv3WByGCHuJ0DEovXCsDj3gPh3UNUdRV90TRcxqKCeq0zS0u9uvtraPJcSCWTjq8MV/9WXWBFLP0ZIL4T2DZkGvDnlXMdu12vsYBZcJEfnghS6jWF1MzSSyIO5NJCETrOEh7VJZ2m4qNWCbIlpfobq0CJrm+yw6MNA3LUBsgkZKIJ1LY5FfYsVkN/14ewJHBgYKo3SAS+O4z8URxidMNOBoh2v8/7jvikXa9BhMVbAQzfn7F8ca+kgyjD34hEFFAYfQBcJCqCJw8pA4qsQSzYlJIsShpeMozlgtXVNULKPiildhVPXwdOywmBMExsdOWchZk61yrpxWNven7muhsM2bmPfKut5fW9cJr9Cm7M6MZpT/5vdJ4fTpgP35rS4Sh1Ay6NZ/WBE+tfB+JgOYksIHxzykL6LT+XHNXrlkCRt/e/DKLLABSra2JGIHrqRWiTDRZMiJ06uEWxzV8Xc8hYNVhcbcw1dGT6nkGKh/RBzf4dP6qTWJ2fCVJuvNgWMyWDQdZdjkHFNQvUhf2cAshlaUhGOzywwuOc+pBvAI9tUL/y2kZAaX0qOS1Zo4rAgMBAAGjLzAtMBMGA1UdJQQMMAoGCCsGAQUFBwMBMBYGA1UdEQQPMA2CC3ZhbmkuZ292LmluMA0GCSqGSIb3DQEBCwUAA4ICAQAGawxhRkRmkVltfFw338vl1EMg1yF5SOLuIz3y+6U2XRJQb+3dx8f44f/H1FZ0XNlDUav0vBkd4VTstnqkRIF46ujlhedPG+ecX9XNEuOEgeUp2NljJFzEU6vD6L8uPvPSWoghsmxN5jVW95tsyTLfDdgvt7XC7BpOC3kDsGKrTe3Zo48LNQRMQwwHyYJxS4P8kTBYr918350EpULLeqhEXLwf6WCQctl/ZmLKdPmE4IL0bhN1nCrxOxKN0MZVnIB7khUpqBDiWBQaNPomxOyNM+6l+3ZCtwYYH5jTJuAIOXgRgMvOiT6tPtHag/N1z81zjR1kcDx0MYux9q4oPI1uEKORi0qLeGH071Ik/pDN3TOFX2uAc+g3tV4ioyuBaVGhyy1JG+RrO376unijNr+v+6zgeyN8cmX9U9IeBfGSlR9UxRt8oUUiR/4pHqid4g/3cRwPen9ta2UJhap1UP0y00SMqyy48uA3LfrfHlIjwUF4WOPQtbg/JOp8Pnt6ioGkmig6l6bcHlyYth9AOebbD5B618ksf97XyDSMDJynZnpJyV0ZdMeaj2/U8Le8gsrWtclo2HsaDQX5KOMD9EOWQeZ7q+HNKIlqnyIk4TmDs19b0KTF1rYsO8BMOvhYeY5yvKeIgQjlGDiWCvlNHYKGK+XlSrNdxC1gPohRAejQzA== -----END CERTIFICATE-----",
+    "id": "cert",
+    "severity": "INFO"
+  },
+  {
+    "finding": "cdot.in (CDOT from IN)",
+    "id": "cert_caIssuers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "cert_certificatePolicies_EV",
+    "severity": "INFO"
+  },
+  {
+    "finding": "failed (chain incomplete).",
+    "id": "cert_chain_of_trust",
+    "severity": "CRITICAL"
+  },
+  {
+    "finding": "vani.gov.in",
+    "id": "cert_commonName",
+    "severity": "OK"
+  },
+  {
+    "finding": "vani.gov.in",
+    "id": "cert_commonName_wo_SNI",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_crlDistributionPoints",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not present",
+    "id": "cert_eTLS",
+    "severity": "INFO"
+  },
+  {
+    "finding": "TLS Web Server Authentication",
+    "id": "cert_extKeyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "800 > 398 days",
+    "id": "cert_extlifeSpan",
+    "severity": "MEDIUM"
+  },
+  {
+    "finding": "3A6A6806E99D374EF82E4E1E54B99D28FB008AB2",
+    "id": "cert_fingerprintSHA1",
+    "severity": "INFO"
+  },
+  {
+    "finding": "3E468565D29B287F0E436BA042447496909BB3BE9ABA28262C819BEEA38F487C",
+    "id": "cert_fingerprintSHA256",
+    "severity": "INFO"
+  },
+  {
+    "finding": "RSA 4096 bits (exponent is 65537)",
+    "id": "cert_keySize",
+    "severity": "OK"
+  },
+  {
+    "finding": "No server key usage information",
+    "id": "cert_keyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_mustStapleExtension",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2027-09-03 04:54",
+    "id": "cert_notAfter",
+    "severity": "OK"
+  },
+  {
+    "finding": "2025-06-25 04:54",
+    "id": "cert_notBefore",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1",
+    "id": "cert_numbers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_ocspURL",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Neither CRL nor OCSP URI provided",
+    "id": "cert_revocation",
+    "severity": "HIGH"
+  },
+  {
+    "finding": "C4EEDEAB4DDA97D4",
+    "id": "cert_serialNumber",
+    "severity": "INFO"
+  },
+  {
+    "finding": "8",
+    "id": "cert_serialNumberLen",
+    "severity": "INFO"
+  },
+  {
+    "finding": "SHA256 with RSA",
+    "id": "cert_signatureAlgorithm",
+    "severity": "OK"
+  },
+  {
+    "finding": "vani.gov.in",
+    "id": "cert_subjectAltName",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Ok via SAN and CN (same w/o SNI)",
+    "id": "cert_trust",
+    "severity": "OK"
+  },
+  {
+    "finding": "none",
+    "id": "certificate_compression",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "certificate_transparency",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1",
+    "id": "certs_countServer",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "certs_list_ordering_problem",
+    "severity": "INFO"
+  },
+  {
+    "finding": "intermediate certificate(s) is/are ok",
+    "id": "intermediate_cert_badOCSP",
+    "severity": "OK"
+  }
+]

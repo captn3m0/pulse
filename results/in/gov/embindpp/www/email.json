@@ -1,0 +1,25 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=none; pct=100; fo=1; ri=3600; rua=mailto:da680f95@dmarc.mailgun.org,mailto:99e1f52c@inbox.ondmarc.com,mailto:systemadmin@ardhas.com; ruf=mailto:da680f95@dmarc.mailgun.org,mailto:99e1f52c@inbox.ondmarc.com,mailto:systemadmin@ardhas.com;"
+  ],
+  "domain": "embindpp.gov.in",
+  "mta_sts": [],
+  "mx": [
+    "embindpp.gov.in",
+    "mx.yourwebhosting.com",
+    "mxa.mailgun.org",
+    "mxb.mailgun.org"
+  ],
+  "spf": [
+    "v=spf1 include:mailgun.org ~all"
+  ],
+  "tls_rpt": []
+}

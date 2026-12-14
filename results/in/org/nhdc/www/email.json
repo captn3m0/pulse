@@ -1,0 +1,16 @@
+{
+  "dkim": [],
+  "dmarc": [
+    "v=DMARC1; p=none; rua=mailto:rua@dmarc.brevo.com",
+    "v=DMARC1; p=quarantine; rua=mailto:italert@nhdc.org.in; fo=1; adkim=s; aspf=s; sp=quarantine; ri=86400   TTL: 3600"
+  ],
+  "domain": "nhdc.org.in",
+  "mta_sts": [],
+  "mx": [
+    "nhdc-org-in.mail.protection.outlook.com"
+  ],
+  "spf": [
+    "v=spf1 include:spf.protection.outlook.com -all"
+  ],
+  "tls_rpt": []
+}

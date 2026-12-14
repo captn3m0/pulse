@@ -10,9 +10,9 @@
     "severity": "LOW"
   },
   {
-    "finding": "Unexpected 500 Internal Server Error @ '/'",
+    "finding": "200 OK ('/')",
     "id": "HTTP_status_code",
-    "severity": "WARN"
+    "severity": "INFO"
   },
   {
     "finding": "SAMEORIGIN",
@@ -35,12 +35,12 @@
     "severity": "INFO"
   },
   {
-    "finding": "All (1) at '/' marked as HttpOnly (maybe missed the application)",
+    "finding": "All (2) at '/' marked as HttpOnly",
     "id": "cookie_httponly",
     "severity": "OK"
   },
   {
-    "finding": "All (1) at '/' marked as secure",
+    "finding": "All (2) at '/' marked as secure",
     "id": "cookie_secure",
     "severity": "OK"
   }

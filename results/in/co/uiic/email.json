@@ -1,0 +1,15 @@
+{
+  "dkim": [],
+  "dmarc": [
+    "v=DMARC1; p=reject; rua=mailto:rua@godmarc.io; ruf=mailto:ruf@godmarc.io; fo=1; adkim=r; aspf=r; pct=100; rf=afrf;"
+  ],
+  "domain": "uiic.co.in",
+  "mta_sts": [],
+  "mx": [
+    "dcsmtp1.uiic.co.in"
+  ],
+  "spf": [
+    "v=spf1 mx ip4:103.151.254.64 ip4:103.151.255.64 include:mailgun.org include:neumails.com ~all"
+  ],
+  "tls_rpt": []
+}

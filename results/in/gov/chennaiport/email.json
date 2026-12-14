@@ -1,0 +1,22 @@
+{
+  "dkim": [
+    {
+      "bits": null,
+      "revoked": true,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; rua=mailto:chpawebsupport@chennaiport.gov.in;ruf=mailto:chpawebsupport@chennaiport.gov.in; fo=1"
+  ],
+  "domain": "chennaiport.gov.in",
+  "mta_sts": [],
+  "mx": [
+    "mail.chennaiport.gov.in"
+  ],
+  "spf": [
+    "v=spf1 +a +mx +ip4:36.255.252.86 ~all"
+  ],
+  "tls_rpt": []
+}

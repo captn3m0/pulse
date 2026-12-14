@@ -1,0 +1,15 @@
+{
+  "dkim": [],
+  "dmarc": [
+    "v=DMARC1;p=reject;sp=reject;adkim=r;aspf=r;rua=mailto:dmarc-feedback@indianpcs.gov.in;ruf=mailto:dmarc-feedback@indianpcs.gov.in;pct=100"
+  ],
+  "domain": "indianpcs.gov.in",
+  "mta_sts": [],
+  "mx": [
+    "ebsmail.indianpcs.gov.in"
+  ],
+  "spf": [
+    "v=spf1 mx ip4:115.124.102.101 ~all"
+  ],
+  "tls_rpt": []
+}

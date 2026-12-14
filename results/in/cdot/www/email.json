@@ -1,0 +1,26 @@
+{
+  "dkim": [
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=reject"
+  ],
+  "domain": "cdot.in",
+  "mta_sts": [],
+  "mx": [
+    "mx.mgovcloud.in",
+    "mx2.mgovcloud.in",
+    "mx3.mgovcloud.in",
+    "oldpostfix.cdot.in",
+    "sandesh.cdot.in"
+  ],
+  "spf": [
+    "v=spf1 include:spf.zohomail360.in include:mgovcloud.in mx ip4:196.1.105.47 ip6:2407:9a00:1:106:20c:29ff:fe4d:3618 ~all"
+  ],
+  "tls_rpt": []
+}

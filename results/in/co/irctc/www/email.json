@@ -1,0 +1,24 @@
+{
+  "dkim": [
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; pct=100; rua=mailto:dmarcreport@irctc.co.in"
+  ],
+  "domain": "irctc.co.in",
+  "mta_sts": [],
+  "mx": [
+    "mail.irctc.co.in",
+    "mail.nget.irctc.co.in",
+    "mail1.irctc.co.in"
+  ],
+  "spf": [
+    "v=spf1 ip4:103.116.160.0/24 ip4:103.116.163.13/32 ip4:103.252.142.31/32 ip4:103.116.163.33/32 -all"
+  ],
+  "tls_rpt": []
+}

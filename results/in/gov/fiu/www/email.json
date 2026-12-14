@@ -1,0 +1,17 @@
+{
+  "dkim": [],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; rua=mailto:helpdesk@fiu.gov.in; ruf=mailto:helpdesk@fiu.gov.in;"
+  ],
+  "domain": "fiu.gov.in",
+  "mta_sts": [],
+  "mx": [
+    "emailgw1.fiu.gov.in",
+    "emailgw2.fiu.gov.in",
+    "emailgw3.fiu.gov.in"
+  ],
+  "spf": [
+    "v=spf1 mx ip4:117.251.105.244/32 ip4:117.251.105.246/32 ip4:117.251.105.200/32 ~all"
+  ],
+  "tls_rpt": []
+}

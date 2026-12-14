@@ -1,0 +1,27 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "s1",
+      "type": "rsa"
+    },
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "s2",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [],
+  "domain": "rcfltd.com",
+  "mta_sts": [],
+  "mx": [
+    "mxtt1.rcfltd.com",
+    "mxtt2.rcfltd.com"
+  ],
+  "spf": [
+    "v=spf1 ip4:203.199.79.245 ip4:119.226.6.45 ip4:115.113.166.82 ip4:119.226.6.42 ~all"
+  ],
+  "tls_rpt": []
+}

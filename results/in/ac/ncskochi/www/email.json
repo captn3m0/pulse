@@ -1,0 +1,26 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    },
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "zoho",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [],
+  "domain": "ncskochi.ac.in",
+  "mta_sts": [],
+  "mx": [
+    "ncskochi-ac-in.mail.protection.outlook.com"
+  ],
+  "spf": [
+    "v=spf1 ip4:209.133.208.202 +a +mx +include:spf.protection.outlook.com -all"
+  ],
+  "tls_rpt": []
+}

@@ -1,0 +1,72 @@
+[
+  {
+    "finding": "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'self' http://10.212.81.169; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://cdn.ux4g.gov.in https://translation-plugin.bhashini.co.in https://www.google.com https://www.gstatic.com https://*.googletagmanager.com http://10.212.81.169; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.ux4g.gov.in https://cdn.jsdelivr.net https://translation-plugin.bhashini.co.in; img-src 'self' data: blob: https: http://10.212.81.169 https://www.upsc.gov.in/; font-src 'self' data: https://fonts.gstatic.com https://cdn.ux4g.gov.in https://cdn.jsdelivr.net; connect-src 'self' http://10.212.81.169 https://cdn.jsdelivr.net https://cdn.ux4g.gov.in https://www.upsc.gov.in/ https://translation-plugin.bhashini.co.in https://*.bhashini.co.in https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; media-src 'self' data: blob: http://10.212.81.169 https://www.upsc.gov.in/; frame-src 'self' blob: https://www.google.com https://maps.google.com https://www.youtube.com https://www.youtube-nocookie.com http://10.212.81.169; worker-src 'self' blob:; manifest-src 'self'; upgrade-insecure-requests",
+    "id": "Content-Security-Policy",
+    "severity": "OK"
+  },
+  {
+    "finding": "No support for HTTP Public Key Pinning",
+    "id": "HPKP",
+    "severity": "INFO"
+  },
+  {
+    "finding": "domain IS marked for preloading",
+    "id": "HSTS_preload",
+    "severity": "OK"
+  },
+  {
+    "finding": "includes subdomains",
+    "id": "HSTS_subdomains",
+    "severity": "OK"
+  },
+  {
+    "finding": "365 days (=31536000 seconds) > 15552000 seconds",
+    "id": "HSTS_time",
+    "severity": "OK"
+  },
+  {
+    "finding": "200 OK ('/')",
+    "id": "HTTP_status_code",
+    "severity": "INFO"
+  },
+  {
+    "finding": "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()",
+    "id": "Permissions-Policy",
+    "severity": "OK"
+  },
+  {
+    "finding": "strict-origin-when-cross-origin",
+    "id": "Referrer-Policy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "nosniff",
+    "id": "X-Content-Type-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "SAMEORIGIN",
+    "id": "X-Frame-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "1; mode=block",
+    "id": "X-XSS-Protection",
+    "severity": "INFO"
+  },
+  {
+    "finding": "No application banner found",
+    "id": "banner_application",
+    "severity": "INFO"
+  },
+  {
+    "finding": "X-Cache-Status: STALE",
+    "id": "banner_reverseproxy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "No Server banner line in header, interesting!",
+    "id": "banner_server",
+    "severity": "INFO"
+  }
+]

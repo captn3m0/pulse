@@ -1,0 +1,37 @@
+[
+  {
+    "finding": "https://voters.eci.gov.in",
+    "id": "Access-Control-Allow-Origin",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no-store, no-cache",
+    "id": "Cache-Control",
+    "severity": "INFO"
+  },
+  {
+    "finding": "cache, cookie, storage, executionContexts",
+    "id": "Clear-Site-Data",
+    "severity": "INFO"
+  },
+  {
+    "finding": "ecivoters.pc.cdn.bitgravity.com.",
+    "id": "DNS_HTTPS_rrecord",
+    "severity": "OK"
+  },
+  {
+    "finding": "max-age=3600",
+    "id": "Expect-CT",
+    "severity": "INFO"
+  },
+  {
+    "finding": "none",
+    "id": "clientAuth",
+    "severity": "INFO"
+  },
+  {
+    "finding": "HTTP",
+    "id": "service",
+    "severity": "INFO"
+  }
+]

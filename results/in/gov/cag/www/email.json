@@ -1,0 +1,17 @@
+{
+  "dkim": [],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; fo=1;rua=mailto:pmaster-wlist@cag.gov.in;ruf=mailto:pmaster-wlist@cag.gov.in"
+  ],
+  "domain": "cag.gov.in",
+  "mta_sts": [],
+  "mx": [
+    "mx.mgovcloud.in",
+    "mx2.mgovcloud.in",
+    "mx3.mgovcloud.in"
+  ],
+  "spf": [
+    "v=spf1 mx include:mgovcloud.in ip4:164.100.14.0/24 ip4:164.100.2.0/24 ip4:164.100.2.0/24 ip4:164.100.15.0/24 ip4:164.100.10.0/24 ip4:164.100.172.0/24 ip4:164.100.13.0/24 include:spf.mailcloud.in ~all"
+  ],
+  "tls_rpt": []
+}

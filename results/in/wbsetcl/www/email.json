@@ -1,0 +1,38 @@
+{
+  "dkim": [
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "dkim",
+      "type": "rsa"
+    },
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "google",
+      "type": "rsa"
+    },
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "s1",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; rua=mailto:admin@wbsetcl.in; ruf=mailto:admin@wbsetcl.in; sp=none; adkim=s; aspf=r; pct=70"
+  ],
+  "domain": "wbsetcl.in",
+  "mta_sts": [
+    "v=STSv1; id=1793182770434Z"
+  ],
+  "mx": [
+    "mx.zoho.in",
+    "mx2.zoho.in",
+    "mx3.zoho.in"
+  ],
+  "spf": [
+    "v=spf1 include:zoho.in include:_spf1.wbsetcl.in ~all"
+  ],
+  "tls_rpt": []
+}

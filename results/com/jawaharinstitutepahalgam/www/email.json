@@ -1,0 +1,26 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [],
+  "domain": "jawaharinstitutepahalgam.com",
+  "mta_sts": [],
+  "mx": [
+    "alt1.aspmx.l.google.com",
+    "alt2.aspmx.l.google.com",
+    "aspmx.l.google.com",
+    "aspmx2.googlemail.com",
+    "aspmx3.googlemail.com",
+    "aspmx4.googlemail.com",
+    "aspmx5.googlemail.com"
+  ],
+  "spf": [
+    "v=spf1 ip4:49.50.115.188 ip4:182.18.176.183 +a +mx +ip4:120.138.10.214 ~all"
+  ],
+  "tls_rpt": []
+}

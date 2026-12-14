@@ -1,0 +1,16 @@
+{
+  "dkim": [],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; pct=100"
+  ],
+  "domain": "niot.res.in",
+  "mta_sts": [],
+  "mx": [
+    "niot1.in.tmes-in.trendmicro.com"
+  ],
+  "spf": [
+    "v=spf1 +mx +a include:spf.tmes-in.trendmicro.com ~all",
+    "v=spf1 include:spf.tmes.trendmicro.com"
+  ],
+  "tls_rpt": []
+}

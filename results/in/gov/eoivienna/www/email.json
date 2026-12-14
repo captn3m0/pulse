@@ -1,0 +1,22 @@
+{
+  "dkim": [
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "k1",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [],
+  "domain": "eoivienna.gov.in",
+  "mta_sts": [],
+  "mx": [
+    "eoivienna.gov.in",
+    "mxa.mailgun.org",
+    "mxb.mailgun.org"
+  ],
+  "spf": [
+    "v=spf1 include:mailgun.org ~all"
+  ],
+  "tls_rpt": []
+}

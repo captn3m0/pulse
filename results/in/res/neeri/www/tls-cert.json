@@ -1,0 +1,162 @@
+[
+  {
+    "finding": "not checked IP address scan, no domain to query",
+    "id": "DNS_CAArecord",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "OCSP_stapling",
+    "severity": "LOW"
+  },
+  {
+    "finding": "-----BEGIN CERTIFICATE----- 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 -----END CERTIFICATE-----",
+    "id": "cert",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Sectigo Public Server Authentication CA OV R36 (Sectigo Limited from GB)",
+    "id": "cert_caIssuers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "cert_certificatePolicies_EV",
+    "severity": "INFO"
+  },
+  {
+    "finding": "failed (chain incomplete).",
+    "id": "cert_chain_of_trust",
+    "severity": "CRITICAL"
+  },
+  {
+    "finding": "*.neeri.res.in",
+    "id": "cert_commonName",
+    "severity": "OK"
+  },
+  {
+    "finding": "*.neeri.res.in",
+    "id": "cert_commonName_wo_SNI",
+    "severity": "INFO"
+  },
+  {
+    "finding": "http://crl.sectigo.com/SectigoPublicServerAuthenticationCAOVR36.crl",
+    "id": "cert_crlDistributionPoints",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not present",
+    "id": "cert_eTLS",
+    "severity": "INFO"
+  },
+  {
+    "finding": "TLS Web Server Authentication, TLS Web Client Authentication",
+    "id": "cert_extKeyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "certificate has no extended life time according to browser forum",
+    "id": "cert_extlifeSpan",
+    "severity": "OK"
+  },
+  {
+    "finding": "9FBE6DF1F8B2451F065A5F675B6E070160542E7E",
+    "id": "cert_fingerprintSHA1",
+    "severity": "INFO"
+  },
+  {
+    "finding": "7B9A39B36A17DECFC0D8273866F75A25A3C36CAFBFC82A1A4675182FEF0B4441",
+    "id": "cert_fingerprintSHA256",
+    "severity": "INFO"
+  },
+  {
+    "finding": "RSA 2048 bits (exponent is 65537)",
+    "id": "cert_keySize",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Digital Signature, Key Encipherment",
+    "id": "cert_keyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_mustStapleExtension",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2027-01-17 23:59",
+    "id": "cert_notAfter",
+    "severity": "MEDIUM"
+  },
+  {
+    "finding": "2026-07-03 00:00",
+    "id": "cert_notBefore",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1",
+    "id": "cert_numbers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "http://ocsp.sectigo.com",
+    "id": "cert_ocspURL",
+    "severity": "INFO"
+  },
+  {
+    "finding": "EA4689954F71A4A32940E22837725C89",
+    "id": "cert_serialNumber",
+    "severity": "INFO"
+  },
+  {
+    "finding": "16",
+    "id": "cert_serialNumberLen",
+    "severity": "INFO"
+  },
+  {
+    "finding": "SHA256 with RSA",
+    "id": "cert_signatureAlgorithm",
+    "severity": "OK"
+  },
+  {
+    "finding": "*.neeri.res.in neeri.res.in",
+    "id": "cert_subjectAltName",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Ok via SAN wildcard and CN wildcard (same w/o SNI)",
+    "id": "cert_trust",
+    "severity": "OK"
+  },
+  {
+    "finding": "trust is via wildcard",
+    "id": "cert_trust_wildcard",
+    "severity": "LOW"
+  },
+  {
+    "finding": "none",
+    "id": "certificate_compression",
+    "severity": "INFO"
+  },
+  {
+    "finding": "yes (certificate extension)",
+    "id": "certificate_transparency",
+    "severity": "OK"
+  },
+  {
+    "finding": "1",
+    "id": "certs_countServer",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "certs_list_ordering_problem",
+    "severity": "INFO"
+  },
+  {
+    "finding": "intermediate certificate(s) is/are ok",
+    "id": "intermediate_cert_badOCSP",
+    "severity": "OK"
+  }
+]

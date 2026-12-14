@@ -1,0 +1,72 @@
+[
+  {
+    "finding": "default-src 'self'; base-uri 'self'; connect-src 'self' wss://ai.umangapp.in https://api.ipify.org https://social.api-setu.in https://firebase.googleapis.com https://firebaseinstallations.googleapis.com https://firebaseremoteconfig.googleapis.com https://apis.google.com https://www.google-analytics.com https://stats.g.doubleclick.net https://www.googletagmanager.com https://fonts.googleapis.com https://fonts.gstatic.com https://cdn.ux4g.gov.in https://meity-auth.ulcacontrib.org https://apis.mapmyindia.com https://sachet.ndma.gov.in https://dhruva-api.bhashini.gov.in https://ras.gov.in https://www.billdesk.com https://app.powerbi.com https://aware.senseforth.com https://*.umang.gov.in https://*.umangapp.in https://islai.amritacreate.org https://islchat-amrita-create-ai1.web.app https://islchat-amrita-create-ai2.web.app https://s3-umangconvai-prod-chatbot.s3.ap-south-1.amazonaws.com; script-src 'self' 'unsafe-inline' https://cdn.ux4g.gov.in https://cdngovai.myscheme.in https://www.googletagmanager.com https://www.google-analytics.com https://www.gstatic.com https://firebase.googleapis.com https://firebaseinstallations.googleapis.com https://apigw.umang.gov.in https://apigw.umangapp.in https://cache.umang.gov.in https://static.umang.gov.in https://app.umang.gov.in https://web.umang.gov.in https://www.umang.gov.in https://media.umangapp.in https://ai.umangapp.in https://dashboard.umangapp.in https://social.api-setu.in https://use.fontawesome.com https://ras.gov.in https://www.billdesk.com https://aware-commons.s3.ap-south-1.amazonaws.com https://islai.amritacreate.org https://islchat-amrita-create-ai1.web.app https://islchat-amrita-create-ai2.web.app https://s3-umangconvai-prod-chatbot.s3.ap-south-1.amazonaws.com https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.2.0/; frame-ancestors 'self' https://uslpay.com/web https://cdn.ux4g.gov.in https://dashboard.dl6.in https://web.umangapp.in https://umang.negdtech.in; frame-src 'self' https://umangresults.digilocker.gov.in https://aistore.myscheme.in https://app.powerbi.com https://www.youtube.com https://www.youtube-nocookie.com https://accounts.google.com https://www.googletagmanager.com https://social.api-setu.in https://ras.gov.in https://cdn.ux4g.gov.in https://d1crixxdtfuf7z.cloudfront.net https://aware-commons.s3.ap-south-1.amazonaws.com https://*.umang.gov.in https://*.umangapp.in https://islai.amritacreate.org https://islchat-amrita-create-ai1.web.app https://islchat-amrita-create-ai2.web.app https://s3-umangconvai-prod-chatbot.s3.ap-south-1.amazonaws.com; font-src 'self' data: https://media.umangapp.in https://fonts.gstatic.com https://use.fontawesome.com https://cdn.ux4g.gov.in https://d1crixxdtfuf7z.cloudfront.net https://aware-commons.s3.ap-south-1.amazonaws.com https://*.umang.gov.in https://*.umangapp.in https://islai.amritacreate.org https://islchat-amrita-create-ai1.web.app https://islchat-amrita-create-ai2.web.app https://s3-umangconvai-prod-chatbot.s3.ap-south-1.amazonaws.com; img-src 'self' data: blob: https://cdn.digilocker.gov.in https://*.apisetu.gov.in https://social.api-setu.in https://cf-media.api-setu.in https://cdngovai.myscheme.in https://www.ux4g.gov.in https://cdn.ux4g.gov.in https://www.gstatic.com https://www.googletagmanager.com https://www.google-analytics.com https://stats.g.doubleclick.net https://ras.gov.in https://aware-commons.s3.ap-south-1.amazonaws.com https://*.umang.gov.in https://*.umangapp.in https://islai.amritacreate.org https://islchat-amrita-create-ai1.web.app https://islchat-amrita-create-ai2.web.app https://s3-umangconvai-prod-chatbot.s3.ap-south-1.amazonaws.com; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://use.fontawesome.com https://cdn.ux4g.gov.in https://www.gstatic.com https://d1crixxdtfuf7z.cloudfront.net https://www.billdesk.com https://aware-commons.s3.ap-south-1.amazonaws.com https://*.umang.gov.in https://*.umangapp.in https://islai.amritacreate.org https://islchat-amrita-create-ai1.web.app https://islchat-amrita-create-ai2.web.app https://s3-umangconvai-prod-chatbot.s3.ap-south-1.amazonaws.com; media-src 'self' blob: https://*.umang.gov.in https://*.umangapp.in https://islai.amritacreate.org https://islchat-amrita-create-ai1.web.app https://islchat-amrita-create-ai2.web.app https://s3-umangconvai-prod-chatbot.s3.ap-south-1.amazonaws.com; object-src 'none'; upgrade-insecure-requests",
+    "id": "Content-Security-Policy",
+    "severity": "OK"
+  },
+  {
+    "finding": "No support for HTTP Public Key Pinning",
+    "id": "HPKP",
+    "severity": "INFO"
+  },
+  {
+    "finding": "domain IS marked for preloading",
+    "id": "HSTS_preload",
+    "severity": "OK"
+  },
+  {
+    "finding": "includes subdomains",
+    "id": "HSTS_subdomains",
+    "severity": "OK"
+  },
+  {
+    "finding": "730 days (=63072000 seconds) > 15552000 seconds",
+    "id": "HSTS_time",
+    "severity": "OK"
+  },
+  {
+    "finding": "200 OK ('/')",
+    "id": "HTTP_status_code",
+    "severity": "INFO"
+  },
+  {
+    "finding": "camera=(self)",
+    "id": "Permissions-Policy",
+    "severity": "OK"
+  },
+  {
+    "finding": "strict-origin-when-cross-origin",
+    "id": "Referrer-Policy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "nosniff",
+    "id": "X-Content-Type-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "Sameorigin",
+    "id": "X-Frame-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "1; mode=block",
+    "id": "X-XSS-Protection",
+    "severity": "INFO"
+  },
+  {
+    "finding": "No application banner found",
+    "id": "banner_application",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Via: 1.1 19cb490cec696fbdcfd00c6719a65536.cloudfront.net (CloudFront)X-Cache: Miss from cloudfront",
+    "id": "banner_reverseproxy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "*",
+    "id": "banner_server",
+    "severity": "INFO"
+  }
+]

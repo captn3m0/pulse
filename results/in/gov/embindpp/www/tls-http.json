@@ -1,0 +1,92 @@
+[
+  {
+    "finding": "default-src 'self' 'unsafe-inline' 'unsafe-eval' ; img-src * data: ; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://js-na2.hs-scripts.com/ https://js-na2.usemessages.com/ https://js-na2.hs-analytics.net/ https://js-na2.hs-banner.com/ https://js-na2.hscollectedforms.net/collectedforms.js https://cdn.jsdelivr.net/ https://maps.googleapis.com https://www.google-analytics.com https://cdn.datatables.net https://accounts.livechatinc.com https://secure.livechatinc.com https://cdn.livechatinc.com https://loader.webspellchecker.net https://cdn.ckeditor.com/ https://ajax.googleapis.com https://code.jquery.com/ https://maxcdn.bootstrapcdn.com https://ajax.googleapis.com/ https://cdnjs.cloudflare.com/ http://www.amcharts.com/ https://code.highcharts.com/ https://static.fusioncharts.com/ https://www.amcharts.com/ https://static.ctctcdn.com/js/signup-form-widget/current/signup-form-widget.min.js https://cdnjs.cloudflare.com/ajax/libs/jquery/2.1.4/jquery.js https://cdnjs.cloudflare.com/ajax/libs/underscore.js/1.8.3/underscore-min.js https://www.gstatic.com/recaptcha/ https://www.gstatic.com/recaptcha/api2/v1531759913576/recaptcha__es.js https://www.google.com/recaptcha/api.js https://www.gstatic.com/recaptcha/api2/v1531759913576/recaptcha__en.js https://translate.google.com/ https://translate.googleapis.com/ https://platform.twitter.com/ https://twitter.com/ https://cdn.syndication.twimg.com/timeline/; frame-src 'self' 'unsafe-inline' 'unsafe-eval' https://app-na2.hubspot.com/ https://freesecure.timeanddate.com/ https://www.youtube-nocookie.com https://secure.livechatinc.com https://svc.webspellchecker.net https://loader.webspellchecker.net https://m.youtube.com/ https://platform.twitter.com/ https://www.google.com/ https://www.facebook.com/ https://www.youtube.com/ https://youtu.be/ https://www.fieo.org/ https://free.timeanddate.com/ https://translate.googleapis.com/ https://syndication.twitter.com/; object-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/ https://fonts.googleapis.com https://cdn.datatables.net https://maxcdn.bootstrapcdn.com https://cdn.ckeditor.com/ https://ajax.googleapis.com https://code.jquery.com/ https://fonts.googleapis.com/ https://www.amcharts.com/ https://cdnjs.cloudflare.com/ https://platform.twitter.com https://static.ctctcdn.com/js/signup-form-widget/current/signup-form-widget.css https://platform.twitter.com/css/timeline.d1d3833e3b1b21f1a6bc4e8af3baca6b.light.ltr.css https://ton.twimg.com/ https://translate.googleapis.com/ https://platform.twitter.com/css/timeline.01c17c5f061c8031af501b58dbf35385.light.ltr.css; connect-src 'self' https://api-na2.hubspot.com/ https://static.hsappstatic.net/ https://indiainnewyork.gov.in 'unsafe-inline' 'unsafe-eval' https://storage.googleapis.com https://visitor2.constantcontact.com/ https://listgrowth.ctctcdn.com/; font-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdnjs.cloudflare.com/ https://maxcdn.bootstrapcdn.com https://fonts.gstatic.com/ data: ;",
+    "id": "Content-Security-Policy",
+    "severity": "OK"
+  },
+  {
+    "finding": "No support for HTTP Public Key Pinning",
+    "id": "HPKP",
+    "severity": "INFO"
+  },
+  {
+    "finding": "domain is NOT marked for preloading",
+    "id": "HSTS_preload",
+    "severity": "INFO"
+  },
+  {
+    "finding": "only for this domain",
+    "id": "HSTS_subdomains",
+    "severity": "INFO"
+  },
+  {
+    "finding": "365 days (=31536000 seconds) > 15552000 seconds",
+    "id": "HSTS_time",
+    "severity": "OK"
+  },
+  {
+    "finding": "200 OK ('/')",
+    "id": "HTTP_status_code",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no-referrer",
+    "id": "Referrer-Policy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "nosniff",
+    "id": "X-Content-Type-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "SAMEORIGIN",
+    "id": "X-Frame-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "Multiple X-Frame-Options headers. Using first header: SAMEORIGIN",
+    "id": "X-Frame-Options_multiple",
+    "severity": "MEDIUM"
+  },
+  {
+    "finding": "none",
+    "id": "X-Permitted-Cross-Domain-Policies",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1; mode=block",
+    "id": "X-XSS-Protection",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Multiple X-XSS-Protection headers. Using first header: 1; mode=block",
+    "id": "X-XSS-Protection_multiple",
+    "severity": "MEDIUM"
+  },
+  {
+    "finding": "No application banner found",
+    "id": "banner_application",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "banner_reverseproxy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Apache",
+    "id": "banner_server",
+    "severity": "INFO"
+  },
+  {
+    "finding": "All (2) at '/' marked as HttpOnly",
+    "id": "cookie_httponly",
+    "severity": "OK"
+  },
+  {
+    "finding": "All (2) at '/' marked as secure",
+    "id": "cookie_secure",
+    "severity": "OK"
+  }
+]

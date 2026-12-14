@@ -1,0 +1,16 @@
+{
+  "dkim": [],
+  "dmarc": [
+    "v=DMARC1; p=none; rua=mailto:admin@tropmet.res.in; ruf=mailto:admin@tropmet.res.in; fo=1"
+  ],
+  "domain": "tropmet.res.in",
+  "mta_sts": [],
+  "mx": [
+    "mx01.logixmx.com",
+    "mx02.logixmx.com"
+  ],
+  "spf": [
+    "v=spf1 mx a:mail.tropmet.res.in ~all"
+  ],
+  "tls_rpt": []
+}

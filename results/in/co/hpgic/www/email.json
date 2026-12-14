@@ -1,0 +1,20 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [],
+  "domain": "hpgic.co.in",
+  "mta_sts": [],
+  "mx": [
+    "mail.hpgic.co.in"
+  ],
+  "spf": [
+    "v=spf1 ip4:162.214.80.103 ip4:162.214.80.15 a mx include:websitewelcome.com ~all"
+  ],
+  "tls_rpt": []
+}

@@ -1,13 +1,23 @@
 [
   {
-    "finding": "default-src 'self' *.rajasthan.gov.in https://district.rajasthan.gov.in https://department.rajasthan.gov.in https://medicalportal.rajasthan.gov.in; frame-src 'self' https://gopalanapp.rajasthan.gov.in/ https://rajadvt.rajasthan.gov.in https://youtu.be https://www.youtube.com https://jankalyanfile.rajasthan.gov.in/; font-src 'self' https://fonts.gstatic.com https://use.fontawesome.com https://cdn.jsdelivr.net; media-src 'self' https://jankalyanfile.rajasthan.gov.in; img-src 'self' data: blob: https://cdnjs.cloudflare.com https://jankalyanfile.rajasthan.gov.in *.rajasthan.gov.in https://district.rajasthan.gov.in https://department.rajasthan.gov.in; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://use.fontawesome.com https://fonts.googleapis.com; connect-src 'self' *.rajasthan.gov.in https://district.rajasthan.gov.in https://department.rajasthan.gov.in https://medicalportal.rajasthan.gov.in",
+    "finding": "default-src 'self';script-src 'self' 'nonce-pVSpfRcmilzaaY0dSNl5Kw==' 'unsafe-eval' https://*.clarity.ms https://cdn.ux4g.gov.in;script-src-attr 'unsafe-hashes' 'sha256-Sjezv3PT0RWXsn1KMoD9R5eKzgg9KzUIRKCjRHchTFA=' 'sha256-2yWrQuxoyfl91fcw54hur1KorgAnf8pEM/i6Hegwep8=';style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://use.fontawesome.com https://cdnjs.cloudflare.com https://cdn.ux4g.gov.in;font-src 'self' data: https://fonts.gstatic.com https://use.fontawesome.com https://cdn.ux4g.gov.in;img-src 'self' data: https://*.rajasthan.gov.in https://*.clarity.ms https://c.bing.com https://cdnjs.cloudflare.com https://cdn.ux4g.gov.in;connect-src 'self' https://*.rajasthan.gov.in https://*.clarity.ms https://jdvvnl.myxenius.com https://foxfms.com https://cdn.ux4g.gov.in https://www.ux4g.gov.in;frame-src 'self' https://*.rajasthan.gov.in https://youtu.be https://www.youtube.com https://www.instagram.com;frame-ancestors 'self';object-src 'none';base-uri 'self';",
     "id": "Content-Security-Policy",
     "severity": "OK"
+  },
+  {
+    "finding": "Multiple Content-Security-Policy headers. Using first header: default-src 'self';script-src 'self' 'nonce-pVSpfRcmilzaaY0dSNl5Kw==' 'unsafe-eval' https://*.clarity.ms https://cdn.ux4g.gov.in;script-src-attr 'unsafe-hashes' 'sha256-Sjezv3PT0RWXsn1KMoD9R5eKzgg9KzUIRKCjRHchTFA=' 'sha256-2yWrQuxoyfl91fcw54hur1KorgAnf8pEM/i6Hegwep8=';style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://use.fontawesome.com https://cdnjs.cloudflare.com https://cdn.ux4g.gov.in;font-src 'self' data: https://fonts.gstatic.com https://use.fontawesome.com https://cdn.ux4g.gov.in;img-src 'self' data: https://*.rajasthan.gov.in https://*.clarity.ms https://c.bing.com https://cdnjs.cloudflare.com https://cdn.ux4g.gov.in;connect-src 'self' https://*.rajasthan.gov.in https://*.clarity.ms https://jdvvnl.myxenius.com https://foxfms.com https://cdn.ux4g.gov.in https://www.ux4g.gov.in;frame-src 'self' https://*.rajasthan.gov.in https://youtu.be https://www.youtube.com https://www.instagram.com;frame-ancestors 'self';object-src 'none';base-uri 'self';",
+    "id": "Content-Security-Policy_multiple",
+    "severity": "MEDIUM"
   },
   {
     "finding": "No support for HTTP Public Key Pinning",
     "id": "HPKP",
     "severity": "INFO"
+  },
+  {
+    "finding": "Multiple HSTS headers. Using first header: max-age=31536000",
+    "id": "HSTS_multiple",
+    "severity": "MEDIUM"
   },
   {
     "finding": "domain is NOT marked for preloading",
@@ -25,9 +35,9 @@
     "severity": "OK"
   },
   {
-    "finding": "Unexpected 502 Bad Gateway @ '/'",
+    "finding": "200 OK ('/')",
     "id": "HTTP_status_code",
-    "severity": "WARN"
+    "severity": "INFO"
   },
   {
     "finding": "fullscreen=()",
@@ -35,9 +45,19 @@
     "severity": "OK"
   },
   {
+    "finding": "Multiple Permissions-Policy headers. Using first header: fullscreen=()",
+    "id": "Permissions-Policy_multiple",
+    "severity": "MEDIUM"
+  },
+  {
     "finding": "nosniff",
     "id": "X-Content-Type-Options",
     "severity": "OK"
+  },
+  {
+    "finding": "Multiple X-Content-Type-Options headers. Using first header: nosniff",
+    "id": "X-Content-Type-Options_multiple",
+    "severity": "MEDIUM"
   },
   {
     "finding": "SAMEORIGIN",
@@ -45,9 +65,19 @@
     "severity": "OK"
   },
   {
+    "finding": "Multiple X-Frame-Options headers. Using first header: SAMEORIGIN",
+    "id": "X-Frame-Options_multiple",
+    "severity": "MEDIUM"
+  },
+  {
     "finding": "none",
     "id": "X-Permitted-Cross-Domain-Policies",
     "severity": "INFO"
+  },
+  {
+    "finding": "Multiple X-Permitted-Cross-Domain-Policies headers. Using first header: none",
+    "id": "X-Permitted-Cross-Domain-Policies_multiple",
+    "severity": "MEDIUM"
   },
   {
     "finding": "1; mode=block",
@@ -55,7 +85,12 @@
     "severity": "INFO"
   },
   {
-    "finding": "No application banner found",
+    "finding": "Multiple X-XSS-Protection headers. Using first header: 1; mode=block",
+    "id": "X-XSS-Protection_multiple",
+    "severity": "MEDIUM"
+  },
+  {
+    "finding": "X-Powered-By:",
     "id": "banner_application",
     "severity": "INFO"
   },
