@@ -37,8 +37,8 @@ something changed. `git log -p results/in/gov/tn/www` is the history of one site
 
 `scan.yml` runs continuously on a self-hosted runner in Bengaluru (`blr1-srv`, IPv4 and IPv6), since many
 government sites refuse non-Indian addresses. Each run scans the stalest hosts for 90 minutes, 20 at a
-time (repo variable `SCAN_PARALLEL`), commits, and queues the next run; an hourly cron restarts the chain
-if it breaks. The runner keeps a ledger of each host's last attempt in `~/.local/state/pulse/scanned.tsv`:
+time (repo variable `SCAN_PARALLEL`), commits and exits; the hourly cron always has the next run
+queued. The runner keeps a ledger of each host's last attempt in `~/.local/state/pulse/scanned.tsv`:
 never-scanned hosts go first, then the oldest, shuffled within each hour so siblings on one server are
 spread out. Losing the ledger only resets the order. Each host gets:
 

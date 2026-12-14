@@ -1,7 +1,6 @@
 name: scan
 on:
-  # Each run scans the stalest hosts for a time budget, commits, then dispatches the next run.
-  # The hourly cron restarts the chain if it breaks; one queued run replacing another is expected.
+  # Runs last 90 min, so the hourly cron always has the next one queued; queued runs replacing each other is expected.
   schedule:
     - cron: "23 * * * *"
   workflow_dispatch:
@@ -21,7 +20,6 @@ jobs:
     timeout-minutes: 1200
     permissions:
       contents: write
-      actions: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -43,8 +41,3 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: scripts/commit.sh "[scan] Update web results"
-      - name: Queue the next run
-        if: github.ref == 'refs/heads/master'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh workflow run scan.yml --repo "$GITHUB_REPOSITORY" --ref master
