@@ -1,0 +1,157 @@
+[
+  {
+    "finding": "not checked IP address scan, no domain to query",
+    "id": "DNS_CAArecord",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "OCSP_stapling",
+    "severity": "LOW"
+  },
+  {
+    "finding": "-----BEGIN CERTIFICATE----- MIIJmTCCB4GgAwIBAgIMNy3eGpakIiQQG/kLMA0GCSqGSIb3DQEBDAUAMFQxCzAJBgNVBAYTAkJFMRkwFwYDVQQKExBHbG9iYWxTaWduIG52LXNhMSowKAYDVQQDEyFHbG9iYWxTaWduIEdDQyBSNDYgRVYgVExTIENBIDIwMjUwHhcNMjYxMTI1MDk0NjE1WhcNMjcwNjEyMDk0NjE1WjCBxDEaMBgGA1UEDwwRR292ZXJubWVudCBFbnRpdHkxHDAaBgNVBAUTE0dvdmVybm1lbnQgRW50aXRpZXMxEzARBgsrBgEEAYI3PAIBAxMCSU4xCzAJBgNVBAYTAklOMQ4wDAYDVQQIEwVEZWxoaTESMBAGA1UEBxMJTmV3IERlbGhpMSkwJwYDVQQKEyBCdXJlYXUgb2YgSW5kaWFuIFN0YW5kYXJkcyAoQklTKTEXMBUGA1UEAxMOd3d3LmJpcy5nb3YuaW4wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQC7BRvF0vuah8UPZ+vg1vS3p7jInoIXc5bB/aTNQCREaVBtAFwInD65X/z3tDax1bBSEeIGl/cCVzWD+j2VzAym+1zwcok+2xyz8CySPSVixFzvknOs69YdKUBBHUoT/cCSScaTc7N0ymDW4ktTvr2msIHgw29Z1lvQlf68o6hEp30nn1h7tWVoxNoz8ocLGkCmt3JeqCPGSiudh42zrvg4GVqusCJGUng32uCGK0x1yET/SsMxdnKRnZLjQ+UQlHfpAaK/0+0Ibxuj1rWA0fL6Oq21cz2VC2s4CbudlMr8i8Wpl7o4GW+V2KCj3AWUU2F9UW8ZLzFeHdl4tDk4I2TtAgMBAAGjggT4MIIE9DAOBgNVHQ8BAf8EBAMCBaAwDAYDVR0TAQH/BAIwADCBlQYIKwYBBQUHAQEEgYgwgYUwRwYIKwYBBQUHMAKGO2h0dHA6Ly9zZWN1cmUuZ2xvYmFsc2lnbi5jb20vY2FjZXJ0L2dzZ2NjcjQ2ZXZ0bHNjYTIwMjUuY3J0MDoGCCsGAQUFBzABhi5odHRwOi8vb2NzcC5nbG9iYWxzaWduLmNvbS9nc2djY3I0NmV2dGxzY2EyMDI1MGMGA1UdIARcMFowBwYFZ4EMAQEwQgYKKwYBBAGgMgoBATA0MDIGCCsGAQUFBwIBFiZodHRwczovL3d3dy5nbG9iYWxzaWduLmNvbS9yZXBvc2l0b3J5LzALBgkrBgEEAaAyAQEwggH8BgNVHREEggHzMIIB74IOd3d3LmJpcy5nb3YuaW6CCmJpcy5vcmcuaW6CDnd3dy5iaXMub3JnLmlughJ3d3cubWFuYWtvbmxpbmUuaW6CE2h1aWQubWFuYWtvbmxpbmUuaW6CGGRhc2hib2FyZC5tYW5ha29ubGluZS5pboIVbW9iaWxlLm1hbmFrb25saW5lLmlughdpY29ubmVjdC5tYW5ha29ubGluZS5pboITbnN3cy5tYW5ha29ubGluZS5pboISY3JzLm1hbmFrb25saW5lLmlugg13d3cuY3JzYmlzLmlughNzZXJ2aWNlcy5iaXMuZ292LmlughJlb2ZmaWNlLmJpcy5nb3YuaW6CD2xpbXMuYmlzLmdvdi5pboIPYmxvZy5iaXMuZ292Lmlugg9hcGlzLmJpcy5nb3YuaW6CFmFkbS1jbC1saW1zLmJpcy5nb3YuaW6CE2FjbC1saW1zLmJpcy5nb3YuaW6CEmxpYnJhcnkuYmlzLmdvdi5pboIPaHJtcy5iaXMuZ292LmlughNsYWItYXBhci5iaXMuZ292LmlughRlY29zeXN0ZW0uYmlzLmdvdi5pboIYZGlnaXRhbHJlYWRlci5iaXMuZ292Lmlughd3d3cuc2VydmljZXMuYmlzLmdvdi5pboIKYmlzLmdvdi5pbjAfBgNVHSMEGDAWgBSHYmcDo6ImZAYaMAUDv82hU+ENUjATBgNVHSUEDDAKBggrBgEFBQcDATAdBgNVHQ4EFgQUYCYFwbLJCiRDhn5QACcWxxXfmwgwggGABgorBgEEAdZ5AgQCBIIBcASCAWwBagB3AByfaCzp+vBFaVD4G5aKh93bMhDYTObIsuOCUkrEz1mfAAABohIZxgQAAAQDAEgwRgIhAM/0dukueZntmI9DMSOxOpAc4PkOsdVjv2VEhpwuD/zKAiEA150T5QrcYTWxlL450hal8g0xIiYk3SnUBVvVJ6ayI1cAdwAAGl0aHC2TdbZIVXj4L3Ghrm7vOX0pfIrjFXvK3uGgHgAAAaISGcUXAAAEAwBIMEYCIQDsmsO1w8AAoTACWdsVPBfGGjaDTUp5GgWtGFAePsqWPgIhAPcp+7+0SNLrN27QN3ChVAuZRN8l/cQkqMzklMe7FO6zAHYARqI5Z8YNtkaHxm89+ZmUdpOmphEghFfVVefj0KHZtkYAAAGiEhnFIgAABAMARzBFAiEA2jBPyHwoBU+A2mY+WOYEAtEIRooft2z07WkfIfNQbtECIHAj7EpR1dDASyPyeuPZZqz05gy35+U5TivBC9hrZXNnMA0GCSqGSIb3DQEBDAUAA4ICAQAkYyy3mPxm+/ABzmrsjnD0z0X3zbV7BMk11hRHIHTNKt9ospT+hBDfUtCgjFc8hhppk51eyN4XO4nrbapt9hdF1ESqVjjAscJ1Y9h6wfS6Th/iQYsJQ8peMuK7E1LtQTURbjk2LM18PMeVU0ygNUzOJTchBANa/iCKCjlSv+7aRvlDM3AjMmVydO7NGkXafEp+Bja+JovfNy1R0aWd3Mj5aqHScmtpZjgMBJIBUKFHQA8Z1fwvEZre+UX9sEm+3DR0MRQp2JXGoMmwdg4KCbDijsqUaOXDz4MVnPW00Yr4rfJhfvjrwartsJRwTVXlbWfEVHsxCWCW/AP9jBIyqZp/UTHp/9sOAuB1s5SH+reHopVjIyUiO2THoBTZOxrPFYfYzoqnncSC+DGyB8xzGaoO17ePTcIRZKlhSB+64ubOWFrgZzbo2AikCNC8tKWS7g5r92bSnOHa9D1THrF3FP0TixvaDJceMX1GVpi9B60eQ025sbSY1DT5qi7ooq4c0mhgXyJHP8a3AaTgGKz0vlA9Djzv4fxfXq3+gSSP861JA84ZxfSn7BlHqbGDBNEnWx41e7MR9eopGZykih/tP6ueeqhtMJOHkFhJrKakiOq/WmqLPe2y8HRwNY1DeNZNdy2LILHvlodZNZtQRMGjzOMfqSPQ0vmsscpamc+62N5u6g== -----END CERTIFICATE-----",
+    "id": "cert",
+    "severity": "INFO"
+  },
+  {
+    "finding": "GlobalSign GCC R46 EV TLS CA 2025 (GlobalSign nv-sa from BE)",
+    "id": "cert_caIssuers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "yes",
+    "id": "cert_certificatePolicies_EV",
+    "severity": "OK"
+  },
+  {
+    "finding": "failed (chain incomplete).",
+    "id": "cert_chain_of_trust",
+    "severity": "CRITICAL"
+  },
+  {
+    "finding": "www.bis.gov.in",
+    "id": "cert_commonName",
+    "severity": "OK"
+  },
+  {
+    "finding": "www.bis.gov.in",
+    "id": "cert_commonName_wo_SNI",
+    "severity": "INFO"
+  },
+  {
+    "finding": "N/A",
+    "id": "cert_compression",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_crlDistributionPoints",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not present",
+    "id": "cert_eTLS",
+    "severity": "INFO"
+  },
+  {
+    "finding": "TLS Web Server Authentication",
+    "id": "cert_extKeyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "certificate has no extended life time according to browser forum",
+    "id": "cert_extlifeSpan",
+    "severity": "OK"
+  },
+  {
+    "finding": "9D14661DBA0C4F2BDA287DB5580CD0B7BD98734B",
+    "id": "cert_fingerprintSHA1",
+    "severity": "INFO"
+  },
+  {
+    "finding": "BD332A957D981873F56B384867BE541461686F27BD41784B8DB0F71BF840688D",
+    "id": "cert_fingerprintSHA256",
+    "severity": "INFO"
+  },
+  {
+    "finding": "RSA 2048 bits (exponent is 65537)",
+    "id": "cert_keySize",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Digital Signature, Key Encipherment",
+    "id": "cert_keyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_mustStapleExtension",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2027-06-12 09:46",
+    "id": "cert_notAfter",
+    "severity": "OK"
+  },
+  {
+    "finding": "2026-11-25 09:46",
+    "id": "cert_notBefore",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1",
+    "id": "cert_numbers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "http://ocsp.globalsign.com/gsgccr46evtlsca2025",
+    "id": "cert_ocspURL",
+    "severity": "INFO"
+  },
+  {
+    "finding": "372DDE1A96A42224101BF90B",
+    "id": "cert_serialNumber",
+    "severity": "INFO"
+  },
+  {
+    "finding": "12",
+    "id": "cert_serialNumberLen",
+    "severity": "INFO"
+  },
+  {
+    "finding": "SHA384 with RSA",
+    "id": "cert_signatureAlgorithm",
+    "severity": "OK"
+  },
+  {
+    "finding": "www.bis.gov.in bis.org.in www.bis.org.in www.manakonline.in huid.manakonline.in dashboard.manakonline.in mobile.manakonline.in iconnect.manakonline.in nsws.manakonline.in crs.manakonline.in www.crsbis.in services.bis.gov.in eoffice.bis.gov.in lims.bis.gov.in blog.bis.gov.in apis.bis.gov.in adm-cl-lims.bis.gov.in acl-lims.bis.gov.in library.bis.gov.in hrms.bis.gov.in lab-apar.bis.gov.in ecosystem.bis.gov.in digitalreader.bis.gov.in www.services.bis.gov.in bis.gov.in",
+    "id": "cert_subjectAltName",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Ok via SAN (same w/o SNI)",
+    "id": "cert_trust",
+    "severity": "OK"
+  },
+  {
+    "finding": "yes (certificate extension)",
+    "id": "certificate_transparency",
+    "severity": "OK"
+  },
+  {
+    "finding": "1",
+    "id": "certs_countServer",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "certs_list_ordering_problem",
+    "severity": "INFO"
+  },
+  {
+    "finding": "intermediate certificate(s) is/are ok",
+    "id": "intermediate_cert_badOCSP",
+    "severity": "OK"
+  }
+]

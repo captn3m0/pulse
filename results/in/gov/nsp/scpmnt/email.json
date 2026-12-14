@@ -1,6 +1,12 @@
 {
   "dkim": [],
   "dmarc": [],
+  "dmarc_org": {
+    "domain": "nsp.gov.in",
+    "record": [
+      "v=DMARC1; p=quarantine; fo=1; rua=mailto:pmaster-wlist@nsp.gov.in; ruf=mailto:pmaster-wlist@nsp.gov.in"
+    ]
+  },
   "domain": "scpmnt.nsp.gov.in",
   "mta_sts": [],
   "mx": [],

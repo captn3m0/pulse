@@ -1,6 +1,12 @@
 {
   "dkim": [],
   "dmarc": [],
+  "dmarc_org": {
+    "domain": "iitb.ac.in",
+    "record": [
+      "v=DMARC1; p=reject; rua=mailto:dmarc@iitb.ac.in,mailto:rua28m0421@progist.in; ruf=mailto:dmarc@iitb.ac.in,mailto:postmaster@iitb.ac.in,mailto:ruf28m0421@progist.in;  fo=1; pct=100"
+    ]
+  },
   "domain": "ese.iitb.ac.in",
   "mta_sts": [],
   "mx": [

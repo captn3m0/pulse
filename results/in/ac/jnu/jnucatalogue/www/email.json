@@ -1,6 +1,12 @@
 {
   "dkim": [],
   "dmarc": [],
+  "dmarc_org": {
+    "domain": "jnu.ac.in",
+    "record": [
+      "v=DMARC1; p=reject; pct=100; rua=mailto:dmarc-reports@jnu.ac.in"
+    ]
+  },
   "domain": "jnucatalogue.jnu.ac.in",
   "mta_sts": [],
   "mx": [],

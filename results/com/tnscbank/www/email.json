@@ -1,0 +1,22 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "selector1",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; rua=mailto:admin@tnscbank.com; ruf=mailto:admin@tnscbank.com; fo=1"
+  ],
+  "domain": "tnscbank.com",
+  "mta_sts": [],
+  "mx": [
+    "tnscbank-com.mail.protection.outlook.com"
+  ],
+  "spf": [
+    "v=spf1 include:spf.protection.outlook.com -all"
+  ],
+  "tls_rpt": []
+}

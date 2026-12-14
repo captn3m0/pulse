@@ -1,6 +1,12 @@
 {
   "dkim": [],
   "dmarc": [],
+  "dmarc_org": {
+    "domain": "jk.gov.in",
+    "record": [
+      "v=DMARC1; p=quarantine; fo=1;rua=mailto:pmaster-wlist@jk.gov.in; ruf=mailto:pmaster-wlist@jk.gov.in;"
+    ]
+  },
   "domain": "hme.jk.gov.in",
   "mta_sts": [],
   "mx": [],

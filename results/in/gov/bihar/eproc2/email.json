@@ -1,6 +1,12 @@
 {
   "dkim": [],
   "dmarc": [],
+  "dmarc_org": {
+    "domain": "bihar.gov.in",
+    "record": [
+      "v=DMARC1; p=quarantine; fo=1; rua=mailto:pmaster-wlist@bihar.gov.in; ruf=mailto:pmaster-wlist@bihar.gov.in"
+    ]
+  },
   "domain": "eproc2.bihar.gov.in",
   "mta_sts": [],
   "mx": [],

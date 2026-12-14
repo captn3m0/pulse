@@ -1,0 +1,27 @@
+[
+  {
+    "finding": "public, max-age=3600",
+    "id": "Cache-Control",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1 . alpn='h3,h2' ipv4hint=104.21.71.223,172.67.149.182 ech=AEX+DQBBVwAgACC/PgIxPHo/xOU4Q7MXHGzCdButUdBvQh3GHf/LxPONdwAEAAEAAQASY2xvdWRmbGFyZS1lY2guY29tAAA= ipv6hint=2606:4700:3030::6815:47df,2606:4700:3035::ac43:95b6",
+    "id": "DNS_HTTPS_rrecord",
+    "severity": "OK"
+  },
+  {
+    "finding": "enforce, max-age=43200, report-uri='https://www.tamilvu.org/report'",
+    "id": "Expect-CT",
+    "severity": "INFO"
+  },
+  {
+    "finding": "none",
+    "id": "clientAuth",
+    "severity": "INFO"
+  },
+  {
+    "finding": "HTTP",
+    "id": "service",
+    "severity": "INFO"
+  }
+]

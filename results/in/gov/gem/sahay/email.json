@@ -1,6 +1,12 @@
 {
   "dkim": [],
   "dmarc": [],
+  "dmarc_org": {
+    "domain": "gem.gov.in",
+    "record": [
+      "v=DMARC1; p=quarantine; fo=1;rua=mailto:pmaster-wlist@gem.gov.in;ruf=mailto:pmaster-wlist@gem.gov.in"
+    ]
+  },
   "domain": "sahay.gem.gov.in",
   "mta_sts": [],
   "mx": [],

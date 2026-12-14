@@ -1,6 +1,12 @@
 {
   "dkim": [],
   "dmarc": [],
+  "dmarc_org": {
+    "domain": "azure.com",
+    "record": [
+      "v=DMARC1; p=reject; sp=none; pct=100; rua=mailto:rua@dmarc.microsoft; ruf=mailto:ruf@dmarc.microsoft; fo=1"
+    ]
+  },
   "domain": "nesda.centralindia.cloudapp.azure.com",
   "mta_sts": [],
   "mx": [],

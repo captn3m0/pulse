@@ -1,0 +1,24 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1;p=none;sp=none;adkim=r;aspf=r;pct=100;fo=0;rf=afrf;ri=86400;rua=mailto:Administrator@niab.res.in;ruf=mailto:Administrator@niab.res.in",
+    "v=DMARC1;p=quarantine;sp=quarantine;adkim=r;aspf=r;pct=100;fo=0;rf=afrf;ri=86400;rua=mailto:Administrator@niab.res.in;ruf=mailto:Administrator@niab.res.in",
+    "v=DMARC1;p=reject;sp=reject;adkim=r;aspf=r;pct=100;fo=0;rf=afrf;ri=86400;rua=mailto:Administrator@niab.res.in;ruf=mailto:Administrator@niab.res.in"
+  ],
+  "domain": "niab.res.in",
+  "mta_sts": [],
+  "mx": [
+    "mail.niab.res.in"
+  ],
+  "spf": [
+    "v=spf1 ip4:96.127.186.146 include:spf.greengeeks.net ip4:107.6.155.186 +a +mx +ip4:107.6.155.186 ~all"
+  ],
+  "tls_rpt": []
+}
