@@ -13,7 +13,11 @@ find "$root/results" -name dns.json -printf '%h\n' | while read -r d; do
 done
 awk -F'\t' 'FILENAME == ARGV[1] { if ($2 > t[$1]) t[$1] = $2; next } $1 in t { print $1 "\t" t[$1] }' "$ledger" "$root/.hosts" \
   | sort >"$ledger.new" && mv "$ledger.new" "$ledger"
-awk -F'\t' 'FILENAME == ARGV[1] { t[$1] = int($2 / 3600); next } { print (($1 in t) ? t[$1] : -1) "\t" $1 }' "$ledger" "$root/.hosts" \
+find "$root/results" -name dns.json -printf '%P\n' | sed 's#/dns.json$##' | while IFS=/ read -ra p; do
+  for ((i = ${#p[@]} - 1; i >= 0; i--)); do printf '%s' "${p[i]}"; [ "$i" -gt 0 ] && printf .; done; echo
+done >"$root/.have"
+awk -F'\t' 'FILENAME == ARGV[1] { t[$1] = int($2 / 3600); next } FILENAME == ARGV[2] { have[$1] = 1; next }
+  { print (($1 in t) ? t[$1] : ($1 in have) ? -1 : -2) "\t" $1 }' "$ledger" "$root/.have" "$root/.hosts" \
   | shuf | sort -s -n -k1,1 | cut -f2 >"$root/.queue"
 total=$(wc -l <"$root/.queue")
 [ "$total" -gt 0 ] || { echo "no hosts to scan" >&2; exit 1; }
@@ -39,4 +43,4 @@ if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
     echo
   } >>"$GITHUB_STEP_SUMMARY"
 fi
-rm -f "$root/.hosts" "$root/.queue" "$root/.log"
+rm -f "$root/.hosts" "$root/.have" "$root/.queue" "$root/.log"
