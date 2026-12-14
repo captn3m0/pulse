@@ -3,6 +3,8 @@
 set -euo pipefail
 root=$(cd "$(dirname "$0")/.." && pwd)
 shard=${1:-0} shards=${2:-1} parallel=${PARALLEL:-6}
+[ "$shard" = all ] && shard=0 shards=1
+[[ "$shard" =~ ^[0-9]+$ && "$shards" =~ ^[1-9][0-9]*$ && shard -lt shards ]] || { echo "bad shard: $shard of $shards" >&2; exit 2; }
 tail -n +2 "$root/domains/hosts.tsv" | cut -f1 >"$root/.hosts"
 find "$root/results" -name dns.json -printf '%h\n' | while read -r d; do
   h=$(realpath --relative-to="$root/results" "$d" | tr '/' '\n' | tac | paste -sd.)
@@ -12,6 +14,7 @@ while read -r h; do
   [ $(( $(cksum <<<"$h" | cut -d' ' -f1) % shards )) -eq "$shard" ] && echo "$h"
 done <"$root/.hosts" >"$root/.shard"
 total=$(wc -l <"$root/.shard")
+[ "$total" -gt 0 ] || { echo "Shard $shard/$shards matched no hosts" >&2; exit 1; }
 echo "Shard $shard/$shards: $total of $(wc -l <"$root/.hosts") hosts, $parallel in parallel"
 start=$SECONDS
 xargs -r -P "$parallel" -I{} bash -c 'timeout 1500 "$0" "$1" || echo "$1 FAILED (exit $?)"' "$root/scripts/scan-host.sh" {} <"$root/.shard" \

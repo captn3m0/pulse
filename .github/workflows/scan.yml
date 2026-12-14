@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       shard:
-        description: "Shard to scan (default: day of year mod shards)"
+        description: "Shard to scan, or all (default: day of year mod shards)"
         required: false
       shards:
         description: "Number of shards"
