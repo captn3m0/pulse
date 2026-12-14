@@ -2,11 +2,11 @@ site:
   name: pulse.gov.in
   tagline: Tracking Indian Government Cyberspace' Cybersecurity
   footer: >
-    Scanned from Bengaluru with <a href="https://testssl.sh/">testssl.sh</a> and OpenSSL.
-    Raw data on <a href="{repo}">GitHub</a>.
-    <a href="/about/">About</a> · <a href="/meta/ca/">CA chains</a> · <a href="/meta/caa/">CAA</a> ·
-    <a href="/meta/badkeys/">Bad keys</a> · <a href="/meta/mail/">Mail</a> ·
-    <a href="/meta/geofencing/">Geofencing</a> · <a href="/meta/registrar/">Registrars</a>
+    Scanned from Bengaluru with [testssl.sh](https://testssl.sh/) and OpenSSL.
+    Raw data on [GitHub]({repo}).
+    [About](/about/) · [CA chains](/meta/ca/) · [CAA](/meta/caa/) ·
+    [Bad keys](/meta/badkeys/) · [Mail](/meta/mail/) ·
+    [Geofencing](/meta/geofencing/) · [Registrars](/meta/registrar/)
 
 common:
   filter_hosts: Search for a government website
@@ -25,7 +25,7 @@ home:
     How is the Indian government doing on Cybersecurity? We can track some
     visible progress across
     {live} websites.
-    <a href="/about/">How this works</a>.
+    [How this works](/about/).
   search_placeholder: "Search {sites} Indian Government websites"
   search_hint: Type to search.
   search_many: "{n} sites, showing 50. Keep typing to narrow."
@@ -65,33 +65,7 @@ host:
 about:
   title: About · pulse.gov.in
   description: Why?
-  body: >
-    <h1>About pulse.gov.in</h1>
-    <p>This is a project I've wanted to do for a decade to replicate pulse.gov.us, which was a US government
-    led effort to get US Government websites to adopt HTTPS. By having a public tracker, it worked and was retired
-    after it met its goals.</p>
-    <p>Now with cybersecurity changing rapidly, we have a bunch of similar initiatives that need tracking, yet again.
-    There is Post-quantum Cryptography, the eMudhra Certificate usage, P-256 Root certs removal, RSA-2048 getting deprecated,
-    IPV6 support, CAA support, and a few more.
-    So we track all of these signals over all known Indian Government websites
-
-    <h2>Signals</h2>
-    <p>Tracking lots of different things, but the pages themselves should explain</p>
-
-    <h2>Extra</h2>
-    There are a few extra pages that aren't about cybersecurity as such, but use the
-    information we collected to give some nice insights. Such as:
-
-    <ol>
-      <li>Tracking <a href="/meta/geofencing/">which sites are blocked outside of India</a>
-      <li>Seeing which <a href="/meta/ca/">Certificate Authorities are used</a> by Indian
-      government websites</a>. Spoilers: It is mostly LetsEncrypt</li>
-
-      <li>Finding out which Certificate Authorities <a href="/meta/caa/">are most authorized with a CAA record</a></li>
-      <li>Who is hosting government email by checking <a href="/meta/mx/">most popular mailing hosts</a></li>
-      <li>Any trivially breakable keys used for encryption by scanning using <a href="/meta/badkeys/">badkeys</a></li>
-    </ol>
-
+  body: "@include/about.md"
   table:
     kind: Kind
     signal: Signal
@@ -106,13 +80,13 @@ ca:
   intro: >
     Where the {scanned} trusted certificates chain upward: the signing intermediate, then the root CA in
     the Chrome Root Store, then the CA organisation that operates it. Tracking the
-    <a href="https://blog.google/security/keeping-https-connections-safe-in-chrome/">Chrome Root Program</a>:
+    [Chrome Root Program](https://blog.google/security/keeping-https-connections-safe-in-chrome/):
     concentration, key algorithms and roots being distrusted. Broken chains (a missing intermediate or root)
     are resolved from what other servers send; self-signed and untrusted certificates are left out — they
-    appear under <a href="/check/cert-problems/">certificate problems</a> instead.
+    appear under [certificate problems](/check/cert-problems/) instead.
   algos: >
     Of {total} chains, {rsa} reach an RSA root and {ecdsa} an ECDSA root.
-    <a href="/check/p256-root/">{p256} sites chain through an ECDSA P-256 CA</a>, which Chrome stops trusting on 15 March 2027.
+    [{p256} sites chain through an ECDSA P-256 CA](/check/p256-root/), which Chrome stops trusting on 15 March 2027.
   roots_heading: "Root CAs ({n})"
   roots_filter: Filter roots
   inters_heading: "Intermediate CAs ({n})"
@@ -125,7 +99,7 @@ caa:
   intro: >
     {covered} of {sites} sites are covered by a <abbr title="Certification Authority Authorization">CAA</abbr>
     record naming which CAs may issue certificates for them; {inherited} inherit it from a parent domain and
-    {single} name a single CA. <a href="/check/caa/">Which sites are covered →</a>
+    {single} name a single CA. [Which sites are covered →](/check/caa/)
   filter: Filter certificate authorities
   blocked: No CA — issuance blocked
 
@@ -136,7 +110,7 @@ badkeys:
   intro: >
     Every served TLS leaf key ({tls}), published DKIM key ({dkim}) and DNSKEY from a
     DNSSEC-signed zone ({dnssec}) is rechecked daily with
-    <a href="https://badkeys.info/">badkeys</a>: ROCA (CVE-2017-15361), Debian OpenSSL weak keys
+    [badkeys](https://badkeys.info/): ROCA (CVE-2017-15361), Debian OpenSSL weak keys
     (CVE-2008-0166), Fermat and close-prime factoring, small factors, and a blocklist of
     known-compromised keys.
   flagged: "{n} of these sites serve a flagged key."

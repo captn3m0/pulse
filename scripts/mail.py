@@ -4,7 +4,7 @@ from collections import Counter, defaultdict
 from html import escape
 
 from checks import registrable
-from text import t
+from text import md, t
 
 # MX host suffix -> provider; the longest matching suffix wins.
 PROVIDERS = {
@@ -67,7 +67,7 @@ def mail_page(raws, rows, page, site_cell):
                 f'<td class="share">{c} <small>{round(100 * c / n)}%</small><progress value="{c}" max="{n}"></progress></td></tr>')
 
     body = f"""<h1>{t("mail.heading")}</h1>
-<p>{t("mail.intro", domains=len(provs), self=SELF, invalid=INVALID, multi=multi)}</p>
+{md("mail.intro", domains=len(provs), self=SELF, invalid=INVALID, multi=multi)}
 <input type="search" data-filter="mail" placeholder="{t("mail.filter")}">
 <table id="mail"><thead><tr><th>Provider</th><th>Domains</th></tr></thead>
 <tbody>{"".join(prow(p, c) for p, c in cnt.most_common())}</tbody></table>"""

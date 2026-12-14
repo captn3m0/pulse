@@ -1,6 +1,3 @@
-# /// script
-# dependencies = ["pyyaml"]
-# ///
 """Render static, crawlable HTML into public/ from results/, domains/hosts.tsv and text.yml."""
 import json
 from datetime import datetime, timezone
@@ -17,7 +14,7 @@ import geo
 import mail
 import registrar
 import signals as sg
-from text import t
+from text import md, t
 from checks import PASS, cert_days_left, evaluate, human, registrable, served_tls
 
 root = Path(__file__).resolve().parent.parent
@@ -181,7 +178,7 @@ def page(path, title, desc, body, jsonld=None):
 <main class="container">
 {body}
 </main>
-<footer class="container"><p><small>{t("site.footer", repo=repo)}</small></p></footer>
+<footer class="container"><p><small>{md("site.footer", inline=True, repo=repo)}</small></p></footer>
 </body>
 </html>
 """
@@ -433,7 +430,7 @@ def about_page():
     c = t("about.table")
     sigs = "".join(f'<tr><td>{c["good"] if x.good else c["bad"]}</td><td><a href="{sg.href(x)}">{escape(x.label)}</a></td>'
                    f"<td><small>{escape(x.why)}</small></td></tr>" for x in sg.SIGNALS)
-    body = (t("about.body") + f'<table><thead><tr><th>{c["kind"]}</th><th>{c["signal"]}</th><th>{c["why"]}</th></tr></thead>'
+    body = (md("about.body") + f'<table><thead><tr><th>{c["kind"]}</th><th>{c["signal"]}</th><th>{c["why"]}</th></tr></thead>'
             f"<tbody>{sigs}</tbody></table>")
     return page("about", t("about.title"), t("about.description"), body)
 
@@ -457,9 +454,9 @@ def ca_page(raws, d):
     p256 = sum(1 for raw in raws.values() if camod.chain_p256_cas(raw))
     tot = sum(roots.values()) or 1
     body = f"""<h1>{t("ca.heading")}</h1>
-<p>{t("ca.intro", scanned=d["scanned"])}</p>
+{md("ca.intro", scanned=d["scanned"])}
 {camod.sankey_svg(d['e_ir'], d['e_ro'], d['int_org'], d['root_org'])}
-<p>{t("ca.algos", total=tot, rsa=pct(algo["RSA"], tot), ecdsa=pct(algo["ECDSA"], tot), p256=p256)}</p>
+{md("ca.algos", total=tot, rsa=pct(algo["RSA"], tot), ecdsa=pct(algo["ECDSA"], tot), p256=p256)}
 <h2>{t("ca.roots_heading", n=len(roots))}</h2>
 <input type="search" data-filter="roots" placeholder="{t("ca.roots_filter")}">
 <table id="roots"><thead><tr><th>Root CA</th><th>Sites</th><th>Key</th><th>Chrome status</th></tr></thead><tbody>{rootrows}</tbody></table>
@@ -493,7 +490,7 @@ def caa_page(rows):
         return (f'<tr><td>{label}</td><td>{c}</td>'
                 f'<td><progress value="{c}" max="{n}"></progress> {pct(c, n)}</td></tr>')
     body = f"""<h1>{t("caa.heading")}</h1>
-<p>{t("caa.intro", covered=len(with_caa), sites=len(rows), inherited=inherited, single=single)}</p>
+{md("caa.intro", covered=len(with_caa), sites=len(rows), inherited=inherited, single=single)}
 <input type="search" data-filter="caa" placeholder="{t("caa.filter")}">
 <table id="caa"><thead><tr><th>Authorized CA</th><th>Sites</th><th>Share</th></tr></thead>
 <tbody>{"".join(crow(d, c) for d, c in cnt.most_common())}</tbody></table>"""
@@ -516,7 +513,7 @@ def badkeys_page(rows):
              f'<table id="hosts"><thead><tr><th>Site</th><th>Flagged key</th></tr></thead>'
              f'<tbody>{"".join(frow(r) for r in flagged)}</tbody></table>') if flagged else \
             f"<p>{t('badkeys.none')}</p>"
-    body = (f'<h1>{t("badkeys.heading")}</h1><p>{t("badkeys.intro", tls=tls_n, dkim=dkim_n, dnssec=dnssec_n)}</p>'
+    body = (f'<h1>{t("badkeys.heading")}</h1>{md("badkeys.intro", tls=tls_n, dkim=dkim_n, dnssec=dnssec_n)}'
             f'<p>{t("badkeys.flagged", n=len(flagged))}</p>' + table)
     return page("meta/badkeys", t("badkeys.title"), t("badkeys.description"), body)
 
@@ -695,7 +692,7 @@ def main():
     groups = " · ".join(f'<a href="/g/{slug(g)}/">{escape(g)}</a> <small>{len(rs)}</small>'
                         for g, rs in sorted(by.items(), key=lambda x: -len(x[1])))
     body = f"""<h1>{t("site.name")}</h1>
-<p>{t("home.intro", sites=len(rows), live=live)}</p>
+{md("home.intro", sites=len(rows), live=live)}
 <input type="search" id="q" placeholder="{t("home.search_placeholder", sites=len(rows))}" autocomplete="off" aria-controls="results">
 <p id="count" data-many="{escape(t("home.search_many"))}" data-some="{escape(t("home.search_some"))}"><small>{t("home.search_hint")}</small></p>
 <ul class="sites" id="results" data-unscanned="{escape(t("common.unreachable_badge"))}"></ul>

@@ -3,7 +3,7 @@ from collections import defaultdict
 from html import escape
 
 from checks import registrable
-from text import t
+from text import md, t
 
 # Spellings of one registrar across RDAP and WHOIS -> one name.
 ALIAS = {
@@ -54,7 +54,7 @@ def registrar_page(rows, rdap, page, site_cell):
     body_rows = f'<tr><td>{t("registrar.nic")}</td>{share(len(nic))}</tr>' + "".join(
         grow(g, ds) for g, ds in sorted(groups.items(), key=lambda x: (-len(x[1]), x[0])))
     body = (f'<h1>{t("registrar.heading")}</h1>'
-            f'<p>{t("registrar.intro", domains=len(hosts), nic=len(nic), other=len(hosts) - len(nic))}</p>'
+            f'{md("registrar.intro", domains=len(hosts), nic=len(nic), other=len(hosts) - len(nic))}'
             f'<input type="search" data-filter="registrars" placeholder="{t("registrar.filter")}">'
             f'<table id="registrars"><thead><tr><th>{t("registrar.column")}</th><th>{t("registrar.domains")}</th>'
             f'</tr></thead><tbody>{body_rows}</tbody></table>')

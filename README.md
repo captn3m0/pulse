@@ -56,7 +56,7 @@ testssl.sh exits nonzero on most real scans; the scripts ignore the exit code an
 
 ## Site
 
-Netlify runs `scripts/build_site.py` (PyYAML is its only dependency), which pre-renders an index with a site search,
+Netlify runs `scripts/build_site.py`, which pre-renders an index with a site search,
 one page per group and one per host. `scripts/checks.py` turns each host's results into pass or fail
 checks at build time, so rules change without rescanning. `scripts/signals.py` turns those into good
 signals (DNSSEC, HSTS, CAA, PQC) and problems (legacy TLS, weak DKIM): one list drives badges, cards and
@@ -65,6 +65,9 @@ used, since it only runs alongside the offensive checks (Heartbleed, ROBOT and o
 It also writes `sitemap.xml`, `robots.txt`, `data.json` and `search.json`. Pages work without JavaScript except the
 home search; `filter.js` filters tables and lists. `scripts/mail.py` maps MX hosts to providers for `/meta/mail/`. All reading text (page intros, signal
 labels and explanations, badge wording) is in `text.yml`, so copy edits need no Python.
+Prose fields are Markdown; a value like `@include/about.md` pulls in a file from `include/`.
+Dependencies are in `pyproject.toml`; after changing them, run
+`uv lock && uv export --no-hashes --no-header --format requirements-txt > requirements.txt` for Netlify.
 
 ## Runner
 

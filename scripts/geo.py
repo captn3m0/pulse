@@ -6,7 +6,7 @@ import json
 from html import escape
 from pathlib import Path
 
-from text import t
+from text import md, t
 
 root = Path(__file__).resolve().parent.parent
 
@@ -65,9 +65,9 @@ def geo_page(rows, page, host_table, site_cell):
         miss = sum(1 for r in seen if not d[r["h"]])
         counts.append(f'<li>{t("geofencing.vantage_count", label=label, miss=miss, seen=len(seen))}</li>')
     body = (f'<h1>{t("geofencing.heading")}</h1>'
-            f'<p>{t("geofencing.intro", india=len(india), listed=len(members), open=open_all)}</p>'
+            f'{md("geofencing.intro", india=len(india), listed=len(members), open=open_all)}'
             f"<ul>{''.join(counts)}</ul>"
-            f'<p><small>{t("geofencing.legend")}</small></p>'
+            f'<p><small>{md("geofencing.legend", inline=True)}</small></p>'
             f'<input type="search" data-filter="hosts" placeholder="{t('common.filter_hosts')}">'
             f'<table id="hosts"><thead>{head}</thead><tbody>{"".join(body_rows)}</tbody></table>')
     return page("meta/geofencing", t("geofencing.title"), t("geofencing.description"), body)
