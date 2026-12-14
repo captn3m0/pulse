@@ -114,7 +114,8 @@ def summarise(r, meta, ca_path=None):
         "hsts_age": max(hsts_secs) // 86400 if hsts_secs else 0, "hsts_secs": max(hsts_secs, default=0),
         "caa_list": caa_list,
         "pqc": bool(pqc.get("X25519MLKEM768")) or "MLKEM" in kems,
-        "pqc_pref": bool(pqc.get("server_prefers_hybrid")),  # older scans lack this probe: counted as no
+        "pqc_pref": bool(pqc.get("server_prefers_hybrid")),
+        "pq_pref_known": "server_prefers_hybrid" in pqc,  # older scans lack this probe: unknown, not no
         # Every post-quantum group testssl saw, plus what our own OpenSSL probes confirmed.
         "pq_groups": sorted({g for g in kems.split() if "MLKEM" in g or "Kyber" in g}
                             | {g for g in ("X25519MLKEM768", "SecP256r1MLKEM768") if pqc.get(g)}),

@@ -263,7 +263,7 @@ signals:
       column: Versions offered
   prefers-pqc:
     label: Prefer post-quantum
-    note: choose post-quantum even when the client ranks X25519 first
+    note: offer post-quantum and pick it even when the client ranks X25519 first
     why: >
       The server pays an extra round trip (a HelloRetryRequest) to get a hybrid key agreement, so clients that
       prefer classical X25519 still end up post-quantum.

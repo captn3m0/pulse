@@ -17,6 +17,7 @@ UNIVERSE = {
     "v4aaaa": lambda r: r["v4"] and r["aaaa"],
     "mail": lambda r: r["checks"]["spf"] != NA,
     "dkim": lambda r: r["checks"]["dkim"] != NA,
+    "pqc_known": lambda r: r["https"] and r["pqc"] and r["pq_pref_known"],
 }
 
 # CAA identity domains each CA operator issues under (brands included), to match a domain's CAA.
@@ -104,7 +105,7 @@ GOOD = [
     S("caa", True, "live", lambda r: r["caa"]),
     S("ipv6", True, "live", lambda r: r["v6"]),
     S("tls13", True, "tls", lambda r: r["tls13"]),
-    S("prefers-pqc", True, "tls", lambda r: r["pqc_pref"], card=False),
+    S("prefers-pqc", True, "pqc_known", lambda r: r["pqc_pref"], card=False),
     S("hsts-preload", True, "tls", lambda r: r["hsts_preload"], card=False),
 ]
 
