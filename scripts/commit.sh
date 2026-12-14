@@ -11,8 +11,8 @@ echo "$summary"
 [ -n "${GITHUB_STEP_SUMMARY:-}" ] && echo "$summary" >>"$GITHUB_STEP_SUMMARY"
 git commit -q -m "$1" -m "$(git diff --cached --stat HEAD~0 2>/dev/null | tail -1)"
 remote="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}"
-for _ in 1 2 3; do
+for _ in $(seq 1 10); do
   git pull -q --rebase "$remote" master && git push -q "$remote" HEAD:master && exit 0
-  sleep 10
+  sleep $((RANDOM % 20 + 5))
 done
 exit 1
