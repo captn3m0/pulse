@@ -4,6 +4,12 @@ set -euo pipefail
 root=$(cd "$(dirname "$0")/.." && pwd)
 budget=${1:-90} parallel=${PARALLEL:-6}
 ledger=${SCAN_LEDGER:-${XDG_STATE_HOME:-$HOME/.local/state}/pulse/scanned.tsv}
+attempts=$root/.attempts
+if [ "$budget" = --record ]; then
+  [ -f "$attempts" ] && cat "$attempts" >>"$ledger" && echo "Recorded $(wc -l <"$attempts") hosts in $ledger"
+  rm -f "$attempts"
+  exit 0
+fi
 [[ "$budget" =~ ^[0-9]+$ && "$parallel" =~ ^[1-9][0-9]*$ ]] || { echo "bad budget or parallel" >&2; exit 2; }
 mkdir -p "$(dirname "$ledger")" && touch "$ledger"
 tail -n +2 "$root/domains/hosts.tsv" | cut -f1 >"$root/.hosts"
@@ -26,13 +32,14 @@ deadline=$(( $(date +%s) + budget * 60 ))
 echo "Scanning stalest hosts of $total for $budget min (0 = all), $parallel in parallel, ledger $ledger"
 start=$SECONDS
 max_load=${MAX_LOAD:-$(( $(nproc) * 5 ))}
-export deadline ledger max_load
+rm -f "$attempts"
+export deadline attempts max_load
 xargs -r -P "$parallel" -I{} bash -c '
   past() { [ "$deadline" -ne 0 ] && [ "$(date +%s)" -ge "$deadline" ]; }
   until past || [ "$(cut -d. -f1 /proc/loadavg)" -lt "$max_load" ]; do sleep $((RANDOM % 20 + 10)); done
   past && exit 0
   timeout 1500 "$0" "$1" || echo "$1 FAILED (exit $?)"
-  printf "%s\t%s\n" "$1" "$(date +%s)" >>"$ledger"' "$root/scripts/scan-host.sh" {} <"$root/.queue" \
+  printf "%s\t%s\n" "$1" "$(date +%s)" >>"$attempts"' "$root/scripts/scan-host.sh" {} <"$root/.queue" \
   | { n=0; while IFS= read -r l; do n=$((n + 1)); printf '[%d/%d] %s\n' "$n" "$total" "$l"; done; } | tee "$root/.log" || true
 done_n=$(grep -c . "$root/.log" || true)
 echo "Scanned $done_n of $total hosts in $(( (SECONDS - start) / 60 )) min"

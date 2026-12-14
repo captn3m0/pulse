@@ -34,4 +34,4 @@ while read -r d; do
   fi
   echo "| \`$host\` | $change |"
 done <<<"$dirs" | head -n 1000
-[ "$n" -gt 1000 ] && echo && echo "…and $((n - 1000)) more"
+if [ "$n" -gt 1000 ]; then echo; echo "…and $((n - 1000)) more"; fi

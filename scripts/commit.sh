@@ -6,7 +6,7 @@ git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 git add results
 git diff --cached --quiet && { echo "No changes"; exit 0; }
 git diff --cached --shortstat
-summary=$("$(dirname "$0")/summary.sh")
+summary=$("$(dirname "$0")/summary.sh") || summary="(summary.sh failed: $?)"
 echo "$summary"
 [ -n "${GITHUB_STEP_SUMMARY:-}" ] && echo "$summary" >>"$GITHUB_STEP_SUMMARY"
 git commit -q -m "$1" -m "$(git diff --cached --stat HEAD~0 2>/dev/null | tail -1)"

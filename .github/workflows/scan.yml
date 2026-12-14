@@ -41,3 +41,5 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: scripts/commit.sh "[scan] Update web results"
+      - name: Record scanned hosts
+        run: scripts/scan.sh --record
