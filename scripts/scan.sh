@@ -25,12 +25,15 @@ deadline=$(( $(date +%s) + budget * 60 ))
 [ "$budget" -eq 0 ] && deadline=0
 echo "Scanning stalest hosts of $total for $budget min (0 = all), $parallel in parallel, ledger $ledger"
 start=$SECONDS
-export deadline ledger
+max_load=${MAX_LOAD:-$(( $(nproc) * 5 ))}
+export deadline ledger max_load
 xargs -r -P "$parallel" -I{} bash -c '
-  [ "$deadline" -eq 0 ] || [ "$(date +%s)" -lt "$deadline" ] || exit 0
+  past() { [ "$deadline" -ne 0 ] && [ "$(date +%s)" -ge "$deadline" ]; }
+  until past || [ "$(cut -d. -f1 /proc/loadavg)" -lt "$max_load" ]; do sleep $((RANDOM % 20 + 10)); done
+  past && exit 0
   timeout 1500 "$0" "$1" || echo "$1 FAILED (exit $?)"
   printf "%s\t%s\n" "$1" "$(date +%s)" >>"$ledger"' "$root/scripts/scan-host.sh" {} <"$root/.queue" \
-  | awk -v n="$total" '{ printf "[%d/%d] %s\n", NR, n, $0; fflush() }' | tee "$root/.log" || true
+  | { n=0; while IFS= read -r l; do n=$((n + 1)); printf '[%d/%d] %s\n' "$n" "$total" "$l"; done; } | tee "$root/.log" || true
 done_n=$(grep -c . "$root/.log" || true)
 echo "Scanned $done_n of $total hosts in $(( (SECONDS - start) / 60 )) min"
 if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
