@@ -9,6 +9,7 @@ from collections import Counter, defaultdict
 from html import escape
 from pathlib import Path
 
+import idna
 import ca as camod
 import geo
 import mail
@@ -233,15 +234,29 @@ def card_grids(rows, link=True):
     return out
 
 
+def uni(host):
+    # Punycode labels to Unicode, for display only; URLs, data and search.json keep the xn-- form.
+    def label(x):
+        try:
+            return idna.decode(x) if x.lower().startswith("xn--") else x
+        except idna.IDNAError:
+            return x
+    return ".".join(label(x) for x in host.split("."))
+
+
+def uni_text(s):
+    return re.sub(r"[\w.-]*xn--[\w.-]*", lambda m: uni(m.group(0)), s)
+
+
 def ext_link(host):
-    h = escape(host)
+    h, u = escape(host), escape(uni(host))
     return (f'<a class="ext" href="https://{h}/" target="_blank" rel="noopener noreferrer" '
-            f'aria-label="Open {h} in a new tab" title="Open {h} over HTTPS in a new tab"></a>')
+            f'aria-label="Open {u} in a new tab" title="Open {u} over HTTPS in a new tab"></a>')
 
 
 def site_cell(r):
     name = f'<br><small>{escape(r["n"])}</small>' if r["n"] else ""
-    return f'<td><a href="/h/{r["h"]}/">{escape(r["h"])}</a>{ext_link(r["h"])}{name}</td>'
+    return f'<td><a href="/h/{r["h"]}/">{escape(uni(r["h"]))}</a>{ext_link(r["h"])}{name}</td>'
 
 
 def subset(rows, which):
@@ -251,7 +266,7 @@ def subset(rows, which):
 def site_item(r):
     name = f' <small>{escape(r["n"])}</small>' if r["n"] else ""
     sigs = sg.badges(r) if scanned(r) else f'<span class="sig na">{t("common.unreachable_badge")}</span>'
-    return (f'<li><div><a href="/h/{r["h"]}/">{escape(r["h"])}</a>{ext_link(r["h"])}{name}</div>'
+    return (f'<li><div><a href="/h/{r["h"]}/">{escape(uni(r["h"]))}</a>{ext_link(r["h"])}{name}</div>'
             f'<div class="sigs">{sigs}</div></li>')
 
 
@@ -263,7 +278,7 @@ def scanned(r):
 def unreachable_section(unreach):
     if not unreach:
         return ""
-    links = ", ".join(f'<a href="/h/{r["h"]}/">{escape(r["h"])}</a>' for r in unreach)
+    links = ", ".join(f'<a href="/h/{r["h"]}/">{escape(uni(r["h"]))}</a>' for r in unreach)
     return (f'<section class="unreachable"><h2>{t("common.unreachable_heading", n=len(unreach))}</h2>'
             f'<p><small>{t("common.unreachable_note")}</small></p>'
             f'<p class="hostlist">{links}</p></section>')
@@ -560,7 +575,7 @@ def certs(raw):
     out = []
     for n, tag in enumerate(tags, 1):
         g = lambda k: by.get(f"{k} {tag}".strip(), "")
-        leaf = kv([("Names", escape(g("cert_subjectAltName")) or "–"), ("Issuer", escape(g("cert_caIssuers")) or "–"),
+        leaf = kv([("Names", escape(uni_text(g("cert_subjectAltName"))) or "–"), ("Issuer", escape(g("cert_caIssuers")) or "–"),
                    ("Valid", f'{escape(g("cert_notBefore"))} to {escape(g("cert_notAfter"))}'),
                    ("Key", escape(g("cert_keySize")) or "–"), ("Signature", escape(g("cert_signatureAlgorithm")) or "–"),
                    ("Trust", escape(g("cert_chain_of_trust")) or "–"), ("SHA-256", crtsh(g("cert_fingerprintSHA256")))])
@@ -601,14 +616,15 @@ def host_page(raw, s, c):
         if not x:
             return "no address"
         return " · ".join(f'{sch}: {x[sch]["status"] or "failed (curl " + str(x[sch]["curl_exit"]) + ")"}'
-                          + (f' → {escape(x[sch]["redirect"])}' if x[sch]["redirect"] else "") for sch in ("https", "http"))
+                          + (f' → {escape(uni_text(x[sch]["redirect"]))}' if x[sch]["redirect"] else "") for sch in ("https", "http"))
     pqc = raw.get("pqc") or {}
     em = raw["email"]
     dkim = ", ".join(f'{d["selector"]} ({d["type"]}{" " + str(d["bits"]) if d["bits"] else ""})' for d in em["dkim"]) or "none found"
     findings = "".join(f'<tr><td>{escape(t["id"])}</td><td>{escape(t["severity"])}</td><td>'
-                       + ('<a href="#certificates">PEM, see Certificates</a>' if re.match(r"(cert|intermediate_cert) <", t["id"]) else escape(t["finding"]))
+                       + ('<a href="#certificates">PEM, see Certificates</a>' if re.match(r"(cert|intermediate_cert) <", t["id"]) else escape(uni_text(t["finding"])))
                        + "</td></tr>" for t in raw["testssl"])
-    body = f"""<h1>{escape(h)}{ext_link(h)}</h1>
+    idn = f' <small>{escape(h)}</small>' if uni(h) != h else ""
+    body = f"""<h1>{escape(uni(h))}{idn}{ext_link(h)}</h1>
 <p>{escape(s["n"]) + " · " if s["n"] else ""}<a href="/g/{slug(s["g"])}/">{escape(s["g"])}</a></p>
 <p class="sigs">{"".join(sg.badge(x, s) for x in sg.present(s) if x.badge)}</p>
 <h2>{t("host.signals_heading")}</h2>
@@ -640,7 +656,7 @@ def host_page(raw, s, c):
 <table id="findings"><thead><tr><th>Id</th><th>Severity</th><th>Finding</th></tr></thead><tbody>{findings}</tbody></table>"""
     desc = (", ".join(sg.badge_text(x, s) for x in sg.present(s) if x.badge) + f'. TLS 1.3 {"yes" if s["tls13"] else "no"}, post-quantum key agreement {"yes" if s["pqc"] else "no"}, '
             f'IPv6 {"yes" if s["v6"] else "no"}, DMARC {s["dmarc"] or "none"}.')
-    return page(f"h/{h}", t("host.title", host=h), desc, body)
+    return page(f"h/{h}", t("host.title", host=uni(h)), desc, body)
 
 
 def main():
