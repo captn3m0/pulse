@@ -16,7 +16,7 @@ import mail
 import registrar
 import signals as sg
 from text import md, t
-from checks import PASS, cert_days_left, evaluate, human, registrable, served_tls
+from checks import HOLD, LAPSED, PASS, cert_days_left, evaluate, human, registrable, served_tls
 
 root = Path(__file__).resolve().parent.parent
 out = root / "public"
@@ -58,8 +58,6 @@ def domain_days(host):
     return (datetime.strptime(e, "%Y-%m-%d").replace(tzinfo=timezone.utc) - datetime.now(timezone.utc)).days
 
 
-LAPSED = {"redemption period", "pending delete", "pending restore"}
-HOLD = {"client hold", "server hold"}
 DOMAIN_RANK = {"unregistered": 0, "expired": 1, "hold": 2, "soon": 3}
 
 
@@ -81,12 +79,14 @@ def domain_state(host):
 def domain_detail(r):
     d = registrable(r["h"])
     e, days, state = RDAP[d], r["domain_days"], r["domain_state"]
+    since = f' since {e["lapsed_since"]}' if e.get("lapsed_since") else ""
     if state == "unregistered":
-        return f"{d} is not registered: anyone can buy it"
+        last = ", ".join(x for x in (e.get("last_expires") and f'last expiry {e["last_expires"]}', e.get("last_registrar")) if x)
+        return f"{d} is not registered{since}: anyone can buy it" + (f" ({last})" if last else "")
     n = lambda k: f"{k} day" + ("s" if k != 1 else "")
     when = ("expires today" if days == 0 else f"expires in {n(days)}" if days > 0 else f"expired {n(-days)} ago") if days is not None else "no expiry date"
     flags = sorted(set(e.get("status", [])) & (LAPSED | HOLD))
-    return f'{d} {when}' + (f', {", ".join(flags)}' if flags else "") + f' ({e.get("expires", "?")}, {e.get("registrar") or "registrar unknown"})'
+    return f'{d} {when}' + (f', {", ".join(flags)}' if flags else "") + (since if state == "expired" and days is not None and days >= 0 else "") + f' ({e.get("expires", "?")}, {e.get("registrar") or "registrar unknown"})'
 
 
 def slug(s):

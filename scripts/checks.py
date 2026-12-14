@@ -23,6 +23,15 @@ PUBLIC_SUFFIXES = {
 }  # keep in sync with psl in scan-host.sh
 
 
+LAPSED = {"redemption period", "pending delete", "pending restore"}
+HOLD = {"client hold", "server hold"}
+
+
+def lapsed(e, today):
+    """True when registration data e (from rdap.py) shows the domain unregistered, past expiry or in redemption."""
+    return e.get("registered") is False or bool(set(e.get("status", [])) & LAPSED) or (e.get("expires") or "9999") < today
+
+
 def registrable(host):
     labels = host.split(".")
     for i in range(len(labels)):

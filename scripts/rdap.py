@@ -16,7 +16,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from checks import registrable  # noqa: E402
+from checks import lapsed, registrable  # noqa: E402
 
 root = Path(__file__).resolve().parent.parent
 RES = root / "results"
@@ -100,6 +100,19 @@ def load():
     return {".".join(reversed(f.parent.relative_to(RES).parts)): json.loads(f.read_text()) for f in RES.rglob("registration.json")}
 
 
+def history(v, o, today):
+    """Carry the last registration of a deleted domain, and the date a lapsed one lapsed, over from the old answer o."""
+    v = dict(v)
+    if v.get("registered") is False:
+        last = o.get("last_expires") or o.get("expires")
+        v["last_expires"] = min(last, o["lapsed_since"]) if last and o.get("lapsed_since") else last
+        v["last_registrar"] = o.get("registrar") or o.get("last_registrar")
+    if lapsed(v, today):
+        past = v.get("expires") if (v.get("expires") or "9999") < today else v.get("last_expires")
+        v["lapsed_since"] = o.get("lapsed_since") or (past if past and past <= today else today)
+    return {k: x for k, x in v.items() if x is not None}
+
+
 def lapsable(domain):
     return not (domain.endswith(".gov.in") or domain.endswith(".nic.in"))
 
@@ -130,6 +143,8 @@ def main():
 
     with ThreadPoolExecutor(4) as ex:
         out = {d: v for d, v in ex.map(one, todo) if v}
+    today = datetime.now().strftime("%Y-%m-%d")
+    out = {d: history(v, old.get(d, {}), today) for d, v in out.items()}
     for d, v in out.items():
         f = dest(d)
         f.parent.mkdir(parents=True, exist_ok=True)
