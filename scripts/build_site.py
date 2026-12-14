@@ -636,7 +636,7 @@ def host_page(raw, s, c):
 <a href="{repo}/commits/master/results/{rel(h)}">History</a></p>
 <input type="search" data-filter="findings" placeholder="{t("host.findings_filter")}">
 <table id="findings"><thead><tr><th>Id</th><th>Severity</th><th>Finding</th></tr></thead><tbody>{findings}</tbody></table>"""
-    desc = (", ".join(sg.badge_text(x, s) for x in sg.present(s) if x.badge) + f'. TLS 1.3 {"yes" if s["tls13"] else "no"}, post-quantum key exchange {"yes" if s["pqc"] else "no"}, '
+    desc = (", ".join(sg.badge_text(x, s) for x in sg.present(s) if x.badge) + f'. TLS 1.3 {"yes" if s["tls13"] else "no"}, post-quantum key agreement {"yes" if s["pqc"] else "no"}, '
             f'IPv6 {"yes" if s["v6"] else "no"}, DMARC {s["dmarc"] or "none"}.')
     return page(f"h/{h}", t("host.title", host=h), desc, body)
 
