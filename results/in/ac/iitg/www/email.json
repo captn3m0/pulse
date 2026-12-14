@@ -1,0 +1,22 @@
+{
+  "dkim": [
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "selector1",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=none; "
+  ],
+  "domain": "iitg.ac.in",
+  "mta_sts": [],
+  "mx": [
+    "iitg-ac-in.mail.protection.outlook.com"
+  ],
+  "spf": [
+    "v=spf1 ip4:14.139.196.20 ip4:14.139.196.28 include:spf.protection.outlook.com ~all"
+  ],
+  "tls_rpt": []
+}

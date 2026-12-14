@@ -1,0 +1,28 @@
+{
+  "dkim": [
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "selector1",
+      "type": "rsa"
+    },
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "selector2",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=reject; rua=mailto:webadmin@ntpc.co.in; ruf=mailto:webadmin@ntpc.co.in; fo=1"
+  ],
+  "domain": "ntpc.co.in",
+  "mta_sts": [],
+  "mx": [
+    "ntpc-co-in.mail.protection.outlook.com"
+  ],
+  "spf": [
+    "v=spf1 ip4:103.42.188.96 ip4:103.7.130.198 ip4:210.212.217.7 include:spf.protection.outlook.com -all"
+  ],
+  "tls_rpt": []
+}

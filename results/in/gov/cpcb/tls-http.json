@@ -1,0 +1,77 @@
+[
+  {
+    "finding": "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://va.vercel-scripts.com https://platform.twitter.com https://connect.facebook.net https://www.youtube.com https://cdn.jsdelivr.net https://maps.googleapis.com https://www.instagram.com https://translate.bhashini.gov.in https://*.cdninstagram.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https: https://cpcb.gov.in/backend/storage https://www.google-analytics.com https://www.googletagmanager.com https://*.cdninstagram.com; font-src 'self' https://fonts.gstatic.com data:; connect-src 'self' blob: data: https://cpcb.gov.in/backend/api https://cpcb.gov.in/backend/api http://localhost:* ws://localhost:* http://127.0.0.1:* ws://127.0.0.1:* https://45.127.74.242:* http://45.127.74.242:* https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://region1.google-analytics.com https://www.googletagmanager.com https://*.googletagmanager.com https://www.google.com https://*.g.doubleclick.net https://stats.g.doubleclick.net https://airquality.cpcb.gov.in https://graph.instagram.com https://api.twitter.com https://maps.googleapis.com https://translate.bhashini.gov.in https://bhashini.gov.in https://www.googleapis.com; frame-src 'self' blob: data: https://cpcb.gov.in/backend/storage https://cpcb.gov.in/backend/api https://cpcb.gov.in/backend/api http://localhost:* http://127.0.0.1:* https://45.127.74.242:* http://45.127.74.242:* https://www.youtube.com https://www.youtube-nocookie.com https://platform.twitter.com https://www.instagram.com https://www.facebook.com https://www.google.com; media-src 'self' data: blob: https: https://cpcb.gov.in/backend/storage; worker-src 'self' blob:; object-src 'self' blob: https://cpcb.gov.in/backend/storage https://cpcb.gov.in/backend/api https://cpcb.gov.in/backend/api; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests;",
+    "id": "Content-Security-Policy",
+    "severity": "OK"
+  },
+  {
+    "finding": "No support for HTTP Public Key Pinning",
+    "id": "HPKP",
+    "severity": "INFO"
+  },
+  {
+    "finding": "domain IS marked for preloading",
+    "id": "HSTS_preload",
+    "severity": "OK"
+  },
+  {
+    "finding": "includes subdomains",
+    "id": "HSTS_subdomains",
+    "severity": "OK"
+  },
+  {
+    "finding": "730 days (=63072000 seconds) > 15552000 seconds",
+    "id": "HSTS_time",
+    "severity": "OK"
+  },
+  {
+    "finding": "200 OK ('/')",
+    "id": "HTTP_status_code",
+    "severity": "INFO"
+  },
+  {
+    "finding": "camera=(), microphone=(), geolocation=(), payment=(), usb=(), display-capture=()",
+    "id": "Permissions-Policy",
+    "severity": "OK"
+  },
+  {
+    "finding": "strict-origin-when-cross-origin",
+    "id": "Referrer-Policy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "nosniff",
+    "id": "X-Content-Type-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "SAMEORIGIN",
+    "id": "X-Frame-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "none",
+    "id": "X-Permitted-Cross-Domain-Policies",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1; mode=block",
+    "id": "X-XSS-Protection",
+    "severity": "INFO"
+  },
+  {
+    "finding": "No application banner found",
+    "id": "banner_application",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "banner_reverseproxy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "nginx",
+    "id": "banner_server",
+    "severity": "INFO"
+  }
+]

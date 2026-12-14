@@ -1,6 +1,12 @@
 {
   "dkim": [],
   "dmarc": [],
+  "dmarc_org": {
+    "domain": "delhipolice.gov.in",
+    "record": [
+      "v=DMARC1; p=reject; fo=1; rua=mailto:pmaster-wlist@delhipolice.gov.in; ruf=mailto:pmaster-wlist@delhipolice.gov.in"
+    ]
+  },
   "domain": "licensing.delhipolice.gov.in",
   "mta_sts": [],
   "mx": [],

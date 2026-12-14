@@ -1,0 +1,15 @@
+{
+  "dkim": [],
+  "dmarc": [
+    "v=DMARC1; p=reject; adkim=s; aspf=r; sp=quarantine; fo=1; ri=633600;rua=mailto:dmarc@cpcb.gov.in; ruf=mailto:dmarc@cpcb.gov.in"
+  ],
+  "domain": "cpcb.gov.in",
+  "mta_sts": [],
+  "mx": [
+    "relay2.themasterrelay.com"
+  ],
+  "spf": [
+    "v=spf1 a mx include:spf.themasterrelay.com ~all"
+  ],
+  "tls_rpt": []
+}

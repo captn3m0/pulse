@@ -1,0 +1,22 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=none; rua=mailto:postmaster@gcg42.ac.in"
+  ],
+  "domain": "gcg42.ac.in",
+  "mta_sts": [],
+  "mx": [
+    "mail.gcg42.ac.in"
+  ],
+  "spf": [
+    "v=spf1 a mx include:webhostbox.net ~all"
+  ],
+  "tls_rpt": []
+}
