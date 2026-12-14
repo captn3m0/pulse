@@ -35,9 +35,12 @@ something changed. `git log -p results/in/gov/tn/www` is the history of one site
 
 ## Scanning
 
-`scan.yml` runs daily on a self-hosted runner in Bengaluru (`blr1-srv`, IPv4 and IPv6), since many
-government sites refuse non-Indian addresses. Hosts are split into 7 shards by checksum, so each site is
-rescanned weekly. Each host gets:
+`scan.yml` runs continuously on a self-hosted runner in Bengaluru (`blr1-srv`, IPv4 and IPv6), since many
+government sites refuse non-Indian addresses. Each run scans the stalest hosts for 90 minutes, 20 at a
+time (repo variable `SCAN_PARALLEL`), commits, and queues the next run; an hourly cron restarts the chain
+if it breaks. The runner keeps a ledger of each host's last attempt in `~/.local/state/pulse/scanned.tsv`:
+never-scanned hosts go first, then the oldest, shuffled within each hour so siblings on one server are
+spread out. Losing the ledger only resets the order. Each host gets:
 
 1. `dig` against 1.1.1.1 for A, AAAA, CAA, MX, TXT and DKIM selectors
 2. `curl -4` and `curl -6` for `https://` and `http://`, without following redirects
@@ -50,7 +53,7 @@ uv run --no-project scripts/ca_keys.py      # cache CA key algorithms (needs ope
 uv run --no-project scripts/seed.py        # rebuild domains/hosts.tsv
 git clone https://github.com/testssl/testssl.sh testssl
 scripts/scan-host.sh www.tn.gov.in         # one host
-scripts/scan.sh 3 7                        # shard 3 of 7
+scripts/scan.sh 30                         # stalest hosts for 30 minutes (0 = all)
 uv run scripts/build_site.py               # render public/; site copy lives in text.yml
 ```
 

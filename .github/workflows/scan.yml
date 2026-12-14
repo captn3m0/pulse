@@ -1,19 +1,18 @@
 name: scan
 on:
+  # Each run scans the stalest hosts for a time budget, commits, then dispatches the next run.
+  # The hourly cron restarts the chain if it breaks; one queued run replacing another is expected.
   schedule:
-    - cron: "17 20 * * *"
+    - cron: "23 * * * *"
   workflow_dispatch:
     inputs:
-      shard:
-        description: "Shard to scan, or all (default: day of year mod shards)"
+      minutes:
+        description: "Scan budget in minutes, at most 1080 to stay inside the job timeout"
         required: false
-      shards:
-        description: "Number of shards"
-        required: false
-        default: "7"
+        default: "90"
 permissions: {}
 concurrency:
-  group: push
+  group: scan
   cancel-in-progress: false
 jobs:
   web:
@@ -22,6 +21,7 @@ jobs:
     timeout-minutes: 1200
     permissions:
       contents: write
+      actions: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -34,14 +34,17 @@ jobs:
           persist-credentials: false
       - name: Scan
         env:
-          SHARD: ${{ inputs.shard }}
-          SHARDS: ${{ inputs.shards || '7' }}
-          PARALLEL: "20"
+          MINUTES: ${{ inputs.minutes || '90' }}
+          PARALLEL: ${{ vars.SCAN_PARALLEL || '20' }}
         run: |
-          shard=${SHARD:-$(( 10#$(date -u +%j) % SHARDS ))}
-          echo "Scanning shard $shard of $SHARDS"
-          scripts/scan.sh "$shard" "$SHARDS"
+          [[ "$MINUTES" =~ ^[0-9]+$ && "$MINUTES" -gt 0 && "$MINUTES" -le 1080 ]] || MINUTES=1080
+          scripts/scan.sh "$MINUTES"
       - name: Commit
         env:
           GH_TOKEN: ${{ github.token }}
         run: scripts/commit.sh "[scan] Update web results"
+      - name: Queue the next run
+        if: github.ref == 'refs/heads/master'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run scan.yml --repo "$GITHUB_REPOSITORY" --ref master
