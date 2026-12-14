@@ -1,4 +1,4 @@
-"""Resolve each host's effective CAA the way a CA does, into domains/caa.json.
+"""Resolve each host's effective CAA the way a CA does, into results/<host>/caa.json.
 
 RFC 8659: check CAA at the name; if it is a CNAME, follow the target's tree; otherwise climb to
 the parent. This is CNAME-aware, so an alias into shared hosting is not credited with its
@@ -63,5 +63,12 @@ with ThreadPoolExecutor(max_workers=24) as ex:
     for host, (recs, src) in ex.map(work, hosts):
         if recs:
             out[host] = {"caa": recs, "from": src}
-(root / "domains/caa.json").write_text(json.dumps(out, indent=0, sort_keys=True) + "\n")
+res = root / "results"
+for host, v in out.items():
+    f = res.joinpath(*reversed(host.split("."))) / "caa.json"
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text(json.dumps(v, indent=2, sort_keys=True) + "\n")
+for f in res.rglob("caa.json"):
+    if ".".join(reversed(f.parent.relative_to(res).parts)) not in out:
+        f.unlink()
 print(f"{len(out)} hosts with effective CAA, of {len(hosts)}", file=sys.stderr)

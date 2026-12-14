@@ -1,4 +1,4 @@
-"""Fetch registration expiry for registrable domains outside gov.in and nic.in into results/<domain>/rdap.json.
+"""Fetch registration expiry for registrable domains outside gov.in and nic.in into results/<domain>/registration.json.
 
 gov.in and nic.in are run by NIC and do not lapse; anything else can expire and be re-registered
 by someone else. Uses the IANA RDAP bootstrap, and WHOIS (port 43) where a TLD has no RDAP
@@ -79,11 +79,11 @@ def whois(d):
 
 
 def dest(domain):
-    return RES.joinpath(*reversed(domain.split("."))) / "rdap.json"
+    return RES.joinpath(*reversed(domain.split("."))) / "registration.json"
 
 
 def load():
-    return {".".join(reversed(f.parent.relative_to(RES).parts)): json.loads(f.read_text()) for f in RES.rglob("rdap.json")}
+    return {".".join(reversed(f.parent.relative_to(RES).parts)): json.loads(f.read_text()) for f in RES.rglob("registration.json")}
 
 
 def lapsable(domain):

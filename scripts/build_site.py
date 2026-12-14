@@ -29,10 +29,14 @@ except Exception:
     def in_hsts_preload(host):
         return False
 
-_caaf = root / "domains" / "caa.json"
-CAA_TREE = json.loads(_caaf.read_text()) if _caaf.exists() else {}
-RDAP = {".".join(reversed(f.parent.relative_to(root / "results").parts)): json.loads(f.read_text())
-        for f in (root / "results").rglob("rdap.json")}
+
+def per_name(fname):
+    return {".".join(reversed(f.parent.relative_to(root / "results").parts)): json.loads(f.read_text())
+            for f in (root / "results").rglob(fname)}
+
+
+CAA_TREE = per_name("caa.json")
+RDAP = per_name("registration.json")
 _bkf = root / "domains" / "badkeys.json"
 BADKEYS = json.loads(_bkf.read_text()) if _bkf.exists() else {}
 
