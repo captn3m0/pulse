@@ -1,4 +1,4 @@
-"""/meta/registrar: who registered each domain, from domains/rdap.json (RDAP and WHOIS)."""
+"""/meta/registrar: who registered each domain, from results/*/rdap.json (RDAP and WHOIS)."""
 from collections import defaultdict
 from html import escape
 

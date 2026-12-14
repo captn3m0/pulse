@@ -24,6 +24,7 @@ results/in/gov/tn/www/    one directory per host, labels reversed
   dns.json  http.json  pqc.json  email.json
   tls-protocols.json  tls-kex.json  tls-cert.json  tls-http.json  tls-other.json
   smtp.json               only for MX hosts
+  rdap.json               registration expiry, only for registrable domains outside gov.in and nic.in
 scripts/                  scanner, canonicalisation and site generator
 site/                     static assets copied into public/
 ```

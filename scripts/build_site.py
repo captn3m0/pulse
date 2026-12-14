@@ -31,8 +31,8 @@ except Exception:
 
 _caaf = root / "domains" / "caa.json"
 CAA_TREE = json.loads(_caaf.read_text()) if _caaf.exists() else {}
-_rdf = root / "domains" / "rdap.json"
-RDAP = json.loads(_rdf.read_text()) if _rdf.exists() else {}
+RDAP = {".".join(reversed(f.parent.relative_to(root / "results").parts)): json.loads(f.read_text())
+        for f in (root / "results").rglob("rdap.json")}
 _bkf = root / "domains" / "badkeys.json"
 BADKEYS = json.loads(_bkf.read_text()) if _bkf.exists() else {}
 

@@ -1,4 +1,4 @@
-"""Fetch registration expiry for registrable domains outside gov.in and nic.in into domains/rdap.json.
+"""Fetch registration expiry for registrable domains outside gov.in and nic.in into results/<domain>/rdap.json.
 
 gov.in and nic.in are run by NIC and do not lapse; anything else can expire and be re-registered
 by someone else. Uses the IANA RDAP bootstrap, and WHOIS (port 43) where a TLD has no RDAP
@@ -19,7 +19,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from checks import registrable  # noqa: E402
 
 root = Path(__file__).resolve().parent.parent
-dest = root / "domains" / "rdap.json"
+RES = root / "results"
 UA = {"User-Agent": "pulse-rdap/1.0", "Accept": "application/rdap+json"}
 
 
@@ -78,6 +78,14 @@ def whois(d):
     return {"expires": exp, "registrar": reg.group(1).strip() if reg else "", "via": "whois"}
 
 
+def dest(domain):
+    return RES.joinpath(*reversed(domain.split("."))) / "rdap.json"
+
+
+def load():
+    return {".".join(reversed(f.parent.relative_to(RES).parts)): json.loads(f.read_text()) for f in RES.rglob("rdap.json")}
+
+
 def lapsable(domain):
     return not (domain.endswith(".gov.in") or domain.endswith(".nic.in"))
 
@@ -88,7 +96,7 @@ def main():
     hosts = [ln.split("\t")[0] for ln in (root / "domains/hosts.tsv").read_text().splitlines()[1:]]
     doms = sorted({registrable(h) for h in hosts if lapsable(registrable(h))})
     todo = [(d, base.get(d.rsplit(".", 1)[-1])) for d in doms]
-    old = json.loads(dest.read_text()) if dest.exists() else {}
+    old = load()
 
     def one(item):
         d, url = item
@@ -105,9 +113,15 @@ def main():
 
     with ThreadPoolExecutor(4) as ex:
         out = {d: v for d, v in ex.map(one, todo) if v}
-    dest.write_text(json.dumps(out, indent=1, sort_keys=True) + "\n")
+    for d, v in out.items():
+        f = dest(d)
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_text(json.dumps(v, indent=2, sort_keys=True) + "\n")
+    for d in old.keys() - out.keys():
+        dest(d).unlink()
     via = {k: sum(1 for v in out.values() if v.get("via") == k) for k in ("rdap", "whois")}
     print(f"{len(out)} of {len(todo)} domains with an expiry date: {via}")
 
 
-main()
+if __name__ == "__main__":
+    main()
