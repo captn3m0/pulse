@@ -1,6 +1,12 @@
 {
   "dkim": [],
   "dmarc": [],
+  "dmarc_org": {
+    "domain": "mha.gov.in",
+    "record": [
+      "v=DMARC1; p=quarantine; fo=1;rua=mailto:pmaster-wlist@mha.gov.in;ruf=mailto:pmaster-wlist@mha.gov.in"
+    ]
+  },
   "domain": "careerprogression.mha.gov.in",
   "mta_sts": [],
   "mx": [],

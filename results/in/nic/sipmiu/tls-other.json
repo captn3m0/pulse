@@ -1,18 +1,23 @@
 [
   {
-    "finding": "/ / / /",
+    "finding": "no-cache, must-revalidate",
+    "id": "Cache-Control",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no resource record found",
     "id": "DNS_HTTPS_rrecord",
-    "severity": "OK"
+    "severity": "INFO"
+  },
+  {
+    "finding": "h2,http:/1.1",
+    "id": "Upgrade",
+    "severity": "INFO"
   },
   {
     "finding": "none",
     "id": "clientAuth",
     "severity": "INFO"
-  },
-  {
-    "finding": "HTTP header was repeatedly zero.",
-    "id": "scanProblem",
-    "severity": "WARN"
   },
   {
     "finding": "HTTP",

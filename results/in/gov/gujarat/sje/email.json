@@ -1,6 +1,12 @@
 {
   "dkim": [],
   "dmarc": [],
+  "dmarc_org": {
+    "domain": "gujarat.gov.in",
+    "record": [
+      "v=DMARC1; p=quarantine; rua=mailto:dmarc-ru@gujarat.gov.in; ruf=mailto:dmarc-ru@gujarat.gov.in; fo=1; ri=60"
+    ]
+  },
   "domain": "sje.gujarat.gov.in",
   "mta_sts": [],
   "mx": [],

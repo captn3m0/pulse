@@ -1,6 +1,12 @@
 {
   "dkim": [],
   "dmarc": [],
+  "dmarc_org": {
+    "domain": "py.gov.in",
+    "record": [
+      "v=DMARC1; p=quarantine; rua=mailto:pmaster-rua@py.gov.in; ruf=mailto:pmaster-ruf@py.gov.in; pct=100"
+    ]
+  },
   "domain": "styandptg.py.gov.in",
   "mta_sts": [],
   "mx": [],

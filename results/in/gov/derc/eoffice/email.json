@@ -1,6 +1,12 @@
 {
   "dkim": [],
   "dmarc": [],
+  "dmarc_org": {
+    "domain": "derc.gov.in",
+    "record": [
+      "v=DMARC1; p=quarantine; fo=1; rua=mailto:pmaster-wlist@derc.gov.in; ruf=mailto:pmaster-wlist@derc.gov.in"
+    ]
+  },
   "domain": "eoffice.derc.gov.in",
   "mta_sts": [],
   "mx": [],

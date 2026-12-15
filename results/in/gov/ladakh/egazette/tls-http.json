@@ -1,5 +1,10 @@
 [
   {
+    "finding": "POST",
+    "id": "Content-Security-Policy",
+    "severity": "OK"
+  },
+  {
     "finding": "No support for HTTP Public Key Pinning",
     "id": "HPKP",
     "severity": "INFO"
@@ -10,17 +15,32 @@
     "severity": "LOW"
   },
   {
-    "finding": "Unexpected 500 Internal Server Error @ '/'",
+    "finding": "302 Found ('/')",
     "id": "HTTP_status_code",
-    "severity": "WARN"
+    "severity": "INFO"
   },
   {
-    "finding": "X-Powered-By: ASP.NET",
+    "finding": "No-Cache, No-Store, Must-Revalidate",
+    "id": "X-Content-Type-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "1; mode=block",
+    "id": "X-Frame-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "nosniff",
+    "id": "X-XSS-Protection",
+    "severity": "INFO"
+  },
+  {
+    "finding": "No application banner found",
     "id": "banner_application",
     "severity": "INFO"
   },
   {
-    "finding": "--",
+    "finding": "X-Forwarded-Host: eGazette",
     "id": "banner_reverseproxy",
     "severity": "INFO"
   },
@@ -28,10 +48,5 @@
     "finding": "Microsoft-IIS/10.0",
     "id": "banner_server",
     "severity": "INFO"
-  },
-  {
-    "finding": "--",
-    "id": "security_headers",
-    "severity": "MEDIUM"
   }
 ]

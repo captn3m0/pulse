@@ -1,10 +1,5 @@
 [
   {
-    "finding": "sameorigin",
-    "id": "Content-Security-Policy",
-    "severity": "OK"
-  },
-  {
     "finding": "No support for HTTP Public Key Pinning",
     "id": "HPKP",
     "severity": "INFO"
@@ -25,34 +20,14 @@
     "severity": "OK"
   },
   {
-    "finding": "302 Found ('/')",
+    "finding": "200 OK ('/')",
     "id": "HTTP_status_code",
     "severity": "INFO"
-  },
-  {
-    "finding": "geolocation=self",
-    "id": "Permissions-Policy",
-    "severity": "OK"
-  },
-  {
-    "finding": "no-referrer",
-    "id": "Referrer-Policy",
-    "severity": "INFO"
-  },
-  {
-    "finding": "nosniff",
-    "id": "X-Content-Type-Options",
-    "severity": "OK"
   },
   {
     "finding": "SAMEORIGIN",
     "id": "X-Frame-Options",
     "severity": "OK"
-  },
-  {
-    "finding": "none",
-    "id": "X-Permitted-Cross-Domain-Policies",
-    "severity": "INFO"
   },
   {
     "finding": "1; mode=block",
@@ -75,12 +50,12 @@
     "severity": "INFO"
   },
   {
-    "finding": "All (3) at '/' marked as HttpOnly (30x detected, better try target URL of 30x)",
+    "finding": "4/4 at '/' marked as HttpOnly",
     "id": "cookie_httponly",
-    "severity": "OK"
+    "severity": "INFO"
   },
   {
-    "finding": "All (3) at '/' marked as secure",
+    "finding": "All (4) at '/' marked as secure",
     "id": "cookie_secure",
     "severity": "OK"
   }

@@ -1,6 +1,12 @@
 {
   "dkim": [],
   "dmarc": [],
+  "dmarc_org": {
+    "domain": "rrrlf.gov.in",
+    "record": [
+      "v=DMARC1; p=quarantine; fo=1; rua=mailto:pmaster-wlist@rrrlf.gov.in; ruf=mailto:pmaster-wlist@rrrlf.gov.in"
+    ]
+  },
   "domain": "online.rrrlf.gov.in",
   "mta_sts": [],
   "mx": [],

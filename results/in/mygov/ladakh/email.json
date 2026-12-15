@@ -1,6 +1,12 @@
 {
   "dkim": [],
   "dmarc": [],
+  "dmarc_org": {
+    "domain": "mygov.in",
+    "record": [
+      "v=DMARC1; p=quarantine; fo=1;rua=mailto:pmaster-wlist@mygov.in;ruf=mailto:pmaster-wlist@mygov.in"
+    ]
+  },
   "domain": "ladakh.mygov.in",
   "mta_sts": [],
   "mx": [],
