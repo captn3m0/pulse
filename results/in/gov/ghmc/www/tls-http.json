@@ -1,10 +1,5 @@
 [
   {
-    "finding": "default-src *; style-src 'self' https://* 'unsafe-inline'; script-src 'self' https://* 'unsafe-inline'; img-src 'self' data:;",
-    "id": "Content-Security-Policy-Report-Only",
-    "severity": "OK"
-  },
-  {
     "finding": "No support for HTTP Public Key Pinning",
     "id": "HPKP",
     "severity": "INFO"
@@ -25,28 +20,8 @@
     "severity": "OK"
   },
   {
-    "finding": "200 OK ('/')",
+    "finding": "403 Forbidden ('/')",
     "id": "HTTP_status_code",
-    "severity": "INFO"
-  },
-  {
-    "finding": "nosniff",
-    "id": "X-Content-Type-Options",
-    "severity": "OK"
-  },
-  {
-    "finding": "SAMEORIGIN",
-    "id": "X-Frame-Options",
-    "severity": "OK"
-  },
-  {
-    "finding": "none",
-    "id": "X-Permitted-Cross-Domain-Policies",
-    "severity": "INFO"
-  },
-  {
-    "finding": "1; mode=block",
-    "id": "X-XSS-Protection",
     "severity": "INFO"
   },
   {
@@ -65,13 +40,8 @@
     "severity": "INFO"
   },
   {
-    "finding": "All (3) at '/' marked as HttpOnly",
-    "id": "cookie_httponly",
-    "severity": "OK"
-  },
-  {
-    "finding": "2/3 at '/' marked as secure",
-    "id": "cookie_secure",
-    "severity": "INFO"
+    "finding": "--",
+    "id": "security_headers",
+    "severity": "MEDIUM"
   }
 ]

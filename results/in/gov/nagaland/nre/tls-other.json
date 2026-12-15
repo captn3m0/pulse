@@ -1,30 +1,5 @@
 [
   {
-    "finding": "unsafe-none; report-to='default'",
-    "id": "Cross-Origin-Embedder-Policy",
-    "severity": "INFO"
-  },
-  {
-    "finding": "same-origin",
-    "id": "Cross-Origin-Opener-Policy",
-    "severity": "INFO"
-  },
-  {
-    "finding": "Multiple Cross-Origin-Opener-Policy headers. Using first header: same-origin",
-    "id": "Cross-Origin-Opener-Policy_multiple",
-    "severity": "MEDIUM"
-  },
-  {
-    "finding": "same-origin",
-    "id": "Cross-Origin-Resource-Policy",
-    "severity": "INFO"
-  },
-  {
-    "finding": "Multiple Cross-Origin-Resource-Policy headers. Using first header: same-origin",
-    "id": "Cross-Origin-Resource-Policy_multiple",
-    "severity": "MEDIUM"
-  },
-  {
     "finding": "no resource record found",
     "id": "DNS_HTTPS_rrecord",
     "severity": "INFO"
@@ -33,6 +8,11 @@
     "finding": "none",
     "id": "clientAuth",
     "severity": "INFO"
+  },
+  {
+    "finding": "HTTP header was repeatedly zero due to missing X25519/X448 curves.",
+    "id": "scanProblem",
+    "severity": "WARN"
   },
   {
     "finding": "HTTP",

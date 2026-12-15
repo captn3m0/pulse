@@ -10,7 +10,7 @@
     "severity": "INFO"
   },
   {
-    "finding": "no-cache, no-store, must-revalidate",
+    "finding": "public, max-age=60, s-maxage=300, stale-while-revalidate=60",
     "id": "Cache-Control",
     "severity": "INFO"
   },
@@ -22,11 +22,6 @@
   {
     "finding": "max-age=7776000, enforce",
     "id": "Expect-CT",
-    "severity": "INFO"
-  },
-  {
-    "finding": "no-cache",
-    "id": "Pragma",
     "severity": "INFO"
   },
   {

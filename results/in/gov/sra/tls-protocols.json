@@ -1,5 +1,10 @@
 [
   {
+    "finding": "http/1.1",
+    "id": "ALPN",
+    "severity": "INFO"
+  },
+  {
     "finding": "h2",
     "id": "ALPN_HTTP2",
     "severity": "OK"
@@ -50,7 +55,7 @@
     "severity": "OK"
   },
   {
-    "finding": "'server name/#0' 'supported_groups/#10' 'EC point formats/#11' 'application layer protocol negotiation/#16' 'early_data/#42' 'supported versions/#43' 'key share/#51'",
+    "finding": "'server name/#0' 'supported_groups/#10' 'EC point formats/#11' 'application layer protocol negotiation/#16' 'supported versions/#43' 'key share/#51'",
     "id": "TLS_extensions",
     "severity": "INFO"
   },
@@ -60,7 +65,7 @@
     "severity": "MEDIUM"
   },
   {
-    "finding": "valid for 7200 seconds only (<daily)",
+    "finding": "no -- no lifetime advertised",
     "id": "TLS_session_ticket",
     "severity": "INFO"
   },
@@ -75,7 +80,7 @@
     "severity": "INFO"
   },
   {
-    "finding": "supported",
+    "finding": "not supported",
     "id": "sessionresumption_ticket",
     "severity": "INFO"
   }

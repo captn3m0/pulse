@@ -1,13 +1,23 @@
 [
   {
-    "finding": "no resource record found",
-    "id": "DNS_HTTPS_rrecord",
+    "finding": "public, max-age=300",
+    "id": "Cache-Control",
     "severity": "INFO"
   },
   {
-    "finding": "repeated TCP connect problems (connect timeout), giving up",
-    "id": "scanProblem",
-    "severity": "FATAL"
+    "finding": "same-origin",
+    "id": "Cross-Origin-Opener-Policy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "ruraluniv.ac.in.",
+    "id": "DNS_HTTPS_rrecord",
+    "severity": "OK"
+  },
+  {
+    "finding": "none",
+    "id": "clientAuth",
+    "severity": "INFO"
   },
   {
     "finding": "HTTP",

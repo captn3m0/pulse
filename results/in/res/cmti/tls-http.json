@@ -1,87 +1,12 @@
 [
   {
-    "finding": "font-src 'self'; img-src 'self'; style-src 'self';connect-src 'self';child-src 'self';frame-src 'self';object-src 'self';media-src 'self';manifest-src 'self';form-action 'self';",
-    "id": "Content-Security-Policy",
-    "severity": "OK"
-  },
-  {
-    "finding": "No support for HTTP Public Key Pinning",
-    "id": "HPKP",
-    "severity": "INFO"
-  },
-  {
-    "finding": "domain is NOT marked for preloading",
-    "id": "HSTS_preload",
-    "severity": "INFO"
-  },
-  {
-    "finding": "includes subdomains",
-    "id": "HSTS_subdomains",
-    "severity": "OK"
-  },
-  {
-    "finding": "misconfiguration, specified not a number for max-age",
-    "id": "HSTS_time",
-    "severity": "MEDIUM"
-  },
-  {
-    "finding": "200 OK ('/')",
+    "finding": "HTTP header reply empty",
     "id": "HTTP_status_code",
-    "severity": "INFO"
+    "severity": "WARN"
   },
   {
-    "finding": "strict-origin",
-    "id": "Referrer-Policy",
-    "severity": "INFO"
-  },
-  {
-    "finding": "nosniff",
-    "id": "X-Content-Type-Options",
-    "severity": "OK"
-  },
-  {
-    "finding": "Multiple X-Content-Type-Options headers. Using first header: nosniff",
-    "id": "X-Content-Type-Options_multiple",
-    "severity": "MEDIUM"
-  },
-  {
-    "finding": "SAMEORIGIN",
-    "id": "X-Frame-Options",
-    "severity": "OK"
-  },
-  {
-    "finding": "Multiple X-Frame-Options headers. Using first header: SAMEORIGIN",
-    "id": "X-Frame-Options_multiple",
-    "severity": "MEDIUM"
-  },
-  {
-    "finding": "1; mode=block",
-    "id": "X-XSS-Protection",
-    "severity": "INFO"
-  },
-  {
-    "finding": "No application banner found",
-    "id": "banner_application",
-    "severity": "INFO"
-  },
-  {
-    "finding": "--",
-    "id": "banner_reverseproxy",
-    "severity": "INFO"
-  },
-  {
-    "finding": "None",
-    "id": "banner_server",
-    "severity": "INFO"
-  },
-  {
-    "finding": "2/3 at '/' marked as HttpOnly",
-    "id": "cookie_httponly",
-    "severity": "INFO"
-  },
-  {
-    "finding": "2/3 at '/' marked as secure",
-    "id": "cookie_secure",
-    "severity": "INFO"
+    "finding": "No HTTP status code",
+    "id": "HTTP_status_code",
+    "severity": "WARN"
   }
 ]
