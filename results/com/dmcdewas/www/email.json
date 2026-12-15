@@ -1,0 +1,21 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [],
+  "domain": "dmcdewas.com",
+  "mta_sts": [],
+  "mx": [
+    "dmcdewas.com",
+    "mail.dmcdewas.com"
+  ],
+  "spf": [
+    "v=spf1 ip4:119.18.49.69 a mx include:websitewelcome.com ~all"
+  ],
+  "tls_rpt": []
+}

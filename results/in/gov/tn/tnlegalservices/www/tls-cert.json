@@ -1,0 +1,157 @@
+[
+  {
+    "finding": "not checked IP address scan, no domain to query",
+    "id": "DNS_CAArecord",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "OCSP_stapling",
+    "severity": "INFO"
+  },
+  {
+    "finding": "-----BEGIN CERTIFICATE----- MIIFKzCCBBOgAwIBAgISBvgKUbmswF+DBmrZCgUhIAV5MA0GCSqGSIb3DQEBCwUAMDMxCzAJBgNVBAYTAlVTMRYwFAYDVQQKEw1MZXQncyBFbmNyeXB0MQwwCgYDVQQDEwNZUjIwHhcNMjYxMTE0MTgzODM0WhcNMjcwMjEyMTgzODMzWjAkMSIwIAYDVQQDExl0bmxlZ2Fsc2VydmljZXMudG4uZ292LmluMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAtuWSDgEx91TdMlAOEBmxwuSgnsoxbKso8f5edo1MKhJ/QkiLrGziCkUal0jXB0FKau3tmGNveEfj2iTrwUyvIo+YbnnsMAkcjQi+KC9LIEeh/oGJ/USi7jDefiKO6/ifCBKDXNeAKqdq42z4iT9Ev33CR9wG5u8th/0jeu78yFGAbwDNXR0iVGKuJH0rsqZ0U4rmtcCCxAlDFmQK7KYN5E9oLv+TvpeSXDA/hH5CB6ekGwOpR6Avbv8nBrQMj2BT0AZIJRX3n+0ztlEs0s+gSBg9rXB0IfizWB09RICIFnQPO3F8N27kSLIMsXSBasO+3I+UZI+vRPCVx10/ixYgfQIDAQABo4ICRjCCAkIwDgYDVR0PAQH/BAQDAgWgMBMGA1UdJQQMMAoGCCsGAQUFBwMBMAwGA1UdEwEB/wQCMAAwHQYDVR0OBBYEFPY/mlWmMx/85UcAAaCfPaPdlwx9MB8GA1UdIwQYMBaAFEAVLSZ57TIgnt+ach3WMh+BDIEMMDMGCCsGAQUFBwEBBCcwJTAjBggrBgEFBQcwAoYXaHR0cDovL3lyMi5pLmxlbmNyLm9yZy8wQwYDVR0RBDwwOoIZdG5sZWdhbHNlcnZpY2VzLnRuLmdvdi5pboIdd3d3LnRubGVnYWxzZXJ2aWNlcy50bi5nb3YuaW4wEwYDVR0gBAwwCjAIBgZngQwBAgEwLwYDVR0fBCgwJjAkoCKgIIYeaHR0cDovL3lyMi5jLmxlbmNyLm9yZy8xMjIuY3JsMIIBCwYKKwYBBAHWeQIEAgSB/ASB+QD3AHYAABpdGhwtk3W2SFV4+C9xoa5u7zl9KXyK4xV7yt7hoB4AAAGh25A5xwAABAMARzBFAiA/l+JZNMt3FT02+4nzN6QELJFv9E141TPZnfQ9RuB+mgIhAJL+D9DRdLSx1OxYaupKnJB/+4FqcWRjnASiYSWY/xKXAH0AooEAGHNOF24dR+CVQPOBulRml81jqENQcW64CU7a8Q0AAAGh25A8+wAIAAAFAEVZo6cEAwBGMEQCIEh3qi05E0a78hgs+8dUrReSxJ4mwX60z1fIQa30sKTeAiB3/3wzQdWP2ZLZkyC+t95vcLsURtKt6VW8Z131uFXlbjANBgkqhkiG9w0BAQsFAAOCAQEAcEIgya4UqxwOx5mKiuQlgDjvHmRqeini3vlfF5XtBJqSGflZDSLji5wzWL0P6gpL+V/BVa3g9iRWKdjqsJEaApuJg9pZMGkPc9BKPqtSVeAX0qV16EofO4qKGVbeTIS2o86kw/Pjw9zqEUQgrY6z/YsFcAgmvwCGnNUc0m+hkbcslLsyGVKXDkNqmSWU53Yf53Er6VlORUKukG6mWFnyG5lyehxotE9jr2qa4/rr+82etMhFzjWc3jGrSr6+o31A4c2TI50yTu3v901FsKqW3gCRcC7cWSkNzO56WCtdAiG0tXrWN65j3wuQn2q+MBSh8QghYle90iO+mtq+4Nea3w== -----END CERTIFICATE-----",
+    "id": "cert",
+    "severity": "INFO"
+  },
+  {
+    "finding": "YR2 (Let's Encrypt from US)",
+    "id": "cert_caIssuers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "cert_certificatePolicies_EV",
+    "severity": "INFO"
+  },
+  {
+    "finding": "failed (chain incomplete).",
+    "id": "cert_chain_of_trust",
+    "severity": "CRITICAL"
+  },
+  {
+    "finding": "tnlegalservices.tn.gov.in",
+    "id": "cert_commonName",
+    "severity": "OK"
+  },
+  {
+    "finding": "tnsectdemo.tn.gov.in",
+    "id": "cert_commonName_wo_SNI",
+    "severity": "INFO"
+  },
+  {
+    "finding": "http://yr2.c.lencr.org/122.crl",
+    "id": "cert_crlDistributionPoints",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not present",
+    "id": "cert_eTLS",
+    "severity": "INFO"
+  },
+  {
+    "finding": "TLS Web Server Authentication",
+    "id": "cert_extKeyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "certificate has no extended life time according to browser forum",
+    "id": "cert_extlifeSpan",
+    "severity": "OK"
+  },
+  {
+    "finding": "93B6CA9D1E436E963359CBF1174F09FC5368315A",
+    "id": "cert_fingerprintSHA1",
+    "severity": "INFO"
+  },
+  {
+    "finding": "EFB5BB5920AEDD0DED5AC7CF33D4B46FE210502938E78AFEEFBC09BA01021F25",
+    "id": "cert_fingerprintSHA256",
+    "severity": "INFO"
+  },
+  {
+    "finding": "RSA 2048 bits (exponent is 65537)",
+    "id": "cert_keySize",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Digital Signature, Key Encipherment",
+    "id": "cert_keyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_mustStapleExtension",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2027-02-12 18:38",
+    "id": "cert_notAfter",
+    "severity": "OK"
+  },
+  {
+    "finding": "2026-11-14 18:38",
+    "id": "cert_notBefore",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1",
+    "id": "cert_numbers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_ocspURL",
+    "severity": "INFO"
+  },
+  {
+    "finding": "06F80A51B9ACC05F83066AD90A0521200579",
+    "id": "cert_serialNumber",
+    "severity": "INFO"
+  },
+  {
+    "finding": "18",
+    "id": "cert_serialNumberLen",
+    "severity": "INFO"
+  },
+  {
+    "finding": "SHA256 with RSA",
+    "id": "cert_signatureAlgorithm",
+    "severity": "OK"
+  },
+  {
+    "finding": "tnlegalservices.tn.gov.in www.tnlegalservices.tn.gov.in",
+    "id": "cert_subjectAltName",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Ok via SAN (SNI mandatory)",
+    "id": "cert_trust",
+    "severity": "OK"
+  },
+  {
+    "finding": "none",
+    "id": "certificate_compression",
+    "severity": "INFO"
+  },
+  {
+    "finding": "yes (certificate extension)",
+    "id": "certificate_transparency",
+    "severity": "OK"
+  },
+  {
+    "finding": "1",
+    "id": "certs_countServer",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "certs_list_ordering_problem",
+    "severity": "INFO"
+  },
+  {
+    "finding": "intermediate certificate(s) is/are ok",
+    "id": "intermediate_cert_badOCSP",
+    "severity": "OK"
+  }
+]

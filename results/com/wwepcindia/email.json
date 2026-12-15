@@ -1,0 +1,22 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=none"
+  ],
+  "domain": "wwepcindia.com",
+  "mta_sts": [],
+  "mx": [
+    "wwepcindia.com"
+  ],
+  "spf": [
+    "v=spf1 ip4:190.92.174.184 include:spf.mysecurecloudhost.com ip4:103.93.17.162 ip4:103.93.17.202 include:relay.mailchannels.net +a +mx ~all"
+  ],
+  "tls_rpt": []
+}

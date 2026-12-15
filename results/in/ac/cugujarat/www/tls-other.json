@@ -1,0 +1,37 @@
+[
+  {
+    "finding": "https://www.cugujarat.ac.in/",
+    "id": "Access-Control-Allow-Origin",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Multiple Access-Control-Allow-Origin headers. Using first header: https://www.cugujarat.ac.in/",
+    "id": "Access-Control-Allow-Origin_multiple",
+    "severity": "MEDIUM"
+  },
+  {
+    "finding": "no-cache, no-store, must-revalidate",
+    "id": "Cache-Control",
+    "severity": "INFO"
+  },
+  {
+    "finding": "cugujarat.ac.in.",
+    "id": "DNS_HTTPS_rrecord",
+    "severity": "OK"
+  },
+  {
+    "finding": "no-cache",
+    "id": "Pragma",
+    "severity": "INFO"
+  },
+  {
+    "finding": "none",
+    "id": "clientAuth",
+    "severity": "INFO"
+  },
+  {
+    "finding": "HTTP",
+    "id": "service",
+    "severity": "INFO"
+  }
+]

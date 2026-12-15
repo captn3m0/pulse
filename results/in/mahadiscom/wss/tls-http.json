@@ -1,0 +1,82 @@
+[
+  {
+    "finding": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://analytics.google.com; style-src 'self' 'unsafe-inline' ; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://analytics.google.com; object-src 'none'; media-src 'self'; form-action 'self' https://billing.mahadiscom.in https://mahaone.maharashtra.gov.in https://connect.torrentpower.com; frame-src 'self' data:; frame-ancestors 'self'; base-uri 'self';",
+    "id": "Content-Security-Policy",
+    "severity": "OK"
+  },
+  {
+    "finding": "No support for HTTP Public Key Pinning",
+    "id": "HPKP",
+    "severity": "INFO"
+  },
+  {
+    "finding": "domain IS marked for preloading",
+    "id": "HSTS_preload",
+    "severity": "OK"
+  },
+  {
+    "finding": "includes subdomains",
+    "id": "HSTS_subdomains",
+    "severity": "OK"
+  },
+  {
+    "finding": "365 days (=31536000 seconds) > 15552000 seconds",
+    "id": "HSTS_time",
+    "severity": "OK"
+  },
+  {
+    "finding": "403 Forbidden ('/')",
+    "id": "HTTP_status_code",
+    "severity": "INFO"
+  },
+  {
+    "finding": "accelerometer=(), autoplay=(self), camera=(), encrypted-media=(self), fullscreen=(self), gyroscope=(), magnetometer=(), microphone=(), midi=(), picture-in-picture=(), usb=(), xr-spatial-tracking=()",
+    "id": "Permissions-Policy",
+    "severity": "OK"
+  },
+  {
+    "finding": "strict-origin-when-cross-origin",
+    "id": "Referrer-Policy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "nosniff",
+    "id": "X-Content-Type-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "SAMEORIGIN",
+    "id": "X-Frame-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "0",
+    "id": "X-XSS-Protection",
+    "severity": "INFO"
+  },
+  {
+    "finding": "No application banner found",
+    "id": "banner_application",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Via: 1.1 ID-05115d14218b2955 uproxy-02Via: 1.1 ID-0052252201526003 uproxy-2",
+    "id": "banner_reverseproxy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "No Server banner line in header, interesting!",
+    "id": "banner_server",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2/2 at '/' marked as HttpOnly (maybe missed the application)",
+    "id": "cookie_httponly",
+    "severity": "INFO"
+  },
+  {
+    "finding": "All (2) at '/' marked as secure",
+    "id": "cookie_secure",
+    "severity": "OK"
+  }
+]

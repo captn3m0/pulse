@@ -1,0 +1,34 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    },
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "selector1",
+      "type": "rsa"
+    },
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "selector2",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; pct=100"
+  ],
+  "domain": "nabard.org",
+  "mta_sts": [],
+  "mx": [
+    "nabard-org.mail.protection.outlook.com"
+  ],
+  "spf": [
+    "v=spf1 include:spfcorp.netcore.co.in include:542179cc.ppspf.net include:spf.protection.outlook.com -all"
+  ],
+  "tls_rpt": []
+}

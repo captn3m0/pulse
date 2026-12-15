@@ -1,0 +1,28 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    },
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "smtp",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [],
+  "domain": "indianembassyusa.gov.in",
+  "mta_sts": [],
+  "mx": [
+    "indianembassyusa.gov.in",
+    "mxa.mailgun.org",
+    "mxb.mailgun.org"
+  ],
+  "spf": [
+    "v=spf1 include:mailgun.org ~all"
+  ],
+  "tls_rpt": []
+}

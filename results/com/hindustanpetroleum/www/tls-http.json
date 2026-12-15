@@ -1,0 +1,62 @@
+[
+  {
+    "finding": "default-src 'self'; form-action 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://gpt.hpcl.co.in https://hpchatbot.hpcl.co.in https://*.hpcl.co.in https://www.googletagmanager.com https://cse.google.com https://cdnjs.cloudflare.com https://static.cloudflareinsights.com https://www.google.com https://www.gstatic.com https://www.recaptcha.net https://unpkg.com https://maps.googleapis.com; style-src 'self' 'unsafe-inline' https://gpt.hpcl.co.in https://hpchatbot.hpcl.co.in https://*.hpcl.co.in https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://gpt.hpcl.co.in https://hpchatbot.hpcl.co.in https://*.hpcl.co.in https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: blob: https://gpt.hpcl.co.in https://hpchatbot.hpcl.co.in https://*.hpcl.co.in https://hindustanpetroleum.com https://*.hindustanpetroleum.com https://jigsaw.w3.org https://*.googleapis.com https://*.gstatic.com https://*.google.com; connect-src 'self' https://gpt.hpcl.co.in https://hpchatbot.hpcl.co.in https://*.hpcl.co.in https://fluidaigpt-api-management.azure-api.net https://www.googletagmanager.com https://cse.google.com https://maps.googleapis.com https://*.googleapis.com https://*.gstatic.com https://www.google.com; frame-src 'self' https://gpt.hpcl.co.in https://hpchatbot.hpcl.co.in https://*.hpcl.co.in https://www.google.com https://www.recaptcha.net; frame-ancestors 'self';",
+    "id": "Content-Security-Policy",
+    "severity": "OK"
+  },
+  {
+    "finding": "No support for HTTP Public Key Pinning",
+    "id": "HPKP",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "HSTS",
+    "severity": "LOW"
+  },
+  {
+    "finding": "200 OK ('/')",
+    "id": "HTTP_status_code",
+    "severity": "INFO"
+  },
+  {
+    "finding": "{'report_to':'cf-nel','success_fraction':0.0,'max_age':604800}",
+    "id": "NEL",
+    "severity": "INFO"
+  },
+  {
+    "finding": "geolocation=(), microphone=(), camera=()",
+    "id": "Permissions-Policy",
+    "severity": "OK"
+  },
+  {
+    "finding": "strict-origin-when-cross-origin",
+    "id": "Referrer-Policy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "nosniff",
+    "id": "X-Content-Type-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "SAMEORIGIN",
+    "id": "X-Frame-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "No application banner found",
+    "id": "banner_application",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "banner_reverseproxy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "cloudflare",
+    "id": "banner_server",
+    "severity": "INFO"
+  }
+]

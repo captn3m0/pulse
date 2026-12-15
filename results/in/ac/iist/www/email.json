@@ -1,0 +1,22 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "mail",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=none; sp=none; ri=3600; rua=mailto:mailmonitor@iist.ac.in"
+  ],
+  "domain": "iist.ac.in",
+  "mta_sts": [],
+  "mx": [
+    "mail.iist.ac.in"
+  ],
+  "spf": [
+    "v=spf1 mx ip4:210.212.239.189/32 -all"
+  ],
+  "tls_rpt": []
+}

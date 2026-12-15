@@ -1,0 +1,16 @@
+{
+  "dkim": [],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; rua=mailto:mailsupport@kseb.in; ruf=mailto:mailsupport@kseb.in; fo=1"
+  ],
+  "domain": "kseb.in",
+  "mta_sts": [],
+  "mx": [
+    "mx10.mail.kseb.in",
+    "mx20.mail.kseb.in"
+  ],
+  "spf": [
+    "v=spf1 mx a ip4:125.17.229.166 ipv4:117.239.153.10 ~all"
+  ],
+  "tls_rpt": []
+}

@@ -1,0 +1,15 @@
+{
+  "dkim": [],
+  "dmarc": [
+    "v=DMARC1;p=quarantine;pct=10;adkim=r;aspf=r;rua=mailto:admin@hpclbiofuels.co.in;ruf=mailto:admin@hpclbiofuels.co.in;ri=86400;fo=1"
+  ],
+  "domain": "hpclbiofuels.co.in",
+  "mta_sts": [],
+  "mx": [
+    "mx.hbl.hpcl.in"
+  ],
+  "spf": [
+    "v=spf1 ip4:203.175.185.166 ip4:203.175.185.124 ip4:203.175.185.18 ip4:203.175.185.151 ip4:125.21.154.20 ip4:117.252.84.127 ip4:203.175.185.123 ip4:203.175.185.152 -all"
+  ],
+  "tls_rpt": []
+}

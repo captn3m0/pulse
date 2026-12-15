@@ -1,0 +1,20 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [],
+  "domain": "cgmfpfed.org",
+  "mta_sts": [],
+  "mx": [
+    "cgmfpfed.org"
+  ],
+  "spf": [
+    "v=spf1 ip4:103.13.114.26 +a +mx +ip4:192.168.1.4 +ip4:103.77.6.11 +ip4:69.16.253.113 +ip4:69.16.252.180 +ip4:69.16.253.125 ~all"
+  ],
+  "tls_rpt": []
+}

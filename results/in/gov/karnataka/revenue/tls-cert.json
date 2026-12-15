@@ -1,0 +1,157 @@
+[
+  {
+    "finding": "not checked IP address scan, no domain to query",
+    "id": "DNS_CAArecord",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "OCSP_stapling",
+    "severity": "LOW"
+  },
+  {
+    "finding": "-----BEGIN CERTIFICATE----- MIIJljCCCH6gAwIBAgIMGm9+sgIT8o6ka2+XMA0GCSqGSIb3DQEBCwUAMFQxCzAJBgNVBAYTAkJFMRkwFwYDVQQKExBHbG9iYWxTaWduIG52LXNhMSowKAYDVQQDEyFHbG9iYWxTaWduIEdDQyBSNDYgT1YgVExTIENBIDIwMjUwHhcNMjYxMDE2MTAzNzA2WhcNMjcwNDIyMDY0NjIzWjCBizELMAkGA1UEBhMCSU4xEjAQBgNVBAgTCUthcm5hdGFrYTESMBAGA1UEBxMJQmVuZ2FsdXJ1MTkwNwYDVQQKEzBDZW50cmUgZm9yIGUtR292ZXJuYW5jZSwgR292ZXJubWVudCBPZiBLYXJuYXRha2ExGTAXBgNVBAMTEGthcm5hdGFrYS5nb3YuaW4wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDcucRWQ7X015iNLCAqFelT19j8WGh3xOY77+kjIKqk9oZNuFNbQEIWBfHKYeh2A9pOMG3nAhtf6USTTsPmCNABvSevNMKCuN3p8p27NWcmCp6zTdoUhrkzpaY4lUmsmhTw3cwy/frEOnIBwhwRHhuX/f4jXbTNEn4Ca7ap1h2uzSlGBFYOQadAuM6t8KEF8S1sdD1Hx/W4/8c64UCaua5A5ja46/hL6jBUb9pC5Tf4uO3mDTbKkNUmFuGFe6zaQkA7QnHeOIb0/2orKMMInPbrrUk6+QcbglGoKzcffeQe+xW90kKzvYSY1P7WUDpYiSbpju5kCL+moqLkANIwQtmHAgMBAAGjggYuMIIGKjAOBgNVHQ8BAf8EBAMCBaAwDAYDVR0TAQH/BAIwADCBlQYIKwYBBQUHAQEEgYgwgYUwRwYIKwYBBQUHMAKGO2h0dHA6Ly9zZWN1cmUuZ2xvYmFsc2lnbi5jb20vY2FjZXJ0L2dzZ2NjcjQ2b3Z0bHNjYTIwMjUuY3J0MDoGCCsGAQUFBzABhi5odHRwOi8vb2NzcC5nbG9iYWxzaWduLmNvbS9nc2djY3I0Nm92dGxzY2EyMDI1MBMGA1UdIAQMMAowCAYGZ4EMAQICMIIDhQYDVR0RBIIDfDCCA3iCEGthcm5hdGFrYS5nb3YuaW6CGmFudXBhbGFuYS5rYXJuYXRha2EuZ292LmlughpiaW1zYmlkYXIua2FybmF0YWthLmdvdi5pboIfYm1jcmliZW5nYWx1cnUua2FybmF0YWthLmdvdi5pboIUYnRwLmthcm5hdGFrYS5nb3YuaW6CIWNhdXZlcnloYW5kbG9vbXMua2FybmF0YWthLmdvdi5pboIUY2NsLmthcm5hdGFrYS5nb3YuaW6CFGNlby5rYXJuYXRha2EuZ292LmlughNjbS5rYXJuYXRha2EuZ292LmlughVkZW1vLmthcm5hdGFrYS5nb3YuaW6CIWRpc3RyaWN0aW5jaGFyZ2Uua2FybmF0YWthLmdvdi5pboIVZHllcy5rYXJuYXRha2EuZ292LmlughZlaXRidC5rYXJuYXRha2EuZ292LmlughpnaW1zZ2FkYWcua2FybmF0YWthLmdvdi5pboIWaWdpY2gua2FybmF0YWthLmdvdi5pboIbaW5kdXN0cmllcy5rYXJuYXRha2EuZ292LmlughhrYW5kYXlhLmthcm5hdGFrYS5nb3YuaW6CFWtlcmMua2FybmF0YWthLmdvdi5pboIba2ltc2tvZGFndS5rYXJuYXRha2EuZ292LmlughtraW1za29wcGFsLmthcm5hdGFrYS5nb3YuaW6CFWtwc2Mua2FybmF0YWthLmdvdi5pboIWa3NlYWIua2FybmF0YWthLmdvdi5pboIWa3NoZWMua2FybmF0YWthLmdvdi5pboIWa3Nyc2Eua2FybmF0YWthLmdvdi5pboIYbWhibWNyaS5rYXJuYXRha2EuZ292LmlughVtaW1zLmthcm5hdGFrYS5nb3YuaW6CHXByYXNoaWtzaGFuYS5rYXJuYXRha2EuZ292LmlughRwdWUua2FybmF0YWthLmdvdi5pboIYcmV2ZW51ZS5rYXJuYXRha2EuZ292LmlughxyaW1zcmFpY2h1ci5rYXJuYXRha2EuZ292LmlughlzYWJ2bWNyaS5rYXJuYXRha2EuZ292LmlughVzdXRmLmthcm5hdGFrYS5nb3YuaW6CHnRhbHVraW5jaGFyZ2Uua2FybmF0YWthLmdvdi5pboIddHJhbnNsYXRpb25zLmthcm5hdGFrYS5nb3YuaW4wHwYDVR0jBBgwFoAUaXQ+r8NbAZVJ7hRBWpP6sTCY2qIwEwYDVR0lBAwwCgYIKwYBBQUHAwEwHQYDVR0OBBYEFMIzaFUa8iJmcMG1nNI6YLyX5xg3MIIBfQYKKwYBBAHWeQIEAgSCAW0EggFpAWcAdgAcn2gs6frwRWlQ+BuWiofd2zIQ2EzmyLLjglJKxM9ZnwAAAaFESY7dAAAEAwBHMEUCIHLqdflCoG4xoiABuU7urzoaETDI3ZLIFZ8ZQ8FNZHdsAiEAi6ZVYpC81OW7Sre4Ymk6PETy+onEJDnTJYjx486S6YEAdQBMY9yY5Zwdq4j2Hoo93q6Pq0SjN3tfm5TD+6Gc/MG+JgAAAaFESY6+AAAEAwBGMEQCID6g/6j1ghlQJOCURK0lKeJcSeCmFuDe2JOjAN+FEx+YAiBJ/yQtK3IVUzo6iyq8EZUmZwfc42Hh7qHQvHtRZ3WxrQB2AGBMmq96f3dfAdQG/JINyJnrCxx9+MlSG/r6F3c7l4vJAAABoURJj7YAAAQDAEcwRQIhANZf9WHN329E1VJnt0E4ZtlQzC7z0A0ECbmBqW+7Sm60AiBDq8N5rwlo11g/nfhGJB01zSOlUmyqFpEv38VSqW5r5DANBgkqhkiG9w0BAQsFAAOCAQEAlTNQeFihatJBX6UUawutBpITUKXVHG3OAW0+8izq3YcGb8sPFcQDfvhOPdxuvZIA3UJ77aSN4v5POGwqX6mM5lx7HbgmO5za3qxVMAt6QRJSWvrrWFBoKhjDVKvTds6O0gc6PXHiCin4m9RnMt+NASMmNKwGN3kcPjKMDbNQdPyR0+b/NkGmuLgz5IT6fn9UkDZZQ4KFb6TIbrEQKOp+n3Ij0N5tFh0T71oJwKdBSEAWBgbYy7IV20SG+aLKIeHP9OuyUz/fLUOs+dfHAjJ4DEusdCMe3eS3KCE7HxM4eZmBHMnqNRaFGfOuEVcjt8NytbrkgsdHalD2bHxh9XFOtg== -----END CERTIFICATE-----",
+    "id": "cert",
+    "severity": "INFO"
+  },
+  {
+    "finding": "GlobalSign GCC R46 OV TLS CA 2025 (GlobalSign nv-sa from BE)",
+    "id": "cert_caIssuers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "cert_certificatePolicies_EV",
+    "severity": "INFO"
+  },
+  {
+    "finding": "failed (chain incomplete).",
+    "id": "cert_chain_of_trust",
+    "severity": "CRITICAL"
+  },
+  {
+    "finding": "karnataka.gov.in",
+    "id": "cert_commonName",
+    "severity": "OK"
+  },
+  {
+    "finding": "request w/o SNI didn't succeed",
+    "id": "cert_commonName_wo_SNI",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_crlDistributionPoints",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not present",
+    "id": "cert_eTLS",
+    "severity": "INFO"
+  },
+  {
+    "finding": "TLS Web Server Authentication",
+    "id": "cert_extKeyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "certificate has no extended life time according to browser forum",
+    "id": "cert_extlifeSpan",
+    "severity": "OK"
+  },
+  {
+    "finding": "EEC6A10F76EF8A89AC6DD638CCB01081FDD34107",
+    "id": "cert_fingerprintSHA1",
+    "severity": "INFO"
+  },
+  {
+    "finding": "90739458FF181CF971DACD35C10DB9C08F2FAAE1780690059589AF46100234A8",
+    "id": "cert_fingerprintSHA256",
+    "severity": "INFO"
+  },
+  {
+    "finding": "RSA 2048 bits (exponent is 65537)",
+    "id": "cert_keySize",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Digital Signature, Key Encipherment",
+    "id": "cert_keyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_mustStapleExtension",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2027-04-22 06:46",
+    "id": "cert_notAfter",
+    "severity": "OK"
+  },
+  {
+    "finding": "2026-10-16 10:37",
+    "id": "cert_notBefore",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1",
+    "id": "cert_numbers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "http://ocsp.globalsign.com/gsgccr46ovtlsca2025",
+    "id": "cert_ocspURL",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1A6F7EB20213F28EA46B6F97",
+    "id": "cert_serialNumber",
+    "severity": "INFO"
+  },
+  {
+    "finding": "12",
+    "id": "cert_serialNumberLen",
+    "severity": "INFO"
+  },
+  {
+    "finding": "SHA256 with RSA",
+    "id": "cert_signatureAlgorithm",
+    "severity": "OK"
+  },
+  {
+    "finding": "karnataka.gov.in anupalana.karnataka.gov.in bimsbidar.karnataka.gov.in bmcribengaluru.karnataka.gov.in btp.karnataka.gov.in cauveryhandlooms.karnataka.gov.in ccl.karnataka.gov.in ceo.karnataka.gov.in cm.karnataka.gov.in demo.karnataka.gov.in districtincharge.karnataka.gov.in dyes.karnataka.gov.in eitbt.karnataka.gov.in gimsgadag.karnataka.gov.in igich.karnataka.gov.in industries.karnataka.gov.in kandaya.karnataka.gov.in kerc.karnataka.gov.in kimskodagu.karnataka.gov.in kimskoppal.karnataka.gov.in kpsc.karnataka.gov.in kseab.karnataka.gov.in kshec.karnataka.gov.in ksrsa.karnataka.gov.in mhbmcri.karnataka.gov.in mims.karnataka.gov.in prashikshana.karnataka.gov.in pue.karnataka.gov.in revenue.karnataka.gov.in rimsraichur.karnataka.gov.in sabvmcri.karnataka.gov.in sutf.karnataka.gov.in talukincharge.karnataka.gov.in translations.karnataka.gov.in",
+    "id": "cert_subjectAltName",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Ok via SAN (SNI mandatory)",
+    "id": "cert_trust",
+    "severity": "OK"
+  },
+  {
+    "finding": "none",
+    "id": "certificate_compression",
+    "severity": "INFO"
+  },
+  {
+    "finding": "yes (certificate extension)",
+    "id": "certificate_transparency",
+    "severity": "OK"
+  },
+  {
+    "finding": "1",
+    "id": "certs_countServer",
+    "severity": "INFO"
+  },
+  {
+    "finding": "yes",
+    "id": "certs_list_ordering_problem",
+    "severity": "LOW"
+  },
+  {
+    "finding": "intermediate certificate(s) is/are ok",
+    "id": "intermediate_cert_badOCSP",
+    "severity": "OK"
+  }
+]

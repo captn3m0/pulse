@@ -1,0 +1,28 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    },
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "google",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=reject; rua=mailto:dmarcagg@wii.gov.in; ruf=mailto:dmarcagg@wii.gov.in; aspf=s; adkim=s;"
+  ],
+  "domain": "wii.gov.in",
+  "mta_sts": [],
+  "mx": [
+    "mail.wii.gov.in"
+  ],
+  "spf": [
+    "v=spf1 mx a:alicewg.retortsoft.com -all"
+  ],
+  "tls_rpt": []
+}

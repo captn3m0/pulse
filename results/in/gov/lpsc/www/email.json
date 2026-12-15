@@ -1,0 +1,22 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "mail",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; sp=quarantine; aspf=r; adkim=r; rua=mailto:postmaster@lpsc.gov.in"
+  ],
+  "domain": "lpsc.gov.in",
+  "mta_sts": [],
+  "mx": [
+    "gw.lpsc.gov.in"
+  ],
+  "spf": [
+    "v=spf1 ip4:112.133.207.194/32 ip4:210.212.236.228/32 ip6:2001:4490:d820:0020:0000:0000:0000:0025 -all"
+  ],
+  "tls_rpt": []
+}

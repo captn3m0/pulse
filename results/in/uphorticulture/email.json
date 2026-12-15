@@ -1,0 +1,22 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=quarantine;"
+  ],
+  "domain": "uphorticulture.in",
+  "mta_sts": [],
+  "mx": [
+    "mx1.uphorticulture.in"
+  ],
+  "spf": [
+    "v=spf1 mx a include:amazonses.com include:_spf.google.com ip4:103.13.114.79 ~all"
+  ],
+  "tls_rpt": []
+}

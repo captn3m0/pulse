@@ -1,0 +1,22 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=none"
+  ],
+  "domain": "opengovplatform.org",
+  "mta_sts": [],
+  "mx": [
+    "mail.opengovplatform.org"
+  ],
+  "spf": [
+    "v=spf1 +mx +a +ip4:23.254.128.95 ~all"
+  ],
+  "tls_rpt": []
+}

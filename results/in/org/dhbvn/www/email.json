@@ -1,0 +1,28 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "selector1",
+      "type": "rsa"
+    },
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "selector2",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; pct=100; rua=mailto:atulyadh@dhbvn.org.in; ruf=mailto:atulyadh@dhbvn.org.in; fo=1"
+  ],
+  "domain": "dhbvn.org.in",
+  "mta_sts": [],
+  "mx": [
+    "dhbvn-org-in.mail.protection.outlook.com"
+  ],
+  "spf": [
+    "v=spf1 ip4:103.103.134.196 ip4:160.250.218.41 ip4:160.250.218.25 ip4:103.103.134.215 ip4:103.249.98.144 ip4:103.249.98.145 include:spf.protection.outlook.com -all"
+  ],
+  "tls_rpt": []
+}

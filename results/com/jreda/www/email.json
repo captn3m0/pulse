@@ -1,0 +1,15 @@
+{
+  "dkim": [],
+  "dmarc": [
+    "v=DMARC1; p=none; rua=mailto:info@jreda.com; pct=100"
+  ],
+  "domain": "jreda.com",
+  "mta_sts": [],
+  "mx": [
+    "smtp.google.com"
+  ],
+  "spf": [
+    "v=spf1 include:_spf.google.com ~all"
+  ],
+  "tls_rpt": []
+}

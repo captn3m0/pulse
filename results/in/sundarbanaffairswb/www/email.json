@@ -1,0 +1,15 @@
+{
+  "dkim": [],
+  "dmarc": [
+    "v=DMARC1; p=reject; sp=none; fo=1; adkim=s; aspf=s; ri=86400"
+  ],
+  "domain": "sundarbanaffairswb.in",
+  "mta_sts": [],
+  "mx": [
+    "mail.sundarbanaffairswb.in"
+  ],
+  "spf": [
+    "v=spf1 include:_spf.megavelocity.net -all"
+  ],
+  "tls_rpt": []
+}

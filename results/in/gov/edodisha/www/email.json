@@ -1,0 +1,23 @@
+{
+  "dkim": [
+    {
+      "bits": null,
+      "revoked": true,
+      "selector": "zoho",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=none; rua=mailto:; ruf=mailto:; fo=1"
+  ],
+  "domain": "edodisha.gov.in",
+  "mta_sts": [],
+  "mx": [
+    "mx.zohomail.com",
+    "mx2.zohomail.com"
+  ],
+  "spf": [
+    "v=spf1 include:zoho.com ~all"
+  ],
+  "tls_rpt": []
+}

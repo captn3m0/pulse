@@ -1,0 +1,162 @@
+[
+  {
+    "finding": "not checked IP address scan, no domain to query",
+    "id": "DNS_CAArecord",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "OCSP_stapling",
+    "severity": "LOW"
+  },
+  {
+    "finding": "-----BEGIN CERTIFICATE----- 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 -----END CERTIFICATE-----",
+    "id": "cert",
+    "severity": "INFO"
+  },
+  {
+    "finding": "GlobalSign GCC R46 EV TLS CA 2025 (GlobalSign nv-sa from BE)",
+    "id": "cert_caIssuers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "yes",
+    "id": "cert_certificatePolicies_EV",
+    "severity": "OK"
+  },
+  {
+    "finding": "failed (chain incomplete).",
+    "id": "cert_chain_of_trust",
+    "severity": "CRITICAL"
+  },
+  {
+    "finding": "aviation.mp.gov.in",
+    "id": "cert_commonName",
+    "severity": "OK"
+  },
+  {
+    "finding": "*.mp.gov.in",
+    "id": "cert_commonName_wo_SNI",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_crlDistributionPoints",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not present",
+    "id": "cert_eTLS",
+    "severity": "INFO"
+  },
+  {
+    "finding": "TLS Web Server Authentication",
+    "id": "cert_extKeyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "certificate has no extended life time according to browser forum",
+    "id": "cert_extlifeSpan",
+    "severity": "OK"
+  },
+  {
+    "finding": "44FD19D72C71199454984C55F9E592A8A6EA9473",
+    "id": "cert_fingerprintSHA1",
+    "severity": "INFO"
+  },
+  {
+    "finding": "99929DC68E4D9F88074CDDE37C8C2DE9F173D2AEF182CBDE604E6318E7B269A5",
+    "id": "cert_fingerprintSHA256",
+    "severity": "INFO"
+  },
+  {
+    "finding": "RSA 2048 bits (exponent is 65537)",
+    "id": "cert_keySize",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Digital Signature, Key Encipherment",
+    "id": "cert_keyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_mustStapleExtension",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2026-12-21 08:52",
+    "id": "cert_notAfter",
+    "severity": "HIGH"
+  },
+  {
+    "finding": "2026-11-30 06:27",
+    "id": "cert_notBefore",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1",
+    "id": "cert_numbers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "http://ocsp.globalsign.com/gsgccr46evtlsca2025",
+    "id": "cert_ocspURL",
+    "severity": "INFO"
+  },
+  {
+    "finding": "0100A97E1CD985306B6A60F2",
+    "id": "cert_serialNumber",
+    "severity": "INFO"
+  },
+  {
+    "finding": "12",
+    "id": "cert_serialNumberLen",
+    "severity": "INFO"
+  },
+  {
+    "finding": "SHA384 with RSA",
+    "id": "cert_signatureAlgorithm",
+    "severity": "OK"
+  },
+  {
+    "finding": "aviation.mp.gov.in www.aviation.mp.gov.in",
+    "id": "cert_subjectAltName",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Ok via SAN (SNI mandatory)",
+    "id": "cert_trust",
+    "severity": "OK"
+  },
+  {
+    "finding": "trust is via wildcard",
+    "id": "cert_trust_wildcard",
+    "severity": "LOW"
+  },
+  {
+    "finding": "none",
+    "id": "certificate_compression",
+    "severity": "INFO"
+  },
+  {
+    "finding": "yes (certificate extension)",
+    "id": "certificate_transparency",
+    "severity": "OK"
+  },
+  {
+    "finding": "1",
+    "id": "certs_countServer",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "certs_list_ordering_problem",
+    "severity": "INFO"
+  },
+  {
+    "finding": "intermediate certificate(s) is/are ok",
+    "id": "intermediate_cert_badOCSP",
+    "severity": "OK"
+  }
+]

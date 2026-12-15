@@ -1,0 +1,20 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [],
+  "domain": "salemcorporation.gov.in",
+  "mta_sts": [],
+  "mx": [
+    "salemcorporation.gov.in"
+  ],
+  "spf": [
+    "v=spf1 +a +mx +ip4:65.21.208.53 +ip4:65.21.208.49 +include:websitewelcome.com ~all"
+  ],
+  "tls_rpt": []
+}

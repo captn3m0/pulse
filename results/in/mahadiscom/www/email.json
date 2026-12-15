@@ -1,0 +1,23 @@
+{
+  "dkim": [
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1;p=reject;sp=none;adkim=r;aspf=r;pct=100;fo=0;rf=afrf;ri=86400"
+  ],
+  "domain": "mahadiscom.in",
+  "mta_sts": [],
+  "mx": [
+    "mx1-cluster30.immenzaces.com",
+    "mx2-cluster30.immenzaces.com"
+  ],
+  "spf": [
+    "v=spf1 mx a include:in-iwc-spf.icewarpcloud.in ~all"
+  ],
+  "tls_rpt": []
+}

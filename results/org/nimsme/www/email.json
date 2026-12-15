@@ -1,0 +1,16 @@
+{
+  "dkim": [],
+  "dmarc": [
+    "v=DMARC1;p=quarantine;sp=none;adkim=r;aspf=r;pct=100;fo=1;rf=afrf;ri=86400;rua=mailto:pmaster-rua@nimsme.gov.in;ruf=mailto:pmaster-ruf@nimsme.gov.in"
+  ],
+  "domain": "nimsme.org",
+  "mta_sts": [],
+  "mx": [
+    "mail.nimsme.org"
+  ],
+  "spf": [
+    "v=spf1 a mx include:websitewelcome.com ~all",
+    "v=spf1 mx ip4:164.100.14.0/24 ip4:164.100.2.0/24 ip4:164.100.10.0/24 ip4:164.100.15.0/24 ip4:164.100.13.0/24 -all"
+  ],
+  "tls_rpt": []
+}

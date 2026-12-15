@@ -1,0 +1,22 @@
+{
+  "dkim": [
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "google",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; rua=mailto:dmarc@apmepma.gov.in"
+  ],
+  "domain": "apmepma.gov.in",
+  "mta_sts": [],
+  "mx": [
+    "aspmx.l.google.com"
+  ],
+  "spf": [
+    "v=spf1 include:_spf.google.com ~all"
+  ],
+  "tls_rpt": []
+}

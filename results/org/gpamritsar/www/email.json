@@ -1,0 +1,24 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=none;"
+  ],
+  "domain": "gpamritsar.org",
+  "mta_sts": [],
+  "mx": [
+    "mx1-hosting.jellyfish.systems",
+    "mx2-hosting.jellyfish.systems",
+    "mx3-hosting.jellyfish.systems"
+  ],
+  "spf": [
+    "v=spf1 +a +mx +ip4:63.250.38.182 include:spf.web-hosting.com ~all"
+  ],
+  "tls_rpt": []
+}

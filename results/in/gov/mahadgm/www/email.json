@@ -1,0 +1,15 @@
+{
+  "dkim": [],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; pct=100; adkim=s; aspf=s; rua=mailto:postmaster@mahadgm.gov.in; ruf=mailto:postmaster@mahadgm.gov.in; ri=86400; fo=1"
+  ],
+  "domain": "mahadgm.gov.in",
+  "mta_sts": [],
+  "mx": [
+    "mail.mahadgm.gov.in"
+  ],
+  "spf": [
+    "v=spf1 a mx a:mahadgm.gov.in ip4:182.18.148.36 ~all"
+  ],
+  "tls_rpt": []
+}
