@@ -87,6 +87,10 @@ def _spf_badge(r):
     return _b("bad-spf")["missing" if r["detail"]["spf"].startswith("missing") else "broken"]
 
 
+def _mx_badge(r):
+    return _b("broken-mx")["all" if len(r["mx_broken"]) >= r["mx_count"] else "some"]
+
+
 def _dmarc_badge(r):
     return _b("dmarc-weak")["none" if r["dmarc"] == "none" else "missing"]
 
@@ -123,6 +127,7 @@ BAD = [
     S("broken-ipv6", False, "v4aaaa", lambda r: not r["v6"]),
     S("bad-spf", False, "mail", lambda r: r["checks"]["spf"] == FAIL, _spf_badge),
     S("dmarc-weak", False, "mail", lambda r: r["dmarc"] in ("", "none"), _dmarc_badge),
+    S("broken-mx", False, "mail", lambda r: bool(r["mx_broken"]), _mx_badge),
     S("weak-dkim", False, "dkim", lambda r: bool(r["dkim_weak"]),
       lambda r: _b("weak-dkim")["broken" if r["dkim_min"] < 1024 else "weak"]),
     S("geofenced", False, "live", lambda r: bool(r.get("geo_blocked")), href="/meta/geofencing/"),

@@ -1,5 +1,6 @@
 """/meta/geo and /meta/asn: where sites and mail servers are hosted, from results/*/asn.json (asn.py)."""
 import json
+import re
 from collections import defaultdict
 from html import escape
 from pathlib import Path
@@ -15,16 +16,18 @@ NAMES = {
     "FI": "Finland", "BE": "Belgium", "BG": "Bulgaria", "AT": "Austria", "IE": "Ireland", "IL": "Israel",
     "GLOBAL": "Google (global, no India region)",
 }
-ASN = {}
+ASN, PROBLEM = {}, {}
 
 
 def load():
-    """host -> its address entries from asn.json."""
-    out = {}
-    for f in (root / "results").rglob("asn.json"):
-        out[".".join(reversed(f.parent.relative_to(root / "results").parts))] = json.loads(f.read_text())["ips"]
+    """host -> its address entries from asn.json, and MX host -> resolution problem."""
     ASN.clear()
-    ASN.update(out)
+    PROBLEM.clear()
+    for f in (root / "results").rglob("asn.json"):
+        h, j = ".".join(reversed(f.parent.relative_to(root / "results").parts)), json.loads(f.read_text())
+        ASN[h] = j["ips"]
+        if j.get("problem"):
+            PROBLEM[h] = j["problem"]
 
 
 def country(cc):
@@ -63,6 +66,32 @@ def mail_hosting(mx):
         else:
             places |= {e.get("cc") or "??" for e in ASN.get(m.rstrip(".").lower(), []) if not e.get("private") and not e.get("cdn")}
     return classify(places), places, documented
+
+
+MX_PROBLEMS = {
+    "nxdomain": "does not exist", "servfail": "fails to resolve (SERVFAIL)", "cname": "is a CNAME (RFC 2181)",
+    "no address": "has no A or AAAA address", "ip": "is an IP address, not a hostname (RFC 5321)",
+    "private": "resolves only to private or loopback addresses",
+}
+
+
+def mx_problems(mx):
+    """[(MX host, reason)] for MX records that cannot take mail; a null MX (RFC 7505) is fine."""
+    out = []
+    for m in mx:
+        m = m.rstrip(".").lower()
+        if not m:
+            continue
+        if re.fullmatch(r"[\d.]+|[0-9a-f:]+", m):
+            out.append((m, MX_PROBLEMS["ip"]))
+            continue
+        ips = ASN.get(m)
+        problem = PROBLEM.get(m)
+        if problem:
+            out.append((m, MX_PROBLEMS[problem]))
+        elif ips and all(e.get("private") for e in ips):
+            out.append((m, MX_PROBLEMS["private"]))
+    return out
 
 
 def network(host):

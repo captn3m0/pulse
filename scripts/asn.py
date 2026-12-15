@@ -11,6 +11,7 @@ import gzip
 import io
 import ipaddress
 import json
+import re
 import subprocess
 import sys
 import urllib.request
@@ -79,8 +80,36 @@ def addresses(xs):
     return sorted(out)
 
 
-def resolve(name):
-    return name, addresses(dig("A", name) + dig("AAAA", name))
+def query(rrtype, name, server=None):
+    """(DNS status, CNAME target, addresses) for one lookup; status is None when the resolver timed out."""
+    try:
+        out = subprocess.run(["dig", "+noall", "+comments", "+answer", "+time=3", "+tries=2", f"@{server or dns}", rrtype, name + "."],
+                             capture_output=True, text=True, timeout=20).stdout
+    except Exception:
+        return None, None, []
+    status = re.search(r"status: (\w+)", out)
+    cname = re.search(rf"^{re.escape(name)}\.\s+\d+\s+IN\s+CNAME\s+(\S+)", out, re.M | re.I)
+    addrs = [ln.split()[-1] for ln in out.splitlines() if re.search(r"\sIN\s+(?:A|AAAA)\s", ln)]
+    return status and status.group(1), cname and cname.group(1).rstrip("."), addrs
+
+
+def resolve(name, server=None):
+    """(name, addresses, problem) for an MX host; problem is why mail to it would fail, else None."""
+    (s4, c4, a4), (s6, c6, a6) = query("A", name, server), query("AAAA", name, server)
+    addrs = addresses(a4 + a6)
+    if s4 == s6 == "NXDOMAIN":
+        problem = "nxdomain"
+    elif "SERVFAIL" in (s4, s6) and not addrs:
+        problem = "servfail"
+    elif c4 or c6:
+        problem = "cname"
+    elif s4 == s6 == "NOERROR" and not addrs:
+        problem = "no address"
+    else:
+        problem = None  # also when the resolver timed out: unknown is not broken
+    if problem == "servfail" and not server:
+        return resolve(name, "8.8.8.8")  # one lame nameserver fails intermittently; flag only if a second resolver agrees
+    return name, addrs, problem
 
 
 def path(host):
@@ -96,17 +125,20 @@ def main():
     aws_edge = [(ipaddress.ip_network(p.get("ip_prefix") or p["ipv6_prefix"]), anycast[p["service"]])
                 for p in aws["prefixes"] + aws["ipv6_prefixes"] if p["service"] in anycast]
     hosts = {ln.split("\t")[0] for ln in (root / "domains/hosts.tsv").read_text().splitlines()[1:]}
-    ips, mx = {}, set()
+    ips, mx, problems = {}, set(), {}
     for h in hosts:
         d = path(h).parent
         if (d / "dns.json").exists():
             j = json.loads((d / "dns.json").read_text())
             ips[h] = addresses(j.get("a", []) + j.get("aaaa", []))
         if (d / "email.json").exists():
-            mx.update(m.rstrip(".").lower() for m in json.loads((d / "email.json").read_text()).get("mx", []) if "." in m)
+            mx.update(m.rstrip(".").lower() for m in json.loads((d / "email.json").read_text()).get("mx", [])
+                      if "." in m and not addresses([m]))  # an IP literal MX is invalid on its face, not looked up
     with ThreadPoolExecutor(16) as ex:
-        for name, addrs in ex.map(resolve, sorted(m for m in mx - ips.keys() if not mail_location(m))):
+        for name, addrs, problem in ex.map(resolve, sorted(m for m in mx - ips.keys() if not mail_location(m))):
             ips[name] = addrs
+            if problem:
+                problems[name] = problem
 
     def info(s):
         ip = ipaddress.ip_address(s)
@@ -121,11 +153,12 @@ def main():
 
     written = set()
     for h, addrs in ips.items():
-        if not addrs:
+        if not addrs and h not in problems:
             continue
         f = path(h)
         f.parent.mkdir(parents=True, exist_ok=True)
-        f.write_text(json.dumps({"ips": [info(s) for s in addrs]}, indent=2, sort_keys=True) + "\n")
+        data = {"ips": [info(s) for s in addrs], "problem": problems.get(h)}
+        f.write_text(json.dumps({k: v for k, v in data.items() if v is not None}, indent=2, sort_keys=True) + "\n")
         written.add(f)
     for f in RES.rglob("asn.json"):
         if f not in written:

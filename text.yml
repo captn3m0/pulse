@@ -381,6 +381,14 @@ signals:
     badge:
       none: DMARC p=none
       missing: No DMARC
+  broken-mx:
+    label: Broken MX records
+    note: list a mail server that does not exist, does not resolve, is a CNAME or is an IP address
+    why: Mail to a broken MX bounces or is delayed; if every MX is broken, the domain cannot receive mail.
+    column: Broken MX
+    badge:
+      all: Broken MX
+      some: MX partly broken
   weak-dkim:
     label: Weak DKIM keys
     note: use an RSA DKIM key under 2048 bits

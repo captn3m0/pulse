@@ -412,6 +412,7 @@ DETAIL = {
                                    if r["dmarc"] else "no DMARC record, here or on the organisational domain"),
     "bad-spf": _detail("spf"),
     "domain-expiring": lambda r: escape(domain_detail(r)),
+    "broken-mx": lambda r: "<br>".join(escape(f"{m} {why}") for m, why in r["mx_broken"]),
     "cert-expiring": lambda r: f'in {r["cert_due"]} days' if r["cert_due"] else "today",
     "geofenced": lambda r: escape(", ".join(r["geo_blocked"])),
     "weak-dkim": lambda r: escape(", ".join(r["dkim_weak"])) or "—",
@@ -716,6 +717,8 @@ def main():
     blocked = geo.blocked_abroad()
     for r in rows:
         r["geo_blocked"] = blocked.get(r["h"], []) if r["v4"] else []
+        mx = [m for m in raws[r["h"]]["email"]["mx"] if "." in m or ":" in m]  # older scans stored dig timeout words
+        r["mx_broken"], r["mx_count"] = where.mx_problems(mx), len(mx)
         r["signals"] = [x.slug for x in sg.present(r)]
     (out / "data.json").write_text(json.dumps(
         [{k: v for k, v in r.items() if k != "detail"} for r in rows],
