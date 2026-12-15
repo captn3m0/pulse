@@ -3,6 +3,7 @@
 set -euo pipefail
 git config user.name "github-actions[bot]"
 git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+git config merge.renames false
 git add results
 git diff --cached --quiet && { echo "No changes"; exit 0; }
 git diff --cached --shortstat
