@@ -41,7 +41,9 @@ government sites refuse non-Indian addresses. Each run scans the stalest hosts f
 time (repo variable `SCAN_PARALLEL`), commits and exits; the hourly cron always has the next run
 queued. The runner keeps a ledger of each host's last attempt in `~/.local/state/pulse/scanned.tsv`:
 never-scanned hosts go first, then the oldest, shuffled within each hour so siblings on one server are
-spread out. Losing the ledger only resets the order. Each host gets:
+spread out. Losing the ledger only resets the order. Hosts that `gh-hosts.sh` finds open from the
+GitHub vantage, IPv4-only and not behind a CDN go to a parallel `ubuntu-26.04` job instead, which
+keeps its ledger in the Actions cache. Each host gets:
 
 1. `dig` against 1.1.1.1 for A, AAAA, CAA, MX, TXT and DKIM selectors
 2. `curl -4` and `curl -6` for `https://` and `http://`, without following redirects
