@@ -1,6 +1,12 @@
 {
   "dkim": [],
   "dmarc": [],
+  "dmarc_org": {
+    "domain": "ldce.ac.in",
+    "record": [
+      "v=DMARC1;p=none;sp=none;adkim=r;aspf=r;pct=100;fo=0;rf=afrf;ri=86400;rua=mailto:admin@ldce.ac.in"
+    ]
+  },
   "domain": "placement-api.ldce.ac.in",
   "mta_sts": [],
   "mx": [],

@@ -1,20 +1,5 @@
 [
   {
-    "finding": "https://www.telangana.gov.in",
-    "id": "Access-Control-Allow-Origin",
-    "severity": "INFO"
-  },
-  {
-    "finding": "no-cache, must-revalidate",
-    "id": "Cache-Control",
-    "severity": "INFO"
-  },
-  {
-    "finding": "Multiple Cache-Control headers. Using first header: no-cache, must-revalidate",
-    "id": "Cache-Control_multiple",
-    "severity": "MEDIUM"
-  },
-  {
     "finding": "telangana.gov.in.",
     "id": "DNS_HTTPS_rrecord",
     "severity": "OK"
@@ -23,6 +8,11 @@
     "finding": "none",
     "id": "clientAuth",
     "severity": "INFO"
+  },
+  {
+    "finding": "HTTP header was repeatedly zero.",
+    "id": "scanProblem",
+    "severity": "WARN"
   },
   {
     "finding": "HTTP",

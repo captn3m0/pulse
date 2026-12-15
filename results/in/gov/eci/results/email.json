@@ -1,6 +1,12 @@
 {
   "dkim": [],
   "dmarc": [],
+  "dmarc_org": {
+    "domain": "eci.gov.in",
+    "record": [
+      "v=DMARC1; p=reject; pct=100; rua=mailto:dmarc.rua@eci.gov.in"
+    ]
+  },
   "domain": "results.eci.gov.in",
   "mta_sts": [],
   "mx": [],
