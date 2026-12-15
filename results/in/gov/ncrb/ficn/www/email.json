@@ -1,6 +1,12 @@
 {
   "dkim": [],
   "dmarc": [],
+  "dmarc_org": {
+    "domain": "ncrb.gov.in",
+    "record": [
+      "v=DMARC1; p=quarantine; fo=1; rua=mailto:pmaster-wlist@ncrb.gov.in; ruf=mailto:pmaster-wlist@ncrb.gov.in"
+    ]
+  },
   "domain": "ficn.ncrb.gov.in",
   "mta_sts": [],
   "mx": [],

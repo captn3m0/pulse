@@ -10,9 +10,9 @@
     "severity": "LOW"
   },
   {
-    "finding": "Unexpected 500 Internal Server Error @ '/'",
+    "finding": "200 OK ('/')",
     "id": "HTTP_status_code",
-    "severity": "WARN"
+    "severity": "INFO"
   },
   {
     "finding": "No application banner found",
@@ -28,5 +28,10 @@
     "finding": "Apache",
     "id": "banner_server",
     "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "security_headers",
+    "severity": "MEDIUM"
   }
 ]

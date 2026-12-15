@@ -15,9 +15,9 @@
     "severity": "OK"
   },
   {
-    "finding": "No KEMs offered, no PQ safe key exchange",
+    "finding": "MLKEM512 MLKEM768 MLKEM1024 SecP256r1MLKEM768",
     "id": "FS_KEMs",
-    "severity": "MEDIUM"
+    "severity": "OK"
   },
   {
     "finding": "ECDSA+SHA256",
@@ -28,6 +28,46 @@
     "finding": "TLS_AES_256_GCM_SHA384 TLS_CHACHA20_POLY1305_SHA256 TLS_AES_128_GCM_SHA256",
     "id": "FS_ciphers",
     "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "cipherlist_3DES_IDEA",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "cipherlist_EXPORT",
+    "severity": "OK"
+  },
+  {
+    "finding": "not offered",
+    "id": "cipherlist_LOW",
+    "severity": "OK"
+  },
+  {
+    "finding": "not offered",
+    "id": "cipherlist_NULL",
+    "severity": "OK"
+  },
+  {
+    "finding": "not offered",
+    "id": "cipherlist_OBSOLETED",
+    "severity": "INFO"
+  },
+  {
+    "finding": "offered",
+    "id": "cipherlist_STRONG_FS",
+    "severity": "OK"
+  },
+  {
+    "finding": "not offered",
+    "id": "cipherlist_STRONG_NOFS",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "cipherlist_aNULL",
+    "severity": "OK"
   },
   {
     "finding": "No 128 cipher limit bug",

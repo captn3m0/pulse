@@ -1,6 +1,12 @@
 {
   "dkim": [],
   "dmarc": [],
+  "dmarc_org": {
+    "domain": "tribal.gov.in",
+    "record": [
+      "v=DMARC1; p=quarantine; fo=1; rua=mailto:pmaster-wlist@tribal.gov.in; ruf=mailto:pmaster-wlist@tribal.gov.in"
+    ]
+  },
   "domain": "swasthya.tribal.gov.in",
   "mta_sts": [],
   "mx": [],

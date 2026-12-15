@@ -1,6 +1,12 @@
 {
   "dkim": [],
   "dmarc": [],
+  "dmarc_org": {
+    "domain": "csc.gov.in",
+    "record": [
+      "v=DMARC1; p=quarantine; fo=1;rua=mailto:pmaster-wlist@csc.gov.in;ruf=mailto:pmaster-wlist@csc.gov.in"
+    ]
+  },
   "domain": "register.csc.gov.in",
   "mta_sts": [],
   "mx": [],

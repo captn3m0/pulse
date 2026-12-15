@@ -1,6 +1,12 @@
 {
   "dkim": [],
   "dmarc": [],
+  "dmarc_org": {
+    "domain": "iisc.ac.in",
+    "record": [
+      "v=DMARC1; p=quarantine; rua=mailto:emailreport.digits@iisc.ac.in; ruf=mailto:emailreport.digits@iisc.ac.in; fo=1"
+    ]
+  },
   "domain": "arogyam-midas.iisc.ac.in",
   "mta_sts": [],
   "mx": [],

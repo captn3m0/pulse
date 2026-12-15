@@ -1,6 +1,12 @@
 {
   "dkim": [],
   "dmarc": [],
+  "dmarc_org": {
+    "domain": "gst.gov.in",
+    "record": [
+      "v=DMARC1; p=quarantine; rua=mailto:pmaster-wlist@gst.gov.in,mailto:rua@godmarc.io; ruf=mailto:ruf@gstn.org.in; fo=1"
+    ]
+  },
   "domain": "einvoice1.gst.gov.in",
   "mta_sts": [],
   "mx": [],
