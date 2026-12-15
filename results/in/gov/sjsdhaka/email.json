@@ -1,6 +1,12 @@
 {
   "dkim": [
     {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    },
+    {
       "bits": 1024,
       "revoked": false,
       "selector": "smtp",
@@ -11,9 +17,13 @@
   "domain": "sjsdhaka.gov.in",
   "mta_sts": [],
   "mx": [
-    "communications",
-    "no"
+    "mxa.mailgun.org",
+    "mxb.mailgun.org",
+    "sjsdhaka.gov.in"
   ],
-  "spf": [],
+  "spf": [
+    "v=spf1 +a +mx +ip4:\\010104.211.183.116 ~all",
+    "v=spf1 include:mailgun.org ~all"
+  ],
   "tls_rpt": []
 }

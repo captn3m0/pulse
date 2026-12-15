@@ -1,6 +1,12 @@
 {
   "dkim": [],
   "dmarc": [],
+  "dmarc_org": {
+    "domain": "powergrid.in",
+    "record": [
+      "v=DMARC1; p=quarantine; fo=1; rua=mailto:dmarc@powergrid.in; ruf=mailto:dmarc@powergrid.in"
+    ]
+  },
   "domain": "etender.powergrid.in",
   "mta_sts": [],
   "mx": [],

@@ -10,7 +10,7 @@
     "severity": "LOW"
   },
   {
-    "finding": "301 Moved Permanently ('/')",
+    "finding": "200 OK ('/')",
     "id": "HTTP_status_code",
     "severity": "INFO"
   },
@@ -20,7 +20,22 @@
     "severity": "OK"
   },
   {
-    "finding": "No application banner found",
+    "finding": "Multiple X-Content-Type-Options headers. Using first header: nosniff",
+    "id": "X-Content-Type-Options_multiple",
+    "severity": "MEDIUM"
+  },
+  {
+    "finding": "SAMEORIGIN",
+    "id": "X-Frame-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "IE=edge",
+    "id": "X-UA-Compatible",
+    "severity": "INFO"
+  },
+  {
+    "finding": "X-Powered-By: PHP/7.4.33",
     "id": "banner_application",
     "severity": "INFO"
   },

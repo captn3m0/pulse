@@ -1,12 +1,15 @@
 {
   "dkim": [],
   "dmarc": [],
+  "dmarc_org": {
+    "domain": "uk.gov.in",
+    "record": [
+      "v=DMARC1; p=quarantine; fo=1; rua=mailto:pmaster-wlist@uk.gov.in; ruf=mailto:pmaster-wlist@uk.gov.in"
+    ]
+  },
   "domain": "socialwelfare.uk.gov.in",
   "mta_sts": [],
-  "mx": [
-    "communications",
-    "no"
-  ],
+  "mx": [],
   "spf": [],
   "tls_rpt": []
 }

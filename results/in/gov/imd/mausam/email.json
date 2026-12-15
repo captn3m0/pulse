@@ -1,6 +1,12 @@
 {
   "dkim": [],
   "dmarc": [],
+  "dmarc_org": {
+    "domain": "imd.gov.in",
+    "record": [
+      "v=DMARC1;p=quarantine;fo=1;rua=mailto:pmaster-wlist@imd.gov.in;ruf=mailto:pmaster-wlist@imd.gov.in"
+    ]
+  },
   "domain": "mausam.imd.gov.in",
   "mta_sts": [],
   "mx": [],

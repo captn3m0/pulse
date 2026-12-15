@@ -1,6 +1,12 @@
 {
   "dkim": [],
   "dmarc": [],
+  "dmarc_org": {
+    "domain": "delhi.gov.in",
+    "record": [
+      "v=DMARC1; p=quarantine; fo=1; rua=mailto:pmaster-wlist@delhi.gov.in; ruf=mailto:pmaster-wlist@delhi.gov.in"
+    ]
+  },
   "domain": "itijp.delhi.gov.in",
   "mta_sts": [],
   "mx": [],
