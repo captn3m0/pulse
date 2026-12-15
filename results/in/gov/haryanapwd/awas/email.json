@@ -1,6 +1,12 @@
 {
   "dkim": [],
   "dmarc": [],
+  "dmarc_org": {
+    "domain": "haryanapwd.gov.in",
+    "record": [
+      "v=DMARC1;p=reject;pct=100;ruf=mailto:itcellpwdharyana@gmail.com;fo=0:d:s;aspf=s;adkim=s;"
+    ]
+  },
   "domain": "awas.haryanapwd.gov.in",
   "mta_sts": [],
   "mx": [],

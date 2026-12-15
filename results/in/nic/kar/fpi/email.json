@@ -1,6 +1,12 @@
 {
   "dkim": [],
   "dmarc": [],
+  "dmarc_org": {
+    "domain": "kar.nic.in",
+    "record": [
+      "v=DMARC1; p=quarantine; sp=reject; fo=1; rua=mailto:pmaster-wlist@kar.nic.in; ruf=mailto:pmaster-wlist@kar.nic.in"
+    ]
+  },
   "domain": "fpi.kar.nic.in",
   "mta_sts": [],
   "mx": [],

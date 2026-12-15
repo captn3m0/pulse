@@ -10,9 +10,49 @@
     "severity": "LOW"
   },
   {
-    "finding": "Unexpected 503 Service Unavailable @ '/'",
+    "finding": "200 OK ('/')",
     "id": "HTTP_status_code",
-    "severity": "WARN"
+    "severity": "INFO"
+  },
+  {
+    "finding": "geolocation=self",
+    "id": "Permissions-Policy",
+    "severity": "OK"
+  },
+  {
+    "finding": "same-origin",
+    "id": "Referrer-Policy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "nosniff",
+    "id": "X-Content-Type-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "Multiple X-Content-Type-Options headers. Using first header: nosniff",
+    "id": "X-Content-Type-Options_multiple",
+    "severity": "MEDIUM"
+  },
+  {
+    "finding": "SAMEORIGIN",
+    "id": "X-Frame-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "none",
+    "id": "X-Permitted-Cross-Domain-Policies",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1;mode=block",
+    "id": "X-XSS-Protection",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Multiple X-XSS-Protection headers. Using first header: 1;mode=block",
+    "id": "X-XSS-Protection_multiple",
+    "severity": "MEDIUM"
   },
   {
     "finding": "No application banner found",
@@ -25,13 +65,18 @@
     "severity": "INFO"
   },
   {
-    "finding": "No Server banner line in header, interesting!",
+    "finding": "Apache/2.4.62 (Red Hat Enterprise Linux) OpenSSL/3.5.8",
     "id": "banner_server",
     "severity": "INFO"
   },
   {
-    "finding": "--",
-    "id": "security_headers",
-    "severity": "MEDIUM"
+    "finding": "All (1) at '/' marked as HttpOnly",
+    "id": "cookie_httponly",
+    "severity": "OK"
+  },
+  {
+    "finding": "All (1) at '/' marked as secure",
+    "id": "cookie_secure",
+    "severity": "OK"
   }
 ]

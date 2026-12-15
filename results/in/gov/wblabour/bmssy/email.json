@@ -1,6 +1,12 @@
 {
   "dkim": [],
   "dmarc": [],
+  "dmarc_org": {
+    "domain": "wblabour.gov.in",
+    "record": [
+      "v=DMARC1; p=quarantine; fo=1; rua=mailto:pmaster-wlist@wblabour.gov.in; ruf=mailto:pmaster-wlist@wblabour.gov.in"
+    ]
+  },
   "domain": "bmssy.wblabour.gov.in",
   "mta_sts": [],
   "mx": [],

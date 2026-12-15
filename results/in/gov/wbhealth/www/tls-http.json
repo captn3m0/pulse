@@ -1,1 +1,62 @@
-[]
+[
+  {
+    "finding": "default-src 'self'; script-src 'self' 'unsafe-inline' https://translate.google.com https://translate.googleapis.com https://translate-pa.googleapis.com https://translate.gstatic.com https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://fonts.googleapis.com https://translate.googleapis.com https://translate.gstatic.com https://www.gstatic.com; img-src 'self' data: http://www.w3.org/ https://www.google.com https://translate.google.com https://translate.googleapis.com https://translate.gstatic.com https://www.gstatic.com https://fonts.gstatic.com; font-src 'self' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://fonts.gstatic.com; media-src 'self'; frame-src 'self' http://localhost:5161 https://maps.google.com https://www.google.com https://www.wbhealth.gov.in https://translate.google.com; connect-src 'self' https://www.wbhealth.gov.in http://localhost:5161 http://localhost:52880 ws://localhost:52880 ws://localhost:55129 wss://localhost:44390 https://translate.google.com https://translate.googleapis.com https://translate-pa.googleapis.com https://translate.gstatic.com https://www.gstatic.com;",
+    "id": "Content-Security-Policy",
+    "severity": "OK"
+  },
+  {
+    "finding": "No support for HTTP Public Key Pinning",
+    "id": "HPKP",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "HSTS",
+    "severity": "LOW"
+  },
+  {
+    "finding": "200 OK ('/')",
+    "id": "HTTP_status_code",
+    "severity": "INFO"
+  },
+  {
+    "finding": "camera=(self), microphone=(self), geolocation=(self), gyroscope=(self), magnetometer=(self), midi=(self), sync-xhr=(self), fullscreen=(*), payment=(self)",
+    "id": "Permissions-Policy",
+    "severity": "OK"
+  },
+  {
+    "finding": "no-referrer",
+    "id": "Referrer-Policy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "nosniff",
+    "id": "X-Content-Type-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "SAMEORIGIN",
+    "id": "X-Frame-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "1; mode=block",
+    "id": "X-XSS-Protection",
+    "severity": "INFO"
+  },
+  {
+    "finding": "X-Powered-By: ASP.NET",
+    "id": "banner_application",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "banner_reverseproxy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Microsoft-IIS/10.0",
+    "id": "banner_server",
+    "severity": "INFO"
+  }
+]

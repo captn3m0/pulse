@@ -1,6 +1,6 @@
 [
   {
-    "finding": "default-src 'self'; script-src 'self' 'nonce-74c4308400ab2ca2a5ff51597386758d' ; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'self' https://maps.google.com https://www.google.com; frame-src 'self' https://maps.google.com https://www.google.com; base-uri 'self';",
+    "finding": "default-src 'self'; script-src 'self' 'nonce-5a21e867b071d111919e5bce4daf489f' ; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'self' https://maps.google.com https://www.google.com; frame-src 'self' https://maps.google.com https://www.google.com; base-uri 'self';",
     "id": "Content-Security-Policy",
     "severity": "OK"
   },
@@ -28,6 +28,16 @@
     "finding": "200 OK ('/')",
     "id": "HTTP_status_code",
     "severity": "INFO"
+  },
+  {
+    "finding": "HTTP header reply empty",
+    "id": "HTTP_status_code",
+    "severity": "WARN"
+  },
+  {
+    "finding": "No HTTP status code",
+    "id": "HTTP_status_code",
+    "severity": "WARN"
   },
   {
     "finding": "nosniff",

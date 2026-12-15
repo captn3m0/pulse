@@ -10,7 +10,7 @@
     "severity": "LOW"
   },
   {
-    "finding": "200 OK ('/')",
+    "finding": "403 Forbidden ('/')",
     "id": "HTTP_status_code",
     "severity": "INFO"
   },
@@ -35,12 +35,12 @@
     "severity": "INFO"
   },
   {
-    "finding": "All (1) at '/' marked as HttpOnly",
+    "finding": "0/2 at '/' marked as HttpOnly (maybe missed the application)",
     "id": "cookie_httponly",
-    "severity": "OK"
+    "severity": "INFO"
   },
   {
-    "finding": "0/1 at '/' marked as secure",
+    "finding": "0/2 at '/' marked as secure",
     "id": "cookie_secure",
     "severity": "INFO"
   }

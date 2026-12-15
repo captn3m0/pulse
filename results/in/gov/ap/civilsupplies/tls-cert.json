@@ -1,1 +1,157 @@
-[]
+[
+  {
+    "finding": "not checked IP address scan, no domain to query",
+    "id": "DNS_CAArecord",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "OCSP_stapling",
+    "severity": "LOW"
+  },
+  {
+    "finding": "-----BEGIN CERTIFICATE----- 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 -----END CERTIFICATE-----",
+    "id": "cert",
+    "severity": "INFO"
+  },
+  {
+    "finding": "GlobalSign RSA OV SSL CA 2018 (GlobalSign nv-sa from BE)",
+    "id": "cert_caIssuers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "cert_certificatePolicies_EV",
+    "severity": "INFO"
+  },
+  {
+    "finding": "failed (chain incomplete).",
+    "id": "cert_chain_of_trust",
+    "severity": "CRITICAL"
+  },
+  {
+    "finding": "civilsupplies.ap.gov.in",
+    "id": "cert_commonName",
+    "severity": "OK"
+  },
+  {
+    "finding": "civilsupplies.ap.gov.in",
+    "id": "cert_commonName_wo_SNI",
+    "severity": "INFO"
+  },
+  {
+    "finding": "N/A",
+    "id": "cert_compression",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_crlDistributionPoints",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not present",
+    "id": "cert_eTLS",
+    "severity": "INFO"
+  },
+  {
+    "finding": "TLS Web Server Authentication, TLS Web Client Authentication",
+    "id": "cert_extKeyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "certificate has no extended life time according to browser forum",
+    "id": "cert_extlifeSpan",
+    "severity": "OK"
+  },
+  {
+    "finding": "BF981C8938F2096B671EB4757FC436CD04E5DDD8",
+    "id": "cert_fingerprintSHA1",
+    "severity": "INFO"
+  },
+  {
+    "finding": "8BB7EF8D66119320FC241FB206876902B69D56F17D93C903B606F166674C4A50",
+    "id": "cert_fingerprintSHA256",
+    "severity": "INFO"
+  },
+  {
+    "finding": "RSA 2048 bits (exponent is 65537)",
+    "id": "cert_keySize",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Digital Signature, Key Encipherment",
+    "id": "cert_keyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_mustStapleExtension",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2027-01-27 10:06",
+    "id": "cert_notAfter",
+    "severity": "MEDIUM"
+  },
+  {
+    "finding": "2025-12-26 10:06",
+    "id": "cert_notBefore",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1",
+    "id": "cert_numbers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "http://ocsp.globalsign.com/gsrsaovsslca2018",
+    "id": "cert_ocspURL",
+    "severity": "INFO"
+  },
+  {
+    "finding": "7716383A29FE61820A4B4562",
+    "id": "cert_serialNumber",
+    "severity": "INFO"
+  },
+  {
+    "finding": "12",
+    "id": "cert_serialNumberLen",
+    "severity": "INFO"
+  },
+  {
+    "finding": "SHA256 with RSA",
+    "id": "cert_signatureAlgorithm",
+    "severity": "OK"
+  },
+  {
+    "finding": "civilsupplies.ap.gov.in www.civilsupplies.ap.gov.in",
+    "id": "cert_subjectAltName",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Ok via SAN and CN (same w/o SNI)",
+    "id": "cert_trust",
+    "severity": "OK"
+  },
+  {
+    "finding": "yes (certificate extension)",
+    "id": "certificate_transparency",
+    "severity": "OK"
+  },
+  {
+    "finding": "1",
+    "id": "certs_countServer",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "certs_list_ordering_problem",
+    "severity": "INFO"
+  },
+  {
+    "finding": "intermediate certificate(s) is/are ok",
+    "id": "intermediate_cert_badOCSP",
+    "severity": "OK"
+  }
+]
