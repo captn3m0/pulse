@@ -1,0 +1,157 @@
+[
+  {
+    "finding": "not checked IP address scan, no domain to query",
+    "id": "DNS_CAArecord",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "OCSP_stapling",
+    "severity": "INFO"
+  },
+  {
+    "finding": "-----BEGIN CERTIFICATE----- MIIFJzCCBA+gAwIBAgISBZuY8W40X1otxZXM/774A2GFMA0GCSqGSIb3DQEBCwUAMDMxCzAJBgNVBAYTAlVTMRYwFAYDVQQKEw1MZXQncyBFbmNyeXB0MQwwCgYDVQQDEwNZUjEwHhcNMjYwOTE0MDQ1MjQ2WhcNMjYxMjEzMDQ1MjQ1WjAjMSEwHwYDVQQDExhoaWxsY29sbGVnZXRhZHViaS5uaWMuaW4wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDa+rZANpfX8x6f7bedcsBmUI/14iuuVThYSjlzzOf0fP8HBE+Vl0yOwDe8ezny82RZlMWAepmLWPCPZPXS5amx0ZH92ljjQx92yit0fNryQK+9YkhHsPlb9dvGgwa8EzSAzzSLftHfrmw8j/uZnTe2qk7qBunfdlPt1NxXw5BdE1PtYl/WGdnO1NtlyHXMrwWUbhDikvM5bz1m8keCpA0rsjJW/6Ku41poefyv/TlNHYVtF1OTINoScX5Rd3Dqv91vaeb8fT4TwOnE0i4zYnxfH5sptkOiXK2DJmBba3eTNFHLTDB5wRdLAUwmd7eT06M3WpDRFvidwXFhHPLTPGLDAgMBAAGjggJDMIICPzAOBgNVHQ8BAf8EBAMCBaAwEwYDVR0lBAwwCgYIKwYBBQUHAwEwDAYDVR0TAQH/BAIwADAdBgNVHQ4EFgQU7NGvaFwu0zjTiJUERk4VXctThRUwHwYDVR0jBBgwFoAUHy81vkYUgs1Asa55LFV4+vfUaPswMwYIKwYBBQUHAQEEJzAlMCMGCCsGAQUFBzAChhdodHRwOi8veXIxLmkubGVuY3Iub3JnLzBBBgNVHREEOjA4ghhoaWxsY29sbGVnZXRhZHViaS5uaWMuaW6CHHd3dy5oaWxsY29sbGVnZXRhZHViaS5uaWMuaW4wEwYDVR0gBAwwCjAIBgZngQwBAgEwLQYDVR0fBCYwJDAioCCgHoYcaHR0cDovL3lyMS5jLmxlbmNyLm9yZy82LmNybDCCAQwGCisGAQQB1nkCBAIEgf0EgfoA+AB3AMIxfldFGaNF7n843rKQQevHwiFaIr9/1bWtdprZDlLNAAABoJ54QvcAAAQDAEgwRgIhANjO8MfNLXnDzsA3OFwh0Xv07iuUNEXRuNwDnkW6tzSYAiEA3Clz7Xq0VNbsO+WgnuACRKIRovd2bmTcPf4oEElNxf0AfQCoJsvjCsY1EkZTP+Bl8U8Z2W4ZCBPEHdlteQCzEjxVJwAAAaCeeEXEAAgAAAUAMyxrXgQDAEYwRAIgA8to1rnnleHWEiZHRqSkevjwPSHDGmDYZTYmwSXUpU0CIFRxEdT7Re0kglhG97wKRzOtGqnvsW7gMuiJpNSC69ZRMA0GCSqGSIb3DQEBCwUAA4IBAQBk2fbQBE9IMzhD/PjlTLLkB4K3GvkSpX7R3BqYtD+LPIYcAAnWqHYUE7SZBCskisvkExcByqBCxD8flL7iNON1d4uvzrTLmr/krPjK6zUvZ5EmRVW5V5c2DCin+jTwT/Vi56P/SQhzQMHAnwxm1u5WVqyEf49dZ/EOnxo+YsORwbYs7qWKz14KwXhv50JlaXZG5auOhcB4lPGYgqdigoWIbKORC2I1TILxJknjDr7LYmhU+sVr1SdOIVYmuKmPD5xW1+zdJ+klBXGgfDFzqUCu3S/dbl7FMHw+7nI7T9X9bRP3Cn/1hFw1QE4X+uJOMiwZ9c9CNUo2lGez++S189rH -----END CERTIFICATE-----",
+    "id": "cert",
+    "severity": "INFO"
+  },
+  {
+    "finding": "YR1 (Let's Encrypt from US)",
+    "id": "cert_caIssuers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "cert_certificatePolicies_EV",
+    "severity": "INFO"
+  },
+  {
+    "finding": "failed (chain incomplete).",
+    "id": "cert_chain_of_trust",
+    "severity": "CRITICAL"
+  },
+  {
+    "finding": "hillcollegetadubi.nic.in",
+    "id": "cert_commonName",
+    "severity": "OK"
+  },
+  {
+    "finding": "hillcollegetadubi.nic.in",
+    "id": "cert_commonName_wo_SNI",
+    "severity": "INFO"
+  },
+  {
+    "finding": "N/A",
+    "id": "cert_compression",
+    "severity": "INFO"
+  },
+  {
+    "finding": "http://yr1.c.lencr.org/6.crl",
+    "id": "cert_crlDistributionPoints",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not present",
+    "id": "cert_eTLS",
+    "severity": "INFO"
+  },
+  {
+    "finding": "TLS Web Server Authentication",
+    "id": "cert_extKeyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "certificate has no extended life time according to browser forum",
+    "id": "cert_extlifeSpan",
+    "severity": "OK"
+  },
+  {
+    "finding": "647C1F5A0E1E27CF561050CDAFD08C0583262AB3",
+    "id": "cert_fingerprintSHA1",
+    "severity": "INFO"
+  },
+  {
+    "finding": "9885C5FEC1A48DE8157E141C1BF95660287C2002B6F5ECED083907C55F12A0A8",
+    "id": "cert_fingerprintSHA256",
+    "severity": "INFO"
+  },
+  {
+    "finding": "RSA 2048 bits (exponent is 65537)",
+    "id": "cert_keySize",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Digital Signature, Key Encipherment",
+    "id": "cert_keyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_mustStapleExtension",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2026-12-13 04:52",
+    "id": "cert_notAfter",
+    "severity": "CRITICAL"
+  },
+  {
+    "finding": "2026-09-14 04:52",
+    "id": "cert_notBefore",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1",
+    "id": "cert_numbers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_ocspURL",
+    "severity": "INFO"
+  },
+  {
+    "finding": "059B98F16E345F5A2DC595CCFFBEF8036185",
+    "id": "cert_serialNumber",
+    "severity": "INFO"
+  },
+  {
+    "finding": "18",
+    "id": "cert_serialNumberLen",
+    "severity": "INFO"
+  },
+  {
+    "finding": "SHA256 with RSA",
+    "id": "cert_signatureAlgorithm",
+    "severity": "OK"
+  },
+  {
+    "finding": "hillcollegetadubi.nic.in www.hillcollegetadubi.nic.in",
+    "id": "cert_subjectAltName",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Ok via SAN (same w/o SNI)",
+    "id": "cert_trust",
+    "severity": "OK"
+  },
+  {
+    "finding": "yes (certificate extension)",
+    "id": "certificate_transparency",
+    "severity": "OK"
+  },
+  {
+    "finding": "1",
+    "id": "certs_countServer",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "certs_list_ordering_problem",
+    "severity": "INFO"
+  },
+  {
+    "finding": "intermediate certificate(s) is/are ok",
+    "id": "intermediate_cert_badOCSP",
+    "severity": "OK"
+  }
+]

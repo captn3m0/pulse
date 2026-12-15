@@ -1,0 +1,22 @@
+{
+  "dkim": [
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=none; sp=none; rua=mailto:admin@rrcat.gov.in; ruf=mailto:admin@rrcat.gov.in; rf=afrf; pct=100; ri=86400;"
+  ],
+  "domain": "rrcat.gov.in",
+  "mta_sts": [],
+  "mx": [
+    "mx1.rrcat.gov.in"
+  ],
+  "spf": [
+    "v=spf1 ip4:117.240.114.80/28 ip4:14.139.63.176/28 ip4:117.240.185.80/28 -all"
+  ],
+  "tls_rpt": []
+}

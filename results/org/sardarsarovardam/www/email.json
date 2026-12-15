@@ -1,0 +1,24 @@
+{
+  "dkim": [
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "mail",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; pct=100; rua=mailto:server-team@qlc.in"
+  ],
+  "domain": "sardarsarovardam.org",
+  "mta_sts": [],
+  "mx": [
+    "mail1.qlc.co.in",
+    "mail2.qlc.co.in",
+    "mail3.qlc.co.in"
+  ],
+  "spf": [
+    "v=spf1 redirect=spf.qlc.co.in"
+  ],
+  "tls_rpt": []
+}

@@ -1,6 +1,12 @@
 {
   "dkim": [],
   "dmarc": [],
+  "dmarc_org": {
+    "domain": "qci.org.in",
+    "record": [
+      "v=DMARC1; p=reject; adkim=s; aspf=r; sp=quarantine; fo=1; ri=633600;rua=mailto:dmarc@qci.org.in; ruf=mailto:dmarc@qci.org.in"
+    ]
+  },
   "domain": "nbqp.qci.org.in",
   "mta_sts": [],
   "mx": [],

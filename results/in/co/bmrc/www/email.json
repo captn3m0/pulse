@@ -1,0 +1,37 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "mail",
+      "type": "rsa"
+    },
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "s1",
+      "type": "rsa"
+    },
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "s2",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; pct=100; fo=1; rua=mailto:1614-685-0725@asdmhw.com,mailto:dmarcnotify@renascentbs.co.in; ruf=mailto:1614-685-0725-f@asdmhw.com,mailto:dmarcnotify@renascentbs.co.in;"
+  ],
+  "domain": "bmrc.co.in",
+  "mta_sts": [],
+  "mx": [
+    "filter10.antispamcloud.com",
+    "filter20.antispamcloud.com",
+    "filter30.antispamcloud.com",
+    "filter40.antispamcloud.com"
+  ],
+  "spf": [
+    "v=spf1 mx a:spf1.naivedayam.com a:spf2.naivedayam.com include:sendgrid.net ~all"
+  ],
+  "tls_rpt": []
+}

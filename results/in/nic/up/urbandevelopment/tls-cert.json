@@ -1,0 +1,157 @@
+[
+  {
+    "finding": "not checked IP address scan, no domain to query",
+    "id": "DNS_CAArecord",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "OCSP_stapling",
+    "severity": "LOW"
+  },
+  {
+    "finding": "-----BEGIN CERTIFICATE----- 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 -----END CERTIFICATE-----",
+    "id": "cert",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Sectigo Public Server Authentication CA DV R36 (Sectigo Limited from GB)",
+    "id": "cert_caIssuers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "cert_certificatePolicies_EV",
+    "severity": "INFO"
+  },
+  {
+    "finding": "failed (chain incomplete).",
+    "id": "cert_chain_of_trust",
+    "severity": "CRITICAL"
+  },
+  {
+    "finding": "urbandevelopment.up.nic.in",
+    "id": "cert_commonName",
+    "severity": "OK"
+  },
+  {
+    "finding": "urbandevelopment.up.nic.in",
+    "id": "cert_commonName_wo_SNI",
+    "severity": "INFO"
+  },
+  {
+    "finding": "N/A",
+    "id": "cert_compression",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_crlDistributionPoints",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not present",
+    "id": "cert_eTLS",
+    "severity": "INFO"
+  },
+  {
+    "finding": "TLS Web Server Authentication, TLS Web Client Authentication",
+    "id": "cert_extKeyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "certificate has no extended life time according to browser forum",
+    "id": "cert_extlifeSpan",
+    "severity": "OK"
+  },
+  {
+    "finding": "144415680C1386B81576FF80D760049837E3E8C2",
+    "id": "cert_fingerprintSHA1",
+    "severity": "INFO"
+  },
+  {
+    "finding": "86268F933CD09B24DB31614F2C3794DF5734DC0FD4920C6750B236F6C57C2332",
+    "id": "cert_fingerprintSHA256",
+    "severity": "INFO"
+  },
+  {
+    "finding": "RSA 2048 bits (exponent is 65537)",
+    "id": "cert_keySize",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Digital Signature, Key Encipherment",
+    "id": "cert_keyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_mustStapleExtension",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2027-06-20 23:59",
+    "id": "cert_notAfter",
+    "severity": "OK"
+  },
+  {
+    "finding": "2026-12-04 00:00",
+    "id": "cert_notBefore",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1",
+    "id": "cert_numbers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "http://ocsp.sectigo.com",
+    "id": "cert_ocspURL",
+    "severity": "INFO"
+  },
+  {
+    "finding": "6E4F99F73B5622BADC8085E4DA8A3418",
+    "id": "cert_serialNumber",
+    "severity": "INFO"
+  },
+  {
+    "finding": "16",
+    "id": "cert_serialNumberLen",
+    "severity": "INFO"
+  },
+  {
+    "finding": "SHA256 with RSA",
+    "id": "cert_signatureAlgorithm",
+    "severity": "OK"
+  },
+  {
+    "finding": "urbandevelopment.up.nic.in www.urbandevelopment.up.nic.in",
+    "id": "cert_subjectAltName",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Ok via SAN and CN (same w/o SNI)",
+    "id": "cert_trust",
+    "severity": "OK"
+  },
+  {
+    "finding": "yes (certificate extension)",
+    "id": "certificate_transparency",
+    "severity": "OK"
+  },
+  {
+    "finding": "1",
+    "id": "certs_countServer",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "certs_list_ordering_problem",
+    "severity": "INFO"
+  },
+  {
+    "finding": "intermediate certificate(s) is/are ok",
+    "id": "intermediate_cert_badOCSP",
+    "severity": "OK"
+  }
+]

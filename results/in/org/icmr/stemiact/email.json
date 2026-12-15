@@ -1,6 +1,12 @@
 {
   "dkim": [],
   "dmarc": [],
+  "dmarc_org": {
+    "domain": "icmr.org.in",
+    "record": [
+      "v=DMARC1; p=quarantine; rua=mailto:admin@icmr.org.in; adkim=r; aspf=r"
+    ]
+  },
   "domain": "stemiact.icmr.org.in",
   "mta_sts": [],
   "mx": [],

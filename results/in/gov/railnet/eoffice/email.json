@@ -1,6 +1,12 @@
 {
   "dkim": [],
   "dmarc": [],
+  "dmarc_org": {
+    "domain": "railnet.gov.in",
+    "record": [
+      "v=DMARC1; p=reject; fo=1; rua=mailto:pmaster-wlist@railnet.gov.in; ruf=mailto:pmaster-wlist@railnet.gov.in"
+    ]
+  },
   "domain": "eoffice.railnet.gov.in",
   "mta_sts": [],
   "mx": [],

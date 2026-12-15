@@ -1,0 +1,34 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    },
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "s1",
+      "type": "rsa"
+    },
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "s2",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=reject; rua=mailto:7b0a56ab@mxtoolbox.dmarc-report.com; ruf=mailto:7b0a56ab@forensics.dmarc-report.com; fo=1; pct=100"
+  ],
+  "domain": "kspcdic.com",
+  "mta_sts": [],
+  "mx": [
+    "mail.kspcdic.com"
+  ],
+  "spf": [
+    "v=spf1 +a +mx +ip4:103.57.125.55 ~all"
+  ],
+  "tls_rpt": []
+}

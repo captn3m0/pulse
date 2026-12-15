@@ -1,0 +1,28 @@
+{
+  "dkim": [
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "selector1",
+      "type": "rsa"
+    },
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "s1024",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; rua=mailto:divya.h@vocport.gov.in; ruf=mailto:divya.h@vocport.gov.in; fo=1; pct=50"
+  ],
+  "domain": "vocport.gov.in",
+  "mta_sts": [],
+  "mx": [
+    "vocport-gov-in.mail.protection.outlook.com"
+  ],
+  "spf": [
+    "v=spf1 include:spf.protection.outlook.com -all"
+  ],
+  "tls_rpt": []
+}

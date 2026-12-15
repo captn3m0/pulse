@@ -1,6 +1,12 @@
 {
   "dkim": [],
   "dmarc": [],
+  "dmarc_org": {
+    "domain": "tn.nic.in",
+    "record": [
+      "v=DMARC1; p=quarantine; fo=1; rua=mailto:pmaster-wlist@tn.nic.in; ruf=mailto:pmaster-wlist@tn.nic.in"
+    ]
+  },
   "domain": "coimbatore.tn.nic.in",
   "mta_sts": [],
   "mx": [],

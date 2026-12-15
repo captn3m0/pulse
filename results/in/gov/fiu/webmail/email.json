@@ -1,6 +1,12 @@
 {
   "dkim": [],
   "dmarc": [],
+  "dmarc_org": {
+    "domain": "fiu.gov.in",
+    "record": [
+      "v=DMARC1; p=quarantine; rua=mailto:helpdesk@fiu.gov.in; ruf=mailto:helpdesk@fiu.gov.in;"
+    ]
+  },
   "domain": "webmail.fiu.gov.in",
   "mta_sts": [],
   "mx": [],

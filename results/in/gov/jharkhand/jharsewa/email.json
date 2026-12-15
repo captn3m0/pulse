@@ -1,6 +1,12 @@
 {
   "dkim": [],
   "dmarc": [],
+  "dmarc_org": {
+    "domain": "jharkhand.gov.in",
+    "record": [
+      "v=DMARC1; p=quarantine; rua=mailto:admin@jharkhand.gov.in; ruf=mailto:admin@jharkhand.gov.in"
+    ]
+  },
   "domain": "jharsewa.jharkhand.gov.in",
   "mta_sts": [],
   "mx": [],

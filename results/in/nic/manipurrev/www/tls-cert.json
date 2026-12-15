@@ -1,0 +1,157 @@
+[
+  {
+    "finding": "not checked IP address scan, no domain to query",
+    "id": "DNS_CAArecord",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "OCSP_stapling",
+    "severity": "INFO"
+  },
+  {
+    "finding": "-----BEGIN CERTIFICATE----- MIIFFDCCA/ygAwIBAgISBVdNoTXxSVhn5/VuflewFGeYMA0GCSqGSIb3DQEBCwUAMDMxCzAJBgNVBAYTAlVTMRYwFAYDVQQKEw1MZXQncyBFbmNyeXB0MQwwCgYDVQQDEwNZUjEwHhcNMjYxMDI4MDUyNzIxWhcNMjcwMTI2MDUyNzIwWjAcMRowGAYDVQQDExFtYW5pcHVycmV2Lm5pYy5pbjCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAMSVG4wxMN8mFU16ME7IKzGCMpa+OB054AVZGipzdIlCbN3rFrdWglbPandf8YwKSbK3SBFUcC8JG05xIeQH8F0xZobn5xzjsLSR/LpK4IlrmMdMkBfYuzT0yulquk33dSsax6rGqedTFFG6Aupak3DvERRlmbVmwOmvKFXNzd7EsBLcj+8nKwJy4iS6Q80/+fhNasHB24iBMgvHFhC22jHMTKsb6Tblk82b6GDE8vqIcW1m6Jr6ANzCaeccVYSd6Wa0XHm0N3GHa0xSCgXy6RSLUuWqodTrl+sTeWXSboguaqzhZOHBQKRWSVGq+jEq+wZ6uZMVthhryQFlOZ5Heh8CAwEAAaOCAjcwggIzMA4GA1UdDwEB/wQEAwIFoDATBgNVHSUEDDAKBggrBgEFBQcDATAMBgNVHRMBAf8EAjAAMB0GA1UdDgQWBBSHR67igZBxmu4m+PLI51YI3zp8nTAfBgNVHSMEGDAWgBQfLzW+RhSCzUCxrnksVXj699Ro+zAzBggrBgEFBQcBAQQnMCUwIwYIKwYBBQUHMAKGF2h0dHA6Ly95cjEuaS5sZW5jci5vcmcvMDMGA1UdEQQsMCqCEW1hbmlwdXJyZXYubmljLmlughV3d3cubWFuaXB1cnJldi5uaWMuaW4wEwYDVR0gBAwwCjAIBgZngQwBAgEwLgYDVR0fBCcwJTAjoCGgH4YdaHR0cDovL3lyMS5jLmxlbmNyLm9yZy8yNS5jcmwwggENBgorBgEEAdZ5AgQCBIH+BIH7APkAdwAcn2gs6frwRWlQ+BuWiofd2zIQ2EzmyLLjglJKxM9ZnwAAAaGBL7uHAAAEAwBIMEYCIQC0bF/cjbVnHfI4lD6BD0Sx63AmOfhe9cYs7lz8+LbpYQIhAMqMc8aVg1oFXy4jrCn/SJ71uJ7VMO94+1UjAhLGgGZaAH4AooEAGHNOF24dR+CVQPOBulRml81jqENQcW64CU7a8Q0AAAGhgS+91wAIAAAFADBHilcEAwBHMEUCIQCRZ9kNU2k7E9skXwpC6DNtsckbgsnI7hk7K184Lv3uxAIgN3y9ozIwkYD91uchlqXZ2NtRjfVbqT4R+ovI5PrafN0wDQYJKoZIhvcNAQELBQADggEBADMkXhRYpRHPEFMkN1KbJKQyQjEF932VblUbAa+dlVHQw5kd9cibgXpnmnvx53xcFbAsLV8gV59fszw/0bbdrhbqxPNKjYykhgj1oHhzn2q64jCz8JLe+8e/xMkLxJPVh7uj1Efkzkp7sDaR+eqNgpZM+oNSqE35/DPoRgFnMeMevgTAwBGMD3kMBOpLwCCJUqaOye+MAgQhRqYZBx4L/GTOstMK6oUJ3lX9thH8iztmLJ1irY5GqkSnjpMPfIO+xwBOSIaGowE9CA4vXoe+TcG4rpApvcF2NpovscAwhyrB4DPFR9zyn2Z2t7NANe0v9yhXGLPi8rE7Sj1GPitlrKw= -----END CERTIFICATE-----",
+    "id": "cert",
+    "severity": "INFO"
+  },
+  {
+    "finding": "YR1 (Let's Encrypt from US)",
+    "id": "cert_caIssuers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "cert_certificatePolicies_EV",
+    "severity": "INFO"
+  },
+  {
+    "finding": "failed (chain incomplete).",
+    "id": "cert_chain_of_trust",
+    "severity": "CRITICAL"
+  },
+  {
+    "finding": "manipurrev.nic.in",
+    "id": "cert_commonName",
+    "severity": "OK"
+  },
+  {
+    "finding": "manipurrev.nic.in",
+    "id": "cert_commonName_wo_SNI",
+    "severity": "INFO"
+  },
+  {
+    "finding": "N/A",
+    "id": "cert_compression",
+    "severity": "INFO"
+  },
+  {
+    "finding": "http://yr1.c.lencr.org/25.crl",
+    "id": "cert_crlDistributionPoints",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not present",
+    "id": "cert_eTLS",
+    "severity": "INFO"
+  },
+  {
+    "finding": "TLS Web Server Authentication",
+    "id": "cert_extKeyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "certificate has no extended life time according to browser forum",
+    "id": "cert_extlifeSpan",
+    "severity": "OK"
+  },
+  {
+    "finding": "B51403DBBC91F889B0CF38597962B9D80A4F3E95",
+    "id": "cert_fingerprintSHA1",
+    "severity": "INFO"
+  },
+  {
+    "finding": "D45F273932B180BABC5D86CD514AE3957D6EB13D5AC874BDDEAC44677AC459F7",
+    "id": "cert_fingerprintSHA256",
+    "severity": "INFO"
+  },
+  {
+    "finding": "RSA 2048 bits (exponent is 65537)",
+    "id": "cert_keySize",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Digital Signature, Key Encipherment",
+    "id": "cert_keyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_mustStapleExtension",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2027-01-26 05:27",
+    "id": "cert_notAfter",
+    "severity": "OK"
+  },
+  {
+    "finding": "2026-10-28 05:27",
+    "id": "cert_notBefore",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1",
+    "id": "cert_numbers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_ocspURL",
+    "severity": "INFO"
+  },
+  {
+    "finding": "05574DA135F1495867E7F56E7E57B0146798",
+    "id": "cert_serialNumber",
+    "severity": "INFO"
+  },
+  {
+    "finding": "18",
+    "id": "cert_serialNumberLen",
+    "severity": "INFO"
+  },
+  {
+    "finding": "SHA256 with RSA",
+    "id": "cert_signatureAlgorithm",
+    "severity": "OK"
+  },
+  {
+    "finding": "manipurrev.nic.in www.manipurrev.nic.in",
+    "id": "cert_subjectAltName",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Ok via SAN (same w/o SNI)",
+    "id": "cert_trust",
+    "severity": "OK"
+  },
+  {
+    "finding": "yes (certificate extension)",
+    "id": "certificate_transparency",
+    "severity": "OK"
+  },
+  {
+    "finding": "1",
+    "id": "certs_countServer",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "certs_list_ordering_problem",
+    "severity": "INFO"
+  },
+  {
+    "finding": "intermediate certificate(s) is/are ok",
+    "id": "intermediate_cert_badOCSP",
+    "severity": "OK"
+  }
+]

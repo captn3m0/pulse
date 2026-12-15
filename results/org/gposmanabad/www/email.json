@@ -1,0 +1,15 @@
+{
+  "dkim": [],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; adkim=s; aspf=s"
+  ],
+  "domain": "gposmanabad.org",
+  "mta_sts": [],
+  "mx": [
+    "mail.gposmanabad.org"
+  ],
+  "spf": [
+    "v=spf1 +a +mx +a:server.happy-visitors.com -all"
+  ],
+  "tls_rpt": []
+}

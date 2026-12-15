@@ -1,0 +1,22 @@
+{
+  "dkim": [
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "dkim",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=none"
+  ],
+  "domain": "capekerala.org",
+  "mta_sts": [],
+  "mx": [
+    "mx.asianetindia.com"
+  ],
+  "spf": [
+    "v=spf1 +a +mx +ip4:202.88.241.249 +ip4:202.88.241.251 +ip4:202.88.241.248 ~all"
+  ],
+  "tls_rpt": []
+}

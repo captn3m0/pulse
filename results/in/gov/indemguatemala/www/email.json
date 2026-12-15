@@ -1,0 +1,21 @@
+{
+  "dkim": [
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "email",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [],
+  "domain": "indemguatemala.gov.in",
+  "mta_sts": [],
+  "mx": [
+    "mxa.eu.mailgun.org",
+    "mxb.eu.mailgun.org"
+  ],
+  "spf": [
+    "v=spf1 include:mailgun.org ~all"
+  ],
+  "tls_rpt": []
+}

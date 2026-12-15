@@ -1,0 +1,22 @@
+{
+  "dkim": [
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "zmail",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [],
+  "domain": "rims.edu.in",
+  "mta_sts": [],
+  "mx": [
+    "mx.mgovcloud.in",
+    "mx2.mgovcloud.in",
+    "mx3.mgovcloud.in"
+  ],
+  "spf": [
+    "v=spf1 a mx ip4:103.24.200.145 ip4:103.24.200.131 ip4:103.24.200.139 ip4:103.24.200.138 ip4:103.24.200.149 include:mgovcloud.in ~all"
+  ],
+  "tls_rpt": []
+}

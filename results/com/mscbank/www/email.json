@@ -1,0 +1,15 @@
+{
+  "dkim": [],
+  "dmarc": [
+    "v=DMARC1;p=quarantine;rua=mailto:admin@mscbank.com;pct=100;ruf=mailto:admin@mscbank.com;fo=0:d:s;aspf=r;adkim=r;"
+  ],
+  "domain": "mscbank.com",
+  "mta_sts": [],
+  "mx": [
+    "mscbank-com.mail.protection.outlook.com"
+  ],
+  "spf": [
+    "v=spf1 include:spf.protection.outlook.com -all"
+  ],
+  "tls_rpt": []
+}

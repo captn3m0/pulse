@@ -1,0 +1,22 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "mail",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; rua=mailto:dmarc@harcobank.org.in; ruf=mailto:dmarc@harcobank.org.in; pct=100; sp=quarantine"
+  ],
+  "domain": "harcobank.org.in",
+  "mta_sts": [],
+  "mx": [
+    "mail.rediffmailpro.com"
+  ],
+  "spf": [
+    "v=spf1 redirect=_spf.rediffmailpro.com"
+  ],
+  "tls_rpt": []
+}
