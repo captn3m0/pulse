@@ -1,6 +1,12 @@
 {
   "dkim": [],
   "dmarc": [],
+  "dmarc_org": {
+    "domain": "cochinshipyard.co.in",
+    "record": [
+      "v=DMARC1; p=reject; rua=mailto:binijoseph@cochinshipyard.in; ruf=mailto:binijoseph@cochinshipyard.in; fo=1; rf=afrf;"
+    ]
+  },
   "domain": "mail.cochinshipyard.co.in",
   "mta_sts": [],
   "mx": [],

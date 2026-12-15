@@ -1,12 +1,22 @@
 [
   {
+    "finding": "no resource record found",
+    "id": "DNS_HTTPS_rrecord",
+    "severity": "INFO"
+  },
+  {
     "finding": "none",
     "id": "clientAuth",
     "severity": "INFO"
   },
   {
-    "finding": "Couldn't determine service, skipping all HTTP checks",
+    "finding": "Client problem, shouldn't happen: Host certificate found but we can't continue with 'server defaults'.",
+    "id": "scanProblem",
+    "severity": "WARN"
+  },
+  {
+    "finding": "HTTP",
     "id": "service",
-    "severity": "DEBUG"
+    "severity": "INFO"
   }
 ]

@@ -40,6 +40,11 @@
     "severity": "INFO"
   },
   {
+    "finding": "N/A",
+    "id": "cert_compression",
+    "severity": "INFO"
+  },
+  {
     "finding": "http://crl3.digicert.com/RapidSSLG5TLSRSA4096SHA3842022CA1.crl http://crl4.digicert.com/RapidSSLG5TLSRSA4096SHA3842022CA1.crl",
     "id": "cert_crlDistributionPoints",
     "severity": "INFO"
@@ -133,11 +138,6 @@
     "finding": "trust is via wildcard",
     "id": "cert_trust_wildcard",
     "severity": "LOW"
-  },
-  {
-    "finding": "none",
-    "id": "certificate_compression",
-    "severity": "INFO"
   },
   {
     "finding": "yes (certificate extension)",

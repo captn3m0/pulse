@@ -25,9 +25,9 @@
     "severity": "OK"
   },
   {
-    "finding": "Unexpected 503 Service Unavailable @ '/'",
+    "finding": "200 OK ('/')",
     "id": "HTTP_status_code",
-    "severity": "WARN"
+    "severity": "INFO"
   },
   {
     "finding": "accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(),fullscreen=()",
@@ -65,8 +65,18 @@
     "severity": "INFO"
   },
   {
-    "finding": "No Server banner line in header, interesting!",
+    "finding": "Server banner is empty",
     "id": "banner_server",
     "severity": "INFO"
+  },
+  {
+    "finding": "All (3) at '/' marked as HttpOnly",
+    "id": "cookie_httponly",
+    "severity": "OK"
+  },
+  {
+    "finding": "All (3) at '/' marked as secure",
+    "id": "cookie_secure",
+    "severity": "OK"
   }
 ]

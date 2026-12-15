@@ -55,14 +55,14 @@
     "severity": "INFO"
   },
   {
-    "finding": "(none)",
+    "finding": "'server name/#0' 'application layer protocol negotiation/#16' 'extended main secret/#23' 'renegotiation info/#65281'",
     "id": "TLS_extensions",
     "severity": "INFO"
   },
   {
-    "finding": "No extended main secret extension, violates RFC 7627/9325 & may cause connection problems",
+    "finding": "Extended main secret extension detected",
     "id": "TLS_misses_extension_23",
-    "severity": "MEDIUM"
+    "severity": "INFO"
   },
   {
     "finding": "no -- no lifetime advertised",

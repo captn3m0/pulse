@@ -25,9 +25,9 @@
     "severity": "OK"
   },
   {
-    "finding": "Unexpected 500 Service unavailable (with message) @ '/'",
+    "finding": "200 OK ('/')",
     "id": "HTTP_status_code",
-    "severity": "WARN"
+    "severity": "INFO"
   },
   {
     "finding": "strict-origin",
@@ -65,7 +65,7 @@
     "severity": "INFO"
   },
   {
-    "finding": "All (1) at '/' marked as HttpOnly (maybe missed the application)",
+    "finding": "All (1) at '/' marked as HttpOnly",
     "id": "cookie_httponly",
     "severity": "OK"
   },
