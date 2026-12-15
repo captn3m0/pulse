@@ -58,15 +58,18 @@ def mail_page(raws, rows, page, site_cell):
 
     def hosted(p):
         # Documented provider location, else the countries its MX servers geolocate to, most common first.
-        places = Counter()
+        places, documented = Counter(), Counter()
         for d, mx in mx_of.items():
             for m in mx:
                 if provider(m, d) != p:
                     continue
                 loc = mail_location(m)
                 if loc:
-                    return escape(where.country(loc)) + f' <small>{t("mail.documented")}</small>'
-                places.update({e["cc"] for e in where.ASN.get(m.rstrip(".").lower(), []) if e.get("cc") and not e.get("private")})
+                    documented[loc] += 1
+                else:
+                    places.update({e["cc"] for e in where.ASN.get(m.rstrip(".").lower(), []) if e.get("cc") and not e.get("private")})
+        if documented:
+            return escape(", ".join(where.country(c) for c, _ in documented.most_common())) + f' <small>{t("mail.documented")}</small>'
         return escape(", ".join(where.country(c) for c, _ in places.most_common(3))) or "–"
 
     def rep(d):

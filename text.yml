@@ -7,7 +7,8 @@ site:
     [About](/about/) · [CA chains](/meta/ca/) · [CAA](/meta/caa/) ·
     [Bad keys](/meta/badkeys/) · [Mail](/meta/mail/) ·
     [Geofencing](/meta/geofencing/) · [Registrars](/meta/registrar/) ·
-    [Hosting](/meta/geo/) · [Networks](/meta/asn/)
+    [Hosting](/meta/geo/) · [Networks](/meta/asn/) ·
+    IP geolocation by [DB-IP](https://db-ip.com) (CC BY 4.0)
 
 common:
   filter_hosts: Search for a government website
@@ -148,7 +149,8 @@ hosting:
   mail_note: >
     For large providers this uses where the provider documents keeping mail for Indian customers: Zoho
     mGovCloud, NIC, Rediffmail Pro and Microsoft 365 (tenants signed up in India) in India; Google
-    Workspace (data regions only offer the US and EU) and Hostinger (France and Germany) outside it.
+    Workspace (no India data region; it offers only the US and EU) and Hostinger (France and Germany)
+    outside it.
     Every other domain is placed by geolocating its MX servers' addresses. A site or domain with
     addresses in several countries is counted under each.
   where: Hosted in
@@ -317,7 +319,7 @@ signals:
       unregistered: Domain unregistered
   cert-expiring:
     label: Certificate expiring
-    note: certificates overdue for renewal (7 days left, or the last sixth of a short-lived certificate).
+    note: certificates expiring in 7 days (6-day certificates are skipped, as a scan days old cannot see their renewal).
     why: Unless it is renewed in time, browsers will block the site.
     column: Expires
     badge:

@@ -1,18 +1,13 @@
-"""Where mail providers keep Indian customers' mail, and which networks are anycast CDNs. No dependencies."""
+"""Where mail providers keep Indian customers' mail (sources in text.yml hosting.mail_note), and anycast CDNs."""
 
-# MX host suffix -> country where the provider documents storing mail for Indian customers; longest suffix wins.
-# Providers missing here are placed by geolocating their MX addresses instead.
+# MX host suffix -> documented mail location; the longest suffix wins. Others are placed by MX geolocation.
 MAIL_LOCATION = {
-    "mgovcloud.in": "IN",  # Zoho for NIC: primary and DR data centres in India
-    "zoho.in": "IN", "zoho.com": "US", "zoho.eu": "EU",  # Zoho serves each region from its own data centres
-    "nic.in": "IN", "cdot.in": "IN", "bsnl.in": "IN", "sify.net": "IN",
-    "rediffmailpro.com": "IN",
-    "outlook.com": "IN",  # Microsoft 365 tenants signed up in India keep Exchange data at rest in India
-    "google.com": "US", "googlemail.com": "US",  # Workspace data regions offer only the US and EU
-    "hostinger.com": "EU", "hostinger.in": "EU",  # Hostinger Mail stores mailboxes in France and Germany
+    "mgovcloud.in": "IN", "zoho.in": "IN", "zoho.com": "US", "zoho.eu": "EU",
+    "nic.in": "IN", "cdot.in": "IN", "bsnl.in": "IN", "sify.net": "IN", "rediffmailpro.com": "IN",
+    "outlook.com": "IN", "google.com": "GLOBAL", "googlemail.com": "GLOBAL",
+    "hostinger.com": "EU", "hostinger.in": "EU",
 }
 
-# Anycast CDNs: an address answers from the edge nearest the visitor, so it has no single country.
 CDN_ASNS = {
     13335: "Cloudflare", 209242: "Cloudflare", 20940: "Akamai", 16625: "Akamai", 54113: "Fastly",
     30148: "Sucuri", 19551: "Imperva", 60068: "CDN77", 15169: "Google",

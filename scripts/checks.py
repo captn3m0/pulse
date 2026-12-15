@@ -81,24 +81,35 @@ def cert_days_left(r, now=None):
     return min(left) if left else None
 
 
-def cert_expiring(r, now=None):
-    """Days left on a leaf certificate overdue for renewal, or None.
+SHORT_LIVED = 10
 
-    Due means at most a sixth of its lifetime left, capped at 7 days, so a 90-day certificate is flagged
-    at 7 days but a 6-day certificate only on its last day, after a renewal at half-life was missed.
-    """
-    now = now or datetime.now(timezone.utc)
-    when = lambda t: datetime.strptime(t["finding"], "%Y-%m-%d %H:%M").replace(tzinfo=timezone.utc)
+
+def _leaf_certs(r):
+    """(notAfter item, lifetime in days or None) per served leaf certificate."""
+    when = lambda t: datetime.strptime(t["finding"], "%Y-%m-%d %H:%M")
     start = {t["id"].replace("cert_notBefore", ""): t for t in items(r, "cert_notBefore")}
-    due = []
     for t in items(r, "cert_notAfter"):
         b = start.get(t["id"].replace("cert_notAfter", ""))
         try:
-            end, life = when(t), (when(t) - when(b)).days if b else 90
+            yield t, (when(t) - when(b)).days if b else None
+        except ValueError:
+            yield t, None
+
+
+def cert_expiring(r, now=None):
+    """Days left on a leaf certificate expiring within 7 days, or None.
+
+    Certificates living SHORT_LIVED days or less (6-day ACME certificates) are skipped: a snapshot days old
+    cannot tell whether they were renewed since.
+    """
+    now = now or datetime.now(timezone.utc)
+    due = []
+    for t, life in _leaf_certs(r):
+        try:
+            left = (datetime.strptime(t["finding"], "%Y-%m-%d %H:%M").replace(tzinfo=timezone.utc) - now).days
         except ValueError:
             continue
-        left = (end - now).days
-        if 0 <= left <= min(7, life / 6):
+        if 0 <= left <= 7 and not (life is not None and life <= SHORT_LIVED):
             due.append(left)
     return min(due) if due else None
 
@@ -106,9 +117,9 @@ def cert_expiring(r, now=None):
 def cert_problem(r, now=None):
     """'' if browsers accept the certificate, else 'expired ...', 'untrusted: ...' or 'hostname mismatch'."""
     now = now or datetime.now(timezone.utc)
-    for t in items(r, "cert_notAfter"):
+    for t, life in _leaf_certs(r):
         d = _ago(t["finding"], now)
-        if d is not None:
+        if d is not None and not (life is not None and life <= SHORT_LIVED):
             return f"expired {d} days ago ({t['finding'][:10]})"
     for t in items(r, "intermediate_cert_notAfter"):
         d = _ago(t["finding"], now)

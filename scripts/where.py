@@ -13,6 +13,7 @@ NAMES = {
     "FR": "France", "NL": "Netherlands", "SG": "Singapore", "JP": "Japan", "CA": "Canada", "AU": "Australia",
     "LT": "Lithuania", "HK": "Hong Kong", "ID": "Indonesia", "PH": "Philippines", "RU": "Russia", "SE": "Sweden",
     "FI": "Finland", "BE": "Belgium", "BG": "Bulgaria", "AT": "Austria", "IE": "Ireland", "IL": "Israel",
+    "GLOBAL": "Google (global, no India region)",
 }
 ASN = {}
 
@@ -32,6 +33,7 @@ def country(cc):
 
 
 def classify(places):
+    places = places - {"??"}  # an address DB-IP cannot place is neither India nor abroad
     if not places:
         return None
     return "india" if places == {"IN"} else "abroad" if "IN" not in places else "mixed"
