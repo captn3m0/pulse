@@ -1,6 +1,12 @@
 {
   "dkim": [],
   "dmarc": [],
+  "dmarc_org": {
+    "domain": "cg.nic.in",
+    "record": [
+      "v=DMARC1; p=quarantine; fo=1; rua=mailto:pmaster-wlist@cg.nic.in; ruf=mailto:pmaster-wlist@cg.nic.in"
+    ]
+  },
   "domain": "eduportal.cg.nic.in",
   "mta_sts": [],
   "mx": [

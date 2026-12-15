@@ -1,17 +1,7 @@
 [
   {
-    "finding": "no-cache, no-store,no-store, no-cache, must-revalidate",
-    "id": "Cache-Control",
-    "severity": "INFO"
-  },
-  {
     "finding": "no resource record found",
     "id": "DNS_HTTPS_rrecord",
-    "severity": "INFO"
-  },
-  {
-    "finding": "no-cache,no-cache",
-    "id": "Pragma",
     "severity": "INFO"
   },
   {
@@ -21,6 +11,11 @@
   },
   {
     "finding": "Client problem: No server certificate could be retrieved. Thus we can't continue with 'server defaults'.",
+    "id": "scanProblem",
+    "severity": "WARN"
+  },
+  {
+    "finding": "HTTP header was repeatedly zero.",
     "id": "scanProblem",
     "severity": "WARN"
   },

@@ -1,6 +1,12 @@
 {
   "dkim": [],
   "dmarc": [],
+  "dmarc_org": {
+    "domain": "esic.gov.in",
+    "record": [
+      "v=DMARC1; p=quarantine; fo=1; rua=mailto:pmaster-rua@esic.gov.in; ruf=mailto:pmaster-ruf@esic.gov.in"
+    ]
+  },
   "domain": "pgimsrmumbai.esic.gov.in",
   "mta_sts": [],
   "mx": [],

@@ -1,6 +1,12 @@
 {
   "dkim": [],
   "dmarc": [],
+  "dmarc_org": {
+    "domain": "msme.gov.in",
+    "record": [
+      "v=DMARC1; p=quarantine; fo=1; rua=mailto:pmaster-rua@msme.gov.in; ruf=mailto:pmaster-ruf@msme.gov.in"
+    ]
+  },
   "domain": "samadhaan.msme.gov.in",
   "mta_sts": [],
   "mx": [],

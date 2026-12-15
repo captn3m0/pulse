@@ -25,7 +25,7 @@
     "severity": "OK"
   },
   {
-    "finding": "403 Forbidden ('/')",
+    "finding": "200 OK ('/')",
     "id": "HTTP_status_code",
     "severity": "INFO"
   },
@@ -35,9 +35,24 @@
     "severity": "OK"
   },
   {
+    "finding": "strict-origin-when-cross-origin",
+    "id": "Referrer-Policy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "nosniff",
+    "id": "X-Content-Type-Options",
+    "severity": "OK"
+  },
+  {
     "finding": "SAMEORIGIN",
     "id": "X-Frame-Options",
     "severity": "OK"
+  },
+  {
+    "finding": "1; mode=block",
+    "id": "X-XSS-Protection",
+    "severity": "INFO"
   },
   {
     "finding": "No application banner found",

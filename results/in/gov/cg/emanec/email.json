@@ -1,6 +1,12 @@
 {
   "dkim": [],
   "dmarc": [],
+  "dmarc_org": {
+    "domain": "cg.gov.in",
+    "record": [
+      "v=DMARC1; p=quarantine; fo=1; rua=mailto:pmaster-wlist@cg.gov.in; ruf=mailto:pmaster-wlist@cg.gov.in"
+    ]
+  },
   "domain": "emanec.cg.gov.in",
   "mta_sts": [],
   "mx": [],

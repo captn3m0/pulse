@@ -1,6 +1,12 @@
 {
   "dkim": [],
   "dmarc": [],
+  "dmarc_org": {
+    "domain": "chd.gov.in",
+    "record": [
+      "v=DMARC1; p=quarantine; fo=1; rua=mailto:pmaster-rua@chd.gov.in; ruf=mailto:pmaster-ruf@chd.gov.in"
+    ]
+  },
   "domain": "egazette.chd.gov.in",
   "mta_sts": [],
   "mx": [],

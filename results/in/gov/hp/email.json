@@ -5,13 +5,9 @@
   ],
   "domain": "hp.gov.in",
   "mta_sts": [],
-  "mx": [
-    "mx.mgovcloud.in",
-    "mx2.mgovcloud.in",
-    "mx3.mgovcloud.in"
-  ],
+  "mx": [],
   "spf": [
-    "v=spf1 include:mgovcloud.in mx  ip4:164.100.13.0/24  ip4:164.100.14.0/24 ip4:164.100.2.0/24 ip4:164.100.10.0/24 ip4:164.100.15.0/24  ip4:164.100.138.223 ip4:164.100.138.251 ip4:164.100.13.0/24 ip4:164.100.172.0/24  include:_spf.google.com  ~all"
+    "v=spf1 include:mgovcloud.in mx  ip4:164.100.13.0/24  ip4:164.100.172.0/24  ip4:164.100.14.0/24 ip4:164.100.2.0/24 ip4:164.100.10.0/24 ip4:164.100.15.0/24  ip4:164.100.138.223 ip4:164.100.138.251  include:_spf.google.com ~all"
   ],
   "tls_rpt": []
 }

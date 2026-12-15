@@ -1,6 +1,12 @@
 {
   "dkim": [],
   "dmarc": [],
+  "dmarc_org": {
+    "domain": "mp.nic.in",
+    "record": [
+      "v=DMARC1; p=quarantine; fo=1; rua=mailto:pmaster-wlist@mp.nic.in; ruf=mailto:pmaster-wlist@mp.nic.in"
+    ]
+  },
   "domain": "mid.mp.nic.in",
   "mta_sts": [],
   "mx": [],

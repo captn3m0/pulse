@@ -1,6 +1,12 @@
 {
   "dkim": [],
   "dmarc": [],
+  "dmarc_org": {
+    "domain": "ori.nic.in",
+    "record": [
+      "v=DMARC1; p=quarantine; fo=1; rua=mailto:pmaster-wlist@ori.nic.in; ruf=mailto:pmaster-wlist@ori.nic.in"
+    ]
+  },
   "domain": "bhulekh.ori.nic.in",
   "mta_sts": [],
   "mx": [],

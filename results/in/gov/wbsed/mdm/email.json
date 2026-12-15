@@ -1,6 +1,12 @@
 {
   "dkim": [],
   "dmarc": [],
+  "dmarc_org": {
+    "domain": "wbsed.gov.in",
+    "record": [
+      "v=DMARC1; p=quarantine; fo=1; rua=mailto:pmaster-wlist@wbsed.gov.in; ruf=mailto:pmaster-wlist@wbsed.gov.in"
+    ]
+  },
   "domain": "mdm.wbsed.gov.in",
   "mta_sts": [],
   "mx": [],

@@ -1,6 +1,12 @@
 {
   "dkim": [],
   "dmarc": [],
+  "dmarc_org": {
+    "domain": "bankofindia.co.in",
+    "record": [
+      "v=DMARC1; p=reject; sp=reject; rua=mailto:rua.dmarc@bankofindia.co.in; ruf=mailto:ruf.dmarc@bankofindia.co.in; rf=afrf; fo=1; pct=100; ri=86400"
+    ]
+  },
   "domain": "soundboxdb.bankofindia.co.in",
   "mta_sts": [],
   "mx": [],

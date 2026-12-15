@@ -1,6 +1,12 @@
 {
   "dkim": [],
   "dmarc": [],
+  "dmarc_org": {
+    "domain": "dcmsme.gov.in",
+    "record": [
+      "v=DMARC1; p=quarantine; fo=1;rua=mailto:pmaster-wlist@dcmsme.gov.in;ruf=mailto:pmaster-wlist@dcmsme.gov.in"
+    ]
+  },
   "domain": "cluster.dcmsme.gov.in",
   "mta_sts": [],
   "mx": [],

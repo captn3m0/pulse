@@ -10,9 +10,9 @@
     "severity": "LOW"
   },
   {
-    "finding": "Unexpected 503 Service Unavailable @ '/'",
+    "finding": "403 Forbidden ('/')",
     "id": "HTTP_status_code",
-    "severity": "WARN"
+    "severity": "INFO"
   },
   {
     "finding": "No application banner found",
@@ -25,7 +25,7 @@
     "severity": "INFO"
   },
   {
-    "finding": "No Server banner line in header, interesting!",
+    "finding": "Apache/2.4.62 (Red Hat Enterprise Linux) OpenSSL/3.5.8",
     "id": "banner_server",
     "severity": "INFO"
   },

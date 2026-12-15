@@ -10,9 +10,9 @@
     "severity": "INFO"
   },
   {
-    "finding": "not offered",
+    "finding": "not offered (but UDP connection succeeded) but contradicts HTTPS DNS RR entry",
     "id": "QUIC",
-    "severity": "INFO"
+    "severity": "LOW"
   },
   {
     "finding": "yes",
@@ -60,7 +60,7 @@
     "severity": "INFO"
   },
   {
-    "finding": "valid for 79145 seconds only (<daily)",
+    "finding": "valid for 83546 seconds only (<daily)",
     "id": "TLS_session_ticket",
     "severity": "INFO"
   },
