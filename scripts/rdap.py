@@ -114,7 +114,8 @@ def history(v, o, today):
 
 
 def lapsable(domain):
-    return not (domain.endswith(".gov.in") or domain.endswith(".nic.in"))
+    # gov.in and nic.in are NIC's; appspot.com names are Google App Engine apps, never registered at .com.
+    return not domain.endswith((".gov.in", ".nic.in", ".appspot.com"))
 
 
 def main():

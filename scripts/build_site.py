@@ -81,6 +81,8 @@ def domain_detail(r):
     d = registrable(r["h"])
     e, days, state = RDAP[d], r["domain_days"], r["domain_state"]
     since = f' since {e["lapsed_since"]}' if e.get("lapsed_since") else ""
+    if state == "unregistered" and not e.get("last_expires"):
+        since = f' (first seen unregistered {e["lapsed_since"]})' if e.get("lapsed_since") else ""
     if state == "unregistered":
         last = ", ".join(x for x in (e.get("last_expires") and f'last expiry {e["last_expires"]}', e.get("last_registrar")) if x)
         return f"{d} is not registered{since}: anyone can buy it" + (f" ({last})" if last else "")
@@ -427,9 +429,9 @@ def focus_row(r, cell):
     return f'<tr>{site_cell(r)}{("<td>" + cell(r) + "</td>") if cell else ""}</tr>'
 
 
-def focus_table(members, header, cell, tid="hosts"):
-    reach = [r for r in members if scanned(r)]
-    unreach = [r for r in members if not scanned(r)]
+def focus_table(members, header, cell, tid="hosts", split=True):
+    reach = [r for r in members if scanned(r) or not split]
+    unreach = [r for r in members if not scanned(r) and split]
     head = "<tr><th>Site</th>" + (f"<th>{escape(header)}</th>" if header else "") + "</tr>"
     return (f'<input type="search" data-filter="{tid}" placeholder="{t('common.filter_hosts')}">'
             f'<table id="{tid}"><thead>{head}</thead><tbody>'
@@ -467,7 +469,8 @@ def check_page(sig, rows):
                  f'<section id="with">{focus_table(members, header, cell)}</section>'
                  f'<section id="{anchor}">{focus_table(rest, oh, oc, "rest")}</section></div>')
     else:
-        lists = focus_table(members, header, cell)
+        # A lapsed domain is often why a site is unreachable, so registration lists every member in full.
+        lists = focus_table(members, header, cell, split=sig.slug != "domain-expiring")
     subs = " · ".join(f'<a href="/check/{t}/">{escape(sg.BY_SLUG[t].label)}: '
                       f'{sum(1 for r in u if sg.BY_SLUG[t].member(r))} →</a>' for t in SUBTIERS.get(sig.slug, []))
     intro += f"<p>{subs}</p>" if subs else ""
