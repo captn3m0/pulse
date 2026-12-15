@@ -1,0 +1,16 @@
+{
+  "dkim": [],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; rua=mailto:prasanth@igcar.gov.in; ruf=mailto:vijayk@igcar.gov.in; rf=afrf; adkim=r; aspf=r; pct=100; fo=1; ri=86400"
+  ],
+  "domain": "igcar.gov.in",
+  "mta_sts": [],
+  "mx": [
+    "mail.igcar.gov.in",
+    "mail1.igcar.gov.in"
+  ],
+  "spf": [
+    "v=spf1 ip4:103.139.237.2 ip4:103.139.237.3 ip4:14.139.183.138 -all"
+  ],
+  "tls_rpt": []
+}

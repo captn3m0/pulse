@@ -1,0 +1,13 @@
+{
+  "dkim": [],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; adkim=r; aspf=r; rf=afrf; sp=none"
+  ],
+  "domain": "ghmc.gov.in",
+  "mta_sts": [],
+  "mx": [],
+  "spf": [
+    "v=spf1 ip4:112.133.222.7 ip4:61.0.227.124  ip4:112.133.222.124 ip4:61.0.227.74  a:mail.ghmc.gov.in -all"
+  ],
+  "tls_rpt": []
+}

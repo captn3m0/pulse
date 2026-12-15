@@ -1,0 +1,22 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [],
+  "domain": "embassyofindiayangon.gov.in",
+  "mta_sts": [],
+  "mx": [
+    "embassyofindiayangon.gov.in",
+    "mxa.mailgun.org",
+    "mxb.mailgun.org"
+  ],
+  "spf": [
+    "v=spf1 include:mailgun.org ~all"
+  ],
+  "tls_rpt": []
+}

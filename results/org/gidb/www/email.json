@@ -1,0 +1,22 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; adkim=s; aspf=s"
+  ],
+  "domain": "gidb.org",
+  "mta_sts": [],
+  "mx": [
+    "mail.gidb.org"
+  ],
+  "spf": [
+    "v=spf1 +a +mx +a:jolly-bartik.43-242-215-5.plesk.page -all"
+  ],
+  "tls_rpt": []
+}

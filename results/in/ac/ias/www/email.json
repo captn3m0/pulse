@@ -1,0 +1,22 @@
+{
+  "dkim": [
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "selector2",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; fo=1; rua=mailto:infotechadmin@ias.ac.in; ruf=mailto:infotechadmin@ias.ac.in."
+  ],
+  "domain": "ias.ac.in",
+  "mta_sts": [],
+  "mx": [
+    "ias-ac-in.mail.protection.outlook.com"
+  ],
+  "spf": [
+    "v=spf1 ip4:14.139.153.19 ip4:13.232.159.67 ip4:13.127.61.39 ip4:65.2.44.106 ip4:52.66.140.83 ip4:65.1.120.61 ip4:13.235.15.151 ip4:13.234.246.162 ip4:204.187.13.48 a:sfulib4.nmsrv.com include:amazonses.com include:spf.protection.outlook.com ~all"
+  ],
+  "tls_rpt": []
+}

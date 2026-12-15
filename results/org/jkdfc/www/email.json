@@ -1,0 +1,30 @@
+{
+  "dkim": [
+    {
+      "bits": null,
+      "revoked": true,
+      "selector": "default",
+      "type": "rsa"
+    },
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "zmail",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=reject; adkim=s; aspf=s;"
+  ],
+  "domain": "jkdfc.org",
+  "mta_sts": [],
+  "mx": [
+    "mx.zoho.in",
+    "mx2.zoho.in",
+    "mx3.zoho.in"
+  ],
+  "spf": [
+    "v=spf1 include:zoho.in ~all"
+  ],
+  "tls_rpt": []
+}

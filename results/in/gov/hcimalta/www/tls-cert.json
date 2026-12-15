@@ -1,0 +1,182 @@
+[
+  {
+    "finding": "not checked IP address scan, no domain to query",
+    "id": "DNS_CAArecord",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "OCSP_stapling",
+    "severity": "INFO"
+  },
+  {
+    "finding": "-----BEGIN CERTIFICATE----- MIIFEzCCA/ugAwIBAgISBoPZYx0H55Z5BntzLkG46hYqMA0GCSqGSIb3DQEBCwUAMDMxCzAJBgNVBAYTAlVTMRYwFAYDVQQKEw1MZXQncyBFbmNyeXB0MQwwCgYDVQQDEwNZUjEwHhcNMjYxMTEzMTIxMDM1WhcNMjcwMjExMTIxMDM0WjAeMRwwGgYDVQQDExN3d3cuaGNpbWFsdGEuZ292LmluMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA21rjpUs0FgGYS69Vob6xdPGNDpGcTGAFQZ9IGLQxVo1TCm5ewqmzdmevYBJtcokmjESFsKmhza9u4BvtCdSzJHg5gJWEqwNfX+dVcI4mTeiLDRzvMRiEzl+A8aX2028z747AHAqr1gAEK0AmGaoSKxbTA1O9iEXHVRpyJOkbp5Aq0a+r/e1RgYmmOEaZlH4jvioh/LLpr04QQ6hxhRDmqiTDGoBjmV0RFHBbWX25iqmS47H7qGdHvx8dhb2fUsizt6hNDqEdv46+hjpiPQZH9xL/2TxUetA9/v5vwF/7SrjXvZnDMZyjWqwsROS3j27QuUW9YsPwNI0wZazMQ000awIDAQABo4ICNDCCAjAwDgYDVR0PAQH/BAQDAgWgMBMGA1UdJQQMMAoGCCsGAQUFBwMBMAwGA1UdEwEB/wQCMAAwHQYDVR0OBBYEFJvReLkRR88eBPT5jq/d5JgA5NDqMB8GA1UdIwQYMBaAFB8vNb5GFILNQLGueSxVePr31Gj7MDMGCCsGAQUFBwEBBCcwJTAjBggrBgEFBQcwAoYXaHR0cDovL3lyMS5pLmxlbmNyLm9yZy8wLwYDVR0RBCgwJoIPaGNpbWFsdGEuZ292LmlughN3d3cuaGNpbWFsdGEuZ292LmluMBMGA1UdIAQMMAowCAYGZ4EMAQIBMC4GA1UdHwQnMCUwI6AhoB+GHWh0dHA6Ly95cjEuYy5sZW5jci5vcmcvNDMuY3JsMIIBDgYKKwYBBAHWeQIEAgSB/wSB/AD6AH8AooEAGHNOF24dR+CVQPOBulRml81jqENQcW64CU7a8Q0AAAGh1QaqhAAIAAAFAEPZNAAEAwBIMEYCIQDmn1uguCsN2CBru0FJBK+IllF+MdAM5i/boKYrVr5tiAIhAKBdnQWIS9pGOhS+N+z8f0KVtMhYd8pTeDruew/+cLLfAHcARqI5Z8YNtkaHxm89+ZmUdpOmphEghFfVVefj0KHZtkYAAAGh1Qaw3wAABAMASDBGAiEA/d1qBfpKRHHmNCloqX8+x01brQJLj7PE3/3BY36UpTwCIQCpLkfexSmF86yL+85WHPEo1pMQILJS23tAfiLjfzAeLzANBgkqhkiG9w0BAQsFAAOCAQEAT/yMBaNK/u6a43HhV6HfA2XbJfGtYT9UGAkI0v1ayFMiqEWLaeUuFEKFuSjNJEGbVahhsqsxiYR8RNnVWWh+/MCf6tLSo1G0eHF/pbEIxj/Bi6J38693by0VzSklHrn/1mHndGGqsxqvqpxUHS/BhLBRbdkBJGkYmVamDmhNZxqmCIwiUNWCRPMGYrcyS/vDquk5lvF3ixOgQL75TqexIsyhV+i0M91Vz3i2O0ax0F4WGum+b3n3tfCstYQjotSxfpj0z24r8c7YBWs1mAqXRjeIpgApsPNP5BYw3NSP6YF69jJX+QhKdgJKb2Ys4n0dp6FW9tS+rwKJ8HmfnK5zKw== -----END CERTIFICATE-----",
+    "id": "cert",
+    "severity": "INFO"
+  },
+  {
+    "finding": "YR1 (Let's Encrypt from US)",
+    "id": "cert_caIssuers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "cert_certificatePolicies_EV",
+    "severity": "INFO"
+  },
+  {
+    "finding": "failed (chain incomplete).",
+    "id": "cert_chain_of_trust",
+    "severity": "CRITICAL"
+  },
+  {
+    "finding": "www.hcimalta.gov.in",
+    "id": "cert_commonName",
+    "severity": "OK"
+  },
+  {
+    "finding": "www.hcimalta.gov.in",
+    "id": "cert_commonName_wo_SNI",
+    "severity": "INFO"
+  },
+  {
+    "finding": "N/A",
+    "id": "cert_compression",
+    "severity": "INFO"
+  },
+  {
+    "finding": "http://yr1.c.lencr.org/43.crl",
+    "id": "cert_crlDistributionPoints",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not present",
+    "id": "cert_eTLS",
+    "severity": "INFO"
+  },
+  {
+    "finding": "TLS Web Server Authentication",
+    "id": "cert_extKeyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "certificate has no extended life time according to browser forum",
+    "id": "cert_extlifeSpan",
+    "severity": "OK"
+  },
+  {
+    "finding": "B4541CBD6A8444A7F74483569EB1183BCE775C5E",
+    "id": "cert_fingerprintSHA1",
+    "severity": "INFO"
+  },
+  {
+    "finding": "DBAC86698B512CDEB3D8F0DADAE7D2370BAD2810B7752C0630E59CBCF13BE3C8",
+    "id": "cert_fingerprintSHA256",
+    "severity": "INFO"
+  },
+  {
+    "finding": "RSA 2048 bits (exponent is 65537)",
+    "id": "cert_keySize",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Digital Signature, Key Encipherment",
+    "id": "cert_keyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_mustStapleExtension",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2027-02-11 12:10",
+    "id": "cert_notAfter",
+    "severity": "OK"
+  },
+  {
+    "finding": "2026-11-13 12:10",
+    "id": "cert_notBefore",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1",
+    "id": "cert_numbers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_ocspURL",
+    "severity": "INFO"
+  },
+  {
+    "finding": "0683D9631D07E79679067B732E41B8EA162A",
+    "id": "cert_serialNumber",
+    "severity": "INFO"
+  },
+  {
+    "finding": "18",
+    "id": "cert_serialNumberLen",
+    "severity": "INFO"
+  },
+  {
+    "finding": "SHA256 with RSA",
+    "id": "cert_signatureAlgorithm",
+    "severity": "OK"
+  },
+  {
+    "finding": "hcimalta.gov.in www.hcimalta.gov.in",
+    "id": "cert_subjectAltName",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Ok via SAN and CN (same w/o SNI)",
+    "id": "cert_trust",
+    "severity": "OK"
+  },
+  {
+    "finding": "yes (certificate extension)",
+    "id": "certificate_transparency",
+    "severity": "OK"
+  },
+  {
+    "finding": "2",
+    "id": "certs_countServer",
+    "severity": "INFO"
+  },
+  {
+    "finding": "yes",
+    "id": "certs_list_ordering_problem",
+    "severity": "LOW"
+  },
+  {
+    "finding": "-----BEGIN CERTIFICATE----- MIIFEzCCA/ugAwIBAgISBoPZYx0H55Z5BntzLkG46hYqMA0GCSqGSIb3DQEBCwUAMDMxCzAJBgNVBAYTAlVTMRYwFAYDVQQKEw1MZXQncyBFbmNyeXB0MQwwCgYDVQQDEwNZUjEwHhcNMjYxMTEzMTIxMDM1WhcNMjcwMjExMTIxMDM0WjAeMRwwGgYDVQQDExN3d3cuaGNpbWFsdGEuZ292LmluMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA21rjpUs0FgGYS69Vob6xdPGNDpGcTGAFQZ9IGLQxVo1TCm5ewqmzdmevYBJtcokmjESFsKmhza9u4BvtCdSzJHg5gJWEqwNfX+dVcI4mTeiLDRzvMRiEzl+A8aX2028z747AHAqr1gAEK0AmGaoSKxbTA1O9iEXHVRpyJOkbp5Aq0a+r/e1RgYmmOEaZlH4jvioh/LLpr04QQ6hxhRDmqiTDGoBjmV0RFHBbWX25iqmS47H7qGdHvx8dhb2fUsizt6hNDqEdv46+hjpiPQZH9xL/2TxUetA9/v5vwF/7SrjXvZnDMZyjWqwsROS3j27QuUW9YsPwNI0wZazMQ000awIDAQABo4ICNDCCAjAwDgYDVR0PAQH/BAQDAgWgMBMGA1UdJQQMMAoGCCsGAQUFBwMBMAwGA1UdEwEB/wQCMAAwHQYDVR0OBBYEFJvReLkRR88eBPT5jq/d5JgA5NDqMB8GA1UdIwQYMBaAFB8vNb5GFILNQLGueSxVePr31Gj7MDMGCCsGAQUFBwEBBCcwJTAjBggrBgEFBQcwAoYXaHR0cDovL3lyMS5pLmxlbmNyLm9yZy8wLwYDVR0RBCgwJoIPaGNpbWFsdGEuZ292LmlughN3d3cuaGNpbWFsdGEuZ292LmluMBMGA1UdIAQMMAowCAYGZ4EMAQIBMC4GA1UdHwQnMCUwI6AhoB+GHWh0dHA6Ly95cjEuYy5sZW5jci5vcmcvNDMuY3JsMIIBDgYKKwYBBAHWeQIEAgSB/wSB/AD6AH8AooEAGHNOF24dR+CVQPOBulRml81jqENQcW64CU7a8Q0AAAGh1QaqhAAIAAAFAEPZNAAEAwBIMEYCIQDmn1uguCsN2CBru0FJBK+IllF+MdAM5i/boKYrVr5tiAIhAKBdnQWIS9pGOhS+N+z8f0KVtMhYd8pTeDruew/+cLLfAHcARqI5Z8YNtkaHxm89+ZmUdpOmphEghFfVVefj0KHZtkYAAAGh1Qaw3wAABAMASDBGAiEA/d1qBfpKRHHmNCloqX8+x01brQJLj7PE3/3BY36UpTwCIQCpLkfexSmF86yL+85WHPEo1pMQILJS23tAfiLjfzAeLzANBgkqhkiG9w0BAQsFAAOCAQEAT/yMBaNK/u6a43HhV6HfA2XbJfGtYT9UGAkI0v1ayFMiqEWLaeUuFEKFuSjNJEGbVahhsqsxiYR8RNnVWWh+/MCf6tLSo1G0eHF/pbEIxj/Bi6J38693by0VzSklHrn/1mHndGGqsxqvqpxUHS/BhLBRbdkBJGkYmVamDmhNZxqmCIwiUNWCRPMGYrcyS/vDquk5lvF3ixOgQL75TqexIsyhV+i0M91Vz3i2O0ax0F4WGum+b3n3tfCstYQjotSxfpj0z24r8c7YBWs1mAqXRjeIpgApsPNP5BYw3NSP6YF69jJX+QhKdgJKb2Ys4n0dp6FW9tS+rwKJ8HmfnK5zKw== -----END CERTIFICATE-----",
+    "id": "intermediate_cert <#1>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "intermediate certificate(s) is/are ok",
+    "id": "intermediate_cert_badOCSP",
+    "severity": "OK"
+  },
+  {
+    "finding": "www.hcimalta.gov.in <-- YR1",
+    "id": "intermediate_cert_chain <#1>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "DBAC86698B512CDEB3D8F0DADAE7D2370BAD2810B7752C0630E59CBCF13BE3C8",
+    "id": "intermediate_cert_fingerprintSHA256 <#1>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2027-02-11 12:10",
+    "id": "intermediate_cert_notAfter <#1>",
+    "severity": "OK"
+  },
+  {
+    "finding": "2026-11-13 12:10",
+    "id": "intermediate_cert_notBefore <#1>",
+    "severity": "INFO"
+  }
+]

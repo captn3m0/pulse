@@ -1,0 +1,26 @@
+{
+  "dkim": [
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "google",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=reject; rua=mailto:postmaster@smvdu.ac.in,mailto:dmarc@smvdu.ac.in"
+  ],
+  "domain": "smvdu.ac.in",
+  "mta_sts": [],
+  "mx": [
+    "alt1.aspmx.l.google.com",
+    "alt2.aspmx.l.google.com",
+    "alt3.aspmx.l.google.com",
+    "alt4.aspmx.l.google.com",
+    "aspmx.l.google.com"
+  ],
+  "spf": [
+    "v=spf1 include:_spf.google.com ~all"
+  ],
+  "tls_rpt": []
+}

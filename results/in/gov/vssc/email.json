@@ -1,0 +1,23 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "mail",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; rua=mailto:dmarc_ruf@vssc.gov.in;ruf=mailto:dmarc_ruf@vssc.gov.in;"
+  ],
+  "domain": "vssc.gov.in",
+  "mta_sts": [],
+  "mx": [
+    "mx1.vssc.gov.in",
+    "mx3.vssc.gov.in"
+  ],
+  "spf": [
+    "v=spf1 ip4:210.212.239.233  ip4:210.212.239.234 ip4:210.212.239.228 ip4:203.200.153.2 ip4:203.200.153.12 ip4:203.200.153.6 ip4:203.200.153.7 ip4:14.139.190.114 -all"
+  ],
+  "tls_rpt": []
+}

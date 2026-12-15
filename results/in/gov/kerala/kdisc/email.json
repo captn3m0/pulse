@@ -1,0 +1,32 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "s1",
+      "type": "rsa"
+    },
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "s2",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [],
+  "dmarc_org": {
+    "domain": "kerala.gov.in",
+    "record": [
+      "v=DMARC1; p=quarantine; fo=1;rua=mailto:pmaster-wlist@kerala.gov.in;ruf=mailto:pmaster-wlist@kerala.gov.in; fo=1;rua=mailto:intimations.sgst@kerala.gov.in;ruf=mailto:intimations.sgst@kerala.gov.in"
+    ]
+  },
+  "domain": "kdisc.kerala.gov.in",
+  "mta_sts": [],
+  "mx": [
+    "kdisc-kerala-gov-in.mail.protection.outlook.com"
+  ],
+  "spf": [
+    "v=spf1 include:spf.protection.outlook.com -all"
+  ],
+  "tls_rpt": []
+}

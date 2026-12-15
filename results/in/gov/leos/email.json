@@ -1,0 +1,15 @@
+{
+  "dkim": [],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; rua=mailto:dmarc-reports@leos.gov.in; ruf=mailto:dmarc-reports@leos.gov.in; fo=1; adkim=r; aspf=r;"
+  ],
+  "domain": "leos.gov.in",
+  "mta_sts": [],
+  "mx": [
+    "mailgw.leos.gov.in"
+  ],
+  "spf": [
+    "v=spf1 +a +mx +ip4:112.133.222.211 +ip4:14.139.156.200 -all"
+  ],
+  "tls_rpt": []
+}

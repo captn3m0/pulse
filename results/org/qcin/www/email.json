@@ -1,0 +1,60 @@
+{
+  "dkim": [
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "mail",
+      "type": "rsa"
+    },
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "selector1",
+      "type": "rsa"
+    },
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "selector2",
+      "type": "rsa"
+    },
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "s1",
+      "type": "rsa"
+    },
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "s2",
+      "type": "rsa"
+    },
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "smtp",
+      "type": "rsa"
+    },
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "zmail",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; rua=mailto:zoho-admin@qcin.org; ruf=mailto:zoho-admin@qcin.org; sp=quarantine; adkim=r; aspf=r"
+  ],
+  "domain": "qcin.org",
+  "mta_sts": [],
+  "mx": [
+    "mx.zoho.in",
+    "mx2.zoho.in",
+    "mx3.zoho.in"
+  ],
+  "spf": [
+    "v=spf1 include:one.zoho.in include:spf.dihuti.com include:_spfnew.logix.in include:spf.protection.outlook.com include:sendclean.net ~all"
+  ],
+  "tls_rpt": []
+}

@@ -1,0 +1,15 @@
+{
+  "dkim": [],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; rua=mailto:networksupport@hpscb.com;"
+  ],
+  "domain": "hpscb.com",
+  "mta_sts": [],
+  "mx": [
+    "mx.hpscb.com.cust.a.hostedemail.com"
+  ],
+  "spf": [
+    "v=spf1 include:_spf.hostedemail.com ~all"
+  ],
+  "tls_rpt": []
+}

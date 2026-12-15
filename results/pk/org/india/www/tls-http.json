@@ -1,0 +1,77 @@
+[
+  {
+    "finding": "default-src 'self'; script-src 'self' 'nonce-fkTwQPEL4WtLJp4bbKEEZw==' 'unsafe-hashes' 'sha256-KPHQfo/9n8ImRy+Y+tzWrSt5FOA6HHrN0B6yGAsdrGw=' 'sha256-gTinKOVTpbhX9VBqTTvcphCTAtMiELtdMEVCQFbUo9c=' 'sha256-8dC30o+171lFxWx3vC5K09bv2kaJsb7lDTw51YCNCzs=' https://www.google.com/ https://cdn.jsdelivr.net/npm/sweetalert2@11 https://code.jquery.com/ https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/js/lightbox.min.js https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js; style-src 'self' 'nonce-fkTwQPEL4WtLJp4bbKEEZw==' 'unsafe-hashes' 'sha256-MZKTI0Eg1N13tshpFaVW65co/LeICXq4hyVx6GWVlK0=' 'sha256-QWHVjKXHIjffDcpHARQAk+tBoKDgZyxC8xlxmfPBXk4=' 'sha256-PR1OxrgjaqPvxI1kauYMVgb5Jm0BQdmNjgYScxjpBoE=' 'sha256-vdgRaha48GL4WUZ+Gwb5r05KXGqrqV/aH0mcZZyq9FQ=' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-F8cu7BKRl4BoblXMReCG+tDSra+yGY8oApi037xhk/8=' 'sha256-0+UJKIS8a8PqxjVYpYLtBZ4+P1H7FmfGUVhhT+58h7s=' 'sha256-7bCJBGDd+ASceyxszSeJs32RFpH2T4hg3rzq6K3JW/M=' https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/css/lightbox.min.css https://ajax.googleapis.com/; img-src 'self' data: https://cdnjs.cloudflare.com; connect-src 'self' https://cdnjs.cloudflare.com; frame-ancestors 'self'; font-src 'self' https://fonts.gstatic.com/; form-action 'self' https://india.org.pk https://www.india.org.pk/ ; frame-src 'self' https://free.timeanddate.com/ https://freesecure.timeanddate.com https://www.google.com https://www.youtube.com/",
+    "id": "Content-Security-Policy",
+    "severity": "OK"
+  },
+  {
+    "finding": "No support for HTTP Public Key Pinning",
+    "id": "HPKP",
+    "severity": "INFO"
+  },
+  {
+    "finding": "domain is NOT marked for preloading",
+    "id": "HSTS_preload",
+    "severity": "INFO"
+  },
+  {
+    "finding": "only for this domain",
+    "id": "HSTS_subdomains",
+    "severity": "INFO"
+  },
+  {
+    "finding": "365 days (=31536000 seconds) > 15552000 seconds",
+    "id": "HSTS_time",
+    "severity": "OK"
+  },
+  {
+    "finding": "200 OK ('/')",
+    "id": "HTTP_status_code",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no-referrer",
+    "id": "Referrer-Policy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "nosniff",
+    "id": "X-Content-Type-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "SAMEORIGIN",
+    "id": "X-Frame-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "Multiple X-Frame-Options headers. Using first header: SAMEORIGIN",
+    "id": "X-Frame-Options_multiple",
+    "severity": "MEDIUM"
+  },
+  {
+    "finding": "none",
+    "id": "X-Permitted-Cross-Domain-Policies",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1; mode=block",
+    "id": "X-XSS-Protection",
+    "severity": "INFO"
+  },
+  {
+    "finding": "No application banner found",
+    "id": "banner_application",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "banner_reverseproxy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "",
+    "id": "banner_server",
+    "severity": "INFO"
+  }
+]

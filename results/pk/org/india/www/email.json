@@ -1,0 +1,28 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    },
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "smtp",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [],
+  "domain": "india.org.pk",
+  "mta_sts": [],
+  "mx": [
+    "india.org.pk",
+    "mxa.mailgun.org",
+    "mxb.mailgun.org"
+  ],
+  "spf": [
+    "v=spf1 include:mailgun.org ~all"
+  ],
+  "tls_rpt": []
+}

@@ -1,0 +1,36 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    },
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "selector1",
+      "type": "rsa"
+    },
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "selector2",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; rua=mailto:pmaster-wlist@gst.gov.in,mailto:rua@godmarc.io; ruf=mailto:ruf@gstn.org.in; fo=1"
+  ],
+  "domain": "gst.gov.in",
+  "mta_sts": [],
+  "mx": [
+    "mx.mgovcloud.in",
+    "mx2.mgovcloud.in",
+    "mx3.mgovcloud.in"
+  ],
+  "spf": [
+    "v=spf1 mx ip4:164.100.14.0/24 ip4:164.100.2.0/24 ip4:164.100.10.0/24 ip4:164.100.15.0/24 ip4:125.17.35.233 ip4:119.226.43.162 ip4:103.83.77.0/28 ip4:103.83.77.112/28 ip4:103.83.79.0/28 ip4:103.83.79.96/28 ip4:164.100.13.0/24 ip4:103.83.79.200/29 ip4:119.151.17.89 ip4:180.151.0.19 ip4:203.143.185.35 ip4:111.93.57.67 ip4:103.83.77.148 ip4:103.83.76.88 ip4:103.83.76.86 ip4:103.83.76.87 ip4:103.83.77.225 include:amazonses.com include:mgovcloud.in ~all"
+  ],
+  "tls_rpt": []
+}

@@ -1,0 +1,157 @@
+[
+  {
+    "finding": "not checked IP address scan, no domain to query",
+    "id": "DNS_CAArecord",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "OCSP_stapling",
+    "severity": "LOW"
+  },
+  {
+    "finding": "-----BEGIN CERTIFICATE----- MIIFmzCCBAOgAwIBAgIRAKld361efxLNd80Gq6SUfgEwDQYJKoZIhvcNAQELBQAwQzELMAkGA1UEBhMCTFYxETAPBgNVBAoTCEdvR2V0U1NMMSEwHwYDVQQDExhHb0dldFNTTCBSU0EgRFYgU1NMIENBIDIwHhcNMjYxMDI4MDAwMDAwWhcNMjcwMTA5MjM1OTU5WjAWMRQwEgYDVQQDEwtjdXJhai5hYy5pbjCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAOVgVBSmF+888doJSoWiCR1oTmoQ574koNK6S1+RUelt7pCfDtkwfat8D3VWU4BR7jRBPphseI9mkZZs1dOk3pZXDYNi2/jmP70TP6EwxCWKLTGfh9TILD5Vvja0hgGSSc4wWCXEwQdbaEWJesTpS2onS3JvCVgl2zl2AiKa2xLprBIo05pVXdopnWyJlySLhA1M1DIq0ih/Ue0qDA0DeGh5rW2BLHoX+JcWFyOsX62Qj/Ltf5tFPN4k68yBZSIXyxqfuyQvOLaBVCu05IMdhgW3bTHitcyF0rNC0dGgkHtr0ZTiGe7CrjHWQe0UXlj9IGEDAvgqdKEEbB5YQGa6HK8CAwEAAaOCAjUwggIxMB8GA1UdIwQYMBaAFKI5lNgnsI4K+OjqGjd968Lhd6mNMB0GA1UdDgQWBBRSmm8SNC2XGZHpE58ugSl/AcA8CjAOBgNVHQ8BAf8EBAMCBaAwDAYDVR0TAQH/BAIwADATBgNVHSUEDDAKBggrBgEFBQcDATATBgNVHSAEDDAKMAgGBmeBDAECATBvBggrBgEFBQcBAQRjMGEwOgYIKwYBBQUHMAKGLmh0dHA6Ly9jcnQuc2VjdGlnby5jb20vR29HZXRTU0xSU0FEVlNTTENBMi5jcnQwIwYIKwYBBQUHMAGGF2h0dHA6Ly9vY3NwLnNlY3RpZ28uY29tMCcGA1UdEQQgMB6CC2N1cmFqLmFjLmlugg93d3cuY3VyYWouYWMuaW4wggELBgorBgEEAdZ5AgQCBIH8BIH5APcAdgBMY9yY5Zwdq4j2Hoo93q6Pq0SjN3tfm5TD+6Gc/MG+JgAAAaGEUDFSAAAEAwBHMEUCIQDmh97NPPg8PWVYakRS9gVGulsEjU+Fto+JNQkEgvgtUgIgFpTSou9j4/Fz+oUpjRinRpYCdeSIQBEH8e1ooXeZR9cAfQCOykcLrN5q86IGsKR6hLdG/h/Gv5U+JeabTuQCSPPG6AAAAaGEUDNdAAgAAAUAMUk6WwQDAEYwRAIgBeJCscDJe+LiNA4f7X+RR0O/Hil9sN7t5LdaN/pHuywCIHLlM1RMl3z9d6rNCJ/VtnmDr1kmrGisFhN6WBhGeT6PMA0GCSqGSIb3DQEBCwUAA4IBgQBB0XP1DDTsXderK0ejbBgfelV3z7WCQXg40rPMDLYkE0PwnrzTm87Nw8pPacmLQkFluNpfVG2xP1C0yCoKv8yVY01HtapIxlSagpG2m7UGJqG9xsDDp/Ye2RipeA6Odhtn1ILSVAJOH+GYQ6ae+hdJ8n8HjD+hk3oIiw32RgBh3xRyjZeHjP8KYwM82ay/8ejGPhHeYRPFByendLG2zIJm3k/Vl05HgFbZBkKHvLViujwLo7eyyRZ9xRL/KQRhW8fjyH/o+BvM288nS/ar1kx8IgU/bxHxpvYvoNrqiebPelgwu/YTvyPA1f7/ah4QfHB/AOD+csgbNBmoZU5YUsKCnLx7kuwj4snl++Md9dlgbaHw7JyjK4Ksz9FEC4QqQiEsO8WvQciCyDATMOIaJmIp78twoeZhfVMTldBHtUoZEjj9WDK/BbdnWAlQzNZjyzHs6W+ECbQbMTNPbRQnY/yapbst2Y6oXtcHvL/1mV9BP7Lrxqo+ZSWpqWZh7Jky868= -----END CERTIFICATE-----",
+    "id": "cert",
+    "severity": "INFO"
+  },
+  {
+    "finding": "GoGetSSL RSA DV SSL CA 2 (GoGetSSL from LV)",
+    "id": "cert_caIssuers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "cert_certificatePolicies_EV",
+    "severity": "INFO"
+  },
+  {
+    "finding": "failed (chain incomplete).",
+    "id": "cert_chain_of_trust",
+    "severity": "CRITICAL"
+  },
+  {
+    "finding": "curaj.ac.in",
+    "id": "cert_commonName",
+    "severity": "OK"
+  },
+  {
+    "finding": "curaj.ac.in",
+    "id": "cert_commonName_wo_SNI",
+    "severity": "INFO"
+  },
+  {
+    "finding": "N/A",
+    "id": "cert_compression",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_crlDistributionPoints",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not present",
+    "id": "cert_eTLS",
+    "severity": "INFO"
+  },
+  {
+    "finding": "TLS Web Server Authentication",
+    "id": "cert_extKeyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "certificate has no extended life time according to browser forum",
+    "id": "cert_extlifeSpan",
+    "severity": "OK"
+  },
+  {
+    "finding": "303E1973348DE099CBC0B12894E685485FAF77FC",
+    "id": "cert_fingerprintSHA1",
+    "severity": "INFO"
+  },
+  {
+    "finding": "32F074680307836B4C19F4F07BB1475273A32A93D70167BFA97825DFDEE39ABE",
+    "id": "cert_fingerprintSHA256",
+    "severity": "INFO"
+  },
+  {
+    "finding": "RSA 2048 bits (exponent is 65537)",
+    "id": "cert_keySize",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Digital Signature, Key Encipherment",
+    "id": "cert_keyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_mustStapleExtension",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2027-01-09 23:59",
+    "id": "cert_notAfter",
+    "severity": "HIGH"
+  },
+  {
+    "finding": "2026-10-28 00:00",
+    "id": "cert_notBefore",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1",
+    "id": "cert_numbers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "http://ocsp.sectigo.com",
+    "id": "cert_ocspURL",
+    "severity": "INFO"
+  },
+  {
+    "finding": "A95DDFAD5E7F12CD77CD06ABA4947E01",
+    "id": "cert_serialNumber",
+    "severity": "INFO"
+  },
+  {
+    "finding": "16",
+    "id": "cert_serialNumberLen",
+    "severity": "INFO"
+  },
+  {
+    "finding": "SHA256 with RSA",
+    "id": "cert_signatureAlgorithm",
+    "severity": "OK"
+  },
+  {
+    "finding": "curaj.ac.in www.curaj.ac.in",
+    "id": "cert_subjectAltName",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Ok via SAN (same w/o SNI)",
+    "id": "cert_trust",
+    "severity": "OK"
+  },
+  {
+    "finding": "yes (certificate extension)",
+    "id": "certificate_transparency",
+    "severity": "OK"
+  },
+  {
+    "finding": "1",
+    "id": "certs_countServer",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "certs_list_ordering_problem",
+    "severity": "INFO"
+  },
+  {
+    "finding": "intermediate certificate(s) is/are ok",
+    "id": "intermediate_cert_badOCSP",
+    "severity": "OK"
+  }
+]

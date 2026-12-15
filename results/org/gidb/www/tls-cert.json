@@ -1,0 +1,162 @@
+[
+  {
+    "finding": "not checked IP address scan, no domain to query",
+    "id": "DNS_CAArecord",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "OCSP_stapling",
+    "severity": "INFO"
+  },
+  {
+    "finding": "-----BEGIN CERTIFICATE----- MIIEDTCCAvWgAwIBAgIDBvRlMA0GCSqGSIb3DQEBCwUAMGMxCzAJBgNVBAYTAkNIMRUwEwYDVQQHDAxTY2hhZmZoYXVzZW4xDjAMBgNVBAoMBVBsZXNrMQ4wDAYDVQQDDAVQbGVzazEdMBsGCSqGSIb3DQEJARYOaW5mb0BwbGVzay5jb20wHhcNMjQwODEyMTIxODQ1WhcNMjUwODEyMTIxODQ1WjBjMQswCQYDVQQGEwJDSDEVMBMGA1UEBwwMU2NoYWZmaGF1c2VuMQ4wDAYDVQQKDAVQbGVzazEOMAwGA1UEAwwFUGxlc2sxHTAbBgkqhkiG9w0BCQEWDmluZm9AcGxlc2suY29tMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAzRX2ZJfLBx5NtYgLi9rcfnUpAb/lPVAl+Y7CIO1/ETsgcM7i6sMIYZ8Zw86cuWbqTPoi618xpj5mcETQMjcjqqMKo9WqyJQssptWmyGsUaAtcbMgjBlMIZGLpLAFrzXiGh0M1UElVvBH/Ggx9js0bzIxRKTTNt/FZ47iisj7GaXr2CB3rS8siw+3Xx6UCMtK3LzEAVTIOp8XaEzIj9BGDCGz0j4IsC92RIqn+zUDQfZvK/KTwTFmxogAKwzA6Bzu0pnLQe2Vl9NfjdxUe6yIvqDmT6pES6moi9Ai1r/JnGMPwcCxCB9vY2s5+zzobrd1luUXeAGxl18C2OET6HSkSQIDAQABo4HJMIHGMBMGA1UdJQQMMAoGCCsGAQUFBwMBMB0GA1UdDgQWBBTyCpm8YnhTqITfF+ENDw77nOUohzCBjwYDVR0jBIGHMIGEgBTyCpm8YnhTqITfF+ENDw77nOUoh6FnpGUwYzELMAkGA1UEBhMCQ0gxFTATBgNVBAcMDFNjaGFmZmhhdXNlbjEOMAwGA1UECgwFUGxlc2sxDjAMBgNVBAMMBVBsZXNrMR0wGwYJKoZIhvcNAQkBFg5pbmZvQHBsZXNrLmNvbYIDBvRlMA0GCSqGSIb3DQEBCwUAA4IBAQDB/Om07u6XOc37/ZXrLpoD+Uz0wpuOkI0ARgAqY05zK58VR8E3dGa5TkkpBu3OckVWNfyPMp4sq46H6elaB3Q1FXzmmKfOhUzMJpnIXnntvksI6s1P6q5Qx0KJ7v+h86UQQZkJGLJQp98EFI2F+gB8zAT3T8ssS1oZ6RPCiqTbGFemHuaNBIChDeC1rcyLBcdUMquUw1pX3sTg2RBklNjrK7kk6gPEA1Et9zR2l+i621T+S7UB57T6i463MfxZ7XKM2HmQNESI/fLCCty+qPETz4pBKd7Sf5SCVy+tIx6JUEKEswib/to52s2lx0RAzx6N7M2GeclU/Ozcabp2bNVX -----END CERTIFICATE-----",
+    "id": "cert",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Plesk (Plesk from CH)",
+    "id": "cert_caIssuers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "cert_certificatePolicies_EV",
+    "severity": "INFO"
+  },
+  {
+    "finding": "failed (self signed).",
+    "id": "cert_chain_of_trust",
+    "severity": "CRITICAL"
+  },
+  {
+    "finding": "Plesk",
+    "id": "cert_commonName",
+    "severity": "OK"
+  },
+  {
+    "finding": "request w/o SNI didn't succeed",
+    "id": "cert_commonName_wo_SNI",
+    "severity": "INFO"
+  },
+  {
+    "finding": "N/A",
+    "id": "cert_compression",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_crlDistributionPoints",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not present",
+    "id": "cert_eTLS",
+    "severity": "INFO"
+  },
+  {
+    "finding": "TLS Web Server Authentication",
+    "id": "cert_extKeyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "certificate has no extended life time according to browser forum",
+    "id": "cert_extlifeSpan",
+    "severity": "OK"
+  },
+  {
+    "finding": "4A32BA04D2B245BA74B37E0070016EDFFF12A604",
+    "id": "cert_fingerprintSHA1",
+    "severity": "INFO"
+  },
+  {
+    "finding": "15AF5DFD4D09F85FB6D93587BCE2667BECC19F1EA2F2217D185060385667E84E",
+    "id": "cert_fingerprintSHA256",
+    "severity": "INFO"
+  },
+  {
+    "finding": "RSA 2048 bits (exponent is 65537)",
+    "id": "cert_keySize",
+    "severity": "INFO"
+  },
+  {
+    "finding": "No server key usage information",
+    "id": "cert_keyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_mustStapleExtension",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2025-08-12 12:18",
+    "id": "cert_notAfter",
+    "severity": "CRITICAL"
+  },
+  {
+    "finding": "2024-08-12 12:18",
+    "id": "cert_notBefore",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1",
+    "id": "cert_numbers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_ocspURL",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Neither CRL nor OCSP URI provided",
+    "id": "cert_revocation",
+    "severity": "HIGH"
+  },
+  {
+    "finding": "06F465",
+    "id": "cert_serialNumber",
+    "severity": "INFO"
+  },
+  {
+    "finding": "3 is not enough entropy",
+    "id": "cert_serialNumberLen",
+    "severity": "LOW"
+  },
+  {
+    "finding": "SHA256 with RSA",
+    "id": "cert_signatureAlgorithm",
+    "severity": "OK"
+  },
+  {
+    "finding": "No SAN, browsers are complaining",
+    "id": "cert_subjectAltName",
+    "severity": "HIGH"
+  },
+  {
+    "finding": "certificate does not match supplied URI (same w/o SNI)",
+    "id": "cert_trust",
+    "severity": "HIGH"
+  },
+  {
+    "finding": "--",
+    "id": "certificate_transparency",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1",
+    "id": "certs_countServer",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "certs_list_ordering_problem",
+    "severity": "INFO"
+  },
+  {
+    "finding": "intermediate certificate(s) is/are ok",
+    "id": "intermediate_cert_badOCSP",
+    "severity": "OK"
+  }
+]

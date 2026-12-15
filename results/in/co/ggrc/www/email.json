@@ -1,0 +1,24 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; pct=100; adkim=s; aspf=s"
+  ],
+  "domain": "ggrc.co.in",
+  "mta_sts": [],
+  "mx": [
+    "mx.zoho.in",
+    "mx2.zoho.in",
+    "mx3.zoho.in"
+  ],
+  "spf": [
+    "v=spf1 include:zoho.in a mx ip4:210.212.184.139 ip4:210.212.184.138 ip4:210.212.184.137 ip4:210.212.184.136 ip4:210.212.184.135 ip4:210.212.184.134 ip4:210.212.184.133 ip4:210.212.184.132 ip4:210.212.184.131 ip4:210.212.184.130 ip4:210.212.184.129 ip4:210.212.184.128 -all"
+  ],
+  "tls_rpt": []
+}

@@ -1,0 +1,37 @@
+[
+  {
+    "finding": "No support for HTTP Public Key Pinning",
+    "id": "HPKP",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "HSTS",
+    "severity": "LOW"
+  },
+  {
+    "finding": "302 Found ('/')",
+    "id": "HTTP_status_code",
+    "severity": "INFO"
+  },
+  {
+    "finding": "private-state-token-redemption=(self 'https://www.google.com' 'https://www.gstatic.com' 'https://recaptcha.net' 'https://challenges.cloudflare.com' 'https://hcaptcha.com'), private-state-token-issuance=(self 'https://www.google.com' 'https://www.gstatic.com' 'https://recaptcha.net' 'https://challenges.cloudflare.com' 'https://hcaptcha.com')",
+    "id": "Permissions-Policy",
+    "severity": "OK"
+  },
+  {
+    "finding": "x-powered-by: CyberPanel-OLS/2.5.5",
+    "id": "banner_application",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "banner_reverseproxy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "LiteSpeed",
+    "id": "banner_server",
+    "severity": "INFO"
+  }
+]

@@ -1,0 +1,19 @@
+{
+  "dkim": [],
+  "dmarc": [],
+  "dmarc_org": {
+    "domain": "maharashtra.gov.in",
+    "record": [
+      "v=DMARC1;p=reject;sp=none;adkim=s;aspf=s;pct=100;fo=0;rf=afrf;ri=86400;rua=mailto:mhsdcsupprt@gmail.com;ruf=mailto:mhsdcsupprt@gmail.com"
+    ]
+  },
+  "domain": "wrd.maharashtra.gov.in",
+  "mta_sts": [],
+  "mx": [
+    "mail.wrd.maharashtra.gov.in"
+  ],
+  "spf": [
+    "v=spf1 mx ip4:103.23.150.226 -all"
+  ],
+  "tls_rpt": []
+}

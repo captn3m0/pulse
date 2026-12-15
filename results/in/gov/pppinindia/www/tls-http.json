@@ -1,0 +1,47 @@
+[
+  {
+    "finding": "default-src 'self' data: gap: https://www.pppinindia.gov.in; base-uri 'self'; block-all-mixed-content; connect-src 'self' https://www.pppinindia.gov.in/ https://www.google-analytics.com https://cdn.ckeditor.com;; font-src 'self' https://fonts.gstatic.com data:; form-action 'self' https://www.pppinindia.gov.in; object-src 'self'; frame-src 'self' https://online.fliphtml5.com/ https://www.pppinindia.gov.in https://www.google.com https://maps.google.com/ https://lookerstudio.google.com/; img-src https://www.pppinindia.gov.in/ 'self' 'unsafe-inline' data:; script-src 'self' https://www.pppinindia.gov.in https://www.google.com/recaptcha/ https://cdnjs.cloudflare.com/ https://cdn.ckeditor.com/ https://www.gstatic.com/recaptcha/ https://www.googletagmanager.com/ https://cdn.jsdelivr.net/ 'unsafe-inline' 'unsafe-eval'; style-src 'self' https://www.pppinindia.gov.in https://fonts.googleapis.com 'unsafe-inline'; media-src https://www.pppinindia.gov.in;",
+    "id": "Content-Security-Policy",
+    "severity": "OK"
+  },
+  {
+    "finding": "No support for HTTP Public Key Pinning",
+    "id": "HPKP",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "HSTS",
+    "severity": "LOW"
+  },
+  {
+    "finding": "200 OK ('/')",
+    "id": "HTTP_status_code",
+    "severity": "INFO"
+  },
+  {
+    "finding": "No application banner found",
+    "id": "banner_application",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "banner_reverseproxy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "PPPININDIA",
+    "id": "banner_server",
+    "severity": "INFO"
+  },
+  {
+    "finding": "All (2) at '/' marked as HttpOnly",
+    "id": "cookie_httponly",
+    "severity": "OK"
+  },
+  {
+    "finding": "All (2) at '/' marked as secure",
+    "id": "cookie_secure",
+    "severity": "OK"
+  }
+]

@@ -1,0 +1,29 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    },
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "google",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=reject; rua=mailto:santosh@mngl.in; ruf=mailto:santosh@mngl.in;fo=1;"
+  ],
+  "domain": "mngl.in",
+  "mta_sts": [],
+  "mx": [
+    "d283148a.ess.barracudanetworks.com",
+    "d283148b.ess.barracudanetworks.com"
+  ],
+  "spf": [
+    "v=spf1 +a +mx +ip4:103.48.90.12 +ip4:209.85.208.198 +ip4:209.85.208.199 +ip4:209.85.210.198 include:zeptomail.net.in include:_spf.google.com include:spf.ess.barracudanetworks.com ~all"
+  ],
+  "tls_rpt": []
+}

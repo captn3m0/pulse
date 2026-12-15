@@ -1,0 +1,22 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=none;"
+  ],
+  "domain": "udaipurmc.org",
+  "mta_sts": [],
+  "mx": [
+    "udaipurmc.org"
+  ],
+  "spf": [
+    "v=spf1 ip4:103.102.234.3 include:relay.mailbaby.net +a +mx +ip4:103.191.208.225 ~all"
+  ],
+  "tls_rpt": []
+}

@@ -1,0 +1,23 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; adkim=r; aspf=r; rua=mailto:dmarc_rua@onsecureserver.net;"
+  ],
+  "domain": "otpcindia.in",
+  "mta_sts": [],
+  "mx": [
+    "mx1.otpcindia.in",
+    "mx2.otpcindia.in"
+  ],
+  "spf": [
+    "v=spf1 ip4:103.218.228.241 ip4:117.219.28.130 -all"
+  ],
+  "tls_rpt": []
+}

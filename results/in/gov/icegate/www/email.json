@@ -1,0 +1,20 @@
+{
+  "dkim": [],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; rua=mailto:security.reporting@icegate.gov.in; ruf=mailto:security.reporting@icegate.gov.in; rf=afrf; fo=1"
+  ],
+  "domain": "icegate.gov.in",
+  "mta_sts": [],
+  "mx": [
+    "mx01.icegate.gov.in",
+    "mx02.icegate.gov.in",
+    "mx03.icegate.gov.in",
+    "mx04.icegate.gov.in",
+    "mx05.icegate.gov.in",
+    "mx06.icegate.gov.in"
+  ],
+  "spf": [
+    "v=spf1 include:spf1.icegate.gov.in include:spf2.icegate.gov.in -all"
+  ],
+  "tls_rpt": []
+}

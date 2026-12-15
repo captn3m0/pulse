@@ -1,0 +1,40 @@
+{
+  "dkim": [
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "dkim",
+      "type": "rsa"
+    },
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "selector1",
+      "type": "rsa"
+    },
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "s1",
+      "type": "rsa"
+    },
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "s2",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; pct=100; rua=mailto:UqBjr7ArlD@rua.kdmarc.com,mailto:shivendra@kribhco.onmicrosoft.com,mailto:rishabanand@kribhco.onmicrosoft.com,mailto:administrator@kribhco.onmicrosoft.com; ruf=mailto:rishabanand@kribhco.onmicrosoft.com,mailto:administrator@kribhco.onmicrosoft.com; fo=1; adkim=r; aspf=r"
+  ],
+  "domain": "kribhco.net",
+  "mta_sts": [],
+  "mx": [
+    "kribhco-net.mail.protection.outlook.com"
+  ],
+  "spf": [
+    "v=spf1 include:spf.protection.outlook.com -all"
+  ],
+  "tls_rpt": []
+}

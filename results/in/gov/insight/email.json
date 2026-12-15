@@ -1,0 +1,23 @@
+{
+  "dkim": [
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=none; rua=mailto:support@insight.gov.in"
+  ],
+  "domain": "insight.gov.in",
+  "mta_sts": [],
+  "mx": [
+    "dr.insight.gov.in",
+    "insight.gov.in"
+  ],
+  "spf": [
+    "v=spf1 include:ttbsdobig.in +a +mx ip4:103.81.137.0/24 ip4:125.18.251.101 ip4:125.18.251.69 ip4:122.15.3.197 ip4:103.107.21.0/24 ip4:27.0.141.22 ip4:27.0.141.15 ip4:125.17.108.43 ip4:125.17.108.33 ip4:125.17.181.33 include:amazonses.com ~all"
+  ],
+  "tls_rpt": []
+}

@@ -1,0 +1,13 @@
+{
+  "dkim": [],
+  "dmarc": [
+    "v=DMARC1; p=reject; sp=reject; rf=afrf; pct=100; ri=86400"
+  ],
+  "domain": "tnpds.gov.in",
+  "mta_sts": [],
+  "mx": [],
+  "spf": [
+    "v=spf1 ip4:103.249.97.116 ip4:103.249.97.117 +a +mx +ip4:115.124.104.183 -all"
+  ],
+  "tls_rpt": []
+}

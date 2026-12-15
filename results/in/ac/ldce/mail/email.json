@@ -1,0 +1,23 @@
+{
+  "dkim": [],
+  "dmarc": [],
+  "dmarc_org": {
+    "domain": "ldce.ac.in",
+    "record": [
+      "v=DMARC1;p=none;sp=none;adkim=r;aspf=r;pct=100;fo=0;rf=afrf;ri=86400;rua=mailto:admin@ldce.ac.in"
+    ]
+  },
+  "domain": "mail.ldce.ac.in",
+  "mta_sts": [],
+  "mx": [
+    "alt1.aspmx.l.google.com",
+    "alt2.aspmx.l.google.com",
+    "alt3.aspmx.l.google.com",
+    "alt4.aspmx.l.google.com",
+    "aspmx.l.google.com"
+  ],
+  "spf": [
+    "v=spf1 include:_spf.google.com ip4:103.212.121.7 ip4:45.195.159.116 ip4:103.212.120.51 ~all"
+  ],
+  "tls_rpt": []
+}

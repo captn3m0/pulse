@@ -1,0 +1,22 @@
+{
+  "dkim": [
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "selector1",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=reject; pct=100; rua=mailto:sysadmin@cirtindia.com, mailto:rua@dmarc.brevo.com, mailto:dmarc_rua@onsecureserver.net; ruf=mailto:sysadmin@cirtindia.com; sp=reject; fo=1"
+  ],
+  "domain": "cirtindia.com",
+  "mta_sts": [],
+  "mx": [
+    "cirtindia-com.mail.protection.outlook.com"
+  ],
+  "spf": [
+    "v=spf1 include:spf.protection.outlook.com -all"
+  ],
+  "tls_rpt": []
+}

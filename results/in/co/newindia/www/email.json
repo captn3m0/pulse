@@ -1,0 +1,32 @@
+{
+  "dkim": [
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "selector1",
+      "type": "rsa"
+    },
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "google",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; pct=100; rua=mailto:niasecadmin@newindia.co.in; ruf=mailto:niasecadmin@newindia.co.in; fo=1"
+  ],
+  "domain": "newindia.co.in",
+  "mta_sts": [],
+  "mx": [
+    "alt1.aspmx.l.google.com",
+    "alt2.aspmx.l.google.com",
+    "alt3.aspmx.l.google.com",
+    "alt4.aspmx.l.google.com",
+    "aspmx.l.google.com"
+  ],
+  "spf": [
+    "v=spf1 include:spf1.newindia.co.in include:spf2.newindia.co.in include:_spf.google.com include:spf.zohomail360.in ~all"
+  ],
+  "tls_rpt": []
+}

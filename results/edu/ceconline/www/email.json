@@ -1,0 +1,21 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [],
+  "domain": "ceconline.edu",
+  "mta_sts": [],
+  "mx": [
+    "aspmx.l.google.com",
+    "ms80095251.msv1.invalid.outlook.com"
+  ],
+  "spf": [
+    "v=spf1 a mx include:webhostbox.net ~all"
+  ],
+  "tls_rpt": []
+}
