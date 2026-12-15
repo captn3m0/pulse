@@ -1,0 +1,34 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "selector1",
+      "type": "rsa"
+    },
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "s1",
+      "type": "rsa"
+    },
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "s2",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=reject; pct=20; sp=none; fo=1; ri=3600; rua=mailto:admin@mahagenco.in; ruf=mailto:admin@mahagenco.in"
+  ],
+  "domain": "mahagenco.in",
+  "mta_sts": [],
+  "mx": [
+    "mahagenco-in.mail.protection.outlook.com"
+  ],
+  "spf": [
+    "v=spf1 a ip4:114.143.121.50 ip4:123.63.162.140 ip4:182.156.6.102 ip4:45.249.110.170 ip4:118.185.230.41 ip4:118.185.105.65 include:spf.protection.outlook.com ~all"
+  ],
+  "tls_rpt": []
+}

@@ -1,0 +1,167 @@
+[
+  {
+    "finding": "not checked IP address scan, no domain to query",
+    "id": "DNS_CAArecord",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "OCSP_stapling",
+    "severity": "INFO"
+  },
+  {
+    "finding": "-----BEGIN CERTIFICATE----- MIIDiDCCAnCgAwIBAgIFAeKBxZYwDQYJKoZIhvcNAQELBQAwHTEbMBkGA1UEAwwSZW9mZmljZS5pcmVsLmNvLmluMB4XDTI1MDYwNjA2Mzk0M1oXDTI2MDYwNjA2Mzk0M1owHTEbMBkGA1UEAwwSZW9mZmljZS5pcmVsLmNvLmluMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEApn3axaGDeU6hkGbGAxYqvjZYnqHMj2i/LMDWyvCXlTsPGSUZrf0Vfd/nqcO93SQOVQuF2AyazaS0WxWvhEWT9MYZQWWA/KVzR6M5Um9Ip3GjM/c8ZHGZY+5AoAPwVq9wTZwdeLrXAuibrdIysGBRE05zHCamXFflyabnhbOb5IqgzLsw7RnUflK5x0Jto+WFMRH9TpT8wHHbXQswFI08HpUlq0KE9rComIKASOt3YsU6LCP63PkfiWzbVW5R41E1aYDngJH9n64VbN6OvMBNq7OIG0jOrDy50G/jG8S+FIBluEVFQ5xqDiex012PSVhozJn4S1aM1Mzmy33hqaN6MwIDAQABo4HOMIHLMB0GA1UdDgQWBBTcL7Jjck2Xfzf4Ut5r4DTmRfk0QTAJBgNVHRMEAjAAMEkGA1UdIwRCMECAFNwvsmNyTZd/N/hS3mvgNOZF+TRBoSGkHzAdMRswGQYDVQQDDBJlb2ZmaWNlLmlyZWwuY28uaW6CBQHigcWWMB0GA1UdJQQWMBQGCCsGAQUFBwMBBggrBgEFBQcDAjA1BgNVHREELjAsghJlb2ZmaWNlLmlyZWwuY28uaW6CFnd3dy5lb2ZmaWNlLmlyZWwuY28uaW4wDQYJKoZIhvcNAQELBQADggEBAFOgA13UA9wgYl12B+1+psz2B2pZATAPzQ90QKQqqxOV+0hBcbmG7W0DonJrwFO8MwsNzVCvchdFamAQp3bI0rkHdjYeG5wprKTFWAyWKQoNefgqC1cM/HYl7W9Jn9ClIwU7mw3+DOM5APciy6DOlQztlz7gKihNm0lez08hCe7C3606FvoVDL1rHwKGyqZhP1Y5x17lx3T5BqEeGNMrFY6t95VZjHJHeGEK5KlfYJqEb8SnICXNOpioF1ekrIl87zEMpDsmKQxW3uVzejsjfLCJuFuzHiXEdkvACfDjF/Emdk8XEMkY2Kt0X1RLMa3BoaNpfrx3Q0n1odaduJmTezg= -----END CERTIFICATE-----",
+    "id": "cert",
+    "severity": "INFO"
+  },
+  {
+    "finding": "eoffice.irel.co.in",
+    "id": "cert_caIssuers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "cert_certificatePolicies_EV",
+    "severity": "INFO"
+  },
+  {
+    "finding": "failed (self signed).",
+    "id": "cert_chain_of_trust",
+    "severity": "CRITICAL"
+  },
+  {
+    "finding": "eoffice.irel.co.in",
+    "id": "cert_commonName",
+    "severity": "OK"
+  },
+  {
+    "finding": "*.prod.sin2.secureserver.net",
+    "id": "cert_commonName_wo_SNI",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_crlDistributionPoints",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not present",
+    "id": "cert_eTLS",
+    "severity": "INFO"
+  },
+  {
+    "finding": "TLS Web Server Authentication, TLS Web Client Authentication",
+    "id": "cert_extKeyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "certificate has no extended life time according to browser forum",
+    "id": "cert_extlifeSpan",
+    "severity": "OK"
+  },
+  {
+    "finding": "38F8D72034BE6AC74B651537D17CE9F241B4C80F",
+    "id": "cert_fingerprintSHA1",
+    "severity": "INFO"
+  },
+  {
+    "finding": "E8D8E4E5F2A65F3C6ACB6EB9EF50D3E28AF98154D720D821ED27CA2E016F5FD6",
+    "id": "cert_fingerprintSHA256",
+    "severity": "INFO"
+  },
+  {
+    "finding": "RSA 2048 bits (exponent is 65537)",
+    "id": "cert_keySize",
+    "severity": "INFO"
+  },
+  {
+    "finding": "No server key usage information",
+    "id": "cert_keyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_mustStapleExtension",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2026-06-06 06:39",
+    "id": "cert_notAfter",
+    "severity": "CRITICAL"
+  },
+  {
+    "finding": "2025-06-06 06:39",
+    "id": "cert_notBefore",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1",
+    "id": "cert_numbers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_ocspURL",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Neither CRL nor OCSP URI provided",
+    "id": "cert_revocation",
+    "severity": "HIGH"
+  },
+  {
+    "finding": "01E281C596",
+    "id": "cert_serialNumber",
+    "severity": "INFO"
+  },
+  {
+    "finding": "5 is not enough entropy",
+    "id": "cert_serialNumberLen",
+    "severity": "LOW"
+  },
+  {
+    "finding": "SHA256 with RSA",
+    "id": "cert_signatureAlgorithm",
+    "severity": "OK"
+  },
+  {
+    "finding": "eoffice.irel.co.in www.eoffice.irel.co.in",
+    "id": "cert_subjectAltName",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Ok via SAN and CN (SNI mandatory)",
+    "id": "cert_trust",
+    "severity": "OK"
+  },
+  {
+    "finding": "trust is via wildcard",
+    "id": "cert_trust_wildcard",
+    "severity": "LOW"
+  },
+  {
+    "finding": "none",
+    "id": "certificate_compression",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "certificate_transparency",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1",
+    "id": "certs_countServer",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "certs_list_ordering_problem",
+    "severity": "INFO"
+  },
+  {
+    "finding": "intermediate certificate(s) is/are ok",
+    "id": "intermediate_cert_badOCSP",
+    "severity": "OK"
+  }
+]

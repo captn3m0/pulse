@@ -1,0 +1,182 @@
+[
+  {
+    "finding": "not checked IP address scan, no domain to query",
+    "id": "DNS_CAArecord",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "OCSP_stapling",
+    "severity": "LOW"
+  },
+  {
+    "finding": "-----BEGIN CERTIFICATE----- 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 -----END CERTIFICATE-----",
+    "id": "cert",
+    "severity": "INFO"
+  },
+  {
+    "finding": "GlobalSign GCC R46 EV TLS CA 2025 (GlobalSign nv-sa from BE)",
+    "id": "cert_caIssuers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "yes",
+    "id": "cert_certificatePolicies_EV",
+    "severity": "OK"
+  },
+  {
+    "finding": "passed.",
+    "id": "cert_chain_of_trust",
+    "severity": "OK"
+  },
+  {
+    "finding": "assamtenders.gov.in",
+    "id": "cert_commonName",
+    "severity": "OK"
+  },
+  {
+    "finding": "assamtenders.gov.in",
+    "id": "cert_commonName_wo_SNI",
+    "severity": "INFO"
+  },
+  {
+    "finding": "N/A",
+    "id": "cert_compression",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_crlDistributionPoints",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not present",
+    "id": "cert_eTLS",
+    "severity": "INFO"
+  },
+  {
+    "finding": "TLS Web Server Authentication",
+    "id": "cert_extKeyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "certificate has no extended life time according to browser forum",
+    "id": "cert_extlifeSpan",
+    "severity": "OK"
+  },
+  {
+    "finding": "AAF92FB539FFDF61D8569667789519E255D972FD",
+    "id": "cert_fingerprintSHA1",
+    "severity": "INFO"
+  },
+  {
+    "finding": "64E054ADC699B8214664013F7DDC999518BF20EC22243C7155EB28A2663A5552",
+    "id": "cert_fingerprintSHA256",
+    "severity": "INFO"
+  },
+  {
+    "finding": "RSA 2048 bits (exponent is 65537)",
+    "id": "cert_keySize",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Digital Signature, Key Encipherment",
+    "id": "cert_keyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_mustStapleExtension",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2027-06-07 12:06",
+    "id": "cert_notAfter",
+    "severity": "OK"
+  },
+  {
+    "finding": "2026-11-24 07:27",
+    "id": "cert_notBefore",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1",
+    "id": "cert_numbers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "http://ocsp.globalsign.com/gsgccr46evtlsca2025",
+    "id": "cert_ocspURL",
+    "severity": "INFO"
+  },
+  {
+    "finding": "61E8FB8E318C2E0AFD3B6938",
+    "id": "cert_serialNumber",
+    "severity": "INFO"
+  },
+  {
+    "finding": "12",
+    "id": "cert_serialNumberLen",
+    "severity": "INFO"
+  },
+  {
+    "finding": "SHA384 with RSA",
+    "id": "cert_signatureAlgorithm",
+    "severity": "OK"
+  },
+  {
+    "finding": "assamtenders.gov.in www.assamtenders.gov.in",
+    "id": "cert_subjectAltName",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Ok via SAN (same w/o SNI)",
+    "id": "cert_trust",
+    "severity": "OK"
+  },
+  {
+    "finding": "yes (certificate extension)",
+    "id": "certificate_transparency",
+    "severity": "OK"
+  },
+  {
+    "finding": "2",
+    "id": "certs_countServer",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "certs_list_ordering_problem",
+    "severity": "INFO"
+  },
+  {
+    "finding": "-----BEGIN CERTIFICATE----- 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 -----END CERTIFICATE-----",
+    "id": "intermediate_cert <#1>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "intermediate certificate(s) is/are ok",
+    "id": "intermediate_cert_badOCSP",
+    "severity": "OK"
+  },
+  {
+    "finding": "GlobalSign GCC R46 EV TLS CA 2025 <-- GlobalSign Root R46",
+    "id": "intermediate_cert_chain <#1>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "73CB0FD1FE764CE7605F77BCE71DFEC49E449ED2BB9CC76B6AE7F75691EA6161",
+    "id": "intermediate_cert_fingerprintSHA256 <#1>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2029-06-23 00:00",
+    "id": "intermediate_cert_notAfter <#1>",
+    "severity": "OK"
+  },
+  {
+    "finding": "2025-09-17 02:56",
+    "id": "intermediate_cert_notBefore <#1>",
+    "severity": "INFO"
+  }
+]

@@ -1,0 +1,192 @@
+[
+  {
+    "finding": "not checked IP address scan, no domain to query",
+    "id": "DNS_CAArecord",
+    "severity": "INFO"
+  },
+  {
+    "finding": "offered",
+    "id": "OCSP_stapling",
+    "severity": "OK"
+  },
+  {
+    "finding": "-----BEGIN CERTIFICATE----- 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 -----END CERTIFICATE-----",
+    "id": "cert",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Sectigo Public Server Authentication CA DV R36 (Sectigo Limited from GB)",
+    "id": "cert_caIssuers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "cert_certificatePolicies_EV",
+    "severity": "INFO"
+  },
+  {
+    "finding": "passed.",
+    "id": "cert_chain_of_trust",
+    "severity": "OK"
+  },
+  {
+    "finding": "*.metrorailnagpur.com",
+    "id": "cert_commonName",
+    "severity": "OK"
+  },
+  {
+    "finding": "request w/o SNI didn't succeed",
+    "id": "cert_commonName_wo_SNI",
+    "severity": "INFO"
+  },
+  {
+    "finding": "N/A",
+    "id": "cert_compression",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_crlDistributionPoints",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not present",
+    "id": "cert_eTLS",
+    "severity": "INFO"
+  },
+  {
+    "finding": "TLS Web Server Authentication, TLS Web Client Authentication",
+    "id": "cert_extKeyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "certificate has no extended life time according to browser forum",
+    "id": "cert_extlifeSpan",
+    "severity": "OK"
+  },
+  {
+    "finding": "C6610D1DDDBEEC08803C32BD640A527FEBAD60ED",
+    "id": "cert_fingerprintSHA1",
+    "severity": "INFO"
+  },
+  {
+    "finding": "DBA56DD1BB17CFBF7B908AE130F479FF39AFDC975E355A3F82221903C99A0AE8",
+    "id": "cert_fingerprintSHA256",
+    "severity": "INFO"
+  },
+  {
+    "finding": "RSA 4096 bits (exponent is 65537)",
+    "id": "cert_keySize",
+    "severity": "OK"
+  },
+  {
+    "finding": "Digital Signature, Key Encipherment",
+    "id": "cert_keyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_mustStapleExtension",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2027-03-29 23:59",
+    "id": "cert_notAfter",
+    "severity": "OK"
+  },
+  {
+    "finding": "2026-02-26 00:00",
+    "id": "cert_notBefore",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1",
+    "id": "cert_numbers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not revoked",
+    "id": "cert_ocspRevoked",
+    "severity": "OK"
+  },
+  {
+    "finding": "http://ocsp.sectigo.com",
+    "id": "cert_ocspURL",
+    "severity": "INFO"
+  },
+  {
+    "finding": "EDE18F7F801A1E689012D66E4709124B",
+    "id": "cert_serialNumber",
+    "severity": "INFO"
+  },
+  {
+    "finding": "16",
+    "id": "cert_serialNumberLen",
+    "severity": "INFO"
+  },
+  {
+    "finding": "SHA256 with RSA",
+    "id": "cert_signatureAlgorithm",
+    "severity": "OK"
+  },
+  {
+    "finding": "*.metrorailnagpur.com metrorailnagpur.com",
+    "id": "cert_subjectAltName",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Ok via SAN wildcard and CN wildcard (SNI mandatory)",
+    "id": "cert_trust",
+    "severity": "OK"
+  },
+  {
+    "finding": "trust is via wildcard",
+    "id": "cert_trust_wildcard",
+    "severity": "LOW"
+  },
+  {
+    "finding": "yes (certificate extension)",
+    "id": "certificate_transparency",
+    "severity": "OK"
+  },
+  {
+    "finding": "2",
+    "id": "certs_countServer",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "certs_list_ordering_problem",
+    "severity": "INFO"
+  },
+  {
+    "finding": "-----BEGIN CERTIFICATE----- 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 -----END CERTIFICATE-----",
+    "id": "intermediate_cert <#1>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "intermediate certificate(s) is/are ok",
+    "id": "intermediate_cert_badOCSP",
+    "severity": "OK"
+  },
+  {
+    "finding": "Sectigo Public Server Authentication CA DV R36 <-- Sectigo Public Server Authentication Root R46",
+    "id": "intermediate_cert_chain <#1>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "8C54C334B66BA4E426772AF4A3F9136C19A1AEC729FDB28C535C07A5A4EF22E0",
+    "id": "intermediate_cert_fingerprintSHA256 <#1>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2036-03-21 23:59",
+    "id": "intermediate_cert_notAfter <#1>",
+    "severity": "OK"
+  },
+  {
+    "finding": "2021-03-22 00:00",
+    "id": "intermediate_cert_notBefore <#1>",
+    "severity": "INFO"
+  }
+]

@@ -1,0 +1,22 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=none;"
+  ],
+  "domain": "pipdic.in",
+  "mta_sts": [],
+  "mx": [
+    "pipdic.in"
+  ],
+  "spf": [
+    "v=spf1 +mx +a +ip4:97.74.91.162 +ip4:182.50.132.193 +include:secureserver.net ~all"
+  ],
+  "tls_rpt": []
+}

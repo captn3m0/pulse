@@ -1,0 +1,20 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "selector1",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [],
+  "domain": "kmcgov.in",
+  "mta_sts": [],
+  "mx": [
+    "kmcgov-in.mail.protection.outlook.com"
+  ],
+  "spf": [
+    "v=spf1 ip4:103.164.202.10 ip4:210.212.29.163 ip4:210.212.29.174 include:spf.protection.outlook.com -all"
+  ],
+  "tls_rpt": []
+}

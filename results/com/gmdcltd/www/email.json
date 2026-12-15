@@ -1,0 +1,22 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1;p=quarantine;pct=100;rua=mailto:noreply@gmdcltd.co.in;ruf=mailto:noreply@gmdcltd.co.in;ri=86400;fo=1;"
+  ],
+  "domain": "gmdcltd.com",
+  "mta_sts": [],
+  "mx": [
+    "gmdcltd-com.mail.protection.outlook.com"
+  ],
+  "spf": [
+    "v=spf1 +a +mx +ip4:65.254.80.190 +include:spf.protection.outlook.com +include:zoho.in +include:transmail.net.in +include:spf.zohomail360.in ~all"
+  ],
+  "tls_rpt": []
+}

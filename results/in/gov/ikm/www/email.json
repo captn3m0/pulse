@@ -1,0 +1,35 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "selector1",
+      "type": "rsa"
+    },
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "selector2",
+      "type": "rsa"
+    },
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "google",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; pct=100; adkim=s; aspf=s; rua=mailto:dmarc@ikm.gov.in; ruf=mailto:dmarc@ikm.gov.in; fo=1"
+  ],
+  "domain": "ikm.gov.in",
+  "mta_sts": [],
+  "mx": [
+    "ikm-gov-in.mail.protection.outlook.com",
+    "ms12030066.msv1.invalid"
+  ],
+  "spf": [
+    "v=spf1 include:spf.protection.outlook.com -all"
+  ],
+  "tls_rpt": []
+}

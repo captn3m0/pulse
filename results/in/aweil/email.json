@@ -1,0 +1,22 @@
+{
+  "dkim": [
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "zmail",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [],
+  "domain": "aweil.in",
+  "mta_sts": [],
+  "mx": [
+    "mx.mgovcloud.in",
+    "mx2.mgovcloud.in",
+    "mx3.mgovcloud.in"
+  ],
+  "spf": [
+    "v=spf1 include:mgovcloud.in include:spf.protection.outlook.com -all"
+  ],
+  "tls_rpt": []
+}

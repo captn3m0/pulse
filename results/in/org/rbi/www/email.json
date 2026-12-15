@@ -1,0 +1,16 @@
+{
+  "dkim": [],
+  "dmarc": [
+    "v=DMARC1; p=reject; sp=reject; rua=mailto:rua@rbi.org.in; ruf=mailto:ruf@rbi.org.in; rf=afrf; fo=1; pct=100; ri=86400"
+  ],
+  "domain": "rbi.org.in",
+  "mta_sts": [],
+  "mx": [
+    "mms1.rbi.org.in",
+    "mms3.rbi.org.in"
+  ],
+  "spf": [
+    "v=spf1 ip4:1.6.199.39 ip4:1.6.199.26 ip4:59.160.124.39 ip4:59.160.124.26 ip4:1.6.226.39 ip4:1.6.226.26 ip4:1.6.197.44 ip4:1.6.228.44 ip4:1.6.229.44 ip4:118.94.154.33 ip4:1.7.201.33 ip4:118.94.154.34 ip4:1.7.201.34 -all"
+  ],
+  "tls_rpt": []
+}

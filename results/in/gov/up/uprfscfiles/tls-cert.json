@@ -1,0 +1,157 @@
+[
+  {
+    "finding": "not checked IP address scan, no domain to query",
+    "id": "DNS_CAArecord",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "OCSP_stapling",
+    "severity": "LOW"
+  },
+  {
+    "finding": "-----BEGIN CERTIFICATE----- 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 -----END CERTIFICATE-----",
+    "id": "cert",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Sectigo Public Server Authentication CA DV R36 (Sectigo Limited from GB)",
+    "id": "cert_caIssuers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "cert_certificatePolicies_EV",
+    "severity": "INFO"
+  },
+  {
+    "finding": "failed (chain incomplete).",
+    "id": "cert_chain_of_trust",
+    "severity": "CRITICAL"
+  },
+  {
+    "finding": "uprfscfiles.up.gov.in",
+    "id": "cert_commonName",
+    "severity": "OK"
+  },
+  {
+    "finding": "uprfscfiles.up.gov.in",
+    "id": "cert_commonName_wo_SNI",
+    "severity": "INFO"
+  },
+  {
+    "finding": "N/A",
+    "id": "cert_compression",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_crlDistributionPoints",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not present",
+    "id": "cert_eTLS",
+    "severity": "INFO"
+  },
+  {
+    "finding": "TLS Web Server Authentication, TLS Web Client Authentication",
+    "id": "cert_extKeyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "certificate has no extended life time according to browser forum",
+    "id": "cert_extlifeSpan",
+    "severity": "OK"
+  },
+  {
+    "finding": "2B4B935499E3067CA53814BCEA68457FB824CEDF",
+    "id": "cert_fingerprintSHA1",
+    "severity": "INFO"
+  },
+  {
+    "finding": "B071877616E6C359287B237664FE79287C873ABF617209A00392C41E08F023D1",
+    "id": "cert_fingerprintSHA256",
+    "severity": "INFO"
+  },
+  {
+    "finding": "RSA 2048 bits (exponent is 65537)",
+    "id": "cert_keySize",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Digital Signature, Key Encipherment",
+    "id": "cert_keyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_mustStapleExtension",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2027-05-16 23:59",
+    "id": "cert_notAfter",
+    "severity": "OK"
+  },
+  {
+    "finding": "2026-10-30 00:00",
+    "id": "cert_notBefore",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1",
+    "id": "cert_numbers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "http://ocsp.sectigo.com",
+    "id": "cert_ocspURL",
+    "severity": "INFO"
+  },
+  {
+    "finding": "10323649CF6942B3F9ECA1BF33C7D399",
+    "id": "cert_serialNumber",
+    "severity": "INFO"
+  },
+  {
+    "finding": "16",
+    "id": "cert_serialNumberLen",
+    "severity": "INFO"
+  },
+  {
+    "finding": "SHA256 with RSA",
+    "id": "cert_signatureAlgorithm",
+    "severity": "OK"
+  },
+  {
+    "finding": "uprfscfiles.up.gov.in www.uprfscfiles.up.gov.in",
+    "id": "cert_subjectAltName",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Ok via SAN and CN (same w/o SNI)",
+    "id": "cert_trust",
+    "severity": "OK"
+  },
+  {
+    "finding": "yes (certificate extension)",
+    "id": "certificate_transparency",
+    "severity": "OK"
+  },
+  {
+    "finding": "1",
+    "id": "certs_countServer",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "certs_list_ordering_problem",
+    "severity": "INFO"
+  },
+  {
+    "finding": "intermediate certificate(s) is/are ok",
+    "id": "intermediate_cert_badOCSP",
+    "severity": "OK"
+  }
+]

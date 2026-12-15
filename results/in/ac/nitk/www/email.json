@@ -1,0 +1,15 @@
+{
+  "dkim": [],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; rua=mailto:dmarc@nitk.ac.in"
+  ],
+  "domain": "nitk.ac.in",
+  "mta_sts": [],
+  "mx": [
+    "mx1.nitk.ac.in"
+  ],
+  "spf": [
+    "v=spf1 ip4:210.212.194.9 ip4:14.139.155.215 ip4:210.212.194.13 ip6:2400:4f20:80:c00:0:3:0:125/128 mx a:mx1.nitk.ac.in a:smtp.nitk.ac.in -all"
+  ],
+  "tls_rpt": []
+}

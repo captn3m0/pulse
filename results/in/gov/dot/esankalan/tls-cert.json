@@ -1,0 +1,157 @@
+[
+  {
+    "finding": "not checked IP address scan, no domain to query",
+    "id": "DNS_CAArecord",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "OCSP_stapling",
+    "severity": "INFO"
+  },
+  {
+    "finding": "-----BEGIN CERTIFICATE----- MIIFBTCCA+2gAwIBAgISBrfpCxCmEFj34bqMCR4UlFjtMA0GCSqGSIb3DQEBCwUAMDMxCzAJBgNVBAYTAlVTMRYwFAYDVQQKEw1MZXQncyBFbmNyeXB0MQwwCgYDVQQDEwNZUjIwHhcNMjYxMTEzMDkyMjIwWhcNMjcwMjExMDkyMjE5WjAfMR0wGwYDVQQDExRlc2Fua2FsYW4uZG90Lmdvdi5pbjCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAOo0RvSl2fHJUzbN0n1Ufdpk6Izg37lgXN64twK+sgn3PcQPpBn/DScnUEPOPptxkC3D1SX+L6iHf8Y+/fvO6/47TlvgwNG8udiVXwsbI+yjL/ucTtw4yOyd3HUvGGpT2iGR/1EYBHYcHJochXi+lWU1heLetnn53mFvEr/DL4lrQP25BeWwXSatVASRmPH6Qngsiv8/G7QyD3MsFgoyBLOnGuluTI2X4jIScSxjh+g1/ELD7C2hihzzFiTGpXws6O6vTxfnGmzpJqyPMvxwOBRbCsLKeroAzDl5hESg2riIRc1ODH55TyUaGEvVySXpBAJzJnamZXNAWOSWFRoqADUCAwEAAaOCAiUwggIhMA4GA1UdDwEB/wQEAwIFoDATBgNVHSUEDDAKBggrBgEFBQcDATAMBgNVHRMBAf8EAjAAMB0GA1UdDgQWBBT2Ojrv+FviZN3caqw55HWNDGOArTAfBgNVHSMEGDAWgBRAFS0mee0yIJ7fmnId1jIfgQyBDDAzBggrBgEFBQcBAQQnMCUwIwYIKwYBBQUHMAKGF2h0dHA6Ly95cjIuaS5sZW5jci5vcmcvMB8GA1UdEQQYMBaCFGVzYW5rYWxhbi5kb3QuZ292LmluMBMGA1UdIAQMMAowCAYGZ4EMAQIBMC8GA1UdHwQoMCYwJKAioCCGHmh0dHA6Ly95cjIuYy5sZW5jci5vcmcvMTEwLmNybDCCAQ4GCisGAQQB1nkCBAIEgf8EgfwA+gB3AExj3JjlnB2riPYeij3ero+rRKM3e1+blMP7oZz8wb4mAAABodRsnZkAAAQDAEgwRgIhAJq1zaPKNpRn0Uq5JZSqogxA3GkBq87xw5cuflfJTks1AiEAk4UOin9uOzzpqRz3/rgRCu4wo35PCg+YsL7ArBVafpsAfwBE6CL8K6sOku7Q6frWlmRgJ3bQF2DgiQUJySOhsD/DfwAAAaHUbJ3gAAgAAAUAHOD1mAQDAEgwRgIhAJa0bv9YZtDeBscO4+g1Wwhx1/wm1RUjTXf3jCJwIGTsAiEAvotkAk03VIYHZ1M4uGMCq+dFMVoiWUbCuIJys9S0o5kwDQYJKoZIhvcNAQELBQADggEBAGsHUE0Z+h8EF/omlTIAOxXi8xHHsh3dr86WTflrIyHH8Nb8s488E1UWEnmkdPbC8amaxjW9LHdymEtMTEO12aOV2JsLw/43AlXuskZM0/2X75wYMBu8ttQwE7Cs9k9LSPCkJqVTC3awhwaXoFYlOfvj4GQORvwcth0nGx7JyAQw0VByz8moOYnkQIB5C6P+cSzDoq/ZGx4Vc4l4XrXPdHlSlKYbNI8qdBdhDFwdFD1MxPE9/Z6Cp4XC/y+N/ngBK9rYabtbPOOJ2Vs94hgQLdb/W11vEL37RiyvLRjwaUjW1rRX4IJtJpU0GreHiWhmUJuc+hQDuBm/qkKEdf0G7yM= -----END CERTIFICATE-----",
+    "id": "cert",
+    "severity": "INFO"
+  },
+  {
+    "finding": "YR2 (Let's Encrypt from US)",
+    "id": "cert_caIssuers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "cert_certificatePolicies_EV",
+    "severity": "INFO"
+  },
+  {
+    "finding": "failed (chain incomplete).",
+    "id": "cert_chain_of_trust",
+    "severity": "CRITICAL"
+  },
+  {
+    "finding": "esankalan.dot.gov.in",
+    "id": "cert_commonName",
+    "severity": "OK"
+  },
+  {
+    "finding": "esankalan.dot.gov.in",
+    "id": "cert_commonName_wo_SNI",
+    "severity": "INFO"
+  },
+  {
+    "finding": "N/A",
+    "id": "cert_compression",
+    "severity": "INFO"
+  },
+  {
+    "finding": "http://yr2.c.lencr.org/110.crl",
+    "id": "cert_crlDistributionPoints",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not present",
+    "id": "cert_eTLS",
+    "severity": "INFO"
+  },
+  {
+    "finding": "TLS Web Server Authentication",
+    "id": "cert_extKeyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "certificate has no extended life time according to browser forum",
+    "id": "cert_extlifeSpan",
+    "severity": "OK"
+  },
+  {
+    "finding": "176CEDE984F3D20BD9119321101F965D8293CC37",
+    "id": "cert_fingerprintSHA1",
+    "severity": "INFO"
+  },
+  {
+    "finding": "58D6EC19FC26B09B7A714CA729EEC6A15BC4C744100B02B99936400755F5BCF4",
+    "id": "cert_fingerprintSHA256",
+    "severity": "INFO"
+  },
+  {
+    "finding": "RSA 2048 bits (exponent is 65537)",
+    "id": "cert_keySize",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Digital Signature, Key Encipherment",
+    "id": "cert_keyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_mustStapleExtension",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2027-02-11 09:22",
+    "id": "cert_notAfter",
+    "severity": "OK"
+  },
+  {
+    "finding": "2026-11-13 09:22",
+    "id": "cert_notBefore",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1",
+    "id": "cert_numbers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_ocspURL",
+    "severity": "INFO"
+  },
+  {
+    "finding": "06B7E90B10A61058F7E1BA8C091E149458ED",
+    "id": "cert_serialNumber",
+    "severity": "INFO"
+  },
+  {
+    "finding": "18",
+    "id": "cert_serialNumberLen",
+    "severity": "INFO"
+  },
+  {
+    "finding": "SHA256 with RSA",
+    "id": "cert_signatureAlgorithm",
+    "severity": "OK"
+  },
+  {
+    "finding": "esankalan.dot.gov.in",
+    "id": "cert_subjectAltName",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Ok via SAN and CN (same w/o SNI)",
+    "id": "cert_trust",
+    "severity": "OK"
+  },
+  {
+    "finding": "yes (certificate extension)",
+    "id": "certificate_transparency",
+    "severity": "OK"
+  },
+  {
+    "finding": "1",
+    "id": "certs_countServer",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "certs_list_ordering_problem",
+    "severity": "INFO"
+  },
+  {
+    "finding": "intermediate certificate(s) is/are ok",
+    "id": "intermediate_cert_badOCSP",
+    "severity": "OK"
+  }
+]

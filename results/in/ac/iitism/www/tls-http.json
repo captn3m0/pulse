@@ -1,0 +1,82 @@
+[
+  {
+    "finding": "default-src 'self' *.sharethis.com *.google.com *.google.co.in fonts.googleapis.com u.clarity.ms stats.g.doubleclick.net; img-src 'self' people.iitism.ac.in http://www.iitism.ac.in counter.websiteout.com demo.bravisthemes.com counter2.optistats.ovh *.sharethis.com www.facebook.com *.facebook.com google.co.in c.clarity.ms data: blob:; style-src 'unsafe-inline' 'self' fonts.googleapis.com *.jsdelivr.net use.fontawesome.com netdna.bootstrapcdn.com cdnjs.cloudflare.com ; font-src cdnjs.cloudflare.com use.fontawesome.com fonts.gstatic.com netdna.bootstrapcdn.com data: 'self'; script-src 'unsafe-inline' 'self' 'unsafe-eval' cdn.jsdelivr.net *.twitter.com *.sharethis.com counter.websiteout.com *.amcharts.com *.googletagmanager.com *.google.com stats.g.doubleclick.net *.google.co.in www.clarity.ms; frame-ancestors 'self'; frame-src 'self' people.iitism.ac.in *.google.com google.com youtube.com *.youtube.com facebook.com www.facebook.com flowpaper.com *.facebook.com *.twitter.com www.youtube-nocookie.com balmerlawrie.com slideshare.net *.slideshare.net; object-src people.iitism.ac.in;media-src 'self' https://people.iitism.ac.in https://people1.iitism.ac.in http://www.iitism.ac.in;",
+    "id": "Content-Security-Policy",
+    "severity": "OK"
+  },
+  {
+    "finding": "No support for HTTP Public Key Pinning",
+    "id": "HPKP",
+    "severity": "INFO"
+  },
+  {
+    "finding": "domain is NOT marked for preloading",
+    "id": "HSTS_preload",
+    "severity": "INFO"
+  },
+  {
+    "finding": "includes subdomains",
+    "id": "HSTS_subdomains",
+    "severity": "OK"
+  },
+  {
+    "finding": "180 days (=15552000 seconds) > 15552000 seconds",
+    "id": "HSTS_time",
+    "severity": "OK"
+  },
+  {
+    "finding": "200 OK ('/')",
+    "id": "HTTP_status_code",
+    "severity": "INFO"
+  },
+  {
+    "finding": "geolocation=*, sync-xhr=(),fullscreen=(self)",
+    "id": "Permissions-Policy",
+    "severity": "OK"
+  },
+  {
+    "finding": "same-origin",
+    "id": "Referrer-Policy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "nosniff",
+    "id": "X-Content-Type-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "SAMEORIGIN",
+    "id": "X-Frame-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "0",
+    "id": "X-XSS-Protection",
+    "severity": "INFO"
+  },
+  {
+    "finding": "No application banner found",
+    "id": "banner_application",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "banner_reverseproxy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Server banner is empty",
+    "id": "banner_server",
+    "severity": "INFO"
+  },
+  {
+    "finding": "All (2) at '/' marked as HttpOnly",
+    "id": "cookie_httponly",
+    "severity": "OK"
+  },
+  {
+    "finding": "All (2) at '/' marked as secure",
+    "id": "cookie_secure",
+    "severity": "OK"
+  }
+]

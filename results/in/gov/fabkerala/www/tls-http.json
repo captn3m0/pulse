@@ -1,0 +1,87 @@
+[
+  {
+    "finding": "default-src 'self'; script-src 'self' 'sha256-fx+DtF4P7VZUj8zvgs2h1aZVm1FwLx6Q5cejqq7Rhu8=' 'sha256-YHRII4VvcZ2uaTcjH7Gr4FLJP14d3VNhU2L4rG7ebfw=' 'sha256-t+E+IAcBygD8SRASlyG8wzFbEiaI9ATH0xKGzwdgJlY=' 'sha256-iQdPXDGqWC1ZNZnk7CbNb4Z9hV1Y8Rr7GutP2yIefCU=' 'sha256-GD4Jfkuo0pjOK0LzbXsCn4n2CvrIEMlBfUTF00BEmtk=' 'sha256-lhMwLe+hbwLhmD0ISocJdNDOOi9Z5AFMuZn7Hc9rr/U=' 'sha256-aQZAblGlQMMSh3kBsczoaaOuxBgnUlvNQTWYztLMjLE=' 'sha256-MRuAMSqXxEw2KSeD7DGiOI5O2MH+WmZbiB73H597Jho=' 'sha256-zQPj66G6gdeCFhxEuOadUTXbX716HbkOQSdVlsDfum0=' 'sha256-yxQSHn6kWwdwXKtqWJetHz2WHLZChI1ANP3h6NBP1Fo=' 'sha256-N/4d8ewez3Wzx5WmnOwGLZfRBddPWJMlVZKikRqRiQo=' 'sha256-lysybRP1rtnmYhULZgz5WbX8hVhH60eBe6B+Wf6Kfio=' 'sha256-wZIG9cCx5f/yTZaMx2nTU3dg4bIInmA2Y4RaB3cwgbM=' 'sha256-ISKe3GICHhjPU+EWW2Vjf/o9InxfbmzY1ymtqb2xbYM=' 'sha256-3KXIn2LHDjZr0GDBZUtrWEqYhDCS5g+PzWCAp5dZcv0=' 'sha256-200wrhX/wS06hTi8A0Zb9eqnXkmPo5X3Z/gq2KpwoDI=' 'sha256-1H52K9pp1F1Tp3Bn4Fgm2d1m/8hxIr/6UXMo5N0QG1E=' 'sha256-cy7KSKydvs6Xu2qvaODq9u0WC5etYwqbfUDbWW0FvHM=' 'sha256-fjHH/hDGedQwWCxjrFtTeJTwaWHkUA4R2FtSczrt+nE=' 'sha256-fVBHiU076i40B9lTrAeZJQg4rELkuaXsaHzXZIoh0nk=' 'sha256-yDC9PoKjQ2b2NSUiJNcVhQAi7DBQEZg22aEdwqP3hbw=' 'sha256-T/QEHBmiC06NndrfjoQ4Y/0Hhdb8BCyFMezgLT5PWyw=' https://cdn.userway.org https://www.youtube.com https://maps.googleapis.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://*.gstatic.com https://cdn.userway.org https://fonts.googleapis.com https://*.gstatic.com https://cdn.userway.org https://*.cdn.userway.org; font-src 'self' https://cdn.userway.org https://fonts.gstatic.com data:; img-src 'self' data: https://cdn.userway.org https://sppagebuilder.com https://maps.gstatic.com https://maps.googleapis.com; connect-src 'self' https://cdn77.api.userway.org https://cdn.userway.org https://api.userway.org https://maps.googleapis.com; frame-src 'self' https://cdn.userway.org https://www.google.com;",
+    "id": "Content-Security-Policy-Report-Only",
+    "severity": "OK"
+  },
+  {
+    "finding": "No support for HTTP Public Key Pinning",
+    "id": "HPKP",
+    "severity": "INFO"
+  },
+  {
+    "finding": "domain is NOT marked for preloading",
+    "id": "HSTS_preload",
+    "severity": "INFO"
+  },
+  {
+    "finding": "only for this domain",
+    "id": "HSTS_subdomains",
+    "severity": "INFO"
+  },
+  {
+    "finding": "365 days (=31536000 seconds) > 15552000 seconds",
+    "id": "HSTS_time",
+    "severity": "OK"
+  },
+  {
+    "finding": "200 OK ('/')",
+    "id": "HTTP_status_code",
+    "severity": "INFO"
+  },
+  {
+    "finding": "geolocation=(self), microphone=()",
+    "id": "Permissions-Policy",
+    "severity": "OK"
+  },
+  {
+    "finding": "strict-origin-when-cross-origin",
+    "id": "Referrer-Policy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "nosniff",
+    "id": "X-Content-Type-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "SAMEORIGIN",
+    "id": "X-Frame-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "none",
+    "id": "X-Permitted-Cross-Domain-Policies",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1; mode=block",
+    "id": "X-XSS-Protection",
+    "severity": "INFO"
+  },
+  {
+    "finding": "No application banner found",
+    "id": "banner_application",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "banner_reverseproxy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Apache",
+    "id": "banner_server",
+    "severity": "INFO"
+  },
+  {
+    "finding": "All (1) at '/' marked as HttpOnly",
+    "id": "cookie_httponly",
+    "severity": "OK"
+  },
+  {
+    "finding": "0/1 at '/' marked as secure",
+    "id": "cookie_secure",
+    "severity": "INFO"
+  }
+]

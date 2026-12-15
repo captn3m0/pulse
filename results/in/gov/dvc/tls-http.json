@@ -1,0 +1,42 @@
+[
+  {
+    "finding": "No support for HTTP Public Key Pinning",
+    "id": "HPKP",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "HSTS",
+    "severity": "LOW"
+  },
+  {
+    "finding": "301 Moved Permanently ('/')",
+    "id": "HTTP_status_code",
+    "severity": "INFO"
+  },
+  {
+    "finding": "geolocation=(); microphone=(); fullscreen=*; midi=();notifications=();push=();sync-xhr=();accelerometer=(); gyroscope=(); magnet",
+    "id": "Permissions-Policy",
+    "severity": "OK"
+  },
+  {
+    "finding": "https://www.google.com, https://platform.twitter.com, https://twitter.com/, https://vani-hyd.nic.in, https://www.dvc.gov.in, https://www.google.com/maps/",
+    "id": "X-Frame-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "No application banner found",
+    "id": "banner_application",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "banner_reverseproxy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "",
+    "id": "banner_server",
+    "severity": "INFO"
+  }
+]

@@ -1,0 +1,22 @@
+{
+  "dkim": [
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "google",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=none;"
+  ],
+  "domain": "aiimsjodhpur.edu.in",
+  "mta_sts": [],
+  "mx": [
+    "smtp.google.com"
+  ],
+  "spf": [
+    "v=spf1 mx ip4:164.100.14.0/24 ip4:164.100.2.0/24 ip4:164.100.10.0/24 ip4:164.100.15.0/24 ip4:164.100.13.0/24:ip4:164.100.17.0/24  include:_spf.google.com~all"
+  ],
+  "tls_rpt": []
+}

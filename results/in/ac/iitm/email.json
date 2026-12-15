@@ -1,0 +1,19 @@
+{
+  "dkim": [],
+  "dmarc": [
+    "v=DMARC1;p=quarantine;sp=none;pct=100;fo=1;rua=mailto:admin@iitm.ac.in;ruf=mailto:admin@iitm.ac.in"
+  ],
+  "domain": "iitm.ac.in",
+  "mta_sts": [],
+  "mx": [
+    "mailx1.iitm.ac.in",
+    "mailx2.iitm.ac.in",
+    "mailx3.iitm.ac.in",
+    "mailx4.iitm.ac.in",
+    "mailx5.iitm.ac.in"
+  ],
+  "spf": [
+    "v=spf1 ip4:103.158.42.46/32 ip4:103.158.42.47/32 ip4:103.158.42.48/32 ip4:103.158.42.50/32 ip4:103.158.42.51/32 ~all"
+  ],
+  "tls_rpt": []
+}

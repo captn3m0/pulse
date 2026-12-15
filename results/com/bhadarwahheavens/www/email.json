@@ -1,0 +1,22 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=none;"
+  ],
+  "domain": "bhadarwahheavens.com",
+  "mta_sts": [],
+  "mx": [
+    "bhadarwahheavens.com"
+  ],
+  "spf": [
+    "v=spf1 ip4:49.50.115.188 +a +mx +ip4:182.18.176.183 +ip4:120.138.10.214 ~all"
+  ],
+  "tls_rpt": []
+}

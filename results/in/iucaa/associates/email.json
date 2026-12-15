@@ -1,0 +1,15 @@
+{
+  "dkim": [],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; rua=mailto:dmarc@associates.iucaa.in"
+  ],
+  "domain": "associates.iucaa.in",
+  "mta_sts": [],
+  "mx": [
+    "mx-iucaa.logix.in"
+  ],
+  "spf": [
+    "v=spf1 mx a ptr include:_spfnew.logix.in ip4:202.52.53.11 ~all"
+  ],
+  "tls_rpt": []
+}

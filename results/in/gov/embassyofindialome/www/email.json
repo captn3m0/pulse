@@ -1,0 +1,23 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [],
+  "domain": "embassyofindialome.gov.in",
+  "mta_sts": [],
+  "mx": [
+    "embassyofindialome.gov.in",
+    "mxa.eu.mailgun.org",
+    "mxb.eu.mailgun.org"
+  ],
+  "spf": [
+    "v=spf1 include:mailgun.org ~all",
+    "v=spf1 ip4:52.183.139.134 +a +mx +ip4:104.211.143.18 ~all"
+  ],
+  "tls_rpt": []
+}

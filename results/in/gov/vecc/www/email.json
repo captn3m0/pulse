@@ -1,0 +1,24 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=none; rua=mailto:postmaster@vecc.gov.in; ruf=mailto:postmaster@vecc.gov.in; fo=0; adkim=r; aspf=r; pct=100; rf=afrf; ri=86400; sp=none"
+  ],
+  "domain": "vecc.gov.in",
+  "mta_sts": [],
+  "mx": [
+    "mx1.vecc.gov.in",
+    "mx2.vecc.gov.in",
+    "mx4.vecc.gov.in"
+  ],
+  "spf": [
+    "v=spf1 ip4:14.139.192.45 ip4:14.139.192.46 ip4:14.139.192.201 -all"
+  ],
+  "tls_rpt": []
+}

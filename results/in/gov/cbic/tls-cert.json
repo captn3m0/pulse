@@ -1,0 +1,157 @@
+[
+  {
+    "finding": "not checked IP address scan, no domain to query",
+    "id": "DNS_CAArecord",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "OCSP_stapling",
+    "severity": "LOW"
+  },
+  {
+    "finding": "-----BEGIN CERTIFICATE----- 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 -----END CERTIFICATE-----",
+    "id": "cert",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Sectigo Public Server Authentication CA OV R36 (Sectigo Limited from GB)",
+    "id": "cert_caIssuers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "cert_certificatePolicies_EV",
+    "severity": "INFO"
+  },
+  {
+    "finding": "failed (chain incomplete).",
+    "id": "cert_chain_of_trust",
+    "severity": "CRITICAL"
+  },
+  {
+    "finding": "www.cbic.gov.in",
+    "id": "cert_commonName",
+    "severity": "OK"
+  },
+  {
+    "finding": "www.cbic.gov.in",
+    "id": "cert_commonName_wo_SNI",
+    "severity": "INFO"
+  },
+  {
+    "finding": "N/A",
+    "id": "cert_compression",
+    "severity": "INFO"
+  },
+  {
+    "finding": "http://crl.sectigo.com/SectigoPublicServerAuthenticationCAOVR36.crl",
+    "id": "cert_crlDistributionPoints",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not present",
+    "id": "cert_eTLS",
+    "severity": "INFO"
+  },
+  {
+    "finding": "TLS Web Server Authentication",
+    "id": "cert_extKeyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "certificate has no extended life time according to browser forum",
+    "id": "cert_extlifeSpan",
+    "severity": "OK"
+  },
+  {
+    "finding": "EDC440833DE0C69AB4A8C3685A0685BDCC453EF3",
+    "id": "cert_fingerprintSHA1",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2B87D7BD0E7FD0F85A919AF91B0B2452843830243DCE55933A4E80B4CC815CD9",
+    "id": "cert_fingerprintSHA256",
+    "severity": "INFO"
+  },
+  {
+    "finding": "RSA 2048 bits (exponent is 65537)",
+    "id": "cert_keySize",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Digital Signature, Key Encipherment",
+    "id": "cert_keyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_mustStapleExtension",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2027-04-02 23:59",
+    "id": "cert_notAfter",
+    "severity": "OK"
+  },
+  {
+    "finding": "2026-09-16 00:00",
+    "id": "cert_notBefore",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1",
+    "id": "cert_numbers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "http://ocsp.sectigo.com",
+    "id": "cert_ocspURL",
+    "severity": "INFO"
+  },
+  {
+    "finding": "B9D4C1573078E3E95EC70B7F5F87C535",
+    "id": "cert_serialNumber",
+    "severity": "INFO"
+  },
+  {
+    "finding": "16",
+    "id": "cert_serialNumberLen",
+    "severity": "INFO"
+  },
+  {
+    "finding": "SHA256 with RSA",
+    "id": "cert_signatureAlgorithm",
+    "severity": "OK"
+  },
+  {
+    "finding": "www.cbic.gov.in cbic.gov.in",
+    "id": "cert_subjectAltName",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Ok via SAN (same w/o SNI)",
+    "id": "cert_trust",
+    "severity": "OK"
+  },
+  {
+    "finding": "yes (certificate extension)",
+    "id": "certificate_transparency",
+    "severity": "OK"
+  },
+  {
+    "finding": "1",
+    "id": "certs_countServer",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "certs_list_ordering_problem",
+    "severity": "INFO"
+  },
+  {
+    "finding": "intermediate certificate(s) is/are ok",
+    "id": "intermediate_cert_badOCSP",
+    "severity": "OK"
+  }
+]

@@ -1,0 +1,20 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "selector1",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [],
+  "domain": "tspsc.gov.in",
+  "mta_sts": [],
+  "mx": [
+    "tspsc-gov-in.mail.protection.outlook.com"
+  ],
+  "spf": [
+    "v=spf1 include:spf.protection.outlook.com ip4:112.133.222.7 ip4:112.133.222.124 ip4:61.0.227.124 ip4:61.0.227.74 mx include:sendgrid.net -all"
+  ],
+  "tls_rpt": []
+}

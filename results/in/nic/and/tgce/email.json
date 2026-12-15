@@ -1,0 +1,17 @@
+{
+  "dkim": [],
+  "dmarc": [],
+  "dmarc_org": {
+    "domain": "and.nic.in",
+    "record": [
+      "v=DMARC1; p=quarantine; fo=1; rua=mailto:pmaster-wlist@and.nic.in; ruf=mailto:pmaster-wlist@and.nic.in"
+    ]
+  },
+  "domain": "tgce.and.nic.in",
+  "mta_sts": [],
+  "mx": [],
+  "spf": [
+    "v=spf1 -all"
+  ],
+  "tls_rpt": []
+}

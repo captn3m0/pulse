@@ -1,0 +1,21 @@
+{
+  "dkim": [],
+  "dmarc": [],
+  "dmarc_org": {
+    "domain": "mp.gov.in",
+    "record": [
+      "v=DMARC1; p=quarantine; fo=1; rua=mailto:pmaster-wlist@mp.gov.in; ruf=mailto:pmaster-wlist@mp.gov.in"
+    ]
+  },
+  "domain": "mppgcl.mp.gov.in",
+  "mta_sts": [],
+  "mx": [
+    "mx.mgovcloud.in",
+    "mx2.mgovcloud.in",
+    "mx3.mgovcloud.in"
+  ],
+  "spf": [
+    "v=spf1 include:mgovcloud.in mx ip4:164.100.14.0/24 ip4:164.100.172.0/24 ip4:164.100.2.0/24 ip4:164.100.10.0/24 ip4:164.100.15.0/24 ~all"
+  ],
+  "tls_rpt": []
+}

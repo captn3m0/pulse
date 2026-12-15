@@ -1,0 +1,23 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=reject; pct=50; ruf=mailto:mailsahyog@idrbt.ac.in; rua=mailto:mailsahyog@idrbt.ac.in; sp=reject; adkim=s; aspf=r"
+  ],
+  "domain": "idrbt.ac.in",
+  "mta_sts": [],
+  "mx": [
+    "esgh1.idrbt.ac.in",
+    "esgh2.idrbt.ac.in"
+  ],
+  "spf": [
+    "v=spf1 a mx  ip4:161.248.159.101 ip4:161.248.159.100 -all"
+  ],
+  "tls_rpt": []
+}

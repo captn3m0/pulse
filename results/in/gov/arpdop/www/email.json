@@ -1,0 +1,16 @@
+{
+  "dkim": [],
+  "dmarc": [
+    "v=DMARC1; p=none; fo=1"
+  ],
+  "domain": "arpdop.gov.in",
+  "mta_sts": [],
+  "mx": [
+    "arpdop-gov-in.mail.protection.outlook.com",
+    "mx.email-messaging.com"
+  ],
+  "spf": [
+    "v=spf1 include:email-messaging.com include:spf.protection.outlook.com  ~all"
+  ],
+  "tls_rpt": []
+}

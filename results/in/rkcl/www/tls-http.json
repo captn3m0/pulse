@@ -1,0 +1,82 @@
+[
+  {
+    "finding": "default-src 'self'; frame-src 'self' https://drive.google.com https://www.youtube.com https://www.google.com; img-src 'self' data: https://d21q96rnnngyvk.cloudfront.net https://dcttgfnfq1ylb.cloudfront.net https://fonts.gstatic.com https://www.gstatic.com https://www.facebook.com https://www.google-analytics.com https://googleads.g.doubleclick.net https://*.google.com https://*.google.co.in https://*.googleadservices.com https://*.doubleclick.net; style-src 'self' 'unsafe-inline' https://d21q96rnnngyvk.cloudfront.net https://dcttgfnfq1ylb.cloudfront.net https://www.gstatic.com; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://d21q96rnnngyvk.cloudfront.net https://dcttgfnfq1ylb.cloudfront.net https://translate.google.com https://translate.googleapis.com https://translate-pa.googleapis.com https://www.youtube.com https://static.doubleclick.net https://googleads.g.doubleclick.net https://connect.facebook.net https://www.googletagmanager.com https://www.googleadservices.com https://www.google-analytics.com https://www.google.com https://*.google.com https://*.googleadservices.com https://*.doubleclick.net; connect-src 'self' https://d21q96rnnngyvk.cloudfront.net https://dcttgfnfq1ylb.cloudfront.net https://www.facebook.com https://www.google-analytics.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.google.com https://*.google.com https://*.googleadservices.com https://*.doubleclick.net; font-src 'self' https://d21q96rnnngyvk.cloudfront.net https://dcttgfnfq1ylb.cloudfront.net https://rkcllib.s3.ap-south-1.amazonaws.com; object-src 'none'; upgrade-insecure-requests;",
+    "id": "Content-Security-Policy",
+    "severity": "OK"
+  },
+  {
+    "finding": "No support for HTTP Public Key Pinning",
+    "id": "HPKP",
+    "severity": "INFO"
+  },
+  {
+    "finding": "domain is NOT marked for preloading",
+    "id": "HSTS_preload",
+    "severity": "INFO"
+  },
+  {
+    "finding": "only for this domain",
+    "id": "HSTS_subdomains",
+    "severity": "INFO"
+  },
+  {
+    "finding": "186 days (=16070400 seconds) > 15552000 seconds",
+    "id": "HSTS_time",
+    "severity": "OK"
+  },
+  {
+    "finding": "200 OK ('/')",
+    "id": "HTTP_status_code",
+    "severity": "INFO"
+  },
+  {
+    "finding": "strict-origin",
+    "id": "Referrer-Policy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "script-src 'self' 'unsafe-eval'",
+    "id": "X-Content-Security-Policy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "nosniff",
+    "id": "X-Content-Type-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "SAMEORIGIN",
+    "id": "X-Frame-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "1; mode=block",
+    "id": "X-XSS-Protection",
+    "severity": "INFO"
+  },
+  {
+    "finding": "X-Powered-By: RKCL",
+    "id": "banner_application",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "banner_reverseproxy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Server banner is empty",
+    "id": "banner_server",
+    "severity": "INFO"
+  },
+  {
+    "finding": "0/1 at '/' marked as HttpOnly",
+    "id": "cookie_httponly",
+    "severity": "INFO"
+  },
+  {
+    "finding": "0/1 at '/' marked as secure",
+    "id": "cookie_secure",
+    "severity": "INFO"
+  }
+]

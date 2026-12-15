@@ -1,0 +1,20 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [],
+  "domain": "cmcchandrapur.com",
+  "mta_sts": [],
+  "mx": [
+    "cmcchandrapur.com"
+  ],
+  "spf": [
+    "v=spf1 ip4:157.20.51.28 +a +mx +ip4:103.152.79.219 ~all"
+  ],
+  "tls_rpt": []
+}

@@ -1,0 +1,19 @@
+{
+  "dkim": [],
+  "dmarc": [
+    "v=DMARC1;p=quarantine;rua=mailto:servicedesk@icfre.org"
+  ],
+  "domain": "icfre.org",
+  "mta_sts": [],
+  "mx": [
+    "mail.icfre.org",
+    "smtp.icfre.org"
+  ],
+  "spf": [
+    "v=spf1 a mx -all",
+    "v=spf1mxa:14.139.56.249-all",
+    "v=spf1mxa:mail.icfre.org-all",
+    "v=spf1mxa:smtp.icfre.org-all"
+  ],
+  "tls_rpt": []
+}

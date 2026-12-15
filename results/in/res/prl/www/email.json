@@ -1,0 +1,26 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "dkim",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1;p=quarantine;sp=quarantine;pct=100;rua=mailto:postmaster@prl.res.in;ruf=mailto:postmaster@prl.res.in;ri=86400;fo=1"
+  ],
+  "domain": "prl.res.in",
+  "mta_sts": [
+    "v=STSv1; id=173072141902Z"
+  ],
+  "mx": [
+    "inbound.prl.res.in"
+  ],
+  "spf": [
+    "v=spf1 mx ip4:103.98.60.55 include:inbound.prl.res.in -all"
+  ],
+  "tls_rpt": [
+    "v=TLSRPTv1; rua=mailto:headcc@prl.res.in"
+  ]
+}

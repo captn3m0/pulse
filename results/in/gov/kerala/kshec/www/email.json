@@ -1,0 +1,26 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "google",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [],
+  "dmarc_org": {
+    "domain": "kerala.gov.in",
+    "record": [
+      "v=DMARC1; p=quarantine; fo=1;rua=mailto:pmaster-wlist@kerala.gov.in;ruf=mailto:pmaster-wlist@kerala.gov.in; fo=1;rua=mailto:intimations.sgst@kerala.gov.in;ruf=mailto:intimations.sgst@kerala.gov.in"
+    ]
+  },
+  "domain": "kshec.kerala.gov.in",
+  "mta_sts": [],
+  "mx": [
+    "smtp.google.com"
+  ],
+  "spf": [
+    "v=spf1 include:_spf.google.com ~all"
+  ],
+  "tls_rpt": []
+}

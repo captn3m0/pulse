@@ -1,0 +1,22 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=reject; rua=mailto:dmarc-report@tn.gov.in; ruf=mailto:dmarc-failed@tn.gov.in; sp=reject; pct=100; fo=1; ri=28800; adkim=s; aspf=s; "
+  ],
+  "domain": "tn.gov.in",
+  "mta_sts": [],
+  "mx": [
+    "mail.tn.gov.in"
+  ],
+  "spf": [
+    "v=spf1 ip4:103.59.65.10/32 ip4:103.59.65.11/32 ip4:103.59.65.12/32 ip4:164.100.134.10/32 -all"
+  ],
+  "tls_rpt": []
+}

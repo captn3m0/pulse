@@ -1,0 +1,16 @@
+{
+  "dkim": [],
+  "dmarc": [
+    "v=DMARC1; p=none"
+  ],
+  "domain": "cihcs.edu.in",
+  "mta_sts": [],
+  "mx": [
+    "mx1.hostinger.in",
+    "mx2.hostinger.in"
+  ],
+  "spf": [
+    "v=spf1 include:spf.flockmail.com include:spf.mx.hostinger.com include:relay.mailchannels.net ~all"
+  ],
+  "tls_rpt": []
+}

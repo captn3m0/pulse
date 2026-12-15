@@ -1,0 +1,22 @@
+{
+  "dkim": [
+    {
+      "bits": null,
+      "revoked": true,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=none; sp=none; rf=afrf; pct=100; ri=86400"
+  ],
+  "domain": "pgrkam.com",
+  "mta_sts": [],
+  "mx": [
+    "cloud-80650a.managed-vps.net"
+  ],
+  "spf": [
+    "v=spf1 +a +mx +ip4:173.237.185.16 ~all"
+  ],
+  "tls_rpt": []
+}
