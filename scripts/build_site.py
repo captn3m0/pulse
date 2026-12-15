@@ -15,6 +15,7 @@ import geo
 import mail
 import registrar
 import signals as sg
+import where
 from text import md, t
 from checks import HOLD, LAPSED, PASS, cert_days_left, evaluate, human, registrable, served_tls
 
@@ -661,7 +662,7 @@ def host_page(raw, s, c):
 <h2>{t("host.reachability_heading")}</h2>
 {kv([("IPv4", escape(", ".join(raw["dns"]["a"])) or "none"), ("IPv6", escape(", ".join(raw["dns"]["aaaa"])) or "none"),
      ("Over IPv4", http("v4")), ("Over IPv6", http("v6")), ("DNSSEC", "yes" if raw["dns"]["dnssec"] else "no"),
-     ("CAA", escape(" ".join(raw["dns"]["caa"])) or "none")])}
+     ("CAA", escape(" ".join(raw["dns"]["caa"])) or "none"), ("Network", where.network(h))])}
 <h2>{t("host.tls_heading")}</h2>
 {kv([("TLS 1.3", "yes" if s["tls13"] else "no"), ("TLS 1.0", "offered" if s["tls10"] else "no"),
      ("X25519MLKEM768", "yes" if pqc.get("X25519MLKEM768") else "no"),
@@ -691,6 +692,7 @@ def host_page(raw, s, c):
 def main():
     shutil.rmtree(out, ignore_errors=True)
     shutil.copytree(root / "site", out)
+    where.load()
     meta = {}
     for line in (root / "domains/hosts.tsv").read_text().splitlines()[1:]:
         h, n, g = line.split("\t")
@@ -737,6 +739,8 @@ def main():
     urls.append(mail.mail_page(raws, rows, page, site_cell))
     urls.append(registrar.registrar_page(rows, RDAP, page, site_cell))
     urls.append(geo.geo_page(rows, page, host_list, site_cell))
+    urls.append(where.geo_page(raws, rows, page, site_cell))
+    urls.append(where.asn_page(raws, rows, page, site_cell))
     live = sum(1 for r in rows if r["v4"] or r["v6"])
     groups = " · ".join(f'<a href="/g/{slug(g)}/">{escape(g)}</a> <small>{len(rs)}</small>'
                         for g, rs in sorted(by.items(), key=lambda x: -len(x[1])))

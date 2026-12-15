@@ -6,7 +6,8 @@ site:
     Raw data on [GitHub]({repo}).
     [About](/about/) · [CA chains](/meta/ca/) · [CAA](/meta/caa/) ·
     [Bad keys](/meta/badkeys/) · [Mail](/meta/mail/) ·
-    [Geofencing](/meta/geofencing/) · [Registrars](/meta/registrar/)
+    [Geofencing](/meta/geofencing/) · [Registrars](/meta/registrar/) ·
+    [Hosting](/meta/geo/) · [Networks](/meta/asn/)
 
 common:
   filter_hosts: Search for a government website
@@ -122,10 +123,52 @@ mail:
   heading: Mail providers
   self: Own domain
   invalid: Invalid MX
+  documented: (documented)
   intro: >
     {domains} indian government domains seemingly handle email (they list an MX record). This page checks
     the provider used, and counts them here. Some domains use multiple providers, so counts are not exact.
+    {abroad} of them receive mail only on servers outside India; see [where mail is hosted](/meta/geo/).
   filter: Filter mail providers. You can click on a row to see the list of domains serviced by that provider.
+
+hosting:
+  title: Where Indian government sites and mail are hosted · pulse.gov.in
+  description: Which countries host Indian government websites and mail servers, from IP geolocation.
+  heading: Where sites and mail are hosted
+  intro: >
+    Of {sites} sites with a public address, **{india} are hosted in India** and **{abroad} entirely
+    outside India**; {mixed} have addresses both in and outside India, and {cdn} sit behind a global
+    CDN whose anycast addresses answer from the edge nearest each visitor, so they have no single
+    country (the origin server behind the CDN is not visible).
+
+
+    Of {domains} mail domains, **{mail_india} receive mail in India** and **{mail_abroad} outside
+    India**; {mail_mixed} use servers in both.
+  sites_heading: Websites by hosting country
+  mail_heading: Mail by country
+  mail_note: >
+    For large providers this uses where the provider documents keeping mail for Indian customers: Zoho
+    mGovCloud, NIC, Rediffmail Pro and Microsoft 365 (tenants signed up in India) in India; Google
+    Workspace (data regions only offer the US and EU) and Hostinger (France and Germany) outside it.
+    Every other domain is placed by geolocating its MX servers' addresses. A site or domain with
+    addresses in several countries is counted under each.
+  where: Hosted in
+  cdn_row: "Global CDN: {cdn}"
+  anycast: anycast CDN
+  filter: Filter by country. Click a row to see its sites.
+  credit: >
+    IP geolocation by [DB-IP](https://db-ip.com) (CC BY 4.0); networks from
+    [iptoasn.com](https://iptoasn.com) and AWS's published CloudFront ranges.
+
+asn:
+  title: Networks hosting Indian government sites · pulse.gov.in
+  description: Which autonomous systems (networks) host Indian government websites and mail servers.
+  heading: Networks
+  intro: >
+    {sites} sites and their mail servers sit in {networks} networks (autonomous systems). Each row shows
+    where that network's addresses here are located, and the country the network is registered in.
+  registered: "registered in {cc}"
+  mail_server: Mail server
+  filter: Filter networks. Click a row to see its sites and mail servers.
 
 geofencing:
   title: Geofenced Indian Government websites · pulse.gov.in

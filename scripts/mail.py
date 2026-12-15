@@ -3,7 +3,9 @@ import re
 from collections import Counter, defaultdict
 from html import escape
 
+import where
 from checks import registrable
+from hosting import mail_location
 from text import md, t
 
 # MX host suffix -> provider; the longest matching suffix wins.
@@ -52,6 +54,20 @@ def mail_page(raws, rows, page, site_cell):
     cnt = Counter(p for ps in provs.values() for p in ps)
     multi = sum(1 for ps in provs.values() if len(ps) > 1)
     n = len(provs) or 1
+    abroad = sum(1 for d, mx in mx_of.items() if where.mail_hosting(mx)[0] == "abroad")
+
+    def hosted(p):
+        # Documented provider location, else the countries its MX servers geolocate to, most common first.
+        places = Counter()
+        for d, mx in mx_of.items():
+            for m in mx:
+                if provider(m, d) != p:
+                    continue
+                loc = mail_location(m)
+                if loc:
+                    return escape(where.country(loc)) + f' <small>{t("mail.documented")}</small>'
+                places.update({e["cc"] for e in where.ASN.get(m.rstrip(".").lower(), []) if e.get("cc") and not e.get("private")})
+        return escape(", ".join(where.country(c) for c, _ in places.most_common(3))) or "–"
 
     def rep(d):
         # Link the host that is the mail domain itself, else its first host.
@@ -63,12 +79,12 @@ def mail_page(raws, rows, page, site_cell):
         items = "".join(f'<tr>{site_cell(rep(d))}<td><small>{escape(", ".join(mx_of[d]))}</small></td></tr>'
                         for d in doms)
         return (f'<tr><td><details><summary>{escape(p)}</summary><table>'
-                f'<thead><tr><th>Site</th><th>MX</th></tr></thead><tbody>{items}</tbody></table></details></td>'
+                f'<thead><tr><th>Site</th><th>MX</th></tr></thead><tbody>{items}</tbody></table></details></td><td>{hosted(p)}</td>'
                 f'<td class="share">{c} <small>{round(100 * c / n)}%</small><progress value="{c}" max="{n}"></progress></td></tr>')
 
     body = f"""<h1>{t("mail.heading")}</h1>
-{md("mail.intro", domains=len(provs), self=SELF, invalid=INVALID, multi=multi)}
+{md("mail.intro", domains=len(provs), self=SELF, invalid=INVALID, multi=multi, abroad=abroad)}
 <input type="search" data-filter="mail" placeholder="{t("mail.filter")}">
-<table id="mail"><thead><tr><th>Provider</th><th>Domains</th></tr></thead>
+<table id="mail"><thead><tr><th>Provider</th><th>{t("hosting.where")}</th><th>Domains</th></tr></thead>
 <tbody>{"".join(prow(p, c) for p, c in cnt.most_common())}</tbody></table>"""
     return page("meta/mail", t("mail.title"), t("mail.description"), body)

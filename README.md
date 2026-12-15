@@ -25,6 +25,7 @@ results/in/gov/tn/www/    one directory per host, labels reversed
   tls-protocols.json  tls-kex.json  tls-cert.json  tls-http.json  tls-other.json
   smtp.json               only for MX hosts
   caa.json                effective CAA, CNAME-aware, only where one applies
+  asn.json                network (iptoasn) and country (DB-IP) of each address, also for MX hosts
   registration.json       registration expiry (RDAP, else WHOIS), only for registrable domains outside gov.in and nic.in
 scripts/                  scanner, canonicalisation and site generator
 site/                     static assets copied into public/

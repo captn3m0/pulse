@@ -1,0 +1,41 @@
+name: asn
+on:
+  schedule:
+    - cron: "53 4 * * *"
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+jobs:
+  asn:
+    # Web addresses come from the India scans; MX lookups are not GeoDNS, so this runs GitHub-hosted.
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install dig
+        run: sudo apt-get update && sudo apt-get install -y dnsutils
+      - name: Map addresses to networks and countries
+        run: python3 scripts/asn.py
+      - name: Commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config merge.renames false
+          git add results
+          git diff --cached --quiet && { echo "No changes"; exit 0; }
+          git diff --cached --shortstat
+          git commit -q -m "[asn] Refresh hosting networks and countries"
+          remote="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}"
+          for _ in $(seq 1 10); do
+            git pull -q --rebase "$remote" master && git push -q "$remote" HEAD:master && exit 0
+            sleep $((RANDOM % 20 + 5))
+          done
+          exit 1
