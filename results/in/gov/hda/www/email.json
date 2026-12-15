@@ -1,0 +1,22 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=none;"
+  ],
+  "domain": "hda.gov.in",
+  "mta_sts": [],
+  "mx": [
+    "hda.gov.in"
+  ],
+  "spf": [
+    "v=spf1 ip4:103.171.45.210 +a +mx ~all"
+  ],
+  "tls_rpt": []
+}

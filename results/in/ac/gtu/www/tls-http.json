@@ -1,0 +1,67 @@
+[
+  {
+    "finding": "default-src 'self'; script-src 'self' 'sha256-9RgGfmj5GRa4v2ZNKgCWfT5ASzHPTGCmKP7OPS0aQMI=' 'sha256-GEW37kCo3ay/D+1mMcnCS/uFRKFa/MuZ4pY5exv5Zio=' 'sha256-Zz1WNCWvSJwgSkfYo9nRBWog0Su7wOuYTX36TfjtHtI=' https://challenges.cloudflare.com https://translate.google.com https://translate.googleapis.com https://translate-pa.googleapis.com https://www.gstatic.com 'sha256-R6kjt5FwTd5vAw94Q08NLDZsSaGTzg4NsdIfKtECSp0='; style-src 'self' 'unsafe-inline' https://www.gstatic.com; font-src 'self' data:; img-src 'self' data: blob: https://*.amazonaws.com https://s3-ap-southeast-1.amazonaws.com https://gtu.ac.in https://images.unsplash.com https://www.google.com https://www.gstatic.com https://translate.googleapis.com; connect-src 'self' https://challenges.cloudflare.com https://translate.googleapis.com https://translate-pa.googleapis.com; media-src 'self' https://gtusitecirculars.s3.ap-southeast-1.amazonaws.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; frame-src https://www.google.com https://maps.google.com https://www.youtube.com https://challenges.cloudflare.com https://translate.google.com",
+    "id": "Content-Security-Policy",
+    "severity": "OK"
+  },
+  {
+    "finding": "No support for HTTP Public Key Pinning",
+    "id": "HPKP",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "HSTS",
+    "severity": "LOW"
+  },
+  {
+    "finding": "200 OK ('/')",
+    "id": "HTTP_status_code",
+    "severity": "INFO"
+  },
+  {
+    "finding": "geolocation=(), microphone=(), camera=(), payment=(), usb=()",
+    "id": "Permissions-Policy",
+    "severity": "OK"
+  },
+  {
+    "finding": "strict-origin-when-cross-origin",
+    "id": "Referrer-Policy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "nosniff",
+    "id": "X-Content-Type-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "DENY",
+    "id": "X-Frame-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "No application banner found",
+    "id": "banner_application",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "banner_reverseproxy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Microsoft-IIS/10.0",
+    "id": "banner_server",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1/2 at '/' marked as HttpOnly",
+    "id": "cookie_httponly",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1/2 at '/' marked as secure",
+    "id": "cookie_secure",
+    "severity": "INFO"
+  }
+]

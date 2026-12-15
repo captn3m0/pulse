@@ -1,0 +1,24 @@
+{
+  "dkim": [
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "zmail",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=none"
+  ],
+  "domain": "rmc.gov.in",
+  "mta_sts": [],
+  "mx": [
+    "mx.zoho.in",
+    "mx2.zoho.in",
+    "mx3.zoho.in"
+  ],
+  "spf": [
+    "v=spf1 +a +mx +a:rmc.serversfarm.com include:zohomail.in ~all"
+  ],
+  "tls_rpt": []
+}

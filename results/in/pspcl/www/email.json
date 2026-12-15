@@ -1,0 +1,28 @@
+{
+  "dkim": [
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    },
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "mail",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; rua=mailto:dm-it-adcm@pspcl.in,mailto:am-it-idm2@pspcl.in; ruf=mailto:dm-it-adcm@pspcl.in,mailto:am-it-idm2@pspcl.in; fo=0"
+  ],
+  "domain": "pspcl.in",
+  "mta_sts": [],
+  "mx": [
+    "mail.rediffmailpro.com"
+  ],
+  "spf": [
+    "v=spf1 include:_spf.rediffmailpro.com -all"
+  ],
+  "tls_rpt": []
+}

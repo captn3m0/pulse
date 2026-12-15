@@ -1,0 +1,22 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; rua=mailto:dmarc@pdcor.com; aspf=s;"
+  ],
+  "domain": "pdcor.com",
+  "mta_sts": [],
+  "mx": [
+    "mail.pdcor.com"
+  ],
+  "spf": [
+    "v=spf1 ip4:205.251.137.66 ip4:205.251.137.67 mx ~all"
+  ],
+  "tls_rpt": []
+}

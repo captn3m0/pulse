@@ -1,0 +1,22 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "mail",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; adkim=r; aspf=r; pct=100"
+  ],
+  "domain": "cse.iitk.ac.in",
+  "mta_sts": [],
+  "mx": [
+    "smtp.cse.iitk.ac.in"
+  ],
+  "spf": [
+    "v=spf1 mx ip4:103.246.106.157 a:smtp.cse.iitk.ac.in ~all"
+  ],
+  "tls_rpt": []
+}

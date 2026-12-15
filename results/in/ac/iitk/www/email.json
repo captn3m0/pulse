@@ -1,0 +1,17 @@
+{
+  "dkim": [],
+  "dmarc": [
+    "v=DMARC1; p=reject; rua=mailto:dmarc-reports@iitk.ac.in; ruf=mailto:dmarc-reports@iitk.ac.in;"
+  ],
+  "domain": "iitk.ac.in",
+  "mta_sts": [],
+  "mx": [
+    "mail0.iitk.ac.in",
+    "mail1.iitk.ac.in",
+    "mailo.iitk.ac.in"
+  ],
+  "spf": [
+    "v=spf1 include:spf.protection.outlook.com a:mail1.iitk.ac.in a:mail0.iitk.ac.in a:mail2.iitk.ac.in a:mail3.iitk.ac.in a:mailo.iitk.ac.in a:mmtp.iitk.ac.in ip4:202.3.77.189 ip4:202.3.77.18 ip4:202.3.77.199 ip4:103.246.106.65 -all"
+  ],
+  "tls_rpt": []
+}

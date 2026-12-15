@@ -1,0 +1,26 @@
+{
+  "dkim": [
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "s1",
+      "type": "rsa"
+    },
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "s2",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [],
+  "domain": "ecb.ac.in",
+  "mta_sts": [],
+  "mx": [
+    "mail.ecb.ac.in"
+  ],
+  "spf": [
+    "v=spf1 include:secureserver.net -all"
+  ],
+  "tls_rpt": []
+}

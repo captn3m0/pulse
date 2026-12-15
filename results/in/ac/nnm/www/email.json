@@ -1,0 +1,22 @@
+{
+  "dkim": [
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "zmail",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [],
+  "domain": "nnm.ac.in",
+  "mta_sts": [],
+  "mx": [
+    "mx.zoho.com",
+    "mx2.zoho.com",
+    "mx3.zoho.com"
+  ],
+  "spf": [
+    "v=spf1 include:zeptomail.net include:zoho.com ~all"
+  ],
+  "tls_rpt": []
+}

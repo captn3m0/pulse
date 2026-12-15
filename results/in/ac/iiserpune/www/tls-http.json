@@ -1,0 +1,67 @@
+[
+  {
+    "finding": "default-src 'self'; script-src https://www.google.com https://www.gstatic.com/recaptcha/ https://www.googletagmanager.com 'nonce-f6c935f9d44d4e9fa736e996f379a0f7' 'self' ; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data https://img.youtube.com/ https://iiserpunenews.wordpress.com/ https://iiserpunenews.files.wordpress.com/; font-src 'self' https://fonts.gstatic.com; connect-src https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com 'self'; media-src 'self'; object-src 'self'; prefetch-src 'self'; child-src 'self'; frame-src https://www.youtube.com https://www.google.com/ https://recaptcha.google.com/recaptcha/ 'self'; worker-src 'self'; frame-ancestors 'self'; form-action https://www.sbiepay.sbi 'self'; upgrade-insecure-requests; block-all-mixed-content; disown-opener ; base-uri 'self'; manifest-src 'self'",
+    "id": "Content-Security-Policy",
+    "severity": "OK"
+  },
+  {
+    "finding": "No support for HTTP Public Key Pinning",
+    "id": "HPKP",
+    "severity": "INFO"
+  },
+  {
+    "finding": "domain IS marked for preloading",
+    "id": "HSTS_preload",
+    "severity": "OK"
+  },
+  {
+    "finding": "includes subdomains",
+    "id": "HSTS_subdomains",
+    "severity": "OK"
+  },
+  {
+    "finding": "max-age too short. 30 days (=2592000 seconds) < 15552000 seconds",
+    "id": "HSTS_time",
+    "severity": "MEDIUM"
+  },
+  {
+    "finding": "200 OK ('/')",
+    "id": "HTTP_status_code",
+    "severity": "INFO"
+  },
+  {
+    "finding": "geolocation=(), camera=(), microphone=()",
+    "id": "Permissions-Policy",
+    "severity": "OK"
+  },
+  {
+    "finding": "strict-origin-when-cross-origin",
+    "id": "Referrer-Policy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "nosniff",
+    "id": "X-Content-Type-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "1; mode=block",
+    "id": "X-XSS-Protection",
+    "severity": "INFO"
+  },
+  {
+    "finding": "No application banner found",
+    "id": "banner_application",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "banner_reverseproxy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Apache",
+    "id": "banner_server",
+    "severity": "INFO"
+  }
+]

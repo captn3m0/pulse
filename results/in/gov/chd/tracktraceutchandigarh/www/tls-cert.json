@@ -1,0 +1,157 @@
+[
+  {
+    "finding": "not checked IP address scan, no domain to query",
+    "id": "DNS_CAArecord",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "OCSP_stapling",
+    "severity": "LOW"
+  },
+  {
+    "finding": "-----BEGIN CERTIFICATE----- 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 -----END CERTIFICATE-----",
+    "id": "cert",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Sectigo Public Server Authentication CA DV R36 (Sectigo Limited from GB)",
+    "id": "cert_caIssuers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "cert_certificatePolicies_EV",
+    "severity": "INFO"
+  },
+  {
+    "finding": "failed (chain incomplete).",
+    "id": "cert_chain_of_trust",
+    "severity": "CRITICAL"
+  },
+  {
+    "finding": "tracktraceutchandigarh.chd.gov.in",
+    "id": "cert_commonName",
+    "severity": "OK"
+  },
+  {
+    "finding": "tracktraceutchandigarh.chd.gov.in",
+    "id": "cert_commonName_wo_SNI",
+    "severity": "INFO"
+  },
+  {
+    "finding": "N/A",
+    "id": "cert_compression",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_crlDistributionPoints",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not present",
+    "id": "cert_eTLS",
+    "severity": "INFO"
+  },
+  {
+    "finding": "TLS Web Server Authentication, TLS Web Client Authentication",
+    "id": "cert_extKeyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "certificate has no extended life time according to browser forum",
+    "id": "cert_extlifeSpan",
+    "severity": "OK"
+  },
+  {
+    "finding": "D70D2957150129AF5E573AA806F4D3C672927399",
+    "id": "cert_fingerprintSHA1",
+    "severity": "INFO"
+  },
+  {
+    "finding": "45B287F7DDDE8772B74C09532610EF67FFFB2841C5F83711415A1D44BFD44012",
+    "id": "cert_fingerprintSHA256",
+    "severity": "INFO"
+  },
+  {
+    "finding": "RSA 2048 bits (exponent is 65537)",
+    "id": "cert_keySize",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Digital Signature, Key Encipherment",
+    "id": "cert_keyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_mustStapleExtension",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2027-05-30 23:59",
+    "id": "cert_notAfter",
+    "severity": "OK"
+  },
+  {
+    "finding": "2026-11-13 00:00",
+    "id": "cert_notBefore",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1",
+    "id": "cert_numbers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "http://ocsp.sectigo.com",
+    "id": "cert_ocspURL",
+    "severity": "INFO"
+  },
+  {
+    "finding": "B742DB48C21A8FDBFD3704A17D6E6AB4",
+    "id": "cert_serialNumber",
+    "severity": "INFO"
+  },
+  {
+    "finding": "16",
+    "id": "cert_serialNumberLen",
+    "severity": "INFO"
+  },
+  {
+    "finding": "SHA256 with RSA",
+    "id": "cert_signatureAlgorithm",
+    "severity": "OK"
+  },
+  {
+    "finding": "tracktraceutchandigarh.chd.gov.in www.tracktraceutchandigarh.chd.gov.in",
+    "id": "cert_subjectAltName",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Ok via SAN (same w/o SNI)",
+    "id": "cert_trust",
+    "severity": "OK"
+  },
+  {
+    "finding": "yes (certificate extension)",
+    "id": "certificate_transparency",
+    "severity": "OK"
+  },
+  {
+    "finding": "1",
+    "id": "certs_countServer",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "certs_list_ordering_problem",
+    "severity": "INFO"
+  },
+  {
+    "finding": "intermediate certificate(s) is/are ok",
+    "id": "intermediate_cert_badOCSP",
+    "severity": "OK"
+  }
+]

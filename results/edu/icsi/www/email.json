@@ -1,0 +1,40 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    },
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "selector1",
+      "type": "rsa"
+    },
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "s1",
+      "type": "rsa"
+    },
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "s2",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=none; rua=mailto:dmarc_agg@ibesecurity.com;"
+  ],
+  "domain": "icsi.edu",
+  "mta_sts": [],
+  "mx": [
+    "icsi-edu.mail.protection.outlook.com"
+  ],
+  "spf": [
+    "v=spf1 ip4:103.109.6.108 +a +mx +ip4:103.109.6.143 +ip4:103.109.6.70 +ip4:103.109.6.190 +include:spf.protection.outlook.com +include:ncapp02.com +include:83926c3c.ppspf.net +include:email-messaging.com ~all"
+  ],
+  "tls_rpt": []
+}

@@ -1,0 +1,22 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; pct=100; rua=mailto:dmarc-reports@okd.in;"
+  ],
+  "domain": "okd.in",
+  "mta_sts": [],
+  "mx": [
+    "okd.in"
+  ],
+  "spf": [
+    "v=spf1 +ip4:190.92.174.129 +include:spf.mysecurecloudhost.com ~all"
+  ],
+  "tls_rpt": []
+}

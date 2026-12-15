@@ -1,0 +1,17 @@
+{
+  "dkim": [],
+  "dmarc": [
+    "v=DMARC1; p=none; rua=mailto:dmlog@aerb.gov.in;ruf=mailto:dmlog@aerb.gov.in"
+  ],
+  "domain": "aerb.gov.in",
+  "mta_sts": [],
+  "mx": [
+    "mgw1.aerb.gov.in",
+    "mgw2.aerb.gov.in",
+    "mgw3.aerb.gov.in"
+  ],
+  "spf": [
+    "v=spf1 ip4:103.3.41.115 ip4:59.185.253.169 ip4:14.139.124.183 ip4:59.185.253.161 ip4:14.139.124.180 mx -all"
+  ],
+  "tls_rpt": []
+}

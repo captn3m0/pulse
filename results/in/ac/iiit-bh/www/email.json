@@ -1,0 +1,22 @@
+{
+  "dkim": [],
+  "dmarc": [
+    "v=DMARC1; p=none"
+  ],
+  "domain": "iiit-bh.ac.in",
+  "mta_sts": [],
+  "mx": [
+    "alt1.aspmx.l.google.com",
+    "alt2.aspmx.l.google.com",
+    "alt3.aspmx.l.google.com",
+    "alt4.aspmx.l.google.com",
+    "aspmx.l.google.com"
+  ],
+  "spf": [
+    "v=spf1 +a +mx +a:hungry-ptolemy.103-16-222-74.plesk.page -all",
+    "v=spf1 include:_spf.google.com~all",
+    "v=spf1\\ \\include:_spf.google.com\\ \\~all",
+    "v=spf1\\\\include:aspmx.googlemail.com\\\\~all"
+  ],
+  "tls_rpt": []
+}

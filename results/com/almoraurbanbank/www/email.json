@@ -1,0 +1,37 @@
+{
+  "dkim": [
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    },
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "s1",
+      "type": "rsa"
+    },
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "s2",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; pct=100; rua=mailto:dmarc_almoraurbanbank@cloudnetcore.com ; ruf=mailto:dmarc_almoraurbanbank@cloudnetcore.com"
+  ],
+  "domain": "almoraurbanbank.com",
+  "mta_sts": [],
+  "mx": [
+    "cluster2.netcore.co.in",
+    "cluster3.netcore.co.in",
+    "cluster6.netcore.co.in",
+    "cluster8.netcore.co.in"
+  ],
+  "spf": [
+    "v=spf1 include:spfcorp.netcore.co.in -all"
+  ],
+  "tls_rpt": []
+}

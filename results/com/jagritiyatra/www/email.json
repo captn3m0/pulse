@@ -1,0 +1,21 @@
+{
+  "dkim": [],
+  "dmarc": [
+    "v=DMARC1; p=none;",
+    "v=DMARC1; p=none; rua=mailto:ashutosh.iit@gmail.com;",
+    "v=DMARC1; p=quarantine; adkim=r; aspf=r; rua=mailto:dmarc_rua@onsecureserver.net;"
+  ],
+  "domain": "jagritiyatra.com",
+  "mta_sts": [],
+  "mx": [
+    "alt1.aspmx.l.google.com",
+    "alt2.aspmx.l.google.com",
+    "alt3.aspmx.l.google.com",
+    "alt4.aspmx.l.google.com",
+    "aspmx.l.google.com"
+  ],
+  "spf": [
+    "v=spf1 include:_spf.mail.hostinger.com include:zcsend.in include:zoho.com ~all"
+  ],
+  "tls_rpt": []
+}

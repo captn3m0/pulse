@@ -1,0 +1,28 @@
+{
+  "dkim": [
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "dkim",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [],
+  "dmarc_org": {
+    "domain": "mp.gov.in",
+    "record": [
+      "v=DMARC1; p=quarantine; fo=1; rua=mailto:pmaster-wlist@mp.gov.in; ruf=mailto:pmaster-wlist@mp.gov.in"
+    ]
+  },
+  "domain": "mppcb.mp.gov.in",
+  "mta_sts": [],
+  "mx": [
+    "mx.mgovcloud.in",
+    "mx2.mgovcloud.in",
+    "mx3.mgovcloud.in"
+  ],
+  "spf": [
+    "v=spf1 include:mgovcloud.in ~all"
+  ],
+  "tls_rpt": []
+}

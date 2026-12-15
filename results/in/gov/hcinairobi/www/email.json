@@ -1,0 +1,30 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    },
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "email",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=none; pct=100; fo=1; ri=3600; rua=mailto:da680f95@dmarc.mailgun.org,mailto:99e1f52c@inbox.ondmarc.com; ruf=mailto:da680f95@dmarc.mailgun.org,mailto:99e1f52c@inbox.ondmarc.com;"
+  ],
+  "domain": "hcinairobi.gov.in",
+  "mta_sts": [],
+  "mx": [
+    "hcinairobi.gov.in",
+    "mxa.mailgun.org",
+    "mxb.mailgun.org"
+  ],
+  "spf": [
+    "v=spf1 include:mailgun.org ~all"
+  ],
+  "tls_rpt": []
+}

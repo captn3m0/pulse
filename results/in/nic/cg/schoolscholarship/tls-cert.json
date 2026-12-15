@@ -1,0 +1,157 @@
+[
+  {
+    "finding": "not checked IP address scan, no domain to query",
+    "id": "DNS_CAArecord",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "OCSP_stapling",
+    "severity": "LOW"
+  },
+  {
+    "finding": "-----BEGIN CERTIFICATE----- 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 -----END CERTIFICATE-----",
+    "id": "cert",
+    "severity": "INFO"
+  },
+  {
+    "finding": "EM OV TLS CA - G2A-1 (eMudhra Technologies Limited from IN)",
+    "id": "cert_caIssuers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "cert_certificatePolicies_EV",
+    "severity": "INFO"
+  },
+  {
+    "finding": "failed (chain incomplete).",
+    "id": "cert_chain_of_trust",
+    "severity": "CRITICAL"
+  },
+  {
+    "finding": "schoolscholarship.cg.nic.in",
+    "id": "cert_commonName",
+    "severity": "OK"
+  },
+  {
+    "finding": "schoolscholarship.cg.nic.in",
+    "id": "cert_commonName_wo_SNI",
+    "severity": "INFO"
+  },
+  {
+    "finding": "http://crl.emsign.com?EMOVTLSCAG2A1.crl",
+    "id": "cert_crlDistributionPoints",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not present",
+    "id": "cert_eTLS",
+    "severity": "INFO"
+  },
+  {
+    "finding": "TLS Web Server Authentication",
+    "id": "cert_extKeyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "certificate has no extended life time according to browser forum",
+    "id": "cert_extlifeSpan",
+    "severity": "OK"
+  },
+  {
+    "finding": "368789A68094566113ADC00EDBCF5E8DA4FB3996",
+    "id": "cert_fingerprintSHA1",
+    "severity": "INFO"
+  },
+  {
+    "finding": "B77F6DA88FDC066CF6372A8E3E25D6B1187BD4E93F819C3651DD48F2A50EE0E7",
+    "id": "cert_fingerprintSHA256",
+    "severity": "INFO"
+  },
+  {
+    "finding": "RSA 2048 bits (exponent is 65537)",
+    "id": "cert_keySize",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Digital Signature, Key Encipherment",
+    "id": "cert_keyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_mustStapleExtension",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2027-01-13 05:15",
+    "id": "cert_notAfter",
+    "severity": "HIGH"
+  },
+  {
+    "finding": "2026-10-16 05:15",
+    "id": "cert_notBefore",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1",
+    "id": "cert_numbers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "http://ocsp-a.emsign.com",
+    "id": "cert_ocspURL",
+    "severity": "INFO"
+  },
+  {
+    "finding": "6CE41AFD408C38FDD791FCB13F35D8",
+    "id": "cert_serialNumber",
+    "severity": "INFO"
+  },
+  {
+    "finding": "15",
+    "id": "cert_serialNumberLen",
+    "severity": "INFO"
+  },
+  {
+    "finding": "SHA384 with RSA",
+    "id": "cert_signatureAlgorithm",
+    "severity": "OK"
+  },
+  {
+    "finding": "www.schoolscholarship.cg.nic.in schoolscholarship.cg.nic.in",
+    "id": "cert_subjectAltName",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Ok via SAN and CN (same w/o SNI)",
+    "id": "cert_trust",
+    "severity": "OK"
+  },
+  {
+    "finding": "none",
+    "id": "certificate_compression",
+    "severity": "INFO"
+  },
+  {
+    "finding": "yes (certificate extension)",
+    "id": "certificate_transparency",
+    "severity": "OK"
+  },
+  {
+    "finding": "1",
+    "id": "certs_countServer",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "certs_list_ordering_problem",
+    "severity": "INFO"
+  },
+  {
+    "finding": "intermediate certificate(s) is/are ok",
+    "id": "intermediate_cert_badOCSP",
+    "severity": "OK"
+  }
+]

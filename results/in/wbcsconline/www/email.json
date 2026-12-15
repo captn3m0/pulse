@@ -1,0 +1,17 @@
+{
+  "dkim": [],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; rua=mailto:dmarc@wbcsconline.in; ruf=mailto:dmarc@wbcsconline.in; sp=quarantine"
+  ],
+  "domain": "wbcsconline.in",
+  "mta_sts": [],
+  "mx": [
+    "s192.cyberspace.in",
+    "s194.cyberspace.in",
+    "s215.cyberspace.in"
+  ],
+  "spf": [
+    "v=spf1 a ip4:103.11.84.196 ip4:103.11.84.197 ip4:103.11.85.161 include:ncfp.asia ~all"
+  ],
+  "tls_rpt": []
+}

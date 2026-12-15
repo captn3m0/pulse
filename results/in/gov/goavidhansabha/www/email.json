@@ -1,0 +1,22 @@
+{
+  "dkim": [
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "mail",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=none; sp=none; rua=mailto:dmarc@mailinblue.com!10m; ruf=mailto:dmarc@mailinblue.com!10m; rf=afrf; pct=100; ri=86400"
+  ],
+  "domain": "goavidhansabha.gov.in",
+  "mta_sts": [],
+  "mx": [
+    "mxbox.goavidhansabha.gov.in"
+  ],
+  "spf": [
+    "v=spf1 include:spf.sendinblue.com mx include:mgovcloud.in ~all"
+  ],
+  "tls_rpt": []
+}

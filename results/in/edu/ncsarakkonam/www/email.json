@@ -1,0 +1,20 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [],
+  "domain": "ncsarakkonam.edu.in",
+  "mta_sts": [],
+  "mx": [
+    "ncsarakkonam-edu-in.mail.protection.outlook.com"
+  ],
+  "spf": [
+    "v=spf1 +a +mx +ip4:209.133.208.202 +include:spf.protection.outlook.com -all"
+  ],
+  "tls_rpt": []
+}

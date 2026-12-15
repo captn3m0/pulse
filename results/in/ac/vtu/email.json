@@ -1,0 +1,28 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    },
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "google",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=none; rua=mailto:prasadvtu@vtu.ac.in; ruf=mailto:prasadvtu@vtu.ac.in; sp=none; adkim=r; aspf=r"
+  ],
+  "domain": "vtu.ac.in",
+  "mta_sts": [],
+  "mx": [
+    "smtp.google.com"
+  ],
+  "spf": [
+    "v=spf1 ip4:210.212.207.154 include:_spf.google.com ~all"
+  ],
+  "tls_rpt": []
+}

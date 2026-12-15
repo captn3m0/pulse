@@ -1,0 +1,87 @@
+[
+  {
+    "finding": "default-src 'self' https://c.statcounter.com/ 'unsafe-inline' https://www.oil-india.com/ https://twitter.com https://www.google-analytics.com https://stats.g.doubleclick.net https://pbs.twimg.com https://platform.twitter.com https://syndication.twitter.com https://img.youtube.com http://img.youtube.com; img-src 'self' https://c.statcounter.com/ https://i.ytimg.com/ 'unsafe-inline' data: https://www.oil-india.com/ https://pbs.twimg.com https://platform.twitter.com https://syndication.twitter.com https://img.youtube.com http://img.youtube.com;; style-src 'self' https://c.statcounter.com/ 'unsafe-inline' https://www.oil-india.com/ https://unpkg.com/ https://fonts.googleapis.com https://platform.twitter.com; font-src 'self' https://c.statcounter.com/ data: https://fonts.gstatic.com; script-src 'self' https://statcounter.com/ https://www.youtube.com/iframe_api/ https://www.youtube.com/ 'unsafe-inline' https://www.oil-india.com/ https://unpkg.com/ https://connect.facebook.net https://platform.twitter.com https://www.google-analytics.com http://platform.twitter.com; frame-src 'self' https://www.youtube-nocookie.com/ https://www.oil-india.com/ https://www.google.com https://platform.twitter.com https://www.facebook.com/ https://www.youtube.com/ https://syndication.twitter.com/; object-src 'none';",
+    "id": "Content-Security-Policy",
+    "severity": "OK"
+  },
+  {
+    "finding": "No support for HTTP Public Key Pinning",
+    "id": "HPKP",
+    "severity": "INFO"
+  },
+  {
+    "finding": "domain is NOT marked for preloading",
+    "id": "HSTS_preload",
+    "severity": "INFO"
+  },
+  {
+    "finding": "includes subdomains",
+    "id": "HSTS_subdomains",
+    "severity": "OK"
+  },
+  {
+    "finding": "365 days (=31536000 seconds) > 15552000 seconds",
+    "id": "HSTS_time",
+    "severity": "OK"
+  },
+  {
+    "finding": "200 OK ('/')",
+    "id": "HTTP_status_code",
+    "severity": "INFO"
+  },
+  {
+    "finding": "geolocation=self",
+    "id": "Permissions-Policy",
+    "severity": "OK"
+  },
+  {
+    "finding": "nosniff",
+    "id": "X-Content-Type-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "Multiple X-Content-Type-Options headers. Using first header: nosniff",
+    "id": "X-Content-Type-Options_multiple",
+    "severity": "MEDIUM"
+  },
+  {
+    "finding": "SAMEORIGIN",
+    "id": "X-Frame-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "none",
+    "id": "X-Permitted-Cross-Domain-Policies",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1; mode=block",
+    "id": "X-XSS-Protection",
+    "severity": "INFO"
+  },
+  {
+    "finding": "No application banner found",
+    "id": "banner_application",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Via: 1.1 ID-7716077341207406 uproxy-4Via: 1.1 ID-7716077341203406 uproxy-4",
+    "id": "banner_reverseproxy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "-",
+    "id": "banner_server",
+    "severity": "INFO"
+  },
+  {
+    "finding": "All (1) at '/' marked as HttpOnly",
+    "id": "cookie_httponly",
+    "severity": "OK"
+  },
+  {
+    "finding": "All (1) at '/' marked as secure",
+    "id": "cookie_secure",
+    "severity": "OK"
+  }
+]

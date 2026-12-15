@@ -1,0 +1,62 @@
+[
+  {
+    "finding": "frame-ancestors 'self' https://mosdac.gov.in/afs/state/ladakh; script-src 'self' blob: https://vedas.sac.gov.in https://www.mosdac.gov.in https://mosdac.gov.in https://cdnjs.cloudflare.com https://apis.mapmyindia.com https://mt0.mapmyindia.com https://mt1.mapmyindia.com https://mt2.mapmyindia.com https://mt3.mapmyindia.com https://mt4.mapmyindia.com https://mt5.mapmyindia.com https://code.highcharts.com https://sandcastle.cesium.com https://api.cesium.com https://export.highcharts.com https://google-analytics.com https://www.google-analytics.com https://www.googletagmanager.com https://themes.googleusercontent.com https://tile1.nrsc.gov.in https://bhuvannuis.nrsc.gov.in https://bhuvan-vec1.nrsc.gov.in https://bhuvan-vec2.nrsc.gov.in https://bhuvan-ras1.nrsc.gov.in https://bhuvan-ras2.nrsc.gov.in https://bhuvan-app1.nrsc.gov.in https://bhuvanpanchayat.nrsc.gov.in https://stats.g.doubleclick.net https://maps.googleapis.com https://fonts.googleapis.com https://maps.gstatic.com https://khms1.googleapis.com https://khms0.googleapis.com https://fonts.gstatic.com https://*.earthdata.nasa.gov https://map1a.vis.earthdata.nasa.gov https://map1b.vis.earthdata.nasa.gov https://map1c.vis.earthdata.nasa.gov https://svs.gsfc.nasa.gov https://gibs.earthdata.nasa.gov https://gibs-b.earthdata.nasa.gov https://gibs-c.earthdata.nasa.gov https://gibs-a.earthdata.nasa.gov https://firms.modaps.eosdis.nasa.gov https://a.tile.openstreetmap.org https://b.tile.openstreetmap.org https://openlayers.org https://c.tile.openstreetmap.org https://a.tile.openstreetmap.org https://dev.virtualearth.net https://ecn.t0.tiles.virtualearth.net https://ecn.t1.tiles.virtualearth.net https://ecn.t2.tiles.virtualearth.net https://*.google.com https://*.mapbox.com https://*.terrestris.de https://*.virtualearth.com https://*.disasterscharter.org https://disasterscharter.org https://*.usgs.gov https://usgs.gov https://ahocevar.com https://*.virtualearth.net https://scihub.copernicus.eu https://*.mapmyindia.com https://floods.ssec.wisc.edu https://*.imd.gov.in 'unsafe-eval'; font-src fonts.gstatic.com fonts.googleapis.com 'self'; connect-src wss://vedas.sac.gov.in https://www.google-analytics.com https://mosdac.gov.in https://stats.g.doubleclick.net https://apis.mapmyindia.com https://api.cesium.com https://*.nrsc.gov.in https://*.mapmyindia.com https://*.googleapis.com https://*.tiles.mapbox.com 'self'; style-src 'self' 'unsafe-inline'; require-trusted-types-for 'script'; trusted-types default goog#html highcharts tpPolicy dompurify flutter-js vue;",
+    "id": "Content-Security-Policy",
+    "severity": "OK"
+  },
+  {
+    "finding": "No support for HTTP Public Key Pinning",
+    "id": "HPKP",
+    "severity": "INFO"
+  },
+  {
+    "finding": "domain is NOT marked for preloading",
+    "id": "HSTS_preload",
+    "severity": "INFO"
+  },
+  {
+    "finding": "includes subdomains",
+    "id": "HSTS_subdomains",
+    "severity": "OK"
+  },
+  {
+    "finding": "365 days (=31536000 seconds) > 15552000 seconds",
+    "id": "HSTS_time",
+    "severity": "OK"
+  },
+  {
+    "finding": "302 FOUND ('/')",
+    "id": "HTTP_status_code",
+    "severity": "INFO"
+  },
+  {
+    "finding": "nosniff",
+    "id": "X-Content-Type-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "SAMEORIGIN",
+    "id": "X-Frame-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "1; mode=block",
+    "id": "X-XSS-Protection",
+    "severity": "INFO"
+  },
+  {
+    "finding": "No application banner found",
+    "id": "banner_application",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "banner_reverseproxy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "No Server banner line in header, interesting!",
+    "id": "banner_server",
+    "severity": "INFO"
+  }
+]

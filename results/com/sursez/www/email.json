@@ -1,0 +1,20 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [],
+  "domain": "sursez.com",
+  "mta_sts": [],
+  "mx": [
+    "sursez.com"
+  ],
+  "spf": [
+    "v=spf1 ip4:66.85.130.18 ip4:66.85.163.146 +a +mx +ip4:66.85.163.147 +ip4:108.170.48.90 +ip4:64.150.189.156 +ip4:184.154.131.122 +ip4:108.170.48.94 ~all"
+  ],
+  "tls_rpt": []
+}

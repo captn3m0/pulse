@@ -1,0 +1,16 @@
+{
+  "dkim": [],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; pct=100; rua=mailto:hostmaster@lrit.gov.in; ruf=mailto:hostmaster@lrit.gov.in; sp=quarantine"
+  ],
+  "domain": "lrit.gov.in",
+  "mta_sts": [],
+  "mx": [
+    "mail1.lrit.gov.in",
+    "mail2.lrit.gov.in"
+  ],
+  "spf": [
+    "v=spf1 a mx ip4:112.133.243.226 ip4:117.198.137.130 include:mail.lrit.gov.in -all"
+  ],
+  "tls_rpt": []
+}

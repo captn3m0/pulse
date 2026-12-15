@@ -1,0 +1,16 @@
+{
+  "dkim": [],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; rua=mailto:dmarc@aegcl.co.in"
+  ],
+  "domain": "aegcl.co.in",
+  "mta_sts": [],
+  "mx": [
+    "mx01.mailngx.com",
+    "mx02.mailngx.com"
+  ],
+  "spf": [
+    "v=spf1 ip4:103.150.186.193 +a +mx +ip4:103.150.186.189 +include:_spfnew.logix.in ~all"
+  ],
+  "tls_rpt": []
+}

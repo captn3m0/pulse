@@ -1,0 +1,32 @@
+{
+  "dkim": [
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "google",
+      "type": "rsa"
+    },
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "k1",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; pct=5; rua=mailto:mailadmin@iima.ac.in"
+  ],
+  "domain": "iima.ac.in",
+  "mta_sts": [],
+  "mx": [
+    "alt1.aspmx.l.google.com",
+    "alt2.aspmx.l.google.com",
+    "alt3.aspmx.l.google.com",
+    "alt4.aspmx.l.google.com",
+    "aspmx.l.google.com"
+  ],
+  "spf": [
+    "v=spf1 a mx ip4:45.248.92.64/26 ip4:14.139.123.48/28 ip4:35.154.118.170 ip4:13.232.66.74 ip4:103.141.126.0/23 include:_spf.google.com include:_spf.questionpro.com include:zeptomail.net.in ~all"
+  ],
+  "tls_rpt": []
+}

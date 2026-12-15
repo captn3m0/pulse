@@ -1,0 +1,22 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "google",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=reject; pct=100; rua=mailto:dmarc-reports@jnu.ac.in"
+  ],
+  "domain": "jnu.ac.in",
+  "mta_sts": [],
+  "mx": [
+    "smtp.google.com"
+  ],
+  "spf": [
+    "v=spf1 include:_spf.google.com -all"
+  ],
+  "tls_rpt": []
+}

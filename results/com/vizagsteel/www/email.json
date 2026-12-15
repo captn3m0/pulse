@@ -1,0 +1,16 @@
+{
+  "dkim": [],
+  "dmarc": [
+    "v=DMARC1;p=quarantine;pct=100;fo=1;ri=86400;rua=mailto:rua@vizagsteel.com;ruf=mailto:ruf@vizagsteel.com"
+  ],
+  "domain": "vizagsteel.com",
+  "mta_sts": [],
+  "mx": [
+    "mx10serv.vizagsteel.com",
+    "mx20serv.vizagsteel.com"
+  ],
+  "spf": [
+    "v=spf1 ip4:218.185.248.192/26 ip4:27.111.72.192/26 -all"
+  ],
+  "tls_rpt": []
+}

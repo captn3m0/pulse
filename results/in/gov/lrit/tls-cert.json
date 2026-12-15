@@ -1,0 +1,162 @@
+[
+  {
+    "finding": "not checked IP address scan, no domain to query",
+    "id": "DNS_CAArecord",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "OCSP_stapling",
+    "severity": "INFO"
+  },
+  {
+    "finding": "-----BEGIN CERTIFICATE----- MIIEGzCCAwOgAwIBAgITHAAAAK4wfauxOe0yQQAAAAAArjANBgkqhkiG9w0BAQsFADBYMSwwKgYDVQQKEyNJbnRlcm5hdGlvbmFsIE1hcml0aW1lIE9yZ2FuaXphdGlvbjENMAsGA1UECxMETFJJVDEZMBcGA1UEAxMQSU1PIExSSVQgQ0EgMjAyMzAeFw0yNTExMDMxMTAzMzBaFw0yODEyMDYxMTEzMzBaMIGkMQswCQYDVQQGEwJJTjEQMA4GA1UECBMHV2VzdGVybjEPMA0GA1UEBxMGTXVtYmFpMSkwJwYDVQQKEyBJbmRpYW4gTFJJVCBOYXRpb25hbCBEYXRhIENlbnRyZTENMAsGA1UECxMEMzA2NTEUMBIGA1UEAxMLbHJpdC5nb3YuaW4xIjAgBgkqhkiG9w0BCQEWE25kY2xyaXRAbHJpdC5nb3YuaW4wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDUMSxldZlO6WlpdBka/Saw3iA4ccTVOaNmsprR0ir/PkGe9REnS41srNuHzattrnigKDdTITzE6XM4mOPiE14XZ0uAaN41P7BkeCr1NtQZORxN20NLVDh1Oi9J38ALCb6Ykb1ZhLjqEqtmAwPjJI22WgtZo4Lqb7o7Mv33H2HOjqZvYVJxMebicjEX1cMNxM01BPIP7nk0ILbQl0zjO+4YGYzZM4EPnrXIRZeML3gkIHnV31jP27nYvbSH95KteTVEn9Mf1Fespwh2nN+2yiJqxr6Vi9N3yPsGptW8jyZ3oN+UBZdRZNupmZ9+mTL8Q10+ceZx4DK5SuHtEOtJBnkPAgMBAAGjgZAwgY0wHQYDVR0OBBYEFDP4KJ/oels4ejprCjDDpqBG+AazMB8GA1UdIwQYMBaAFJYRKteUSHxCD1W31HJze4cz92lzMD0GCCsGAQUFBwEBBDEwLzAtBggrBgEFBQcwAoYhaHR0cDovL2NhLmltby5vcmcvQUlBL0xSSVRfQ0EuY3J0MAwGA1UdEwEB/wQCMAAwDQYJKoZIhvcNAQELBQADggEBAIWObg4vjQ5ver951P4bIBopqrWX0/cReD8SJ4CP2h1nt42qearquY4Pipq2sG801C1TFkHKgF9zfwu3AqEqQwBoNoLNtdCsJYWQApH3KXlouWUT1nOX33qpMxzdKIccTOP6WRGGoYvTTA6Ns+qFDOY+WAGv33/716K9EkVxlDbiDWP3Kk6iIrKeanEUrIQuG6hQQ3zV+J6k9ujGjjH8qIZeUs8dkvJnZ8neabAjitVhCZDDDUSAs2zG73HHTkBbPfs9zAzKUwJv9kiFM2Fr1nChbf3ORpCFaohySNIOUZqvDsbDeXAm0GJKJ/VNj0Oa0Vb6NoLSflAqAAgdtEEp2PA= -----END CERTIFICATE-----",
+    "id": "cert",
+    "severity": "INFO"
+  },
+  {
+    "finding": "IMO LRIT CA 2023 (International Maritime Organization)",
+    "id": "cert_caIssuers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "cert_certificatePolicies_EV",
+    "severity": "INFO"
+  },
+  {
+    "finding": "failed (chain incomplete).",
+    "id": "cert_chain_of_trust",
+    "severity": "CRITICAL"
+  },
+  {
+    "finding": "lrit.gov.in",
+    "id": "cert_commonName",
+    "severity": "OK"
+  },
+  {
+    "finding": "lrit.gov.in",
+    "id": "cert_commonName_wo_SNI",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_crlDistributionPoints",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not present",
+    "id": "cert_eTLS",
+    "severity": "INFO"
+  },
+  {
+    "finding": "No server extended key usage information",
+    "id": "cert_extKeyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1129 > 398 days",
+    "id": "cert_extlifeSpan",
+    "severity": "MEDIUM"
+  },
+  {
+    "finding": "CC29983CC8BC6885FBC598A438A6DA2AFCF75B94",
+    "id": "cert_fingerprintSHA1",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1DE92FF1E46A4F1AF35212D8830861CBB1B4841A5841A8FDB5FD4E6ED285A72F",
+    "id": "cert_fingerprintSHA256",
+    "severity": "INFO"
+  },
+  {
+    "finding": "RSA 2048 bits (exponent is 65537)",
+    "id": "cert_keySize",
+    "severity": "INFO"
+  },
+  {
+    "finding": "No server key usage information",
+    "id": "cert_keyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_mustStapleExtension",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2028-12-06 11:13",
+    "id": "cert_notAfter",
+    "severity": "OK"
+  },
+  {
+    "finding": "2025-11-03 11:03",
+    "id": "cert_notBefore",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1",
+    "id": "cert_numbers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_ocspURL",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Neither CRL nor OCSP URI provided",
+    "id": "cert_revocation",
+    "severity": "HIGH"
+  },
+  {
+    "finding": "1C000000AE307DABB139ED32410000000000AE",
+    "id": "cert_serialNumber",
+    "severity": "INFO"
+  },
+  {
+    "finding": "19",
+    "id": "cert_serialNumberLen",
+    "severity": "INFO"
+  },
+  {
+    "finding": "SHA256 with RSA",
+    "id": "cert_signatureAlgorithm",
+    "severity": "OK"
+  },
+  {
+    "finding": "Providing no SAN is deprecated",
+    "id": "cert_subjectAltName",
+    "severity": "MEDIUM"
+  },
+  {
+    "finding": "via CN only (same w/o SNI)",
+    "id": "cert_trust",
+    "severity": "MEDIUM"
+  },
+  {
+    "finding": "none",
+    "id": "certificate_compression",
+    "severity": "INFO"
+  },
+  {
+    "finding": "N/A",
+    "id": "certificate_transparency",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1",
+    "id": "certs_countServer",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "certs_list_ordering_problem",
+    "severity": "INFO"
+  },
+  {
+    "finding": "intermediate certificate(s) is/are ok",
+    "id": "intermediate_cert_badOCSP",
+    "severity": "OK"
+  }
+]

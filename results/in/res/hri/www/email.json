@@ -1,0 +1,15 @@
+{
+  "dkim": [],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; rua=mailto:ccproject@hri.res.in; ruf=mailto:ccproject@hri.res.in; fo=1"
+  ],
+  "domain": "hri.res.in",
+  "mta_sts": [],
+  "mx": [
+    "mgw.hri.res.in"
+  ],
+  "spf": [
+    "v=spf1 ip4:14.139.59.130 ip4:210.212.50.12 ip4:14.139.59.131 ip4:210.212.50.8 -all"
+  ],
+  "tls_rpt": []
+}

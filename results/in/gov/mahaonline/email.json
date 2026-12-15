@@ -1,0 +1,16 @@
+{
+  "dkim": [],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; sp=quarantine; rua=mailto:noreply-dmarc-support@mahaonline.gov.in; ruf=mailto:noreply-dmarc-support@mahaonline.gov.in; rf=afrf; pct=100; ri=86400"
+  ],
+  "domain": "mahaonline.gov.in",
+  "mta_sts": [],
+  "mx": [
+    "inbound-smtp.ap-south-1.amazonaws.com",
+    "mahaonline-gov-in.mail.protection.outlook.com"
+  ],
+  "spf": [
+    "v=spf1 a mx a:smtpd.mahaonline.gov.in ip4:103.245.22.0/24 include:spf.protection.outlook.com -all"
+  ],
+  "tls_rpt": []
+}

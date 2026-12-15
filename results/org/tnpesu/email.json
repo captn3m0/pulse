@@ -1,0 +1,20 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [],
+  "domain": "tnpesu.org",
+  "mta_sts": [],
+  "mx": [
+    "mail.tnpesu.org"
+  ],
+  "spf": [
+    "v=spf1 +a +mx +ip4:63.250.38.202 +ip4:63.250.38.207 include:spf.web-hosting.com +ip4:63.250.38.206 ~all"
+  ],
+  "tls_rpt": []
+}

@@ -1,0 +1,24 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "dkim",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=reject; pct=100; rua=mailto:mgadmin@aai.aero;"
+  ],
+  "domain": "aai.aero",
+  "mta_sts": [],
+  "mx": [
+    "mx.mgovcloud.in",
+    "mx2.mgovcloud.in",
+    "mx3.mgovcloud.in"
+  ],
+  "spf": [
+    "v=spf1 include:mgovcloud.in a mx ip4:103.142.16.163 ip4:103.142.16.132 ip4:103.142.17.132 ip4:103.142.17.163 ~all"
+  ],
+  "tls_rpt": []
+}

@@ -1,0 +1,22 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "dkim",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; rua=mailto:itsupport@iopb.res.in"
+  ],
+  "domain": "iopb.res.in",
+  "mta_sts": [],
+  "mx": [
+    "mx1.iopb.res.in"
+  ],
+  "spf": [
+    "v=spf1 mx -all"
+  ],
+  "tls_rpt": []
+}

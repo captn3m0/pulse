@@ -1,0 +1,17 @@
+{
+  "dkim": [],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; rua=mailto:2925-1405-1126@asdmhw.com,mailto:email.support@mrpl.co.in; ruf=mailto:2925-1405-1126-f@asdmhw.com,mailto:email.support@mrpl.co.in; adkim=r; aspf=r; pct=100; rf=afrf; sp=quarantine; fo=1;"
+  ],
+  "domain": "mrpl.co.in",
+  "mta_sts": [],
+  "mx": [
+    "drrelay.mrpl.co.in",
+    "sandesh01.mrpl.co.in",
+    "sandesh02.mrpl.co.in"
+  ],
+  "spf": [
+    "v=spf1 ip4:1.6.59.140 ip4:122.252.253.106 ip4:1.7.82.67 include:spf.protection.outlook.com -all"
+  ],
+  "tls_rpt": []
+}

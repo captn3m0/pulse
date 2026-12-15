@@ -1,0 +1,22 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1;p=quarantine; sp=none"
+  ],
+  "domain": "annamalaiuniversity.ac.in",
+  "mta_sts": [],
+  "mx": [
+    "mail.annamalaiuniversity.ac.in"
+  ],
+  "spf": [
+    "v=spf1 a mx ip4:103.24.202.182 ipv4:103.24.202.173 ip4:103.24.202.183 ip4:103.24.202.184 ip4:103.24.202.185 ~all"
+  ],
+  "tls_rpt": []
+}

@@ -1,0 +1,162 @@
+[
+  {
+    "finding": "not checked IP address scan, no domain to query",
+    "id": "DNS_CAArecord",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "OCSP_stapling",
+    "severity": "INFO"
+  },
+  {
+    "finding": "-----BEGIN CERTIFICATE----- MIIC+zCCAmSgAwIBAgIFAJMtRYowDQYJKoZIhvcNAQELBQAwgaoxCzAJBgNVBAYTAlVTMQswCQYDVQQIDAJDQTERMA8GA1UEBwwITWlscGl0YXMxGzAZBgNVBAoMEkFycmF5TmV0d29ya3MgSW5jLjEUMBIGA1UECwwLQVBWIFByb2R1Y3QxHjAcBgNVBAMMFXd3dy5hcnJheW5ldHdvcmtzLm5ldDEoMCYGCSqGSIb3DQEJARYZc3VwcG9ydEBhcnJheW5ldHdvcmtzLm5ldDAeFw0xOTA4MjkxMDQ1NDRaFw0yNzExMTUxMDQ1NDRaMFQxCzAJBgNVBAYTAklOMQswCQYDVQQIDAJUTjEMMAoGA1UEBwwDQ0hOMQwwCgYDVQQKDANDVEQxDDAKBgNVBAsMA0NURDEOMAwGA1UEAwwFVE5WQVQwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQCwNIXAXwbBOwHlTDA5bfNHNCFQBmL/gC1zeEF0Y/Kcwnwsn8H4Bm9lO7nCYlmwX0TTT66dhVbwCFtTKti+/zZqvUT0AHC1OnNvyzzfGRUbZ7vWLARAHfTvH9ROEjJTFyFsTioo6UXOstCs95KIIDNcWgKCrAHJW5YF1zMps48p+vXC0bMWzqKYGIL+TFWDkAmKW7U4Mehe0LNQ5EMaHn1HYK44G1FAKE8dLd3ygylSfC6O8rTFFDxmTUJeyXfGLPHs4hsOVvOED7UGbh++OIH3kuURhc3veO3AI1ze2AvhY9T32BRVEz22R28WJFz843jhpSJtNIbbqjDX5eVFIgm5AgMBAAEwDQYJKoZIhvcNAQELBQADgYEAkRm/N3OiRSRTawt2ARIkVlNRGcOp5MC4d+iMLDwhzV0WNJbQE+mS9+BsWpLmEBAu3AOj8NzQAg7I1N6QTXT+OcK+toSeH+SAAa4eu5aTX8QkAcdNU9iusIwE7Nu0qYShTwwjZsWl7ipPnDKiFqSnLVkqcMbmOcHuR8rOm+tLySs= -----END CERTIFICATE-----",
+    "id": "cert",
+    "severity": "INFO"
+  },
+  {
+    "finding": "www.arraynetworks.net (ArrayNetworks Inc. from US)",
+    "id": "cert_caIssuers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "cert_certificatePolicies_EV",
+    "severity": "INFO"
+  },
+  {
+    "finding": "failed (chain incomplete).",
+    "id": "cert_chain_of_trust",
+    "severity": "CRITICAL"
+  },
+  {
+    "finding": "TNVAT",
+    "id": "cert_commonName",
+    "severity": "OK"
+  },
+  {
+    "finding": "request w/o SNI didn't succeed",
+    "id": "cert_commonName_wo_SNI",
+    "severity": "INFO"
+  },
+  {
+    "finding": "N/A",
+    "id": "cert_compression",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_crlDistributionPoints",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not present",
+    "id": "cert_eTLS",
+    "severity": "INFO"
+  },
+  {
+    "finding": "No server extended key usage information",
+    "id": "cert_extKeyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "3000 days",
+    "id": "cert_extlifeSpan",
+    "severity": "MEDIUM"
+  },
+  {
+    "finding": "669A0B80755DBD51642E2761809E2591E2383DB0",
+    "id": "cert_fingerprintSHA1",
+    "severity": "INFO"
+  },
+  {
+    "finding": "9CE47D9A013875E0416268D90D60E71338CE0A04CCFE92BAC5A29E21FD13E3B8",
+    "id": "cert_fingerprintSHA256",
+    "severity": "INFO"
+  },
+  {
+    "finding": "RSA 2048 bits (exponent is 65537)",
+    "id": "cert_keySize",
+    "severity": "INFO"
+  },
+  {
+    "finding": "No server key usage information",
+    "id": "cert_keyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_mustStapleExtension",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2027-11-15 10:45",
+    "id": "cert_notAfter",
+    "severity": "OK"
+  },
+  {
+    "finding": "2019-08-29 10:45",
+    "id": "cert_notBefore",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1",
+    "id": "cert_numbers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_ocspURL",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Neither CRL nor OCSP URI provided",
+    "id": "cert_revocation",
+    "severity": "HIGH"
+  },
+  {
+    "finding": "932D458A",
+    "id": "cert_serialNumber",
+    "severity": "INFO"
+  },
+  {
+    "finding": "4",
+    "id": "cert_serialNumberLen",
+    "severity": "INFO"
+  },
+  {
+    "finding": "SHA256 with RSA",
+    "id": "cert_signatureAlgorithm",
+    "severity": "OK"
+  },
+  {
+    "finding": "Providing no SAN is deprecated",
+    "id": "cert_subjectAltName",
+    "severity": "MEDIUM"
+  },
+  {
+    "finding": "certificate does not match supplied URI (same w/o SNI)",
+    "id": "cert_trust",
+    "severity": "HIGH"
+  },
+  {
+    "finding": "N/A",
+    "id": "certificate_transparency",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1",
+    "id": "certs_countServer",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "certs_list_ordering_problem",
+    "severity": "INFO"
+  },
+  {
+    "finding": "intermediate certificate(s) is/are ok",
+    "id": "intermediate_cert_badOCSP",
+    "severity": "OK"
+  }
+]

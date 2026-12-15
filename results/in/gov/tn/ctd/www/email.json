@@ -1,0 +1,28 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [],
+  "dmarc_org": {
+    "domain": "tn.gov.in",
+    "record": [
+      "v=DMARC1; p=reject; rua=mailto:dmarc-report@tn.gov.in; ruf=mailto:dmarc-failed@tn.gov.in; sp=reject; pct=100; fo=1; ri=28800; adkim=s; aspf=s; "
+    ]
+  },
+  "domain": "ctd.tn.gov.in",
+  "mta_sts": [],
+  "mx": [
+    "mail.ctd.tn.gov.in",
+    "mail1.ctd.tn.gov.in",
+    "mail2.ctd.tn.gov.in"
+  ],
+  "spf": [
+    "v=spf1 ip4:164.100.134.57 ip4:202.191.177.50 ip4:164.100.134.133 ~all"
+  ],
+  "tls_rpt": []
+}

@@ -1,0 +1,22 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=reject; rua=mailto:dmarc@mrbangurhospital.org;"
+  ],
+  "domain": "mrbangurhospital.org",
+  "mta_sts": [],
+  "mx": [
+    "mrbangurhospital.org"
+  ],
+  "spf": [
+    "v=spf1 +a +mx +ip4:209.42.28.133 include:spf.mysecurecloudhost.com +ip4:209.42.28.134 +ip4:103.152.79.173 +ip4:103.152.79.174 +include:relay.mailchannels.net +ip4:103.152.79.248 +ip4:103.129.97.112 +ip4:103.129.97.216 ~all"
+  ],
+  "tls_rpt": []
+}

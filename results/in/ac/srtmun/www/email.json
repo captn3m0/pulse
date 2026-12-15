@@ -1,0 +1,131 @@
+{
+  "dkim": [
+    {
+      "bits": null,
+      "revoked": true,
+      "selector": "default",
+      "type": "rsa"
+    },
+    {
+      "bits": null,
+      "revoked": true,
+      "selector": "dkim",
+      "type": "rsa"
+    },
+    {
+      "bits": null,
+      "revoked": true,
+      "selector": "mail",
+      "type": "rsa"
+    },
+    {
+      "bits": null,
+      "revoked": true,
+      "selector": "selector1",
+      "type": "rsa"
+    },
+    {
+      "bits": null,
+      "revoked": true,
+      "selector": "selector2",
+      "type": "rsa"
+    },
+    {
+      "bits": null,
+      "revoked": true,
+      "selector": "google",
+      "type": "rsa"
+    },
+    {
+      "bits": null,
+      "revoked": true,
+      "selector": "k1",
+      "type": "rsa"
+    },
+    {
+      "bits": null,
+      "revoked": true,
+      "selector": "k2",
+      "type": "rsa"
+    },
+    {
+      "bits": null,
+      "revoked": true,
+      "selector": "s1",
+      "type": "rsa"
+    },
+    {
+      "bits": null,
+      "revoked": true,
+      "selector": "s2",
+      "type": "rsa"
+    },
+    {
+      "bits": null,
+      "revoked": true,
+      "selector": "s1024",
+      "type": "rsa"
+    },
+    {
+      "bits": null,
+      "revoked": true,
+      "selector": "s2048",
+      "type": "rsa"
+    },
+    {
+      "bits": null,
+      "revoked": true,
+      "selector": "smtp",
+      "type": "rsa"
+    },
+    {
+      "bits": null,
+      "revoked": true,
+      "selector": "email",
+      "type": "rsa"
+    },
+    {
+      "bits": null,
+      "revoked": true,
+      "selector": "zimbra",
+      "type": "rsa"
+    },
+    {
+      "bits": null,
+      "revoked": true,
+      "selector": "nic",
+      "type": "rsa"
+    },
+    {
+      "bits": null,
+      "revoked": true,
+      "selector": "mgov",
+      "type": "rsa"
+    },
+    {
+      "bits": null,
+      "revoked": true,
+      "selector": "zoho",
+      "type": "rsa"
+    },
+    {
+      "bits": null,
+      "revoked": true,
+      "selector": "zmail",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=none; rua=mailto:c5ca3b63d40d461ea4db2326c970fd83@dmarc-reports.cloudflare.net",
+    "v=DMARC1; p=reject; sp=reject; adkim=s; aspf=s;"
+  ],
+  "domain": "srtmun.ac.in",
+  "mta_sts": [],
+  "mx": [
+    "srtmun-ac-in.mail.protection.outlook.com"
+  ],
+  "spf": [
+    "v=spf1 include:spf.protection.outlook.com -all"
+  ],
+  "tls_rpt": []
+}
