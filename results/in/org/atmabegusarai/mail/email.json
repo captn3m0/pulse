@@ -1,0 +1,19 @@
+{
+  "dkim": [],
+  "dmarc": [],
+  "dmarc_org": {
+    "domain": "atmabegusarai.org.in",
+    "record": [
+      "v=DMARC1; p=none;"
+    ]
+  },
+  "domain": "mail.atmabegusarai.org.in",
+  "mta_sts": [],
+  "mx": [
+    "atmabegusarai.org.in"
+  ],
+  "spf": [
+    "v=spf1 +a +mx +ip4:190.92.174.185 include:spf.mysecurecloudhost.com ~all"
+  ],
+  "tls_rpt": []
+}

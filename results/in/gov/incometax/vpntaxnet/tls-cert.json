@@ -1,0 +1,182 @@
+[
+  {
+    "finding": "not checked IP address scan, no domain to query",
+    "id": "DNS_CAArecord",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "OCSP_stapling",
+    "severity": "INFO"
+  },
+  {
+    "finding": "-----BEGIN CERTIFICATE----- MIIEMzCCAxugAwIBAgIDARluMA0GCSqGSIb3DQEBCwUAMCIxIDAeBgNVBAoTF1BEQy1DUC1NR01ULVBSSS4uYWJ5bmN4MB4XDTI2MTExNzA2MTEwNloXDTI5MTExNzA2MTEwNlowgbcxIzAhBgNVBAMTGnZwbnRheG5ldC5pbmNvbWV0YXguZ292LmluMQswCQYDVQQGEwJJTjESMBAGA1UECBMJTmV3IERlbGhpMQ4wDAYDVQQHEwVEZWxoaTEiMCAGA1UEChMZRElSRUNUT1JBVEUgb2YgSU5DT01FIFRBWDEWMBQGA1UECxMNU2VjdXJpdHkgVGVhbTEjMCEGA1UEAxMadnBudGF4bmV0LmluY29tZXRheC5nb3YuaW4wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQCn6fD8DRDqbN0gEj6Wezu2IBKhgMS8dNt3CT8oQwUIBrweyJUnfO2RCMeLCKQf2S1gc/6gP57Pq9JBA1SHPaP1Jlt0NFz7oCUhIw9rU3PzGW1dL2kMETCBHJinf3i6IPRdIyjB6DeMcOi19ttc65CgDeNFltNJZ5UtQ8MC0/Of+PFuy3gXROy0KkLEHM5oe6cMXJ0csPd3UuclNEd/izDbsXN6BogNIJguGkpCWvbREInKArfVTTq9CVM+MDfvIT/COHsyEtLDw/++AghnHfiRy+sXn++l8WuT6jnAaGA2NwRsveTKUyTQPCAThAyu1VBMBJvsBMoFsbI7JxdaLvYbAgMBAAGjgdswgdgwfwYDVR0fBHgwdjB0oHKgcIY1aHR0cDovL1BEQy1DUC1NR01ULVBSSS50YXhuZXQyLm5ldDoxODI2NC9JQ0FfQ1JMMy5jcmykNzA1MSAwHgYDVQQKExdQREMtQ1AtTUdNVC1QUkkuLmFieW5jeDERMA8GA1UEAwwISUNBX0NSTDMwCQYDVR0TBAIwADA9BgNVHREENjA0ghp2cG50YXhuZXQuaW5jb21ldGF4Lmdvdi5pbocEmDSRfIcEy8XrBIcEfRDshIcEy8c1PDALBgNVHQ8EBAMCBaAwDQYJKoZIhvcNAQELBQADggEBANCC6wo9O/PLAtCWbzD29bmoQW/fjoaFIVUrJSlpQTEd9moYX6gz+8gzh7agkj94lfOlgLrTaB3uTNsK7K9rxmpyqNW6ctvhSfERbBBxFep53nttScgeIr3OUpFjAJSpejW9KW1hxalR8rYL2WWnyzUws/05nak7uDohHaykOd8rgViM7GFMitql5cpuEi6mZ/dbPVenfCs5h/8bDzWYmy9DlML12jCvQy06GW47GfK3CxnXkZh3ldBbjjF12xZVzU1Rz5SDjKaymYdPq8VDyylGSS+8/ag8v3i7e5zO4ypkqC42C/4AWes73QfOXu6aklAGOxVnrkRssv8cxCgAwtQ= -----END CERTIFICATE-----",
+    "id": "cert",
+    "severity": "INFO"
+  },
+  {
+    "finding": "(PDC-CP-MGMT-PRI..abyncx)",
+    "id": "cert_caIssuers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "cert_certificatePolicies_EV",
+    "severity": "INFO"
+  },
+  {
+    "finding": "failed (chain incomplete).",
+    "id": "cert_chain_of_trust",
+    "severity": "CRITICAL"
+  },
+  {
+    "finding": "vpntaxnet.incometax.gov.in vpntaxnet.incometax.gov.in",
+    "id": "cert_commonName",
+    "severity": "OK"
+  },
+  {
+    "finding": "vpntaxnet.incometax.gov.in vpntaxnet.incometax.gov.in",
+    "id": "cert_commonName_wo_SNI",
+    "severity": "INFO"
+  },
+  {
+    "finding": "N/A",
+    "id": "cert_compression",
+    "severity": "INFO"
+  },
+  {
+    "finding": "http://PDC-CP-MGMT-PRI.taxnet2.net:18264/ICA_CRL3.crl",
+    "id": "cert_crlDistributionPoints",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not present",
+    "id": "cert_eTLS",
+    "severity": "INFO"
+  },
+  {
+    "finding": "No server extended key usage information",
+    "id": "cert_extKeyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1096 > 398 days",
+    "id": "cert_extlifeSpan",
+    "severity": "MEDIUM"
+  },
+  {
+    "finding": "E2C873C5B37D3B9CDF8EF4AC74FB3C9AE2C03D27",
+    "id": "cert_fingerprintSHA1",
+    "severity": "INFO"
+  },
+  {
+    "finding": "C16DC4CA532861ACD802F0683A72FC1BBB0128B4D7A662AD4207A027AD5F33B9",
+    "id": "cert_fingerprintSHA256",
+    "severity": "INFO"
+  },
+  {
+    "finding": "RSA 2048 bits (exponent is 65537)",
+    "id": "cert_keySize",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Digital Signature, Key Encipherment",
+    "id": "cert_keyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_mustStapleExtension",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2029-11-17 06:11",
+    "id": "cert_notAfter",
+    "severity": "OK"
+  },
+  {
+    "finding": "2026-11-17 06:11",
+    "id": "cert_notBefore",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1",
+    "id": "cert_numbers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_ocspURL",
+    "severity": "INFO"
+  },
+  {
+    "finding": "01196E",
+    "id": "cert_serialNumber",
+    "severity": "INFO"
+  },
+  {
+    "finding": "3",
+    "id": "cert_serialNumberLen",
+    "severity": "INFO"
+  },
+  {
+    "finding": "SHA256 with RSA",
+    "id": "cert_signatureAlgorithm",
+    "severity": "OK"
+  },
+  {
+    "finding": "vpntaxnet.incometax.gov.in 152.52.145.124 203.197.235.4 125.16.236.132 203.199.53.60",
+    "id": "cert_subjectAltName",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Ok via SAN and CN (same w/o SNI)",
+    "id": "cert_trust",
+    "severity": "OK"
+  },
+  {
+    "finding": "N/A",
+    "id": "certificate_transparency",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2",
+    "id": "certs_countServer",
+    "severity": "INFO"
+  },
+  {
+    "finding": "yes",
+    "id": "certs_list_ordering_problem",
+    "severity": "LOW"
+  },
+  {
+    "finding": "-----BEGIN CERTIFICATE----- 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 -----END CERTIFICATE-----",
+    "id": "intermediate_cert <#1>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "intermediate certificate(s) is/are ok",
+    "id": "intermediate_cert_badOCSP",
+    "severity": "OK"
+  },
+  {
+    "finding": "vpntaxnet.incometax.gov.in <-- Sectigo Public Server Authentication CA DV R36",
+    "id": "intermediate_cert_chain <#1>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "137D97B9636D723FF2768BEA266B6651B9F7C8804B09868A98E1211247D50CCF",
+    "id": "intermediate_cert_fingerprintSHA256 <#1>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2027-06-03 23:59",
+    "id": "intermediate_cert_notAfter <#1>",
+    "severity": "OK"
+  },
+  {
+    "finding": "2026-11-17 00:00",
+    "id": "intermediate_cert_notBefore <#1>",
+    "severity": "INFO"
+  }
+]

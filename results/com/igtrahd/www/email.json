@@ -1,0 +1,26 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "smtp",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1;p=none;pct=100;rua=mailto:youremailaddress@yourdomain.com;ruf=mailto:youremailaddress@yourdomain.com"
+  ],
+  "domain": "igtrahd.com",
+  "mta_sts": [],
+  "mx": [
+    "alt1.aspmx.l.google.com",
+    "alt2.aspmx.l.google.com",
+    "alt3.aspmx.l.google.com",
+    "alt4.aspmx.l.google.com",
+    "aspmx.l.google.com"
+  ],
+  "spf": [
+    "v=spf1 a mx include:_spf.elasticemail.com ~all"
+  ],
+  "tls_rpt": []
+}

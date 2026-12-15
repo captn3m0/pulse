@@ -1,0 +1,22 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=none;"
+  ],
+  "domain": "dghrdcbic.gov.in",
+  "mta_sts": [],
+  "mx": [
+    "dghrdcbic.gov.in"
+  ],
+  "spf": [
+    "v=spf1 ip4:160.25.62.110 +a +mx ~all"
+  ],
+  "tls_rpt": []
+}

@@ -1,0 +1,20 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [],
+  "domain": "rsmm.com",
+  "mta_sts": [],
+  "mx": [
+    "mail.rsmm.com"
+  ],
+  "spf": [
+    "v=spf1 +a +mx +ip4:45.113.122.178 +ip4:103.50.162.76 +include:webhostbox.net ~all"
+  ],
+  "tls_rpt": []
+}

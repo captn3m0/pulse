@@ -1,0 +1,22 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; adkim=s; aspf=s"
+  ],
+  "domain": "medadmgujarat.org",
+  "mta_sts": [],
+  "mx": [
+    "mail.medadmgujarat.org"
+  ],
+  "spf": [
+    "v=spf1 +a +mx +a:nervous-margulis.103-117-180-163.plesk.page -all"
+  ],
+  "tls_rpt": []
+}

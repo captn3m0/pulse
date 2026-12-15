@@ -1,0 +1,102 @@
+[
+  {
+    "finding": "default-src 'self'; script-src 'self' https://www.google.com https://maps.googleapis.com https://maps.gstatic.com https://fonts.gstatic.com https://cdn.jsdelivr.net https://maxcdn.bootstrapcdn.com https://cdnjs.cloudflare.com 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net https://maxcdn.bootstrapcdn.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://maxcdn.bootstrapcdn.com https://cdnjs.cloudflare.com; frame-src https://www.google.com;",
+    "id": "Content-Security-Policy",
+    "severity": "OK"
+  },
+  {
+    "finding": "No support for HTTP Public Key Pinning",
+    "id": "HPKP",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Multiple HSTS headers. Using first header: max-age=60000; includeSubDomains",
+    "id": "HSTS_multiple",
+    "severity": "MEDIUM"
+  },
+  {
+    "finding": "domain is NOT marked for preloading",
+    "id": "HSTS_preload",
+    "severity": "INFO"
+  },
+  {
+    "finding": "includes subdomains",
+    "id": "HSTS_subdomains",
+    "severity": "OK"
+  },
+  {
+    "finding": "max-age too short. 0 days (=60000 seconds) < 15552000 seconds",
+    "id": "HSTS_time",
+    "severity": "MEDIUM"
+  },
+  {
+    "finding": "200 OK ('/')",
+    "id": "HTTP_status_code",
+    "severity": "INFO"
+  },
+  {
+    "finding": "geolocation=(), camera=()",
+    "id": "Permissions-Policy",
+    "severity": "OK"
+  },
+  {
+    "finding": "strict-origin-when-cross-origin",
+    "id": "Referrer-Policy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "nosniff",
+    "id": "X-Content-Type-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "Multiple X-Content-Type-Options headers. Using first header: nosniff",
+    "id": "X-Content-Type-Options_multiple",
+    "severity": "MEDIUM"
+  },
+  {
+    "finding": "SAMEORIGIN",
+    "id": "X-Frame-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "Multiple X-Frame-Options headers. Using first header: SAMEORIGIN",
+    "id": "X-Frame-Options_multiple",
+    "severity": "MEDIUM"
+  },
+  {
+    "finding": "1; mode=block",
+    "id": "X-XSS-Protection",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Multiple X-XSS-Protection headers. Using first header: 1; mode=block",
+    "id": "X-XSS-Protection_multiple",
+    "severity": "MEDIUM"
+  },
+  {
+    "finding": "No application banner found",
+    "id": "banner_application",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "banner_reverseproxy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "SecureServer",
+    "id": "banner_server",
+    "severity": "INFO"
+  },
+  {
+    "finding": "All (1) at '/' marked as HttpOnly",
+    "id": "cookie_httponly",
+    "severity": "OK"
+  },
+  {
+    "finding": "All (1) at '/' marked as secure",
+    "id": "cookie_secure",
+    "severity": "OK"
+  }
+]

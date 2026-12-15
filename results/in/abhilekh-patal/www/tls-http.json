@@ -1,0 +1,67 @@
+[
+  {
+    "finding": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' https://ajax.googleapis.com https://maxcdn.bootstrapcdn.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://unpkg.com https://code.jquery.com https://www.google.com https://www.gstatic.com https://www.googletagmanager.com https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://maxcdn.bootstrapcdn.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com https://maxcdn.bootstrapcdn.com; img-src 'self' data: https: https://www.google.com https://www.gstatic.com https://www.googletagmanager.com https://s3.abhilekh-patal.in; media-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://www.google.com https://www.gstatic.com https://www.google-analytics.com https://s3.abhilekh-patal.in https://*.s3.ap-south-1.amazonaws.com https://*.s3.amazonaws.com https://*.s3.us-east-1.amazonaws.com http://localhost:* https://localhost:* ws://localhost:*; frame-src 'self' https://www.google.com https://www.gstatic.com https://recaptcha.google.com https://*.chat.qbusiness.us-east-1.on.aws; worker-src 'self' blob: data: 'wasm-unsafe-eval'; child-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'self'",
+    "id": "Content-Security-Policy",
+    "severity": "OK"
+  },
+  {
+    "finding": "No support for HTTP Public Key Pinning",
+    "id": "HPKP",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "HSTS",
+    "severity": "LOW"
+  },
+  {
+    "finding": "200 OK ('/')",
+    "id": "HTTP_status_code",
+    "severity": "INFO"
+  },
+  {
+    "finding": "accelerometer=(), autoplay=(), camera=(), clipboard-read=(), clipboard-write=(), fullscreen=(self), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()",
+    "id": "Permissions-Policy",
+    "severity": "OK"
+  },
+  {
+    "finding": "strict-origin-when-cross-origin",
+    "id": "Referrer-Policy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "nosniff",
+    "id": "X-Content-Type-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "SAMEORIGIN",
+    "id": "X-Frame-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "No application banner found",
+    "id": "banner_application",
+    "severity": "INFO"
+  },
+  {
+    "finding": "X-Cache: Miss from cloudfrontVia: 1.1 a81e1770b65dbd9808e7c084e685cc56.cloudfront.net (CloudFront)",
+    "id": "banner_reverseproxy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "No Server banner line in header, interesting!",
+    "id": "banner_server",
+    "severity": "INFO"
+  },
+  {
+    "finding": "All (1) at '/' marked as HttpOnly",
+    "id": "cookie_httponly",
+    "severity": "OK"
+  },
+  {
+    "finding": "All (1) at '/' marked as secure",
+    "id": "cookie_secure",
+    "severity": "OK"
+  }
+]

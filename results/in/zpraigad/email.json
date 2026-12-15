@@ -1,0 +1,22 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; adkim=s; aspf=s"
+  ],
+  "domain": "zpraigad.in",
+  "mta_sts": [],
+  "mx": [
+    "mail.zpraigad.in"
+  ],
+  "spf": [
+    "v=spf1 ip4:115.124.106.120 ip4:115.124.106.123 ip4:109.203.112.110 +mx +a:moon.theserverindia.com ~all"
+  ],
+  "tls_rpt": []
+}

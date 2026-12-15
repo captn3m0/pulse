@@ -1,0 +1,72 @@
+[
+  {
+    "finding": "script-src 'self' https://aibot.isb.co.in/ https://static.cloudflareinsights.com/ https://maxcdn.bootstrapcdn.com/ https://ajax.googleapis.com/ https://www.facebook.com https://connect.facebook.net/ https://twitter.com/ https://platform.twitter.com/ https://cdn.syndication.twimg.com/ http://free.timeanddate.com/ https://www.youtube.com/ https://code.jquery.com/ http://code.jquery.com/ https://www.googletagmanager.com/ https://cdnjs.cloudflare.com/ https://cdn.ux4g.gov.in/accessibility-beta-v1.15/accessibility-widget.js 'unsafe-inline' 'unsafe-eval';",
+    "id": "Content-Security-Policy",
+    "severity": "OK"
+  },
+  {
+    "finding": "No support for HTTP Public Key Pinning",
+    "id": "HPKP",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "HSTS",
+    "severity": "LOW"
+  },
+  {
+    "finding": "200 OK ('/')",
+    "id": "HTTP_status_code",
+    "severity": "INFO"
+  },
+  {
+    "finding": "{'report_to':'cf-nel','success_fraction':0.0,'max_age':604800}",
+    "id": "NEL",
+    "severity": "INFO"
+  },
+  {
+    "finding": "nosniff",
+    "id": "X-Content-Type-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "SAMEORIGIN",
+    "id": "X-Frame-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "Multiple X-Frame-Options headers. Using first header: SAMEORIGIN",
+    "id": "X-Frame-Options_multiple",
+    "severity": "MEDIUM"
+  },
+  {
+    "finding": "1; mode=block",
+    "id": "X-XSS-Protection",
+    "severity": "INFO"
+  },
+  {
+    "finding": "No application banner found",
+    "id": "banner_application",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "banner_reverseproxy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "cloudflare",
+    "id": "banner_server",
+    "severity": "INFO"
+  },
+  {
+    "finding": "All (1) at '/' marked as HttpOnly",
+    "id": "cookie_httponly",
+    "severity": "OK"
+  },
+  {
+    "finding": "All (1) at '/' marked as secure",
+    "id": "cookie_secure",
+    "severity": "OK"
+  }
+]

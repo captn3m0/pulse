@@ -1,0 +1,18 @@
+{
+  "dkim": [],
+  "dmarc": [
+    "v=DMARC1; p=none; rua=mailto:admin@imsc.res.in"
+  ],
+  "domain": "imsc.res.in",
+  "mta_sts": [],
+  "mx": [
+    "bsmail.imsc.res.in",
+    "bsns.imsc.res.in",
+    "nmail.imsc.res.in",
+    "nns.imsc.res.in"
+  ],
+  "spf": [
+    "v=spf1 mx include:_spf.google.com -all"
+  ],
+  "tls_rpt": []
+}

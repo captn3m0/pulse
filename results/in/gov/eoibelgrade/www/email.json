@@ -1,0 +1,24 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; pct=100; fo=1; ri=3600; rua=mailto:da680f95@dmarc.mailgun.org,mailto:99e1f52c@inbox.ondmarc.com,mailto:support@ardhas.com; ruf=mailto:da680f95@dmarc.mailgun.org,mailto:99e1f52c@inbox.ondmarc.com;",
+    "v=DMARC1; p=quarantine; rua=mailto:support@ardhas.com;"
+  ],
+  "domain": "eoibelgrade.gov.in",
+  "mta_sts": [],
+  "mx": [
+    "mxa.mailgun.org",
+    "mxb.mailgun.org"
+  ],
+  "spf": [
+    "v=spf1 include:mailgun.org ~all"
+  ],
+  "tls_rpt": []
+}

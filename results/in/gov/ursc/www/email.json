@@ -1,0 +1,16 @@
+{
+  "dkim": [],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; pct=100; rua=mailto:dmarcreports@ursc.gov.in; ruf=mailto:dmarcreports@ursc.gov.in; ri=86400; fo=1;"
+  ],
+  "domain": "ursc.gov.in",
+  "mta_sts": [],
+  "mx": [
+    "mail.ursc.gov.in",
+    "mailbsnl.ursc.gov.in"
+  ],
+  "spf": [
+    "v=spf1 ip4:122.252.227.12 ip4:218.248.39.236 ip4:14.139.158.58 ip4:103.106.183.12 ip6:2001:df3:9a00::12 -all"
+  ],
+  "tls_rpt": []
+}

@@ -1,0 +1,40 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "selector1",
+      "type": "rsa"
+    },
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "selector2",
+      "type": "rsa"
+    },
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "s1",
+      "type": "rsa"
+    },
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "s2",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=none;"
+  ],
+  "domain": "eepcindia.org",
+  "mta_sts": [],
+  "mx": [
+    "eepcindia-org.mail.protection.outlook.com"
+  ],
+  "spf": [
+    "v=spf1 include:zcsend.in include:spf.protection.outlook.com -all"
+  ],
+  "tls_rpt": []
+}

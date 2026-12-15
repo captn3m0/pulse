@@ -1,0 +1,22 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "selector1",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; pct=100; ri=86400; rua=mailto:it@gujaratmetrorail.com; ruf=mailto:it@gujaratmetrorail.com; fo=1"
+  ],
+  "domain": "gujaratmetrorail.com",
+  "mta_sts": [],
+  "mx": [
+    "gujaratmetrorail-com.mail.protection.outlook.com"
+  ],
+  "spf": [
+    "v=spf1 mx a ptr ip4:180.211.108.151 ip4:180.211.108.149 ip4:180.211.108.155 ip4:103.240.33.66 include:spf.tmes-in.trendmicro.com include:spf.protection.outlook.com ~all"
+  ],
+  "tls_rpt": []
+}

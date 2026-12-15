@@ -1,0 +1,162 @@
+[
+  {
+    "finding": "not checked IP address scan, no domain to query",
+    "id": "DNS_CAArecord",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "OCSP_stapling",
+    "severity": "INFO"
+  },
+  {
+    "finding": "-----BEGIN CERTIFICATE----- MIIFQjCCAyqgAwIBAgIFAJhVZXQwDQYJKoZIhvcNAQELBQAwOzELMAkGA1UEBhMCQ0ExFTATBgNVBAoMDOWuneWhlOmdouadvzEVMBMGA1UEAwwM5a6d5aGU6Z2i5p2/MB4XDTIzMDkwNjA0MjMzNVoXDTMzMDkwMzA0MjMzNVowNTELMAkGA1UEBhMCQ04xEjAQBgNVBAoMCTEyNy4wLjAuMTESMBAGA1UEAwwJMTI3LjAuMC4xMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEA3a4flplK2EKKXl7PlHjDGQrt//OsjYiTfZ+cCUKxaOIe4nlHn8J43rYUfxBUsgKzWBU1vBJUr4Ej9Zw7asbtz31njPradtVY5yAfXwkErHGp62mxVEQzKHF0LnC2F+BaQvo2BmdweF74+iH35HlKNfdO+A/uH6NVqv7zlklYHfQsw1DhW/vun6PXehch9UaxTtcjXz44h9/r513zEom7Gq/fDxO6/U8xdYnMrK1QDF2R1O37QGpjdZ3ceNDzvwirzBowYnRvOeJDLgcMJY2U36yLdeVG3uPJydjgzk6+OIkx7lRtbEfo2KMvnY+NlyfvhNNLjaM2Rl1zDBx80jz7EeuMuIfDYVT4Fu+mdn8vN31PU0IkW7vatvgzPMSvIrReZnuqyJlnQKcDqWMlqmhCtVS4+RvD48CAOGF+rz2MU7WqsMMuauL5ZSM2Gkyw/dnmMK7clGY6zpyGOCmtaCz2ttnAOZmYx0RTWWD/sCCQQNlH27t+r1CZ+DXv81sDfhw7VgIK6ZqTmFXb61Yf2AAISd2ec/sm2RpJWvWQzycurr2Va8FJQt1Jdjp15AJN3kviRJWpxoOCEngbNBEFahPrj93o56H7D9t5r+SLArGNkOVRjmT0i10016U1GRX5JiACtA2OAAzLJHTgF6+n1dWfLBQAH25hwCpzuQhU2QrTvrMCAwEAAaNTMFEwDwYDVR0RBAgwBocEfwAAATAdBgNVHQ4EFgQUDm/oKWN3C8w4Yh0VDgk0HkoHoeowHwYDVR0jBBgwFoAUJuHT9LgBWkdCSUGi4mk4G3TgrKIwDQYJKoZIhvcNAQELBQADggIBACSxw903QiLrLltCd4bnc9dbr7KCcPFFYbPCxnR06Zw7HCMud1NiWPZ6Wko3C5FtO5dQEVg7tc6NF0UzxZswdTxjQw+NHPh16Y3PMRIjCWQdEAwTg7Qn+SdKq4jr+astrNbQ9kBLz2ktBIUvJdrrs+z6Uc2fBjoHwYmHi1JN8b22ToneZe8C0IbQKG6F0XZDr2FD6UmBN+n8DUSv6rddE9hufl1ELsFWVOmStEh9GfVPEIjnn2YOpoX1LxAnzBeV5sHRGORgHNDghD42KdW1U5mm9UTTeeamhG+N+4CE561LIiMkM68ISlBemwpWtE/6zQZflGBcC4AzlZAd6e3Buu9o4pIkTZtwYtYwfG8XXQoRwxTKbslo8abR3wJy3FtW28o0Q4Vhh4faGCy822/zz+RPsZKE74r5NtJ4LbnBrU3dfoxUD/dDOhQduFK2h4Jvvo5wBYwZAxTY519W7GYIXsMVXwaSLUzcdsaS8swBgi61grrFhmVVrI+udPsgkiJiymigGlK+P1p7biGQe2p+jP4oz73bZVQ1pxmt5Uq1KHjGG3tCSGP+Ty+cthMbsPtisdOfB9BVUTjFw8PzmCMuMn2DfxI9QzgX6pILaUSsy83SfT8lJAjcMTPWVtE00S6dadGzhbdcIBUHiuwT7QGWouW5Z3ypqn/RVcXeMyxY0nHD -----END CERTIFICATE-----",
+    "id": "cert",
+    "severity": "INFO"
+  },
+  {
+    "finding": "宝塔面板 (宝塔面板 from CA)",
+    "id": "cert_caIssuers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "cert_certificatePolicies_EV",
+    "severity": "INFO"
+  },
+  {
+    "finding": "failed (chain incomplete).",
+    "id": "cert_chain_of_trust",
+    "severity": "CRITICAL"
+  },
+  {
+    "finding": "127.0.0.1",
+    "id": "cert_commonName",
+    "severity": "OK"
+  },
+  {
+    "finding": "127.0.0.1",
+    "id": "cert_commonName_wo_SNI",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_crlDistributionPoints",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not present",
+    "id": "cert_eTLS",
+    "severity": "INFO"
+  },
+  {
+    "finding": "No server extended key usage information",
+    "id": "cert_extKeyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "3650 days",
+    "id": "cert_extlifeSpan",
+    "severity": "HIGH"
+  },
+  {
+    "finding": "3BFAEC29A2A5A34E6A11E71204134411D750D447",
+    "id": "cert_fingerprintSHA1",
+    "severity": "INFO"
+  },
+  {
+    "finding": "F9768C15B776E2846E1B619BCBAF761A65B9686C9577E238F1CD18E2F392748E",
+    "id": "cert_fingerprintSHA256",
+    "severity": "INFO"
+  },
+  {
+    "finding": "RSA 4096 bits (exponent is 65537)",
+    "id": "cert_keySize",
+    "severity": "OK"
+  },
+  {
+    "finding": "No server key usage information",
+    "id": "cert_keyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_mustStapleExtension",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2033-09-03 04:23",
+    "id": "cert_notAfter",
+    "severity": "OK"
+  },
+  {
+    "finding": "2023-09-06 04:23",
+    "id": "cert_notBefore",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1",
+    "id": "cert_numbers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_ocspURL",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Neither CRL nor OCSP URI provided",
+    "id": "cert_revocation",
+    "severity": "HIGH"
+  },
+  {
+    "finding": "98556574",
+    "id": "cert_serialNumber",
+    "severity": "INFO"
+  },
+  {
+    "finding": "4 is not enough entropy",
+    "id": "cert_serialNumberLen",
+    "severity": "LOW"
+  },
+  {
+    "finding": "SHA256 with RSA",
+    "id": "cert_signatureAlgorithm",
+    "severity": "OK"
+  },
+  {
+    "finding": "127.0.0.1",
+    "id": "cert_subjectAltName",
+    "severity": "INFO"
+  },
+  {
+    "finding": "certificate does not match supplied URI (same w/o SNI)",
+    "id": "cert_trust",
+    "severity": "HIGH"
+  },
+  {
+    "finding": "none",
+    "id": "certificate_compression",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "certificate_transparency",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1",
+    "id": "certs_countServer",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "certs_list_ordering_problem",
+    "severity": "INFO"
+  },
+  {
+    "finding": "intermediate certificate(s) is/are ok",
+    "id": "intermediate_cert_badOCSP",
+    "severity": "OK"
+  }
+]

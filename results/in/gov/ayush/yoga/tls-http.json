@@ -1,0 +1,42 @@
+[
+  {
+    "finding": "default-src 'self'; script-src 'self' 'nonce-eCiR+jQgUPk2QPoevJLqGg==' https://bhashini.co.in https://*.bhashini.co.in; style-src 'self' 'unsafe-inline' https://*.googleapis.com https://bhashini.co.in https://*.bhashini.co.in; style-src-elem 'self' 'unsafe-inline' https://*.googleapis.com https://bhashini.co.in https://*.bhashini.co.in; style-src-attr 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data: https://*.gstatic.com; connect-src 'self' https://*.google.com https://google.com https://bisag.co.in https://ayush.gov.in https://bhashini.co.in https://*.bhashini.co.in; frame-src 'self' https://google.com https://*.google.com https://bhashini.co.in https://youtube.com https://*.youtube.com https://youtube-nocookie.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; worker-src 'self' blob:; media-src 'self' https:; object-src 'none'; upgrade-insecure-requests;",
+    "id": "Content-Security-Policy",
+    "severity": "OK"
+  },
+  {
+    "finding": "No support for HTTP Public Key Pinning",
+    "id": "HPKP",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "HSTS",
+    "severity": "LOW"
+  },
+  {
+    "finding": "200 OK ('/')",
+    "id": "HTTP_status_code",
+    "severity": "INFO"
+  },
+  {
+    "finding": "DENY",
+    "id": "X-Frame-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "No application banner found",
+    "id": "banner_application",
+    "severity": "INFO"
+  },
+  {
+    "finding": "X-Cache: Hit from cloudfrontVia: 1.1 47ad419377cdf2858071732ee4803f4c.cloudfront.net (CloudFront)",
+    "id": "banner_reverseproxy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "nginx",
+    "id": "banner_server",
+    "severity": "INFO"
+  }
+]

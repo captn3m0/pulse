@@ -1,0 +1,24 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "google",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=none; rua=mailto:8099344f99744480bb855e1084e59fe0@dmarc-reports.cloudflare.net"
+  ],
+  "domain": "bauranchi.org",
+  "mta_sts": [],
+  "mx": [
+    "us2.mx1.mailhostbox.com",
+    "us2.mx2.mailhostbox.com",
+    "us2.mx3.mailhostbox.com"
+  ],
+  "spf": [
+    "v=spf1 include:_spf.google.com include:_spf.mailhostbox.com ~all"
+  ],
+  "tls_rpt": []
+}

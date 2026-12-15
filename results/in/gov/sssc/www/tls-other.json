@@ -1,0 +1,27 @@
+[
+  {
+    "finding": "max-age=30, public, s-maxage=120, stale-while-revalidate=60",
+    "id": "Cache-Control",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Multiple Cache-Control headers. Using first header: max-age=30, public, s-maxage=120, stale-while-revalidate=60",
+    "id": "Cache-Control_multiple",
+    "severity": "MEDIUM"
+  },
+  {
+    "finding": "sssc.gov.in.",
+    "id": "DNS_HTTPS_rrecord",
+    "severity": "OK"
+  },
+  {
+    "finding": "none",
+    "id": "clientAuth",
+    "severity": "INFO"
+  },
+  {
+    "finding": "HTTP",
+    "id": "service",
+    "severity": "INFO"
+  }
+]

@@ -1,0 +1,28 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "selector1",
+      "type": "rsa"
+    },
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "selector2",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=reject; rua=mailto:notesadmin@sidbi.in; ruf=mailto:notesadmin@sidbi.in; fo=1; adkim=r; aspf=r; pct=100; rf=afrf; ri=86400; sp=none"
+  ],
+  "domain": "sidbi.in",
+  "mta_sts": [],
+  "mx": [
+    "sidbi-in.mail.protection.outlook.com"
+  ],
+  "spf": [
+    "v=spf1 ip4:43.228.172.72 ip4:43.228.172.86 ip4:43.228.172.110 ip4:43.228.172.60 ip4:43.228.173.73 ip4:43.228.173.59 ip4:43.228.172.171 ip4:43.228.173.110 include:spf.protection.outlook.com -all"
+  ],
+  "tls_rpt": []
+}

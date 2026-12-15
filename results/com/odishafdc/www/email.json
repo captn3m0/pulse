@@ -1,0 +1,22 @@
+{
+  "dkim": [
+    {
+      "bits": null,
+      "revoked": true,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=none; rua=mailto:it.ofdc@odishafdc.com"
+  ],
+  "domain": "odishafdc.com",
+  "mta_sts": [],
+  "mx": [
+    "email.odishafdc.com"
+  ],
+  "spf": [
+    "v=spf1 ip4:43.242.227.187 ip4:43.242.227.189 ip4:117.239.117.200 ~all"
+  ],
+  "tls_rpt": []
+}

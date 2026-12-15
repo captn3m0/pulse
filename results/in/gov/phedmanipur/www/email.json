@@ -1,0 +1,22 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=none; rua=mailto:no-reply@phedmanipur.gov.in"
+  ],
+  "domain": "phedmanipur.gov.in",
+  "mta_sts": [],
+  "mx": [
+    "phedmanipur.gov.in"
+  ],
+  "spf": [
+    "v=spf1 a mx ip4:190.92.174.93 include:spf.mysecurecloudhost.com include:relay.mailchannels.net ~all"
+  ],
+  "tls_rpt": []
+}

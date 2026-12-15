@@ -1,0 +1,23 @@
+{
+  "dkim": [
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=none; pct=100; rua=mailto:dmarc-support@cdac.in;"
+  ],
+  "domain": "cdac.in",
+  "mta_sts": [],
+  "mx": [
+    "mx2.cdac.in",
+    "mx4.cdac.in"
+  ],
+  "spf": [
+    "v=spf1  ip4:196.1.113.215 ip4:196.1.113.216 ip4:196.1.113.217 ip4:196.1.113.117  ip4:196.1.113.35  ip4:196.1.113.25 ip4:220.156.188.162 ip4:220.156.189.166 ip4:196.1.1.215 ip4:196.1.1.21 ip4:196.1.1.22 ip4:196.1.1.23 ip4:196.1.1.24 ip4:196.1.1.25 -all"
+  ],
+  "tls_rpt": []
+}

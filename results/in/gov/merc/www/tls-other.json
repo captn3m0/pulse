@@ -1,0 +1,42 @@
+[
+  {
+    "finding": "no-store, no-cache, must-revalidate",
+    "id": "Cache-Control",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Multiple Cache-Control headers. Using first header: no-store, no-cache, must-revalidate",
+    "id": "Cache-Control_multiple",
+    "severity": "MEDIUM"
+  },
+  {
+    "finding": "merc.gov.in.",
+    "id": "DNS_HTTPS_rrecord",
+    "severity": "OK"
+  },
+  {
+    "finding": "no-cache",
+    "id": "Pragma",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Multiple Pragma headers. Using first header: no-cache",
+    "id": "Pragma_multiple",
+    "severity": "MEDIUM"
+  },
+  {
+    "finding": "h2",
+    "id": "Upgrade",
+    "severity": "INFO"
+  },
+  {
+    "finding": "none",
+    "id": "clientAuth",
+    "severity": "INFO"
+  },
+  {
+    "finding": "HTTP",
+    "id": "service",
+    "severity": "INFO"
+  }
+]

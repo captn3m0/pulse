@@ -1,0 +1,28 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "s1",
+      "type": "rsa"
+    },
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "s2",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=none; rua=mailto:complab@jncasr.ac.in;"
+  ],
+  "domain": "jncasr.ac.in",
+  "mta_sts": [],
+  "mx": [
+    "jncasr-ac-in.mail.protection.outlook.com"
+  ],
+  "spf": [
+    "v=spf1 a mx ip4:103.177.232.240/28  ip4:14.139.155.32/28  ip4:103.177.232.242 include:spf.protection.outlook.com ~all"
+  ],
+  "tls_rpt": []
+}

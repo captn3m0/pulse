@@ -1,0 +1,18 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [],
+  "domain": "redcap.aiimsrishikesh.edu.in",
+  "mta_sts": [],
+  "mx": [],
+  "spf": [
+    "v=spf1 ip4:162.215.252.90 +mx +a +ip4:208.91.199.233 +ip4:85.187.128.57 +include:spf.supercp.com ~all"
+  ],
+  "tls_rpt": []
+}

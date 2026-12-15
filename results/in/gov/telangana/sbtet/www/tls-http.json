@@ -1,0 +1,77 @@
+[
+  {
+    "finding": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://sbtet.telangana.gov.in https://bse.telangana.gov.in https://ts.meeseva.telangana.gov.in https://affln.sbtet.telangana.gov.in https://ss.sbtet.telangana.gov.in https://pgi.billdesk.com https://www.billdesk.com https://billdesk.com www.billdesk.com https://osdes.sbtet.telangana.gov.in https://qpgd.sbtet.telangana.gov.in; style-src 'self' 'unsafe-inline' https://sbtet.telangana.gov.in; frame-src 'self' https://sbtet.telangana.gov.in https://ss.sbtet.telangana.gov.in https://pgi.billdesk.com https://www.billdesk.com https://billdesk.com www.billdesk.com https://www.facebook.com https://web.facebook.com; frame-ancestors 'self' https://sbtet.telangana.gov.in https://bse.telangana.gov.in; connect-src 'self' https://sbtet.telangana.gov.in https://bse.telangana.gov.in https://ts.meeseva.telangana.gov.in https://affln.sbtet.telangana.gov.in https://osdes.sbtet.telangana.gov.in https://api2.sms.gov.in https://qpgd.sbtet.telangana.gov.in https://ss.sbtet.telangana.gov.in https://pgi.billdesk.com https://www.billdesk.com https://billdesk.com www.billdesk.com; img-src 'self' data: https:; font-src 'self' data: https:;",
+    "id": "Content-Security-Policy",
+    "severity": "OK"
+  },
+  {
+    "finding": "No support for HTTP Public Key Pinning",
+    "id": "HPKP",
+    "severity": "INFO"
+  },
+  {
+    "finding": "domain is NOT marked for preloading",
+    "id": "HSTS_preload",
+    "severity": "INFO"
+  },
+  {
+    "finding": "includes subdomains",
+    "id": "HSTS_subdomains",
+    "severity": "OK"
+  },
+  {
+    "finding": "3650 days (=315360000 seconds) > 15552000 seconds",
+    "id": "HSTS_time",
+    "severity": "OK"
+  },
+  {
+    "finding": "301 Moved Permanently ('/')",
+    "id": "HTTP_status_code",
+    "severity": "INFO"
+  },
+  {
+    "finding": "geolocation=(self 'httpe://example.com')",
+    "id": "Permissions-Policy",
+    "severity": "OK"
+  },
+  {
+    "finding": "no-referrer",
+    "id": "Referrer-Policy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "nosniff",
+    "id": "X-Content-Type-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "DENY",
+    "id": "X-Frame-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "Multiple X-Frame-Options headers. Using first header: DENY",
+    "id": "X-Frame-Options_multiple",
+    "severity": "MEDIUM"
+  },
+  {
+    "finding": "1; mode=block",
+    "id": "X-XSS-Protection",
+    "severity": "INFO"
+  },
+  {
+    "finding": "No application banner found",
+    "id": "banner_application",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "banner_reverseproxy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "No Server banner line in header, interesting!",
+    "id": "banner_server",
+    "severity": "INFO"
+  }
+]

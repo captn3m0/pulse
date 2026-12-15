@@ -1,0 +1,23 @@
+{
+  "dkim": [
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=reject; sp=reject; pct=100"
+  ],
+  "domain": "karnataka.gov.in",
+  "mta_sts": [],
+  "mx": [
+    "mx1.karnataka.gov.in",
+    "mx2.karnataka.gov.in"
+  ],
+  "spf": [
+    "v=spf1 mx ip4:164.100.133.171 ip4:164.100.133.172 ip4:125.19.212.27 ip4:125.19.212.24 ip4:164.100.133.75 ip4:103.138.196.130 ip4:164.100.133.77  -all"
+  ],
+  "tls_rpt": []
+}

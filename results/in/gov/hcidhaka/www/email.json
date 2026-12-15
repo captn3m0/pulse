@@ -1,0 +1,18 @@
+{
+  "dkim": [],
+  "dmarc": [
+    "v=DMARC1; p=none; pct=100; fo=1; ri=3600; rua=mailto:da680f95@dmarc.mailgun.org,mailto:99e1f52c@inbox.ondmarc.com; ruf=mailto:da680f95@dmarc.mailgun.org,mailto:99e1f52c@inbox.ondmarc.com;"
+  ],
+  "domain": "hcidhaka.gov.in",
+  "mta_sts": [],
+  "mx": [
+    "mx1.emailsrvr.com",
+    "mx2.emailsrvr.com",
+    "mxa.mailgun.org",
+    "mxb.mailgun.org"
+  ],
+  "spf": [
+    "v=spf1 include:mailgun.org ~all"
+  ],
+  "tls_rpt": []
+}

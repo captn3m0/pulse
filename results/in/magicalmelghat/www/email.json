@@ -1,0 +1,22 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=none;"
+  ],
+  "domain": "magicalmelghat.in",
+  "mta_sts": [],
+  "mx": [
+    "magicalmelghat.in"
+  ],
+  "spf": [
+    "v=spf1 +a +mx +ip4:103.212.120.166 include:relay.mailbaby.net ~all"
+  ],
+  "tls_rpt": []
+}

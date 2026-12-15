@@ -1,0 +1,24 @@
+{
+  "dkim": [
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "s1024",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=none"
+  ],
+  "domain": "mpez.co.in",
+  "mta_sts": [],
+  "mx": [
+    "mpez.co.in",
+    "smtp1.mpez.co.in",
+    "smtp2.mpez.co.in"
+  ],
+  "spf": [
+    "v=spf1 ip4:117.198.136.67 ip4:117.198.136.68 ip4:117.198.136.83 ip4:117.198.136.69 ip4:117.198.136.71 ip4:117.198.136.76 mx ~all"
+  ],
+  "tls_rpt": []
+}

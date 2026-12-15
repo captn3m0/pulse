@@ -1,0 +1,20 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "dkim",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [],
+  "domain": "mahapwd.gov.in",
+  "mta_sts": [],
+  "mx": [
+    "web1.mahapwd.gov.in"
+  ],
+  "spf": [
+    "v=spf1 ip4:14.96.44.40 include:spf.mysecurecloudhost.com +mx +a +ip4:103.228.50.59 +ip4:117.250.140.98 +ip4:117.250.140.97 +ip4:117.240.186.42 +ip4:117.232.136.153 ~all"
+  ],
+  "tls_rpt": []
+}

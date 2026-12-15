@@ -1,0 +1,18 @@
+{
+  "dkim": [],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; fo=1; rua=mailto:pmaster-rua@ ksinc.in ; ruf=mailto:pmaster-ruf@ksinc.in",
+    "v=DMARC1; p=quarantine; sp=none; fo=1; ri=3600; rua=mailto:pmaster-rua@ksinc.in; ruf=mailto:pmaster-ruf@ksinc.in\\"
+  ],
+  "domain": "ksinc.in",
+  "mta_sts": [],
+  "mx": [
+    "mx.mgovcloud.in",
+    "mx2.mgovcloud.in",
+    "mx3.mgovcloud.in"
+  ],
+  "spf": [
+    "v=spf1 include:mgovcloud.in ~all"
+  ],
+  "tls_rpt": []
+}

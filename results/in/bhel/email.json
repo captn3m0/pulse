@@ -1,0 +1,16 @@
+{
+  "dkim": [],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; rua=mailto:admin@bhel.in"
+  ],
+  "domain": "bhel.in",
+  "mta_sts": [],
+  "mx": [
+    "mailgw4.bhel.in",
+    "mailgwdr1.bhel.in"
+  ],
+  "spf": [
+    "v=spf1 include:spf.protection.outlook.com include:_spfnew.logix.in ip4:202.41.34.170 ip4:202.41.34.174 ip4:202.41.34.173 ip4:202.41.34.172 -all"
+  ],
+  "tls_rpt": []
+}

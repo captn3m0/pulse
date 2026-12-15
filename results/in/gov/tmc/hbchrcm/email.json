@@ -1,0 +1,17 @@
+{
+  "dkim": [],
+  "dmarc": [
+    "v=DMARC1; p=quarantine;fo=1; rua=mailto:dmarc@hbchrcm.tmc.gov.in;ruf=mailto:dmarc@hbchrcm.tmc.gov.in;"
+  ],
+  "domain": "hbchrcm.tmc.gov.in",
+  "mta_sts": [],
+  "mx": [
+    "mx.mgovcloud.in",
+    "mx2.mgovcloud.in",
+    "mx3.mgovcloud.in"
+  ],
+  "spf": [
+    "v=spf1 include:mgovcloud.in ip4:103.113.39.192/27 a ~all"
+  ],
+  "tls_rpt": []
+}
