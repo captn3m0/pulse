@@ -1,6 +1,12 @@
 {
   "dkim": [],
   "dmarc": [],
+  "dmarc_org": {
+    "domain": "iib.gov.in",
+    "record": [
+      "v=DMARC1; p=reject; rua=mailto:ar28m0422@progist.net,mailto:alerts@iib.gov.in; ruf=mailto:ruf.prodmarc@progist.in; fo=1"
+    ]
+  },
   "domain": "envoy.iib.gov.in",
   "mta_sts": [],
   "mx": [],

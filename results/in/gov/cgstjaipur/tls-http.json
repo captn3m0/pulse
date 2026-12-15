@@ -1,18 +1,73 @@
 [
   {
+    "finding": "frame-ancestors 'self' child-src *http://103.110.127.139",
+    "id": "Content-Security-Policy",
+    "severity": "OK"
+  },
+  {
     "finding": "No support for HTTP Public Key Pinning",
     "id": "HPKP",
     "severity": "INFO"
   },
   {
-    "finding": "not offered",
-    "id": "HSTS",
-    "severity": "LOW"
+    "finding": "Multiple HSTS headers. Using first header: max-age=300",
+    "id": "HSTS_multiple",
+    "severity": "MEDIUM"
   },
   {
-    "finding": "Unexpected 503 Service Unavailable @ '/'",
+    "finding": "domain is NOT marked for preloading",
+    "id": "HSTS_preload",
+    "severity": "INFO"
+  },
+  {
+    "finding": "only for this domain",
+    "id": "HSTS_subdomains",
+    "severity": "INFO"
+  },
+  {
+    "finding": "max-age too short. 0 days (=300 seconds) < 15552000 seconds",
+    "id": "HSTS_time",
+    "severity": "MEDIUM"
+  },
+  {
+    "finding": "200 OK ('/')",
     "id": "HTTP_status_code",
-    "severity": "WARN"
+    "severity": "INFO"
+  },
+  {
+    "finding": "self",
+    "id": "Permissions-Policy",
+    "severity": "OK"
+  },
+  {
+    "finding": "no-referrer",
+    "id": "Referrer-Policy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "nosniff",
+    "id": "X-Content-Type-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "SAMEORIGIN",
+    "id": "X-Frame-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "Multiple X-Frame-Options headers. Using first header: SAMEORIGIN",
+    "id": "X-Frame-Options_multiple",
+    "severity": "MEDIUM"
+  },
+  {
+    "finding": "IE=EDGE",
+    "id": "X-UA-Compatible",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1; mode=block",
+    "id": "X-XSS-Protection",
+    "severity": "INFO"
   },
   {
     "finding": "No application banner found",
@@ -25,13 +80,18 @@
     "severity": "INFO"
   },
   {
-    "finding": "Microsoft-HTTPAPI/2.0",
+    "finding": "Server banner is empty",
     "id": "banner_server",
     "severity": "INFO"
   },
   {
-    "finding": "--",
-    "id": "security_headers",
-    "severity": "MEDIUM"
+    "finding": "All (2) at '/' marked as HttpOnly",
+    "id": "cookie_httponly",
+    "severity": "OK"
+  },
+  {
+    "finding": "0/2 at '/' marked as secure",
+    "id": "cookie_secure",
+    "severity": "INFO"
   }
 ]

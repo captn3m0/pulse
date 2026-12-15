@@ -1,6 +1,12 @@
 {
   "dkim": [],
   "dmarc": [],
+  "dmarc_org": {
+    "domain": "canarabank.com",
+    "record": [
+      "v=DMARC1;p=reject;rua=mailto:dmarc.rua@canarabank.com;ruf=mailto:dmarc.ruf@canarabank.com;fo=1;pct=100"
+    ]
+  },
   "domain": "irm.canarabank.com",
   "mta_sts": [],
   "mx": [],

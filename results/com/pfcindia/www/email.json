@@ -16,6 +16,8 @@
     "mx1.pfcindia.com",
     "mx2.pfcindia.com"
   ],
-  "spf": [],
+  "spf": [
+    "v=spf1 mx ip4:182.78.22.234 ip4:160.250.218.104 ip6:2404:a800:1a00:209:0:0:0:506 ip6:2405:f600:91:2e5::13 -all"
+  ],
   "tls_rpt": []
 }

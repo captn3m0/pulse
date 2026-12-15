@@ -1,6 +1,12 @@
 {
   "dkim": [],
   "dmarc": [],
+  "dmarc_org": {
+    "domain": "edisha.gov.in",
+    "record": [
+      "v=DMARC1;p=reject;rua=mailto:alok.s@nic.in;pct=100;ruf=mailto:alok.s@nic.in;fo=0:d:s;aspf=s;adkim=s;"
+    ]
+  },
   "domain": "shaadi.edisha.gov.in",
   "mta_sts": [],
   "mx": [],

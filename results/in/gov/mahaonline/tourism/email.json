@@ -1,6 +1,12 @@
 {
   "dkim": [],
   "dmarc": [],
+  "dmarc_org": {
+    "domain": "mahaonline.gov.in",
+    "record": [
+      "v=DMARC1; p=quarantine; sp=quarantine; rua=mailto:noreply-dmarc-support@mahaonline.gov.in; ruf=mailto:noreply-dmarc-support@mahaonline.gov.in; rf=afrf; pct=100; ri=86400"
+    ]
+  },
   "domain": "tourism.mahaonline.gov.in",
   "mta_sts": [],
   "mx": [],

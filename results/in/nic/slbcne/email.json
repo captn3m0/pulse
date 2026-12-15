@@ -1,12 +1,11 @@
 {
   "dkim": [],
-  "dmarc": [],
+  "dmarc": [
+    "v=DMARC1; p=reject;"
+  ],
   "domain": "slbcne.nic.in",
   "mta_sts": [],
-  "mx": [
-    "communications",
-    "no"
-  ],
+  "mx": [],
   "spf": [
     "v=spf1 -all"
   ],

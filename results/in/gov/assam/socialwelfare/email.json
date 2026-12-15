@@ -1,12 +1,15 @@
 {
   "dkim": [],
   "dmarc": [],
+  "dmarc_org": {
+    "domain": "assam.gov.in",
+    "record": [
+      "v=DMARC1; p=quarantine; fo=1; rua=mailto:pmaster-wlist@assam.gov.in; ruf=mailto:pmaster-wlist@assam.gov.in"
+    ]
+  },
   "domain": "socialwelfare.assam.gov.in",
   "mta_sts": [],
-  "mx": [
-    "communications",
-    "no"
-  ],
+  "mx": [],
   "spf": [],
   "tls_rpt": []
 }

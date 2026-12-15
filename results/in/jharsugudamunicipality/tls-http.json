@@ -10,7 +10,7 @@
     "severity": "LOW"
   },
   {
-    "finding": "Unexpected 500 Internal Server Error @ '/'",
+    "finding": "Unexpected 503 Service Unavailable @ '/'",
     "id": "HTTP_status_code",
     "severity": "WARN"
   },
@@ -28,20 +28,5 @@
     "finding": "No Server banner line in header, interesting!",
     "id": "banner_server",
     "severity": "INFO"
-  },
-  {
-    "finding": "0/1 at '/' marked as HttpOnly (maybe missed the application)",
-    "id": "cookie_httponly",
-    "severity": "INFO"
-  },
-  {
-    "finding": "0/1 at '/' marked as secure",
-    "id": "cookie_secure",
-    "severity": "INFO"
-  },
-  {
-    "finding": "--",
-    "id": "security_headers",
-    "severity": "MEDIUM"
   }
 ]

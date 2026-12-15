@@ -1,6 +1,12 @@
 {
   "dkim": [],
   "dmarc": [],
+  "dmarc_org": {
+    "domain": "crpf.gov.in",
+    "record": [
+      "v=DMARC1; p=quarantine; fo=1;rua=mailto:pmaster-wlist@crpf.gov.in;ruf=mailto:pmaster-wlist@crpf.gov.in"
+    ]
+  },
   "domain": "sambhav.crpf.gov.in",
   "mta_sts": [],
   "mx": [],

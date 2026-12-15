@@ -1,6 +1,12 @@
 {
   "dkim": [],
   "dmarc": [],
+  "dmarc_org": {
+    "domain": "stpi.in",
+    "record": [
+      "v=DMARC1; p=quarantine; fo=1; rua=mailto:pmaster-wlist@stpi.in; ruf=mailto:pmaster-wlist@stpi.in"
+    ]
+  },
   "domain": "s3-std-bbsr-hybrid.portal.ananta.stpi.in",
   "mta_sts": [],
   "mx": [],

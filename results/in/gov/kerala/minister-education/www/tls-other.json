@@ -5,14 +5,14 @@
     "severity": "INFO"
   },
   {
-    "finding": "none",
-    "id": "clientAuth",
-    "severity": "INFO"
-  },
-  {
-    "finding": "Sockets didn't work. Testing NODE:443 only succeeded using timeout --preserve-status 10 /home/runner/work/pulse/pulse/testssl/bin/openssl.Linux.x86_64.",
+    "finding": "Sockets didn't work. Testing NODE:443 only succeeded using timeout --preserve-status 10 /usr/bin/openssl.",
     "id": "optimal_proto",
     "severity": "WARN"
+  },
+  {
+    "finding": "repeated TCP connect problems (connect timeout), giving up",
+    "id": "scanProblem",
+    "severity": "FATAL"
   },
   {
     "finding": "HTTP",

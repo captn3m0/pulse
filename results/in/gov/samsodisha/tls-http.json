@@ -10,9 +10,9 @@
     "severity": "INFO"
   },
   {
-    "finding": "domain IS marked for preloading",
+    "finding": "domain is NOT marked for preloading",
     "id": "HSTS_preload",
-    "severity": "OK"
+    "severity": "INFO"
   },
   {
     "finding": "includes subdomains",
@@ -40,6 +40,11 @@
     "severity": "INFO"
   },
   {
+    "finding": "nosniff",
+    "id": "X-Content-Type-Options",
+    "severity": "OK"
+  },
+  {
     "finding": "SAMEORIGIN",
     "id": "X-Frame-Options",
     "severity": "OK"
@@ -60,7 +65,7 @@
     "severity": "INFO"
   },
   {
-    "finding": "No Server banner line in header, interesting!",
+    "finding": "nginx",
     "id": "banner_server",
     "severity": "INFO"
   }

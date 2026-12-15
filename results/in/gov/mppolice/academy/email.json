@@ -1,6 +1,12 @@
 {
   "dkim": [],
   "dmarc": [],
+  "dmarc_org": {
+    "domain": "mppolice.gov.in",
+    "record": [
+      "v=DMARC1; p=quarantine; rua=mailto:dmarc@mppolice.gov.in; ruf=mailto:dmarc@mppolice.gov.in; sp=quarantine; pct=100"
+    ]
+  },
   "domain": "academy.mppolice.gov.in",
   "mta_sts": [],
   "mx": [],

@@ -1,6 +1,12 @@
 {
   "dkim": [],
   "dmarc": [],
+  "dmarc_org": {
+    "domain": "nitgoa.ac.in",
+    "record": [
+      "v=DMARC1; p=quarantine; rua=mailto:netadmin@nitgoa.ac.in; pct=100"
+    ]
+  },
   "domain": "mis.nitgoa.ac.in",
   "mta_sts": [],
   "mx": [],
