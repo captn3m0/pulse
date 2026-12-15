@@ -20,6 +20,7 @@ What it tracks per site:
 domains/domains.csv       growing seed list (Title, URL): IGOD plus eMudhra emSign gov domains
 domains/groups.tsv        regex rules mapping a host or name to a group (state, judiciary, missions, ...)
 domains/hosts.tsv         generated: host, name, group (edit groups.tsv, then rerun seed.py)
+domains/mirror.tsv        host, mirror URL on sarkar.icu; copied from sarkar-proxy data/mirror.tsv
 results/in/gov/tn/www/    one directory per host, labels reversed
   dns.json  http.json  pqc.json  email.json
   tls-protocols.json  tls-kex.json  tls-cert.json  tls-http.json  tls-other.json

@@ -53,6 +53,16 @@ def blocked_abroad():
     return out
 
 
+def mirrors():
+    """host -> mirror URL on sarkar.icu, for geofenced sites the proxy serves."""
+    f = root / "domains" / "mirror.tsv"
+    return dict(line.split("\t") for line in f.read_text().splitlines()[1:]) if f.exists() else {}
+
+
+def mirror_link(url):
+    return f'<a href="{escape(url)}" rel="noopener">{escape(url.split("//")[1].rstrip("/"))}</a>'
+
+
 def _cell(state):
     if state is None:
         return '<td><span title="not yet probed">–</span></td>'
@@ -75,11 +85,14 @@ def geo_page(rows, page, host_table, site_cell):
                      key=lambda r: (not all(not x[0] for x in states(r) if x), r["h"]))
     open_all = sum(1 for r in india if states(r) and all(x and x[0] for x in states(r)))
     head = ("<tr><th>Site</th>"
-            + "".join(f"<th>{escape(label)}</th>" for _, label in VANTAGES) + "</tr>")
+            + "".join(f"<th>{escape(label)}</th>" for _, label in VANTAGES)
+            + f'<th>{t("geofencing.mirror_column")}</th></tr>')
+    mirror = mirrors()
     body_rows = []
     for r in members:
         cells = "".join(_cell(s) for s in states(r))
-        body_rows.append(f'<tr>{site_cell(r)}{cells}</tr>')
+        link = mirror_link(mirror[r["h"]]) if r["h"] in mirror else ""
+        body_rows.append(f'<tr>{site_cell(r)}{cells}<td>{link}</td></tr>')
     counts = []
     for base, label in VANTAGES:
         d = data[base]
@@ -88,6 +101,7 @@ def geo_page(rows, page, host_table, site_cell):
         counts.append(f'<li>{t("geofencing.vantage_count", label=label, miss=miss, seen=len(seen))}</li>')
     body = (f'<h1>{t("geofencing.heading")}</h1>'
             f'{md("geofencing.intro", india=len(india), listed=len(members), open=open_all)}'
+            f'{md("geofencing.mirror_note", n=sum(1 for r in members if r["h"] in mirror))}'
             f"<ul>{''.join(counts)}</ul>"
             f'<p><small>{md("geofencing.legend", inline=True)}</small></p>'
             f'<input type="search" data-filter="hosts" placeholder="{t('common.filter_hosts')}">'

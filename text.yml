@@ -56,6 +56,8 @@ host:
   missing: "Missing: {list}."
   not_scanned: "Not yet scanned."
   reachability_heading: Reachability
+  mirror: Mirror for visitors abroad
+  mirror_note: (unofficial, read-only)
   tls_heading: TLS and post-quantum key agreement
   certs_heading: Certificates
   email_heading: Email
@@ -184,6 +186,10 @@ geofencing:
 
     Each website is tested from a US and German IP address. Websites that didn't open on either are listed at the top.
     Due to technical limitations, this is currently only an ipv4 check, but I plan to improve this.
+  mirror_note: >
+    {n} of these can be read from anywhere through [Sanskari Proxy](https://sarkar.icu/), an unofficial
+    read-only mirror. It covers sites directly under gov.in for now.
+  mirror_column: Mirror
   vantage_count: "{label}: {miss} unreachable of {seen} scanned"
   legend: >
     ✅ reachable, ❌ unreachable (with the HTTP status when the site refused with 401, 403 or 451

@@ -642,6 +642,9 @@ def write_search_index(rows):
     (out / "search.json").write_text(json.dumps({"s": sigs, "r": items}, separators=(",", ":")))
 
 
+MIRRORS = geo.mirrors()
+
+
 def host_page(raw, s, c):
     h = s["h"]
 
@@ -666,7 +669,8 @@ def host_page(raw, s, c):
 <h2>{t("host.reachability_heading")}</h2>
 {kv([("IPv4", escape(", ".join(raw["dns"]["a"])) or "none"), ("IPv6", escape(", ".join(raw["dns"]["aaaa"])) or "none"),
      ("Over IPv4", http("v4")), ("Over IPv6", http("v6")), ("DNSSEC", "yes" if raw["dns"]["dnssec"] else "no"),
-     ("CAA", escape(" ".join(raw["dns"]["caa"])) or "none"), ("Network", where.network(h))])}
+     ("CAA", escape(" ".join(raw["dns"]["caa"])) or "none"), ("Network", where.network(h)),
+     *([(t("host.mirror"), geo.mirror_link(MIRRORS[h]) + " " + t("host.mirror_note"))] if h in MIRRORS else [])])}
 <h2>{t("host.tls_heading")}</h2>
 {kv([("TLS 1.3", "yes" if s["tls13"] else "no"), ("TLS 1.0", "offered" if s["tls10"] else "no"),
      ("X25519MLKEM768", "yes" if pqc.get("X25519MLKEM768") else "no"),
