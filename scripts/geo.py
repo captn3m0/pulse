@@ -14,22 +14,40 @@ root = Path(__file__).resolve().parent.parent
 VANTAGES = [("results-de", "Germany"), ("results-gh", "US (GitHub)")]
 
 
-def vantage_data(base):
-    """Map host -> reachable-over-IPv4 bool for one vantage dir."""
+# A vantage counts as blocked by these codes only where India got a 2xx/3xx on the same scheme.
+BLOCK = {401, 403, 451}
+SCHEMES = ("https", "http")
+
+
+def india_status():
+    """host -> {scheme: IPv4 status} from the India scan."""
+    out = {}
+    for f in (root / "results").rglob("http.json"):
+        v4 = json.loads(f.read_text()).get("v4") or {}
+        out[".".join(reversed(f.parent.relative_to(root / "results").parts))] = {
+            s: (v4.get(s) or {}).get("status", 0) for s in SCHEMES}
+    return out
+
+
+def vantage_data(base, india):
+    """Map host -> (reachable over IPv4, best status seen) for one vantage dir."""
     out = {}
     for f in sorted((root / base).rglob("geo.json")):
         host = ".".join(reversed(f.parent.relative_to(root / base).parts))
-        v4 = json.loads(f.read_text()).get("v4", {})
-        out[host] = bool(v4.get("http") or v4.get("https"))
+        v4, home = json.loads(f.read_text()).get("v4", {}), india.get(host, {})
+        codes = {s: v4.get(s, 0) for s in SCHEMES}
+        blocked = all(c == 0 or (c in BLOCK and 0 < home.get(s, 0) < 400) for s, c in codes.items())
+        out[host] = (not blocked, next((c for c in codes.values() if c), 0))
     return out
 
 
 def blocked_abroad():
     """host -> vantage labels, for hosts that failed from every vantage that probed them."""
-    data = [(label, vantage_data(base)) for base, label in VANTAGES]
+    india = india_status()
+    data = [(label, vantage_data(base, india)) for base, label in VANTAGES]
     out = {}
     for h in {h for _, d in data for h in d}:
-        seen = [(label, d[h]) for label, d in data if h in d]
+        seen = [(label, d[h][0]) for label, d in data if h in d]
         if not any(ok for _, ok in seen):
             out[h] = [label for label, _ in seen]
     return out
@@ -38,20 +56,24 @@ def blocked_abroad():
 def _cell(state):
     if state is None:
         return '<td><span title="not yet probed">–</span></td>'
-    return "<td>✅</td>" if state else "<td>❌</td>"
+    ok, code = state
+    if ok:
+        return "<td>✅</td>"
+    return f"<td>❌ <small>{code}</small></td>" if code else '<td><span title="no response">❌</span></td>'
 
 
 def geo_page(rows, page, host_table, site_cell):
-    data = {base: vantage_data(base) for base, _ in VANTAGES}
+    india_codes = india_status()
+    data = {base: vantage_data(base, india_codes) for base, _ in VANTAGES}
     india = [r for r in rows if r["v4"]]  # compare IPv4 to IPv4; vantages have no IPv6
 
     def states(r):
         return [data[b].get(r["h"]) for b, _ in VANTAGES]
 
     # Only sites that fail somewhere; blocked from every vantage first, then partly blocked.
-    members = sorted((r for r in india if any(x is False for x in states(r))),
-                     key=lambda r: (not all(x is False for x in states(r) if x is not None), r["h"]))
-    open_all = sum(1 for r in india if states(r) and all(x for x in states(r)))
+    members = sorted((r for r in india if any(x and not x[0] for x in states(r))),
+                     key=lambda r: (not all(not x[0] for x in states(r) if x), r["h"]))
+    open_all = sum(1 for r in india if states(r) and all(x and x[0] for x in states(r)))
     head = ("<tr><th>Site</th>"
             + "".join(f"<th>{escape(label)}</th>" for _, label in VANTAGES) + "</tr>")
     body_rows = []
@@ -62,7 +84,7 @@ def geo_page(rows, page, host_table, site_cell):
     for base, label in VANTAGES:
         d = data[base]
         seen = [r for r in india if r["h"] in d]
-        miss = sum(1 for r in seen if not d[r["h"]])
+        miss = sum(1 for r in seen if not d[r["h"]][0])
         counts.append(f'<li>{t("geofencing.vantage_count", label=label, miss=miss, seen=len(seen))}</li>')
     body = (f'<h1>{t("geofencing.heading")}</h1>'
             f'{md("geofencing.intro", india=len(india), listed=len(members), open=open_all)}'

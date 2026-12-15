@@ -27,7 +27,7 @@ geo_host() {
   declare -A s
   for fam in 4 6; do
     for scheme in https http; do
-      code=$(curl "-$fam" -sS -I -m 12 -o /dev/null --max-redirs 0 -w '%{http_code}' \
+      code=$(curl "-$fam" -sS -m 12 -o /dev/null --max-redirs 0 --max-filesize 1 -w '%{http_code}' \
         -A "pulse-geo (+https://github.com/captn3m0/pulse)" "$scheme://$host/" 2>/dev/null) || true
       s[$fam$scheme]=$(( 10#${code:-0} ))
     done

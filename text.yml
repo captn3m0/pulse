@@ -186,7 +186,8 @@ geofencing:
     Due to technical limitations, this is currently only an ipv4 check, but I plan to improve this.
   vantage_count: "{label}: {miss} unreachable of {seen} scanned"
   legend: >
-    ✅ reachable, ❌ unreachable, – not yet scanned.
+    ✅ reachable, ❌ unreachable (with the HTTP status when the site refused with 401, 403 or 451
+    but answered from India), – not yet scanned.
 
 registrar:
   title: Domain registrars · pulse.gov.in
