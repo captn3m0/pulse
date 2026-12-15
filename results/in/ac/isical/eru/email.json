@@ -1,6 +1,12 @@
 {
   "dkim": [],
   "dmarc": [],
+  "dmarc_org": {
+    "domain": "isical.ac.in",
+    "record": [
+      "v=DMARC1; p=quarantine; rua=mailto:dmarc@isical.ac.in; ruf=mailto:dmarc@isical.ac.in; adkim=r; aspf=r"
+    ]
+  },
   "domain": "eru.isical.ac.in",
   "mta_sts": [],
   "mx": [],

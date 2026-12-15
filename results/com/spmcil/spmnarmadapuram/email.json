@@ -1,6 +1,12 @@
 {
   "dkim": [],
   "dmarc": [],
+  "dmarc_org": {
+    "domain": "spmcil.com",
+    "record": [
+      "v=DMARC1; p=quarantine; sp=none; fo=1; ri=3600; rua=mailto:postmaster@spmcil.com; ruf=mailto:postmaster@spmcil.com"
+    ]
+  },
   "domain": "spmnarmadapuram.spmcil.com",
   "mta_sts": [],
   "mx": [],

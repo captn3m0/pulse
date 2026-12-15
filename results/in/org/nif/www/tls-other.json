@@ -1,15 +1,5 @@
 [
   {
-    "finding": "no-cache, private",
-    "id": "Cache-Control",
-    "severity": "INFO"
-  },
-  {
-    "finding": "Multiple Cache-Control headers. Using first header: no-cache, private",
-    "id": "Cache-Control_multiple",
-    "severity": "MEDIUM"
-  },
-  {
     "finding": "nif.org.in.",
     "id": "DNS_HTTPS_rrecord",
     "severity": "OK"
@@ -18,6 +8,11 @@
     "finding": "none",
     "id": "clientAuth",
     "severity": "INFO"
+  },
+  {
+    "finding": "HTTP header was repeatedly zero due to missing X25519/X448 curves.",
+    "id": "scanProblem",
+    "severity": "WARN"
   },
   {
     "finding": "HTTP",

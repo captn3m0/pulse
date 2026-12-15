@@ -1,8 +1,13 @@
 [
   {
-    "finding": "not offered",
+    "finding": "http/1.1",
     "id": "ALPN",
     "severity": "INFO"
+  },
+  {
+    "finding": "h2",
+    "id": "ALPN_HTTP2",
+    "severity": "OK"
   },
   {
     "finding": "not offered",
@@ -40,14 +45,14 @@
     "severity": "LOW"
   },
   {
-    "finding": "connection failed rather than downgrading to TLSv1.1",
+    "finding": "offered",
     "id": "TLS1_2",
-    "severity": "CRITICAL"
+    "severity": "OK"
   },
   {
-    "finding": "server responded with version number 03.03",
+    "finding": "not offered + downgraded to weaker protocol",
     "id": "TLS1_3",
-    "severity": "CRITICAL"
+    "severity": "INFO"
   },
   {
     "finding": "'status request/#5' 'application layer protocol negotiation/#16' 'extended main secret/#23' 'renegotiation info/#65281'",
@@ -70,9 +75,9 @@
     "severity": "INFO"
   },
   {
-    "finding": "check failed because of connect problem",
+    "finding": "not supported",
     "id": "sessionresumption_ID",
-    "severity": "WARN"
+    "severity": "INFO"
   },
   {
     "finding": "not supported",

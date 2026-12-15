@@ -1,12 +1,37 @@
 [
   {
+    "finding": "unsafe-none; report-to='default', unsafe-none; report-to='default'",
+    "id": "Cross-Origin-Embedder-Policy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "same-origin; report-to='default', same-origin; report-to='default'",
+    "id": "Cross-Origin-Opener-Policy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "cross-origin, cross-origin",
+    "id": "Cross-Origin-Resource-Policy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no resource record found",
+    "id": "DNS_HTTPS_rrecord",
+    "severity": "INFO"
+  },
+  {
+    "finding": "max-age=7776000, enforce",
+    "id": "Expect-CT",
+    "severity": "INFO"
+  },
+  {
     "finding": "none",
     "id": "clientAuth",
     "severity": "INFO"
   },
   {
-    "finding": "Couldn't determine service, skipping all HTTP checks",
+    "finding": "HTTP",
     "id": "service",
-    "severity": "DEBUG"
+    "severity": "INFO"
   }
 ]

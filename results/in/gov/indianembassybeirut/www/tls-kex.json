@@ -1,6 +1,6 @@
 [
   {
-    "finding": "ffdhe2048 ffdhe3072 ffdhe4096 ffdhe6144 ffdhe8192",
+    "finding": "RFC3526/Oakley Group 14",
     "id": "DH_groups",
     "severity": "OK"
   },
@@ -10,14 +10,14 @@
     "severity": "OK"
   },
   {
-    "finding": "prime256v1 secp384r1 secp521r1 X25519 X448",
+    "finding": "prime256v1 secp384r1 X25519",
     "id": "FS_ECDHE_curves",
     "severity": "OK"
   },
   {
-    "finding": "No KEMs offered, no PQ safe key exchange",
+    "finding": "X25519MLKEM768",
     "id": "FS_KEMs",
-    "severity": "MEDIUM"
+    "severity": "OK"
   },
   {
     "finding": "RSA-PSS-RSAE+SHA512 RSA-PSS-RSAE+SHA384 RSA-PSS-RSAE+SHA256 RSA+SHA512 RSA+SHA384 RSA+SHA256 RSA+SHA224 RSA+SHA1",
