@@ -1,6 +1,12 @@
 {
   "dkim": [],
   "dmarc": [],
+  "dmarc_org": {
+    "domain": "ntpc.co.in",
+    "record": [
+      "v=DMARC1; p=reject; rua=mailto:webadmin@ntpc.co.in; ruf=mailto:webadmin@ntpc.co.in; fo=1"
+    ]
+  },
   "domain": "pmi.ntpc.co.in",
   "mta_sts": [],
   "mx": [],

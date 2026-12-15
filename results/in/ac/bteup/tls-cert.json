@@ -25,9 +25,9 @@
     "severity": "INFO"
   },
   {
-    "finding": "passed.",
+    "finding": "failed (expired).",
     "id": "cert_chain_of_trust",
-    "severity": "OK"
+    "severity": "CRITICAL"
   },
   {
     "finding": "bteup.ac.in",
@@ -87,7 +87,7 @@
   {
     "finding": "2026-12-13 10:38",
     "id": "cert_notAfter",
-    "severity": "HIGH"
+    "severity": "CRITICAL"
   },
   {
     "finding": "2025-11-11 10:38",
@@ -98,11 +98,6 @@
     "finding": "1",
     "id": "cert_numbers",
     "severity": "INFO"
-  },
-  {
-    "finding": "not revoked",
-    "id": "cert_ocspRevoked",
-    "severity": "OK"
   },
   {
     "finding": "http://ocsp.globalsign.com/gsgccr3dvtlsca2020",

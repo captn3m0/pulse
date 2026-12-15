@@ -1,8 +1,18 @@
 [
   {
+    "finding": "no-cache, no-store, max-age=0, must-revalidate",
+    "id": "Cache-Control",
+    "severity": "INFO"
+  },
+  {
     "finding": "lb-2.ap-south-1.aws.waas-online.net.",
     "id": "DNS_HTTPS_rrecord",
     "severity": "OK"
+  },
+  {
+    "finding": "no-cache",
+    "id": "Pragma",
+    "severity": "INFO"
   },
   {
     "finding": "none",

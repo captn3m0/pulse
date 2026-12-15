@@ -1,6 +1,12 @@
 {
   "dkim": [],
   "dmarc": [],
+  "dmarc_org": {
+    "domain": "ircon.org",
+    "record": [
+      "v=DMARC1; p=reject; rua=mailto:dmarc@ircon.org"
+    ]
+  },
   "domain": "eoffice.ircon.org",
   "mta_sts": [],
   "mx": [],

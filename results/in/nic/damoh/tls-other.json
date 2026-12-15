@@ -1,7 +1,22 @@
 [
   {
-    "finding": "Can't connect to '103.195.221.43:443' Make sure a firewall is not between you and your scanning target!",
-    "id": "scanProblem",
-    "severity": "FATAL"
+    "finding": "max-age=3, must-revalidate",
+    "id": "Cache-Control",
+    "severity": "INFO"
+  },
+  {
+    "finding": "s30f28b5d49b3020afeecd95b4009adf4c.s3waas.gov.in.",
+    "id": "DNS_HTTPS_rrecord",
+    "severity": "OK"
+  },
+  {
+    "finding": "none",
+    "id": "clientAuth",
+    "severity": "INFO"
+  },
+  {
+    "finding": "HTTP",
+    "id": "service",
+    "severity": "INFO"
   }
 ]

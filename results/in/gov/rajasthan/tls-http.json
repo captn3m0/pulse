@@ -1,5 +1,10 @@
 [
   {
+    "finding": "default-src 'self'; script-src 'self' 'nonce-IufVYa+86MBVy/4YAVAcHxgHRgS+sfdj'; script-src-attr 'none'; style-src 'self' 'nonce-IufVYa+86MBVy/4YAVAcHxgHRgS+sfdj'; style-src-attr 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self' data:; connect-src 'self' https:; media-src 'self' https: blob:; frame-src 'self' https:; object-src 'none'; base-uri 'self'",
+    "id": "Content-Security-Policy",
+    "severity": "OK"
+  },
+  {
     "finding": "No support for HTTP Public Key Pinning",
     "id": "HPKP",
     "severity": "INFO"
@@ -10,12 +15,12 @@
     "severity": "LOW"
   },
   {
-    "finding": "Unexpected 502 Bad Gateway @ '/'",
+    "finding": "200 OK ('/')",
     "id": "HTTP_status_code",
-    "severity": "WARN"
+    "severity": "INFO"
   },
   {
-    "finding": "No application banner found",
+    "finding": "X-Powered-By: Express, X-Powered-By: ARR/3.0",
     "id": "banner_application",
     "severity": "INFO"
   },
@@ -28,10 +33,5 @@
     "finding": "No Server banner line in header, interesting!",
     "id": "banner_server",
     "severity": "INFO"
-  },
-  {
-    "finding": "--",
-    "id": "security_headers",
-    "severity": "MEDIUM"
   }
 ]

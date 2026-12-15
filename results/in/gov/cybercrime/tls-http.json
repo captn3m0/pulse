@@ -1,6 +1,6 @@
 [
   {
-    "finding": "script-src 'self'; img-src 'self' data: blob:; frame-ancestors 'self'; object-src 'none'; base-uri 'self'; default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; connect-src 'self' http:; form-action 'self';",
+    "finding": "default-src 'self'; script-src 'self' https://translation-plugin.bhashini.co.in; script-src-elem 'self' https://translation-plugin.bhashini.co.in; img-src 'self' data: blob:; frame-ancestors 'self'; object-src 'none'; base-uri 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; connect-src 'self' http: https:; form-action 'self';",
     "id": "Content-Security-Policy",
     "severity": "OK"
   },

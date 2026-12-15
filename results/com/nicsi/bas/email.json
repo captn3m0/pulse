@@ -1,6 +1,12 @@
 {
   "dkim": [],
   "dmarc": [],
+  "dmarc_org": {
+    "domain": "nicsi.com",
+    "record": [
+      "v=DMARC1; p=reject;"
+    ]
+  },
   "domain": "bas.nicsi.com",
   "mta_sts": [],
   "mx": [],

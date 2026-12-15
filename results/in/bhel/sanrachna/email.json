@@ -1,6 +1,12 @@
 {
   "dkim": [],
   "dmarc": [],
+  "dmarc_org": {
+    "domain": "bhel.in",
+    "record": [
+      "v=DMARC1; p=quarantine; rua=mailto:admin@bhel.in"
+    ]
+  },
   "domain": "sanrachna.bhel.in",
   "mta_sts": [],
   "mx": [],

@@ -1,6 +1,12 @@
 {
   "dkim": [],
   "dmarc": [],
+  "dmarc_org": {
+    "domain": "nic.co.in",
+    "record": [
+      "v=DMARC1; p=reject; rua=mailto:workspace.admin@nic.co.in"
+    ]
+  },
   "domain": "nationalinsuranceindia.nic.co.in",
   "mta_sts": [],
   "mx": [],

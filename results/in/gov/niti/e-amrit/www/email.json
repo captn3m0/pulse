@@ -1,6 +1,12 @@
 {
   "dkim": [],
   "dmarc": [],
+  "dmarc_org": {
+    "domain": "niti.gov.in",
+    "record": [
+      "v=DMARC1; p=quarantine; fo=1; rua=mailto:pmaster-rua@niti.gov.in; ruf=mailto:pmaster-ruf@niti.gov.in"
+    ]
+  },
   "domain": "e-amrit.niti.gov.in",
   "mta_sts": [],
   "mx": [],

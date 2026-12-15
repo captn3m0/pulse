@@ -1,6 +1,12 @@
 {
   "dkim": [],
   "dmarc": [],
+  "dmarc_org": {
+    "domain": "wb.gov.in",
+    "record": [
+      "v=DMARC1; p=quarantine; sp=quarantine;fo=1;rua=mailto:mailadminrua@wb.gov.in;ruf=mailto:mailadminruf@wb.gov.in"
+    ]
+  },
   "domain": "silpasathi.wb.gov.in",
   "mta_sts": [],
   "mx": [],

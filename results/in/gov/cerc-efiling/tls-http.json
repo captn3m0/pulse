@@ -10,7 +10,7 @@
     "severity": "LOW"
   },
   {
-    "finding": "404 ('/')",
+    "finding": "302 ('/')",
     "id": "HTTP_status_code",
     "severity": "INFO"
   },
@@ -28,6 +28,16 @@
     "finding": "No Server banner line in header, interesting!",
     "id": "banner_server",
     "severity": "INFO"
+  },
+  {
+    "finding": "All (1) at '/' marked as HttpOnly (30x detected, better try target URL of 30x)",
+    "id": "cookie_httponly",
+    "severity": "OK"
+  },
+  {
+    "finding": "All (1) at '/' marked as secure",
+    "id": "cookie_secure",
+    "severity": "OK"
   },
   {
     "finding": "--",
