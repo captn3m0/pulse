@@ -81,6 +81,28 @@ def cert_days_left(r, now=None):
     return min(left) if left else None
 
 
+def cert_expiring(r, now=None):
+    """Days left on a leaf certificate overdue for renewal, or None.
+
+    Due means at most a sixth of its lifetime left, capped at 7 days, so a 90-day certificate is flagged
+    at 7 days but a 6-day certificate only on its last day, after a renewal at half-life was missed.
+    """
+    now = now or datetime.now(timezone.utc)
+    when = lambda t: datetime.strptime(t["finding"], "%Y-%m-%d %H:%M").replace(tzinfo=timezone.utc)
+    start = {t["id"].replace("cert_notBefore", ""): t for t in items(r, "cert_notBefore")}
+    due = []
+    for t in items(r, "cert_notAfter"):
+        b = start.get(t["id"].replace("cert_notAfter", ""))
+        try:
+            end, life = when(t), (when(t) - when(b)).days if b else 90
+        except ValueError:
+            continue
+        left = (end - now).days
+        if 0 <= left <= min(7, life / 6):
+            due.append(left)
+    return min(due) if due else None
+
+
 def cert_problem(r, now=None):
     """'' if browsers accept the certificate, else 'expired ...', 'untrusted: ...' or 'hostname mismatch'."""
     now = now or datetime.now(timezone.utc)

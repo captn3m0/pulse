@@ -317,7 +317,7 @@ signals:
       unregistered: Domain unregistered
   cert-expiring:
     label: Certificate expiring
-    note: certificates expiring in 7 days.
+    note: certificates overdue for renewal (7 days left, or the last sixth of a short-lived certificate).
     why: Unless it is renewed in time, browsers will block the site.
     column: Expires
     badge:

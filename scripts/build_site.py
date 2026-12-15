@@ -17,7 +17,7 @@ import registrar
 import signals as sg
 import where
 from text import md, t
-from checks import HOLD, LAPSED, PASS, cert_days_left, evaluate, human, registrable, served_tls
+from checks import HOLD, LAPSED, PASS, cert_days_left, cert_expiring, evaluate, human, registrable, served_tls
 
 root = Path(__file__).resolve().parent.parent
 out = root / "public"
@@ -169,7 +169,7 @@ def summarise(r, meta, ca_path=None):
         "dkim_weak": [f'{d["selector"]} ({d["bits"]} bits)' for d in r["email"]["dkim"]
                       if d["type"] == "rsa" and (d["bits"] or 4096) < 2048],
         "dkim_min": min((d["bits"] for d in r["email"]["dkim"] if d["type"] == "rsa" and d["bits"]), default=0),
-        "p256_cas": camod.chain_p256_cas(r), "cert_days": cert_days_left(r),
+        "p256_cas": camod.chain_p256_cas(r), "cert_days": cert_days_left(r), "cert_due": cert_expiring(r),
         "domain_days": domain_days(r["host"]),
         "domain_state": domain_state(r["host"]),
         "ca_org": camod.issuer_org(r),
@@ -410,7 +410,7 @@ DETAIL = {
                                    if r["dmarc"] else "no DMARC record, here or on the organisational domain"),
     "bad-spf": _detail("spf"),
     "domain-expiring": lambda r: escape(domain_detail(r)),
-    "cert-expiring": lambda r: f'in {r["cert_days"]} days' if r["cert_days"] else "today",
+    "cert-expiring": lambda r: f'in {r["cert_due"]} days' if r["cert_due"] else "today",
     "geofenced": lambda r: escape(", ".join(r["geo_blocked"])),
     "weak-dkim": lambda r: escape(", ".join(r["dkim_weak"])) or "—",
     "p256-root": lambda r: escape(", ".join(r["p256_cas"])) or "—",
@@ -418,7 +418,7 @@ DETAIL = {
 
 # Per-view row order; the rest sort by host. Preload sorts on-list and submittable first.
 VIEW_SORT = {"domain-expiring": lambda r: (DOMAIN_RANK[r["domain_state"]], r["domain_days"] or 0, r["h"]),
-             "cert-expiring": lambda r: (r["cert_days"], r["h"]),
+             "cert-expiring": lambda r: (r["cert_due"], r["h"]),
              "hsts-preload": _preload_rank,
              "prefers-pqc": lambda r: (not r["pq_hrr"], r["h"])}
 
