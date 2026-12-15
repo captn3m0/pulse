@@ -1,0 +1,19 @@
+{
+  "dkim": [],
+  "dmarc": [
+    "v=DMARC1;p=reject;rua=mailto:dic@gbu.ac.in,mailto:264afc14dc@rua.easydmarc.com;ruf=mailto:dic@gbu.ac.in,mailto:264afc14dc@ruf.easydmarc.com;fo=1;"
+  ],
+  "domain": "gbu.ac.in",
+  "mta_sts": [],
+  "mx": [
+    "alt1.aspmx.l.google.com",
+    "alt2.aspmx.l.google.com",
+    "aspmx.l.google.com",
+    "aspmx2.googlemail.com",
+    "aspmx3.googlemail.com"
+  ],
+  "spf": [
+    "v=spf1 mx a include:secureserver.net include:_spf.google.com include:spf.mandrillapp.com ~all"
+  ],
+  "tls_rpt": []
+}

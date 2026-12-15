@@ -1,0 +1,36 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "s1",
+      "type": "rsa"
+    },
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "s2",
+      "type": "rsa"
+    },
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "zmail",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=none; rua=mailto:neeraj.gupta@indiaresults.com; ruf=mailto:neeraj.gupta@indiaresults.com; sp=none; adkim=r; aspf=r"
+  ],
+  "domain": "pseb.ac.in",
+  "mta_sts": [],
+  "mx": [
+    "mx.zoho.com",
+    "mx2.zoho.com",
+    "mx3.zoho.com"
+  ],
+  "spf": [
+    "v=spf1 include:zohomail.com include:_spf.mlsend.com +a +mx +ip4:45.248.120.124 ~all"
+  ],
+  "tls_rpt": []
+}

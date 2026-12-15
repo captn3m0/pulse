@@ -1,0 +1,35 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "selector1",
+      "type": "rsa"
+    },
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "s1",
+      "type": "rsa"
+    },
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "s2",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=reject; rua=mailto:sangamb@ndml.in; pct=100"
+  ],
+  "domain": "ndml.in",
+  "mta_sts": [],
+  "mx": [
+    "ndml-in.mail.protection.outlook.com",
+    "ndmlltd.in.tmes-in.trendmicro.com"
+  ],
+  "spf": [
+    "v=spf1 ip4:121.242.223.244 a:ndml.in include:162157c58.spf2.netcorecloud.net include:spf.protection.outlook.com include:spf.tmes-in.trendmicro.com -all"
+  ],
+  "tls_rpt": []
+}

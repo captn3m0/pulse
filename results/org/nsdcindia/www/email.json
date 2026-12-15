@@ -1,0 +1,34 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "selector1",
+      "type": "rsa"
+    },
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "selector2",
+      "type": "rsa"
+    },
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "k1",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; rua=mailto:rua@godmarc.io; ruf=mailto:ruf@godmarc.io; adkim=r; aspf=r; fo=1; pct=100; rf=afrf;"
+  ],
+  "domain": "nsdcindia.org",
+  "mta_sts": [],
+  "mx": [
+    "nsdcindia-org.mail.protection.outlook.com"
+  ],
+  "spf": [
+    "v=spf1 include:spf.protection.outlook.com include:nctp.asia ip4:51.68.126.146 ip4:13.234.42.90 include:_spf.elasticemail.com include:zcsend.in include:usermail.zohocreator.in ~all"
+  ],
+  "tls_rpt": []
+}

@@ -1,0 +1,22 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; adkim=s; aspf=s"
+  ],
+  "domain": "indembkathmandu.gov.in",
+  "mta_sts": [],
+  "mx": [
+    "mail.indembkathmandu.gov.in"
+  ],
+  "spf": [
+    "v=spf1 +a +mx +a:anujsayal.cloudhostdns.net -all"
+  ],
+  "tls_rpt": []
+}

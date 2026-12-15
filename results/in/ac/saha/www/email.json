@@ -1,0 +1,25 @@
+{
+  "dkim": [
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1;p=none;pct=100;fo=1;rua=mailto:cs.admin@saha.ac.in"
+  ],
+  "domain": "saha.ac.in",
+  "mta_sts": [],
+  "mx": [
+    "mx1.saha.ac.in",
+    "mx100.saha.ac.in",
+    "mx2.saha.ac.in",
+    "mx3.saha.ac.in"
+  ],
+  "spf": [
+    "v=spf1 mx ip4:103.238.192.2 ip4:103.238.192.3 ip4:103.238.192.4 ip4:103.238.192.20 ip4:103.238.192.178 ip4:103.238.192.177 ip4:103.238.192.176 ip4:103.238.192.175 ip4:103.238.192.174 -all"
+  ],
+  "tls_rpt": []
+}

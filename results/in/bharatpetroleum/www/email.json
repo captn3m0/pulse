@@ -1,0 +1,28 @@
+{
+  "dkim": [
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "selector1",
+      "type": "rsa"
+    },
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "selector2",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=reject; rua=mailto:rua.bharatpetroleum@progist.in; ruf=mailto:ruf.bharatpetroleum@progist.in; fo=1"
+  ],
+  "domain": "bharatpetroleum.in",
+  "mta_sts": [],
+  "mx": [
+    "bharatpetroleum-in.mail.protection.outlook.com"
+  ],
+  "spf": [
+    "v=spf1 include:one.zoho.in include:spf.protection.outlook.com ip4:202.62.246.216 ip4:180.151.235.60 ip4:103.197.124.220 ip4:103.241.234.110 ip4:61.14.206.136 ip4:103.241.233.166 ip4:125.63.85.176 ~all"
+  ],
+  "tls_rpt": []
+}

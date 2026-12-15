@@ -1,0 +1,23 @@
+{
+  "dkim": [
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; rua=mailto:dmarc-rua@isro.gov.in; ruf=mailto:dmarc-ruf@isro.gov.in; fo=1; adkim=r; aspf=r;"
+  ],
+  "domain": "isro.gov.in",
+  "mta_sts": [],
+  "mx": [
+    "mail.isro.gov.in",
+    "smtp.isro.gov.in"
+  ],
+  "spf": [
+    "v=spf1 mx ip4:128.185.190.195 ip4:14.139.159.211 ip4:121.244.210.51 ip4:103.88.228.25 -all"
+  ],
+  "tls_rpt": []
+}

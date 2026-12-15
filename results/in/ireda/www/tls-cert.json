@@ -1,0 +1,187 @@
+[
+  {
+    "finding": "not checked IP address scan, no domain to query",
+    "id": "DNS_CAArecord",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "OCSP_stapling",
+    "severity": "LOW"
+  },
+  {
+    "finding": "-----BEGIN CERTIFICATE----- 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 -----END CERTIFICATE-----",
+    "id": "cert",
+    "severity": "INFO"
+  },
+  {
+    "finding": "GeoTrust TLS RSA CA G1 (DigiCert Inc from US)",
+    "id": "cert_caIssuers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "cert_certificatePolicies_EV",
+    "severity": "INFO"
+  },
+  {
+    "finding": "passed.",
+    "id": "cert_chain_of_trust",
+    "severity": "OK"
+  },
+  {
+    "finding": "*.IREDA.IN",
+    "id": "cert_commonName",
+    "severity": "OK"
+  },
+  {
+    "finding": "*.IREDA.IN",
+    "id": "cert_commonName_wo_SNI",
+    "severity": "INFO"
+  },
+  {
+    "finding": "N/A",
+    "id": "cert_compression",
+    "severity": "INFO"
+  },
+  {
+    "finding": "http://cdp.geotrust.com/GeoTrustTLSRSACAG1-2.crl",
+    "id": "cert_crlDistributionPoints",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not present",
+    "id": "cert_eTLS",
+    "severity": "INFO"
+  },
+  {
+    "finding": "TLS Web Server Authentication, TLS Web Client Authentication",
+    "id": "cert_extKeyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "certificate has no extended life time according to browser forum",
+    "id": "cert_extlifeSpan",
+    "severity": "OK"
+  },
+  {
+    "finding": "539205F74C6D18D134D27CADCCAF1A3BA4DB1632",
+    "id": "cert_fingerprintSHA1",
+    "severity": "INFO"
+  },
+  {
+    "finding": "816BEB30D5EBEB6BD790B02685D07E6CF1D20C30689EE3912A89AEFF91F89B29",
+    "id": "cert_fingerprintSHA256",
+    "severity": "INFO"
+  },
+  {
+    "finding": "RSA 8192 bits (Odd) (exponent is 65537)",
+    "id": "cert_keySize",
+    "severity": "WARN"
+  },
+  {
+    "finding": "Digital Signature, Key Encipherment",
+    "id": "cert_keyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_mustStapleExtension",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2027-05-06 23:59",
+    "id": "cert_notAfter",
+    "severity": "OK"
+  },
+  {
+    "finding": "2026-10-27 00:00",
+    "id": "cert_notBefore",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1",
+    "id": "cert_numbers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "http://status.geotrust.com",
+    "id": "cert_ocspURL",
+    "severity": "INFO"
+  },
+  {
+    "finding": "0DD2C1DF9921D6DEF071DCAB8AEE1011",
+    "id": "cert_serialNumber",
+    "severity": "INFO"
+  },
+  {
+    "finding": "16",
+    "id": "cert_serialNumberLen",
+    "severity": "INFO"
+  },
+  {
+    "finding": "SHA256 with RSA",
+    "id": "cert_signatureAlgorithm",
+    "severity": "OK"
+  },
+  {
+    "finding": "*.IREDA.IN IREDA.IN",
+    "id": "cert_subjectAltName",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Ok via SAN wildcard and CN wildcard (same w/o SNI)",
+    "id": "cert_trust",
+    "severity": "OK"
+  },
+  {
+    "finding": "trust is via wildcard",
+    "id": "cert_trust_wildcard",
+    "severity": "LOW"
+  },
+  {
+    "finding": "yes (certificate extension)",
+    "id": "certificate_transparency",
+    "severity": "OK"
+  },
+  {
+    "finding": "2",
+    "id": "certs_countServer",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "certs_list_ordering_problem",
+    "severity": "INFO"
+  },
+  {
+    "finding": "-----BEGIN CERTIFICATE----- MIIEjTCCA3WgAwIBAgIQDQd4KhM/xvmlcpbhMf/ReTANBgkqhkiG9w0BAQsFADBhMQswCQYDVQQGEwJVUzEVMBMGA1UEChMMRGlnaUNlcnQgSW5jMRkwFwYDVQQLExB3d3cuZGlnaWNlcnQuY29tMSAwHgYDVQQDExdEaWdpQ2VydCBHbG9iYWwgUm9vdCBHMjAeFw0xNzExMDIxMjIzMzdaFw0yNzExMDIxMjIzMzdaMGAxCzAJBgNVBAYTAlVTMRUwEwYDVQQKEwxEaWdpQ2VydCBJbmMxGTAXBgNVBAsTEHd3dy5kaWdpY2VydC5jb20xHzAdBgNVBAMTFkdlb1RydXN0IFRMUyBSU0EgQ0EgRzEwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQC+F+jsvikKy/65LWEx/TMkCDIuWegh1Ngwvm4QyISgP7oU5d79eoySG3vOhC3w/3jEMuipoH1fBtp7m0tTpsYbAhch4XA7rfuD6whUgajeErLVxoiWMPkC/DnUvbgi74BJmdBiuGHQSd7LwsuXpTEGG9fYXcbTVN5SATYqDfbexbYxTMwVJWoVb6lrBEgM3gBBqiiAiy800xu1Nq07JdCIQkBsNpFtZbIZhsDSfzlGWP4wEmBQ3O67c+ZXkFr2DcrXBEtHam80Gp2SNhou2U5U7UesDL/xgLK6/0d76TnEVMSUVJkZ8VeZr+IUIlvoLrtjLbqugb0T3OYXW+CQU0kBAgMBAAGjggFAMIIBPDAdBgNVHQ4EFgQUlE/UXYvkpOKmgP792PkA76O+AlcwHwYDVR0jBBgwFoAUTiJUIBiV5uNu5g/6+rkS7QYXjzkwDgYDVR0PAQH/BAQDAgGGMB0GA1UdJQQWMBQGCCsGAQUFBwMBBggrBgEFBQcDAjASBgNVHRMBAf8ECDAGAQH/AgEAMDQGCCsGAQUFBwEBBCgwJjAkBggrBgEFBQcwAYYYaHR0cDovL29jc3AuZGlnaWNlcnQuY29tMEIGA1UdHwQ7MDkwN6A1oDOGMWh0dHA6Ly9jcmwzLmRpZ2ljZXJ0LmNvbS9EaWdpQ2VydEdsb2JhbFJvb3RHMi5jcmwwPQYDVR0gBDYwNDAyBgRVHSAAMCowKAYIKwYBBQUHAgEWHGh0dHBzOi8vd3d3LmRpZ2ljZXJ0LmNvbS9DUFMwDQYJKoZIhvcNAQELBQADggEBAIIcBDqC6cWpyGUSXAjjAcYwsK4iiGF7KweG97i1RJz1kwZhRoo6orU1JtBYnjzBc4+/sXmnHJk3mlPyL1xuIAt9sMeC7+vreRIF5wFBC0MCN5sbHwhNN1JzKbifNeP5ozpZdQFmkCo+neBiKR6HqIA+LMTMCMMuv2khGGuPHmtDze4GmEGZtYLyF8EQpa5YjPuV6k2Cr/N3XxFpT3hRpt/3usU/Zb9wfKPtWpoznZ4/44c1p9rzFcZYrWkj3A+7TNBJE0GmP2fhXhP1D/XVfIW/h0yCJGEiV9Glm/uGOa3DXHlmbAcxSyCRraG+ZBkA7h4SeM6Y8l/7MBRpPCz6l8Y= -----END CERTIFICATE-----",
+    "id": "intermediate_cert <#1>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "intermediate certificate(s) is/are ok",
+    "id": "intermediate_cert_badOCSP",
+    "severity": "OK"
+  },
+  {
+    "finding": "GeoTrust TLS RSA CA G1 <-- DigiCert Global Root G2",
+    "id": "intermediate_cert_chain <#1>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "C06E307F7CFC1D32FA72A4C033C87B90019AF216F0775D64978A2ECA6C8A230E",
+    "id": "intermediate_cert_fingerprintSHA256 <#1>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2027-11-02 12:23",
+    "id": "intermediate_cert_notAfter <#1>",
+    "severity": "OK"
+  },
+  {
+    "finding": "2017-11-02 12:23",
+    "id": "intermediate_cert_notBefore <#1>",
+    "severity": "INFO"
+  }
+]

@@ -1,0 +1,20 @@
+{
+  "dkim": [
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "smtp",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=none; pct=100; fo=1; ri=3600; rua=mailto:dc2e0fc2@dmarc.mailgun.org,mailto:02471133@inbox.ondmarc.com; ruf=mailto:dc2e0fc2@dmarc.mailgun.org,mailto:02471133@inbox.ondmarc.com;"
+  ],
+  "domain": "maharashtramedicalcouncil.in",
+  "mta_sts": [],
+  "mx": [],
+  "spf": [
+    "v=spf1 include:mailgun.org ~all"
+  ],
+  "tls_rpt": []
+}

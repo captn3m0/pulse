@@ -1,0 +1,22 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=none;"
+  ],
+  "domain": "brabu.net",
+  "mta_sts": [],
+  "mx": [
+    "brabu.net"
+  ],
+  "spf": [
+    "v=spf1 +a +mx +ip4:37.60.241.127 +ip4:207.180.197.30 +ip4:198.15.119.67 +ip4:103.86.176.8 +ip4:103.212.120.41 +ip4:5.77.55.214 +ip4:67.209.121.61 +ip4:103.227.176.22 +ip4:70.32.23.26 +ip4:68.66.216.29 +include:brabu.edu.in ~all"
+  ],
+  "tls_rpt": []
+}

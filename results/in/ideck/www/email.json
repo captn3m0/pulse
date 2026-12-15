@@ -1,0 +1,28 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "google",
+      "type": "rsa"
+    },
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "zoho",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=none; pct=50;"
+  ],
+  "domain": "ideck.in",
+  "mta_sts": [],
+  "mx": [
+    "smtp.google.com"
+  ],
+  "spf": [
+    "v=spf1 include:_spf.google.com include:spf.protection.outlook.com include:transmail.net.in include:zohomail.in ~all"
+  ],
+  "tls_rpt": []
+}

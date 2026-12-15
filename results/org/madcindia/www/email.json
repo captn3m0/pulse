@@ -1,0 +1,28 @@
+{
+  "dkim": [
+    {
+      "bits": null,
+      "revoked": true,
+      "selector": "default",
+      "type": "rsa"
+    },
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "selector1",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=none; rua=mailto:dmarc@madcindia.org; ruf=mailto:dmarc@madcindia.org; fo=1"
+  ],
+  "domain": "madcindia.org",
+  "mta_sts": [],
+  "mx": [
+    "madcindia-org.mail.protection.outlook.com"
+  ],
+  "spf": [
+    "v=spf1 include:spf.protection.outlook.com -all"
+  ],
+  "tls_rpt": []
+}

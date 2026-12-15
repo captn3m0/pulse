@@ -1,0 +1,24 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1;p=none;sp=none;adkim=r;aspf=r;pct=100;fo=0;rf=afrf;ri=86400;rua=mailto:erp.support@apgcl.org;ruf=mailto:erp.support@apgcl.org"
+  ],
+  "domain": "apgcl.org",
+  "mta_sts": [],
+  "mx": [
+    "mx.mgovcloud.in",
+    "mx2.mgovcloud.in",
+    "mx3.mgovcloud.in"
+  ],
+  "spf": [
+    "v=spf1 include:mgovcloud.in a:mail.apgcl.org mx ip4:103.133.214.60/32 ip4:45.249.110.195/32 ip4:182.18.155.84/32 ~all"
+  ],
+  "tls_rpt": []
+}

@@ -1,0 +1,22 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; sp=none; fo=1; ri=3600; rua=mailto:postmaster@spmcil.com; ruf=mailto:postmaster@spmcil.com"
+  ],
+  "domain": "spmcil.com",
+  "mta_sts": [],
+  "mx": [
+    "webmail.spmcil.com"
+  ],
+  "spf": [
+    "v=spf1 ip4:43.230.148.125 ip4:117.251.97.134 ~all"
+  ],
+  "tls_rpt": []
+}

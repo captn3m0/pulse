@@ -1,0 +1,22 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1;p=quarantine;sp=none;adkim=s;aspf=s;pct=100;fo=1;rf=afrf;ri=86400;rua=mailto:admin@ptcul.org;ruf=mailto:admin@ptcul.org"
+  ],
+  "domain": "ptcul.org",
+  "mta_sts": [],
+  "mx": [
+    "mail.rediffmailpro.com"
+  ],
+  "spf": [
+    "v=spf1 redirect=_spf.rediffmailpro.com"
+  ],
+  "tls_rpt": []
+}

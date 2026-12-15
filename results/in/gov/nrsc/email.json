@@ -1,0 +1,16 @@
+{
+  "dkim": [],
+  "dmarc": [
+    "v=DMARC1;p=reject;sp=quarantine"
+  ],
+  "domain": "nrsc.gov.in",
+  "mta_sts": [],
+  "mx": [
+    "mail.nrsc.gov.in",
+    "smtp.nrsc.gov.in"
+  ],
+  "spf": [
+    "v=spf1 mx ip4:14.143.12.149 ip4:14.139.88.71 -all"
+  ],
+  "tls_rpt": []
+}

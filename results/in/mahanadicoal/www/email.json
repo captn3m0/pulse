@@ -1,0 +1,22 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "mail",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=none; rua=mailto:mclmail@mahanadicoal.in; fo=1"
+  ],
+  "domain": "mahanadicoal.in",
+  "mta_sts": [],
+  "mx": [
+    "mail.mahanadicoal.in"
+  ],
+  "spf": [
+    "v=spf1 ip4:117.242.159.73 -all"
+  ],
+  "tls_rpt": []
+}

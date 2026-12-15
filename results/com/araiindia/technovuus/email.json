@@ -1,0 +1,32 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "s1",
+      "type": "rsa"
+    },
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "s2",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [],
+  "dmarc_org": {
+    "domain": "araiindia.com",
+    "record": [
+      "v=DMARC1; p=quarantine; rua=mailto:eadmin@araiindia.com; ruf=mailto:eadmin@araiindia.com; fo=1; pct=100"
+    ]
+  },
+  "domain": "technovuus.araiindia.com",
+  "mta_sts": [],
+  "mx": [
+    "technovuus-araiindia-com.mail.protection.outlook.com"
+  ],
+  "spf": [
+    "v=spf1 include:spf.protection.outlook.com ip4:115.124.102.249 -all"
+  ],
+  "tls_rpt": []
+}

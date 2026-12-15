@@ -1,0 +1,22 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "mail",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=reject; rua=mailto:mailadmin@allahabadhighcourt.in; ruf=mailto:mailadmin@allahabadhighcourt.in; fo=1; adkim=s; aspf=s;"
+  ],
+  "domain": "allahabadhighcourt.in",
+  "mta_sts": [],
+  "mx": [
+    "mail.allahabadhighcourt.in"
+  ],
+  "spf": [
+    "v=spf1 mx ip4:221.134.71.217 ip4:3.7.83.7 -all"
+  ],
+  "tls_rpt": []
+}

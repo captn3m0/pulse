@@ -1,0 +1,15 @@
+{
+  "dkim": [],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; rua=mailto:0e89f8e55362408e8dff5b6daa52a86a@dmarc-reports.cloudflare.net,mailto:email_issues@iift.ac.in; fo=1;"
+  ],
+  "domain": "iift.ac.in",
+  "mta_sts": [],
+  "mx": [
+    "mail1.iift.ac.in"
+  ],
+  "spf": [
+    "v=spf1 a:mail1.iift.ac.in ip4:203.190.248.181 ip4:203.190.248.180 ~all"
+  ],
+  "tls_rpt": []
+}

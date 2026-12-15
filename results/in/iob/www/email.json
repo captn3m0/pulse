@@ -1,0 +1,28 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "selector1",
+      "type": "rsa"
+    },
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "selector2",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=reject; rua=mailto:rua28m0421@progist.in,mailto:dmarcreports@iob.in; ruf=mailto:ruf28m0421@progist.in,mailto:dmarcreports@iob.in; fo=1"
+  ],
+  "domain": "iob.in",
+  "mta_sts": [],
+  "mx": [
+    "iob-in.mail.protection.outlook.com"
+  ],
+  "spf": [
+    "v=spf1 include:spf.protection.outlook.com ip4:121.242.125.82 ip4:117.221.23.243 ip4:121.242.125.83 ip4:121.242.125.72 ip4:218.248.23.234 ip4:218.248.3.142 ip4:182.74.193.106 ip4:218.248.23.233 ip4:103.193.79.6 ip4:202.54.204.236 ip4:103.74.180.21 ip4:103.74.180.22 ip4:103.74.180.25 ip4:103.74.180.60 ip4:103.74.180.61 ip4:103.74.180.63 ip4:103.74.181.41 ip4:103.74.181.42 ip4:103.74.181.65 ip4:103.74.181.80 ip4:103.74.181.96 ip4:103.74.181.97 ip4:103.74.180.11 ip4:103.74.180.12 ip4:103.74.180.13 ip4:103.74.180.14 ip4:103.74.181.73 ip4:103.74.181.74 ip4:103.74.181.75 ip4:103.74.181.33 ip4:103.193.79.44 ip4:160.191.144.67 ip4:160.191.144.65 ip4:160.191.144.66 ip4:103.193.79.51 ip4:103.193.79.49 ip4:103.193.79.48 ip4:121.242.125.85 ip4:218.248.23.226 ip4:103.74.183.82 ip4:103.74.183.73 ip4:103.74.183.84 ip4:103.74.183.117 ip4:202.54.204.251  include:zsend.in ~all"
+  ],
+  "tls_rpt": []
+}

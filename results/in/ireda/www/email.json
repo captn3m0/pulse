@@ -1,0 +1,28 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "selector1",
+      "type": "rsa"
+    },
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "selector2",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; rua=mailto:maitreya@ireda.in; ruf=mailto:maitreya@ireda.in; fo=1; pct=100"
+  ],
+  "domain": "ireda.in",
+  "mta_sts": [],
+  "mx": [
+    "ireda-in.mail.protection.outlook.com"
+  ],
+  "spf": [
+    "v=spf1 ip4:103.120.30.101 ip4:103.7.81.34 ip4:103.7.81.54 include:spf.protection.outlook.com -all"
+  ],
+  "tls_rpt": []
+}

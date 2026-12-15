@@ -1,0 +1,23 @@
+{
+  "dkim": [
+    {
+      "bits": null,
+      "revoked": true,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; rua=mailto:noc.windows@mca.gov.in"
+  ],
+  "domain": "mca.gov.in",
+  "mta_sts": [],
+  "mx": [
+    "drmail115.mca.gov.in",
+    "drmail182.mca.gov.in"
+  ],
+  "spf": [
+    "v=spf1 mx ~all"
+  ],
+  "tls_rpt": []
+}

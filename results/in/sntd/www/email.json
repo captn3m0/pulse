@@ -1,0 +1,21 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "google",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [],
+  "domain": "sntd.in",
+  "mta_sts": [],
+  "mx": [
+    "aspmx.l.google.com",
+    "smtp.google.com"
+  ],
+  "spf": [
+    "v=spf1 a:insw1.managedns.org a:isp.beltech.ai include:_spf.google.com ~all"
+  ],
+  "tls_rpt": []
+}

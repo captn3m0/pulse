@@ -1,0 +1,17 @@
+{
+  "dkim": [],
+  "dmarc": [
+    "v=DMARC1;p=reject;fo=1;rua=mailto:support@gsi.gov.in;ruf=mailto:support@gsi.gov.in"
+  ],
+  "domain": "gsi.gov.in",
+  "mta_sts": [],
+  "mx": [
+    "mx.mgovcloud.in",
+    "mx2.mgovcloud.in",
+    "mx3.mgovcloud.in"
+  ],
+  "spf": [
+    "v=spf1 include:mgovcloud.in ip4:152.67.24.239 ip4:129.154.232.240 ip4:68.233.104.93 ip4:68.233.117.25 ~all"
+  ],
+  "tls_rpt": []
+}

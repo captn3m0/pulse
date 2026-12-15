@@ -1,0 +1,14 @@
+{
+  "dkim": [],
+  "dmarc": [],
+  "domain": "pssou.ac.in",
+  "mta_sts": [],
+  "mx": [
+    "mail.pssou.ac.in"
+  ],
+  "spf": [
+    "v=spf1 +a +mx include:eig.spf.a.cloudfilter.net ~all",
+    "v=spf1 mx a +ip4:119.18.54.54 +ip4:192.185.0.0/16 +include:_spf.google.com ~all"
+  ],
+  "tls_rpt": []
+}

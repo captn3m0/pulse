@@ -1,0 +1,22 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1;p=reject;sp=reject;adkim=r;aspf=r;pct=100;fo=0;rf=afrf;ri=86400"
+  ],
+  "domain": "keralaenergy.gov.in",
+  "mta_sts": [],
+  "mx": [
+    "mail.keralaenergy.gov.in"
+  ],
+  "spf": [
+    "v=spf1 +a +mx +ip4:103.53.43.82 +include:webhostbox.net ~all"
+  ],
+  "tls_rpt": []
+}

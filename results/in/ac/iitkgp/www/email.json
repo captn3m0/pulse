@@ -1,0 +1,29 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "s1",
+      "type": "rsa"
+    },
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "s2",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=reject; rua=mailto:admin@iitkgp.ac.in; ruf=mailto:admin@iitkgp.ac.in; fo=1"
+  ],
+  "domain": "iitkgp.ac.in",
+  "mta_sts": [],
+  "mx": [
+    "mx1.iitkgp.ac.in",
+    "mx2.iitkgp.ac.in"
+  ],
+  "spf": [
+    "v=spf1 a:imsvaou.iitkgp.ac.in ip4:203.110.245.100 a:imsvaou1.iitkgp.ac.in ip4:203.110.245.101 a:imsvaou2.iitkgp.ac.in ip4:203.110.245.103 a:zmrelay1.iitkgp.ac.in ip4:203.110.240.243 a:zmrelay2.iitkgp.ac.in ip4:203.110.241.21 include:_spf.google.com -all"
+  ],
+  "tls_rpt": []
+}

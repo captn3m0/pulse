@@ -1,0 +1,37 @@
+[
+  {
+    "finding": "'upgrade-insecure-requests; frame-ancestors 'self'; default-src 'self' https://v3chat.mca.gov.in/ http://v3chat.mca.gov.in/ http://mca.gov.in/ https://mca.gov.in/ http://www.mca.gov.in/ https://www.mca.gov.in/ https://www.mygov.in/ https://www.boportal.mca.gov.in/ http://www.boportal.mca.gov.in/ https://sso.mca.gov.in/ http://sso.mca.gov.in/ ; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://v3chat.mca.gov.in/ http://v3chat.mca.gov.in/ http://mca.gov.in/ https://mca.gov.in/ http://www.mca.gov.in/ https://www.mca.gov.in/ https://www.mygov.in/ http://www.feedrapp.info https://www.feedrapp.info https://feedrapp.info seal.entrust.net; img-src 'self' https://www.csr.gov.in/ http://www.csr.gov.in/ https://v3chat.mca.gov.in/ http://v3chat.mca.gov.in/ https://cbpssubscriber.mygov.in http://mca.gov.in/ https://mca.gov.in/ http://www.mca.gov.in/ https://www.mca.gov.in/ https://www.mygov.in/ seal.entrust.net data: blob: filesystem:;style-src 'self' 'unsafe-inline' https://v3chat.mca.gov.in/ http://v3chat.mca.gov.in/ http://mca.gov.in/ https://mca.gov.in/ http://www.mca.gov.in/ https://www.mca.gov.in/ https://www.mygov.in/; font-src 'self' https://v3chat.mca.gov.in/ http://v3chat.mca.gov.in/ http://mca.gov.in/ https://mca.gov.in/ http://www.mca.gov.in/ https://www.mca.gov.in/ https://www.mygov.in/; child-src 'self' https://v3chat.mca.gov.in/ http://v3chat.mca.gov.in/ http://mca.gov.in/ https://mca.gov.in/ http://www.mca.gov.in/ https://www.mca.gov.in/ https://www.mygov.in/; object-src 'self' https://v3chat.mca.gov.in/ http://v3chat.mca.gov.in/ http://mca.gov.in/ https://mca.gov.in/ http://www.mca.gov.in/ https://www.mca.gov.in/ https://www.mygov.in/; media-src 'self' blob: mediastream https://v3chat.mca.gov.in/ http://v3chat.mca.gov.in/ http://mca.gov.in/ https://mca.gov.in/ http://www.mca.gov.in/ https://www.mca.gov.in/ https://www.mygov.in/; connect-src 'self' https://v3chat.mca.gov.in/ http://v3chat.mca.gov.in/ http://www.mca.gov.in/ https://www.mca.gov.in/ wss: ws: https: ; frame-src 'self' https://v3chat.mca.gov.in/ http://v3chat.mca.gov.in/ https://www.facebook.com/ https://www.youtube.com/ http://www.feedrapp.info data: blob:'",
+    "id": "Content-Security-Policy",
+    "severity": "OK"
+  },
+  {
+    "finding": "No support for HTTP Public Key Pinning",
+    "id": "HPKP",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "HSTS",
+    "severity": "LOW"
+  },
+  {
+    "finding": "403 Forbidden ('/')",
+    "id": "HTTP_status_code",
+    "severity": "INFO"
+  },
+  {
+    "finding": "No application banner found",
+    "id": "banner_application",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "banner_reverseproxy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "No Server banner line in header, interesting!",
+    "id": "banner_server",
+    "severity": "INFO"
+  }
+]

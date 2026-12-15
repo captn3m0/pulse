@@ -1,0 +1,212 @@
+[
+  {
+    "finding": "not checked IP address scan, no domain to query",
+    "id": "DNS_CAArecord",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "OCSP_stapling",
+    "severity": "LOW"
+  },
+  {
+    "finding": "-----BEGIN CERTIFICATE----- MIIFyzCCBLOgAwIBAgIQRKj4PC1uTILICcag2zCK6TANBgkqhkiG9w0BAQsFADA8MQswCQYDVQQGEwJVUzEPMA0GA1UEChMGQW1hem9uMRwwGgYDVQQDExNBbWF6b24gUlNBIDIwNDggUzIzMB4XDTI2MTIxMzIzMDMxMFoXDTI3MDYzMDAwMDMxMFowHDEaMBgGA1UEAwwRKi5zYWJhcm1hdGlnYXMuaW4wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQCEDQBZqTjna3JFAqYlNKNZljH3ERmjwuDe6WxNw1W99xwokA5JQOtc+F/4CgAnKq3TJILCn/L+w8SF7ySICha2WoMCI8sq4WARKD7tMSWDEHJPYzlfiMCH854bLn/STh+pAFm4BYawsmu0WzqUfu5Caagy3/QiiubLOcqjPHodWh+PJ5e9z0Sx5Heq61ro1cJpbOxJ2x1meM6oi+pE7Lwa7o6Pcg4tnid73+Q9ASBc9v2GwdWrP07N+tCb3l2z9Ip19zrAl2ltgtiH2KVUBakR1716v0vGXzTQB63tywqTwLvlHIwnbTCc6bUATxPuguud4+oHSFRgOiejz7AQWMf7AgMBAAGjggLnMIIC4zAfBgNVHSMEGDAWgBT9kZS+2H+vWTe9uTpwdowGdBHQhjAdBgNVHQ4EFgQUzIxg7j+lROUxRBcyYSPae9LCnjUwHAYDVR0RBBUwE4IRKi5zYWJhcm1hdGlnYXMuaW4wDgYDVR0PAQH/BAQDAgWgMBMGA1UdJQQMMAoGCCsGAQUFBwMBMDsGA1UdHwQ0MDIwMKAuoCyGKmh0dHA6Ly9jcmwucjJzMjMuYW1hem9udHJ1c3QuY29tLzdSQXd3LmNybDATBgNVHSAEDDAKMAgGBmeBDAECATB1BggrBgEFBQcBAQRpMGcwLQYIKwYBBQUHMAGGIWh0dHA6Ly9vY3NwLnIyczIzLmFtYXpvbnRydXN0LmNvbTA2BggrBgEFBQcwAoYqaHR0cDovL2NydC5yMnMyMy5hbWF6b250cnVzdC5jb20vcjJzMjMuY2VyMAwGA1UdEwEB/wQCMAAwggGFBgorBgEEAdZ5AgQCBIIBdQSCAXEBbwB2AEaiOWfGDbZGh8ZvPfmZlHaTpqYRIIRX1VXn49Ch2bZGAAABonHcT/IAAAQDAEcwRQIhAIjqcgQeejoYL5jhaeusuoEH2HlUfNneH4vE8NrxJEdDAiAyC2ZLtHuJmPwrk8j3pIVeyvlYxtfGvtBedH77LceKKwB9AFlubDOGlLJZcqJWyKDo3ZBKdugIPdqHOwEIOCgUPO5ZAAABonHcUDgACAAABQBDuq4FBAMARjBEAiBWZuFVKgyxuqfLi6t16KlaHMh6aUVV/YRPvT95VxtfPAIgC1I/swsAlJszGdjVOW6H8ROT86jw1/6EE4SOCRiPG/YAdgBMY9yY5Zwdq4j2Hoo93q6Pq0SjN3tfm5TD+6Gc/MG+JgAAAaJx3E/8AAAEAwBHMEUCIQDG7YlocGNIH3PP4G2mEiKaAZ9uqzZ2Lui0uFDxidscnAIgItlm+6k34fj7wzB2Xz6rAyNolJ3hlxPWpTmTJ+PdQfgwDQYJKoZIhvcNAQELBQADggEBAOE7n73L1L6gN94oJk4/TVaCp9PWk34qAzn/glezleEIdarMSaKATVU+j9QjCAKxRgF0/sBGn65MNvaQMM8yMFPpRAXr1VtrkTmfYtvfL3GZHva5d5V+efQDBpF+E/775Eh951OsPyZWiRkA7RAYSN7HkiUFbrGlhaOOxBN/l1zmoK9bLHNqpMw4v9OpG2OdTvGRhd6lWL2lKPqruyLubdfjA2bXRd8JpoYO21yTUJCErWxvIK1cCI5U2AY6pkxA9GcTq4Xp6RMG72YUvBRmAJJgyp0+pF0GQRKXwrBYy5gvG2mxFNtpDGtBSdVAH7UytNQncmmJyq0jidvhyZ43rzI= -----END CERTIFICATE-----",
+    "id": "cert",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Amazon RSA 2048 S23 (Amazon from US)",
+    "id": "cert_caIssuers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "cert_certificatePolicies_EV",
+    "severity": "INFO"
+  },
+  {
+    "finding": "passed.",
+    "id": "cert_chain_of_trust",
+    "severity": "OK"
+  },
+  {
+    "finding": "*.sabarmatigas.in",
+    "id": "cert_commonName",
+    "severity": "OK"
+  },
+  {
+    "finding": "*.sabarmatigas.co.in",
+    "id": "cert_commonName_wo_SNI",
+    "severity": "INFO"
+  },
+  {
+    "finding": "N/A",
+    "id": "cert_compression",
+    "severity": "INFO"
+  },
+  {
+    "finding": "http://crl.r2s23.amazontrust.com/7RAww.crl",
+    "id": "cert_crlDistributionPoints",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not present",
+    "id": "cert_eTLS",
+    "severity": "INFO"
+  },
+  {
+    "finding": "TLS Web Server Authentication",
+    "id": "cert_extKeyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "certificate has no extended life time according to browser forum",
+    "id": "cert_extlifeSpan",
+    "severity": "OK"
+  },
+  {
+    "finding": "9822365D9B7323A4B83631858044ECC37684DCA4",
+    "id": "cert_fingerprintSHA1",
+    "severity": "INFO"
+  },
+  {
+    "finding": "090F5F055F6B28160F8C1A8AE2ECC943274492F07E7AF9BCB33672D6C3872B44",
+    "id": "cert_fingerprintSHA256",
+    "severity": "INFO"
+  },
+  {
+    "finding": "RSA 2048 bits (exponent is 65537)",
+    "id": "cert_keySize",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Digital Signature, Key Encipherment",
+    "id": "cert_keyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_mustStapleExtension",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2027-06-30 00:03",
+    "id": "cert_notAfter",
+    "severity": "OK"
+  },
+  {
+    "finding": "2026-12-13 23:03",
+    "id": "cert_notBefore",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1",
+    "id": "cert_numbers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "http://ocsp.r2s23.amazontrust.com",
+    "id": "cert_ocspURL",
+    "severity": "INFO"
+  },
+  {
+    "finding": "44A8F83C2D6E4C82C809C6A0DB308AE9",
+    "id": "cert_serialNumber",
+    "severity": "INFO"
+  },
+  {
+    "finding": "16",
+    "id": "cert_serialNumberLen",
+    "severity": "INFO"
+  },
+  {
+    "finding": "SHA256 with RSA",
+    "id": "cert_signatureAlgorithm",
+    "severity": "OK"
+  },
+  {
+    "finding": "*.sabarmatigas.in",
+    "id": "cert_subjectAltName",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Ok via SAN wildcard and CN wildcard (SNI mandatory)",
+    "id": "cert_trust",
+    "severity": "OK"
+  },
+  {
+    "finding": "trust is via wildcard",
+    "id": "cert_trust_wildcard",
+    "severity": "LOW"
+  },
+  {
+    "finding": "yes (certificate extension)",
+    "id": "certificate_transparency",
+    "severity": "OK"
+  },
+  {
+    "finding": "3",
+    "id": "certs_countServer",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "certs_list_ordering_problem",
+    "severity": "INFO"
+  },
+  {
+    "finding": "-----BEGIN CERTIFICATE----- MIIEVTCCAz2gAwIBAgIUYc5OgKh7VjuVTbjoQ8PnSj08WbgwDQYJKoZIhvcNAQELBQAwOTELMAkGA1UEBhMCVVMxDzANBgNVBAoTBkFtYXpvbjEZMBcGA1UEAxMQQW1hem9uIFJvb3QgQ0EgMTAeFw0yNjA3MDgxOTI4NDhaFw0yOTA3MDcxOTI4NDhaMDwxCzAJBgNVBAYTAlVTMQ8wDQYDVQQKEwZBbWF6b24xHDAaBgNVBAMTE0FtYXpvbiBSU0EgMjA0OCBTMjMwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDwWOLrskUdMFcWvar2l5UhEHOd30G2Koavu0BSISl3sLkB0eAJTQ6nyrDHSUBlRwZVkyTY/BC5y+0mbLSgUStWYT4FSG/mrWRJMjo43rP/Qo7i8It2Pal+RY8at+cV1g0vC/j+fOBUqslZHgHL5muEvDgqFuitn4aa6+Rc5zXhCHjpKYKuafznIYghg6srpgrbZSzkvBQ/kb7ShXnns17/WUBwYsI9NIrO1d8psdtNUhUIUctpL0F1J3wCpK4+adtP4eGgULrBD7M6IT9GO7v0h6/WGE2lJbFq1WvdbLF02khwmS5oAIakgQKGDqkqM7DEU/xk3MJ6TWhOuJoKaEFXAgMBAAGjggFQMIIBTDASBgNVHRMBAf8ECDAGAQH/AgEAMA4GA1UdDwEB/wQEAwIBhjATBgNVHSUEDDAKBggrBgEFBQcDATAdBgNVHQ4EFgQU/ZGUvth/r1k3vbk6cHaMBnQR0IYwHwYDVR0jBBgwFoAUhBjMhTTsvAyUlC4IWZzHshBOCggwewYIKwYBBQUHAQEEbzBtMC8GCCsGAQUFBzABhiNodHRwOi8vb2NzcC5yb290Y2ExLmFtYXpvbnRydXN0LmNvbTA6BggrBgEFBQcwAoYuaHR0cDovL2NydC5yb290Y2ExLmFtYXpvbnRydXN0LmNvbS9yb290Y2ExLmNlcjA/BgNVHR8EODA2MDSgMqAwhi5odHRwOi8vY3JsLnJvb3RjYTEuYW1hem9udHJ1c3QuY29tL3Jvb3RjYTEuY3JsMBMGA1UdIAQMMAowCAYGZ4EMAQIBMA0GCSqGSIb3DQEBCwUAA4IBAQAg+/tsAEw7/k0DThRYtPaKVD4FL9K3Gx2kkvkGnJ15o5rldiDeGz+nz2kUwQqir1vgWRTUoYm3ZW3uYq02Xw5QP3Zw7eNhSJ9OXB70aDMHeCFk8QoaM3iQ14M50N4axChDBCXy9jrGDSvDkiv56yVfJn5wFDmK+lOSeQq7lHi9YPrgXDNNWLeAj6CrVRsunKgB7XOWGcUb7LViR/YN8jX5RteAUUifreqDvmum6+Qhxd3ySnQxehokzrliRRVMauNu0oZug40o1oEE10Qd6O1NZGNeW8q97bBUmV41v0jbKn+UtZWLlPUNGclmtoGzEFCZOei5kPE+/1uCGQ1WIBW7 -----END CERTIFICATE-----",
+    "id": "intermediate_cert <#1>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "-----BEGIN CERTIFICATE----- MIIEkjCCA3qgAwIBAgITBn+USionzfP6wq4rAfkI7rnExjANBgkqhkiG9w0BAQsFADCBmDELMAkGA1UEBhMCVVMxEDAOBgNVBAgTB0FyaXpvbmExEzARBgNVBAcTClNjb3R0c2RhbGUxJTAjBgNVBAoTHFN0YXJmaWVsZCBUZWNobm9sb2dpZXMsIEluYy4xOzA5BgNVBAMTMlN0YXJmaWVsZCBTZXJ2aWNlcyBSb290IENlcnRpZmljYXRlIEF1dGhvcml0eSAtIEcyMB4XDTE1MDUyNTEyMDAwMFoXDTM3MTIzMTAxMDAwMFowOTELMAkGA1UEBhMCVVMxDzANBgNVBAoTBkFtYXpvbjEZMBcGA1UEAxMQQW1hem9uIFJvb3QgQ0EgMTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBALJ4gHHKeNXjca9HgFB0fW7Y14h29Jlo91ghYPl0hAEvrAIthtOgQ3pOsqTQNroBvo3bSMgHFzZM9O6II8c+6zf1tRn4SWiw3te5djgdYZ6k/oI2peVKVuRF4fn9tBb6dNqcmzU5L/qwIFAGbHrQgLKm+a/sRxmPUDgH3KKHOVj4utWp+UhnMJbulHheb4mjUcAwhmahRWa6VOujw5H5SNz/0egwLX0tdHA114gk957EWW67c4cX8jJGKLhD+rcdqsq08p8kDi1L93FcXmn/6pUCyziKrlA4b9v7LWIbxcceVOF34GfID5yHI9Y/QCB/IIDEgEw+OyQmjgSubJrIqg0CAwEAAaOCATEwggEtMA8GA1UdEwEB/wQFMAMBAf8wDgYDVR0PAQH/BAQDAgGGMB0GA1UdDgQWBBSEGMyFNOy8DJSULghZnMeyEE4KCDAfBgNVHSMEGDAWgBScXwDfqgHXMCs4iKK4bUqc8hGRgzB4BggrBgEFBQcBAQRsMGowLgYIKwYBBQUHMAGGImh0dHA6Ly9vY3NwLnJvb3RnMi5hbWF6b250cnVzdC5jb20wOAYIKwYBBQUHMAKGLGh0dHA6Ly9jcnQucm9vdGcyLmFtYXpvbnRydXN0LmNvbS9yb290ZzIuY2VyMD0GA1UdHwQ2MDQwMqAwoC6GLGh0dHA6Ly9jcmwucm9vdGcyLmFtYXpvbnRydXN0LmNvbS9yb290ZzIuY3JsMBEGA1UdIAQKMAgwBgYEVR0gADANBgkqhkiG9w0BAQsFAAOCAQEAYjdCXLwQtT6LLOkMm2xF4gcAevnFWAu5CIw+7bMlPLVvUOTNNWqnkzSWMiGpSESrnO09tKpzbeR/FoCJbM8oAxiDR3mjEH4wW6w7sGDgd9QIpuEdfF7Au/maeyKdpwAJfqxGF4PcnCZXmTA5YpaP7dreqsXMGz7KQ2hsVxa81Q4gLv7/wmpdLqBKbRRYh5TmOTFffHPLkIhqhBGWJ6bt2YFGpn6jcgAKUj6DiAdjd4lpFw85hdKrCEVN0FE6/V1dN2RMfjCyVSRCnTawXZwXgWHxyvkQAiSr6w10kY17RSlQOYiypok1JR4UakcjMS9cmvqtmg5iUaQqqcT5NJ0hGA== -----END CERTIFICATE-----",
+    "id": "intermediate_cert <#2>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "intermediate certificate(s) is/are ok",
+    "id": "intermediate_cert_badOCSP",
+    "severity": "OK"
+  },
+  {
+    "finding": "Amazon RSA 2048 S23 <-- Amazon Root CA 1",
+    "id": "intermediate_cert_chain <#1>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Amazon Root CA 1 <-- Starfield Services Root Certificate Authority - G2",
+    "id": "intermediate_cert_chain <#2>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "235EF6809CAFF0EC5A0F1EDC36FB52CCDC328B5A4CC4630DAAA8839B387A836E",
+    "id": "intermediate_cert_fingerprintSHA256 <#1>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "87DCD4DC74640A322CD205552506D1BE64F12596258096544986B4850BC72706",
+    "id": "intermediate_cert_fingerprintSHA256 <#2>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2029-07-07 19:28",
+    "id": "intermediate_cert_notAfter <#1>",
+    "severity": "OK"
+  },
+  {
+    "finding": "2037-12-31 01:00",
+    "id": "intermediate_cert_notAfter <#2>",
+    "severity": "OK"
+  },
+  {
+    "finding": "2026-07-08 19:28",
+    "id": "intermediate_cert_notBefore <#1>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2015-05-25 12:00",
+    "id": "intermediate_cert_notBefore <#2>",
+    "severity": "INFO"
+  }
+]

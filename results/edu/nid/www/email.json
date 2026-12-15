@@ -1,0 +1,44 @@
+{
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    },
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "google",
+      "type": "rsa"
+    },
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "s1",
+      "type": "rsa"
+    },
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "s2",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; rua=mailto:dmarc-reports@nid.edu; pct=90; sp=none"
+  ],
+  "domain": "nid.edu",
+  "mta_sts": [],
+  "mx": [
+    "alt1.aspmx.l.google.com",
+    "alt2.aspmx.l.google.com",
+    "alt3.aspmx.l.google.com",
+    "alt4.aspmx.l.google.com",
+    "aspmx.l.google.com"
+  ],
+  "spf": [
+    "v=spf1 +a +mx +ip4:103.24.200.159 +include:spf.m3c.in +include:sendgrid.net +ip4:115.112.50.0/24 +ip4:14.140.248.0/24 +ip4:14.142.107.0/24 +ip4:45.114.76.0/24 +ip4:45.114.77.0/24 +ip4:52.209.23.163 +ip4:34.241.194.188 +ip4:188.42.97.29 +ip4:180.179.100.192/27 +ip4:180.179.158.0/28 +ip4:180.179.143.224/28 +ip4:180.179.110.224/28 +ip4:180.179.114.1/26 +ip4:123.108.34.216/29 +ip4:180.179.157.128/28 +ip4:180.179.151.32/27 +ip4:124.153.95.128/27 +ip4:124.153.91.32/27 +ip4:115.112.50.0/24 +ip4:14.140.248.0/24 +ip4:45.114.77.0/24 +ip4:52.209.23.163 +ip4:34.241.194.188 +include:_spf.google.com ~all"
+  ],
+  "tls_rpt": []
+}

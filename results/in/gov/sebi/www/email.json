@@ -1,0 +1,24 @@
+{
+  "dkim": [
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "dkim",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1;p=quarantine;sp=reject;rua=mailto:dmarc@sebi.gov.in;ruf=mailto:dmarc@sebi.gov.in;fo=1"
+  ],
+  "domain": "sebi.gov.in",
+  "mta_sts": [],
+  "mx": [
+    "mx.mgovcloud.in",
+    "mx2.mgovcloud.in",
+    "mx3.mgovcloud.in"
+  ],
+  "spf": [
+    "v=spf1 include:mgovcloud.in ip4:202.191.181.42 ip4:202.191.181.170 ip4:202.191.181.47 ip4:202.191.181.175 ip4:202.191.143.44 ip4:202.191.143.172 -all"
+  ],
+  "tls_rpt": []
+}
