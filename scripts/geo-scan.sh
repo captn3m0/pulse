@@ -44,7 +44,10 @@ geo_host() {
 export -f geo_host
 
 start=$SECONDS
-xargs -r -P "$parallel" -I{} bash -c 'timeout 120 bash -c "geo_host $0" || echo "$0 FAILED"' {} <"$root/.shard" \
+# GEO_UNTIL: epoch seconds after which no new host is started
+export until=${GEO_UNTIL:-0}
+xargs -r -P "$parallel" -I{} bash -c '[ "$until" -ne 0 ] && [ "$(date +%s)" -ge "$until" ] && exit 0
+  timeout 120 bash -c "geo_host $0" || echo "$0 FAILED"' {} <"$root/.shard" \
   | awk -v n="$total" '{ printf "[%d/%d] %s\n", NR, n, $0; fflush() }' | tee "$root/.log" || true
 echo "Geo shard $shard done: $total hosts in $(( (SECONDS - start) / 60 )) min"
 if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then

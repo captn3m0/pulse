@@ -1,7 +1,8 @@
 name: geofencing
 on:
   schedule:
-    - cron: "43 4 * * *"
+    # 01:07 UTC is 02:07 CET / 03:07 CEST; ber-srv only probes between 02:00 and 07:00 Berlin time
+    - cron: "7 1 * * *"
   workflow_dispatch:
     inputs:
       shard:
@@ -32,6 +33,9 @@ jobs:
           SHARDS: ${{ inputs.shards || '7' }}
           PARALLEL: "20"
         run: |
+          hour=$(TZ=Europe/Berlin date +%-H)
+          (( hour >= 2 && hour < 7 )) || { echo "Outside the 02:00-07:00 Berlin window, skipping"; exit 0; }
+          export GEO_UNTIL=$(TZ=Europe/Berlin date -d "today 07:00" +%s)
           shard=${SHARD:-$(( 10#$(date -u +%j) % SHARDS ))}
           echo "Probing shard $shard of $SHARDS"
           scripts/geo-scan.sh "$shard" "$SHARDS"
