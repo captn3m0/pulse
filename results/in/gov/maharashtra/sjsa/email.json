@@ -1,12 +1,15 @@
 {
   "dkim": [],
   "dmarc": [],
+  "dmarc_org": {
+    "domain": "maharashtra.gov.in",
+    "record": [
+      "v=DMARC1;p=reject;sp=none;adkim=s;aspf=s;pct=100;fo=0;rf=afrf;ri=86400;rua=mailto:mhsdcsupprt@gmail.com;ruf=mailto:mhsdcsupprt@gmail.com"
+    ]
+  },
   "domain": "sjsa.maharashtra.gov.in",
   "mta_sts": [],
-  "mx": [
-    "communications",
-    "no"
-  ],
+  "mx": [],
   "spf": [],
   "tls_rpt": []
 }

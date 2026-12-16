@@ -1,6 +1,8 @@
 {
   "dkim": [],
-  "dmarc": [],
+  "dmarc": [
+    "v=DMARC1; p=none; pct=100; aspf=r; adkim=r; "
+  ],
   "domain": "nhmharyana.gov.in",
   "mta_sts": [],
   "mx": [],

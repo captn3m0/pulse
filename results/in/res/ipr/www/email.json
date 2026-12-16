@@ -1,9 +1,13 @@
 {
   "dkim": [],
-  "dmarc": [],
+  "dmarc": [
+    "v=DMARC1; p=reject; fo=1; rua=mailto:dmarc@ipr.res.in; ruf=mailto:dmarc@ipr.res.in"
+  ],
   "domain": "ipr.res.in",
   "mta_sts": [],
   "mx": [],
-  "spf": [],
+  "spf": [
+    "v=spf1 mx ip4:103.49.147.21/32 ~all"
+  ],
   "tls_rpt": []
 }

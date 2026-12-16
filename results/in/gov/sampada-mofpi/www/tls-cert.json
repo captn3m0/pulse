@@ -1,0 +1,157 @@
+[
+  {
+    "finding": "not checked IP address scan, no domain to query",
+    "id": "DNS_CAArecord",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "OCSP_stapling",
+    "severity": "INFO"
+  },
+  {
+    "finding": "-----BEGIN CERTIFICATE----- MIIFHDCCBASgAwIBAgISBkVJz04NUMCVEg/yrtTcUmXtMA0GCSqGSIb3DQEBCwUAMDMxCzAJBgNVBAYTAlVTMRYwFAYDVQQKEw1MZXQncyBFbmNyeXB0MQwwCgYDVQQDEwNZUjEwHhcNMjYxMDMwMDUxNjA1WhcNMjcwMTI4MDUxNjA0WjAfMR0wGwYDVQQDExRzYW1wYWRhLW1vZnBpLmdvdi5pbjCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAN1DLML0JlEtHPEm20aa7L4UGnXwfjCiD7lgLzyJjoFxu9QstgAld/0n5u1W85dzrVqOU18xgEh4XN9EJbDi3Zy+HfsO/RY0Q80y/LTs9WbnW9b5wRKCPMXqKr7MlKkvbNBFm/WZUlfrRmdMSdItD3vRFEiwi9ndo9V91PumXUTUmFXEsigmrP+GirLv7rdyyP8hzl0jTzM8LsT2SC9/mqxZlY7/MjfDfteYKE54f+ZXFgfHCN0u4LFqKCdcZddy24oODFKPHpQbSCho/OeAuyDEw4vnKSU03JQWSB0C7tr7Ok/tc/VUHOu1Sa+HNTKxULVgiaBLBRW2mWpsfF4A1nMCAwEAAaOCAjwwggI4MA4GA1UdDwEB/wQEAwIFoDATBgNVHSUEDDAKBggrBgEFBQcDATAMBgNVHRMBAf8EAjAAMB0GA1UdDgQWBBRtceiN8W1IEnfxa/KWaFTIHt+fIjAfBgNVHSMEGDAWgBQfLzW+RhSCzUCxrnksVXj699Ro+zAzBggrBgEFBQcBAQQnMCUwIwYIKwYBBQUHMAKGF2h0dHA6Ly95cjEuaS5sZW5jci5vcmcvMDkGA1UdEQQyMDCCFHNhbXBhZGEtbW9mcGkuZ292Lmlughh3d3cuc2FtcGFkYS1tb2ZwaS5nb3YuaW4wEwYDVR0gBAwwCjAIBgZngQwBAgEwLwYDVR0fBCgwJjAkoCKgIIYeaHR0cDovL3lyMS5jLmxlbmNyLm9yZy8xMTAuY3JsMIIBCwYKKwYBBAHWeQIEAgSB/ASB+QD3AHYATGPcmOWcHauI9h6KPd6uj6tEozd7X5uUw/uhnPzBviYAAAGhi3IiCAAABAMARzBFAiEA8ysITfbXAxAk3ZtMpwVfPzilfw7cLYTl1rDcinh4hDcCIDVktQrAwXyRZ17Si9QatsvIWMssj/LhXSxymcTEvhrOAH0AROgi/CurDpLu0On61pZkYCd20Bdg4IkFCckjobA/w38AAAGhi3IVGgAIAAAFABJyl6IEAwBGMEQCIEc+t3xuktYBqVVbCT1qti+SpNpO0l89pOkFf6Ky115mAiB9dgszkYHP4zT3UWE2jyC8v+6tUFY1fSxD0eBOmBOhGjANBgkqhkiG9w0BAQsFAAOCAQEAV8qsNqn8NaaBrjqx6KJnIMH5nh1ZHxZfIy5hRJhYj51xdUNn2VNZFZwqQWKtbIU8vmaYTRaiazBLoMCISoFDongDcgWbQazB8t8eTVJBR+4liHVfRif70wu/UxfeD148m0EmYven/TpGl8jAoy0XB1lQK1NON+UO4nxfMkMzUpj+DfDVEsgvoFFXRPbq7+a9LtQ5cPvn9aUD506W1o7hptiJJOagV/E7+OAfUErQ1P9aZryw5ZKdBmkbOwxZle3W5qRMDEi6JySYstrsTC3J2fC7Em9BfmZCXXZCiksOjJ3OQLrYQglYbyTx1HVJe6vH9xjz9sTO2JhI+KprHsE+Cw== -----END CERTIFICATE-----",
+    "id": "cert",
+    "severity": "INFO"
+  },
+  {
+    "finding": "YR1 (Let's Encrypt from US)",
+    "id": "cert_caIssuers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "cert_certificatePolicies_EV",
+    "severity": "INFO"
+  },
+  {
+    "finding": "failed (chain incomplete).",
+    "id": "cert_chain_of_trust",
+    "severity": "CRITICAL"
+  },
+  {
+    "finding": "sampada-mofpi.gov.in",
+    "id": "cert_commonName",
+    "severity": "OK"
+  },
+  {
+    "finding": "sampada-mofpi.gov.in",
+    "id": "cert_commonName_wo_SNI",
+    "severity": "INFO"
+  },
+  {
+    "finding": "N/A",
+    "id": "cert_compression",
+    "severity": "INFO"
+  },
+  {
+    "finding": "http://yr1.c.lencr.org/110.crl",
+    "id": "cert_crlDistributionPoints",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not present",
+    "id": "cert_eTLS",
+    "severity": "INFO"
+  },
+  {
+    "finding": "TLS Web Server Authentication",
+    "id": "cert_extKeyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "certificate has no extended life time according to browser forum",
+    "id": "cert_extlifeSpan",
+    "severity": "OK"
+  },
+  {
+    "finding": "1F02A2CFE602374918A09F785EDD1A683AF37758",
+    "id": "cert_fingerprintSHA1",
+    "severity": "INFO"
+  },
+  {
+    "finding": "0F8B40E21D8E721BBED7379236973502EDFF61DD7C8856E183D4F852B392B04E",
+    "id": "cert_fingerprintSHA256",
+    "severity": "INFO"
+  },
+  {
+    "finding": "RSA 2048 bits (exponent is 65537)",
+    "id": "cert_keySize",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Digital Signature, Key Encipherment",
+    "id": "cert_keyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_mustStapleExtension",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2027-01-28 05:16",
+    "id": "cert_notAfter",
+    "severity": "OK"
+  },
+  {
+    "finding": "2026-10-30 05:16",
+    "id": "cert_notBefore",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1",
+    "id": "cert_numbers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_ocspURL",
+    "severity": "INFO"
+  },
+  {
+    "finding": "064549CF4E0D50C095120FF2AED4DC5265ED",
+    "id": "cert_serialNumber",
+    "severity": "INFO"
+  },
+  {
+    "finding": "18",
+    "id": "cert_serialNumberLen",
+    "severity": "INFO"
+  },
+  {
+    "finding": "SHA256 with RSA",
+    "id": "cert_signatureAlgorithm",
+    "severity": "OK"
+  },
+  {
+    "finding": "sampada-mofpi.gov.in www.sampada-mofpi.gov.in",
+    "id": "cert_subjectAltName",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Ok via SAN (same w/o SNI)",
+    "id": "cert_trust",
+    "severity": "OK"
+  },
+  {
+    "finding": "yes (certificate extension)",
+    "id": "certificate_transparency",
+    "severity": "OK"
+  },
+  {
+    "finding": "1",
+    "id": "certs_countServer",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "certs_list_ordering_problem",
+    "severity": "INFO"
+  },
+  {
+    "finding": "intermediate certificate(s) is/are ok",
+    "id": "intermediate_cert_badOCSP",
+    "severity": "OK"
+  }
+]

@@ -1,9 +1,16 @@
 {
   "dkim": [],
-  "dmarc": [],
+  "dmarc": [
+    "v=DMARC1; p=none; rua=mailto:dmarc_agg@pawanhans.co.in; ruf=mailto:dmarc_afrf@pawanhans.co.in"
+  ],
   "domain": "pawanhans.co.in",
   "mta_sts": [],
-  "mx": [],
-  "spf": [],
+  "mx": [
+    "aspmx.spamjadoo.com",
+    "aspmx1.spamjadoo.com"
+  ],
+  "spf": [
+    "v=spf1 mx ptr a:dilsmtp.dil.in a:a.tbms.in a:tbms.datainfosys.net a:dilmail.dil.in a:dilmail9.datainfosys.net a:dilmail4.datainfosys.net a:dilmail11.datainfosys.net ~all"
+  ],
   "tls_rpt": []
 }

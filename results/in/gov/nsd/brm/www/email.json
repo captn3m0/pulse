@@ -1,0 +1,17 @@
+{
+  "dkim": [],
+  "dmarc": [],
+  "dmarc_org": {
+    "domain": "nsd.gov.in",
+    "record": [
+      "v=DMARC1; p=quarantine; rua=mailto:gajalakshmi.e86@gov.in; ruf=mailto:gajalakshmi.e86@gov.in; sp=quarantine; adkim=r; aspf=r"
+    ]
+  },
+  "domain": "brm.nsd.gov.in",
+  "mta_sts": [],
+  "mx": [
+    "receive-apne1.forge.rmta.net"
+  ],
+  "spf": [],
+  "tls_rpt": []
+}
