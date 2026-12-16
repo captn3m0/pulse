@@ -20,6 +20,11 @@
     "severity": "OK"
   },
   {
+    "finding": "Multiple X-Frame-Options headers. Using first header: SAMEORIGIN",
+    "id": "X-Frame-Options_multiple",
+    "severity": "MEDIUM"
+  },
+  {
     "finding": "1; mode=block",
     "id": "X-XSS-Protection",
     "severity": "INFO"
@@ -30,7 +35,7 @@
     "severity": "INFO"
   },
   {
-    "finding": "Via: 1.1 ID-7716077341207406 uproxy-2Via: 1.1 ID-7716077341203406 uproxy-2",
+    "finding": "Via: 1.1 ID-7716077341207406 uproxy-7Via: 1.1 ID-7716077341203406 uproxy-7",
     "id": "banner_reverseproxy",
     "severity": "INFO"
   },

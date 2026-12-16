@@ -20,27 +20,12 @@
     "severity": "OK"
   },
   {
-    "finding": "200 OK ('/')",
+    "finding": "403 Forbidden ('/')",
     "id": "HTTP_status_code",
     "severity": "INFO"
   },
   {
-    "finding": "nosniff",
-    "id": "X-Content-Type-Options",
-    "severity": "OK"
-  },
-  {
-    "finding": "SAMEORIGIN",
-    "id": "X-Frame-Options",
-    "severity": "OK"
-  },
-  {
-    "finding": "1",
-    "id": "X-XSS-Protection",
-    "severity": "INFO"
-  },
-  {
-    "finding": "liferay-portal: Liferay Community Edition Portal 7.2.1 CE GA2 (Mueller / Build 7201 / November 12, 2019)",
+    "finding": "No application banner found",
     "id": "banner_application",
     "severity": "INFO"
   },
@@ -55,13 +40,8 @@
     "severity": "INFO"
   },
   {
-    "finding": "All (5) at '/' marked as HttpOnly",
-    "id": "cookie_httponly",
-    "severity": "OK"
-  },
-  {
-    "finding": "4/5 at '/' marked as secure",
-    "id": "cookie_secure",
-    "severity": "INFO"
+    "finding": "--",
+    "id": "security_headers",
+    "severity": "MEDIUM"
   }
 ]

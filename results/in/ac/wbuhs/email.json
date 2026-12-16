@@ -1,7 +1,7 @@
 {
   "dkim": [],
   "dmarc": [
-    "v=DMARC1; p=none; rua=mailto:support@wbuhs.ac.in"
+    "v=DMARC1; p=none; sp=none; rua=mailto:support@wbuhs.ac.in; adkim=r; aspf=r; pct=100"
   ],
   "domain": "wbuhs.ac.in",
   "mta_sts": [],
@@ -13,7 +13,7 @@
     "aspmx3.googlemail.com"
   ],
   "spf": [
-    "v=spf1 include:_spf.us.sendclean.net include:_spf.defaultmx.com include:_spf.google.com ~all"
+    "v=spf1 include:_spf.us.sendclean.net include:_spf.google.com include:zohomail.in ~all"
   ],
   "tls_rpt": []
 }

@@ -1,10 +1,5 @@
 [
   {
-    "finding": "default-src 'self'; connect-src *; font-src *; frame-src *; img-src * data:; media-src *; object-src 'none' ; script-src 'self' * 'unsafe-inline'; style-src * 'unsafe-inline';",
-    "id": "Content-Security-Policy",
-    "severity": "OK"
-  },
-  {
     "finding": "No support for HTTP Public Key Pinning",
     "id": "HPKP",
     "severity": "INFO"
@@ -15,33 +10,8 @@
     "severity": "LOW"
   },
   {
-    "finding": "200 OK ('/')",
+    "finding": "401 Unauthorized ('/') --",
     "id": "HTTP_status_code",
-    "severity": "INFO"
-  },
-  {
-    "finding": "camera=(), microphone=(), geolocation=()",
-    "id": "Permissions-Policy",
-    "severity": "OK"
-  },
-  {
-    "finding": "no-referrer-when-downgrade",
-    "id": "Referrer-Policy",
-    "severity": "INFO"
-  },
-  {
-    "finding": "nosniff",
-    "id": "X-Content-Type-Options",
-    "severity": "OK"
-  },
-  {
-    "finding": "SAMEORIGIN",
-    "id": "X-Frame-Options",
-    "severity": "OK"
-  },
-  {
-    "finding": "1; mode=block",
-    "id": "X-XSS-Protection",
     "severity": "INFO"
   },
   {
@@ -58,5 +28,10 @@
     "finding": "No Server banner line in header, interesting!",
     "id": "banner_server",
     "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "security_headers",
+    "severity": "MEDIUM"
   }
 ]

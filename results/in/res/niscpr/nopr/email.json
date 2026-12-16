@@ -1,6 +1,12 @@
 {
   "dkim": [],
   "dmarc": [],
+  "dmarc_org": {
+    "domain": "niscpr.res.in",
+    "record": [
+      "v=DMARC1; p=quarantine; fo=1; rua=mailto:pmaster-wlist@niscpr.res.in; ruf=mailto:pmaster-wlist@niscpr.res.in"
+    ]
+  },
   "domain": "nopr.niscpr.res.in",
   "mta_sts": [],
   "mx": [],

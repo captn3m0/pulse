@@ -55,7 +55,7 @@
     "severity": "OK"
   },
   {
-    "finding": "'server name/#0' 'status request/#5' 'application layer protocol negotiation/#16' 'extended main secret/#23' 'supported versions/#43' 'key share/#51' 'renegotiation info/#65281'",
+    "finding": "'server name/#0' 'application layer protocol negotiation/#16' 'extended main secret/#23' 'supported versions/#43' 'key share/#51' 'renegotiation info/#65281'",
     "id": "TLS_extensions",
     "severity": "INFO"
   },
@@ -65,7 +65,7 @@
     "severity": "INFO"
   },
   {
-    "finding": "valid for 36000 seconds only (<daily)",
+    "finding": "no -- no lifetime advertised",
     "id": "TLS_session_ticket",
     "severity": "INFO"
   },
@@ -75,12 +75,12 @@
     "severity": "OK"
   },
   {
-    "finding": "supported",
+    "finding": "not supported",
     "id": "sessionresumption_ID",
     "severity": "INFO"
   },
   {
-    "finding": "supported",
+    "finding": "not supported",
     "id": "sessionresumption_ticket",
     "severity": "INFO"
   }

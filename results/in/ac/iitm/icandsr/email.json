@@ -1,6 +1,12 @@
 {
   "dkim": [],
   "dmarc": [],
+  "dmarc_org": {
+    "domain": "iitm.ac.in",
+    "record": [
+      "v=DMARC1;p=quarantine;sp=none;pct=100;fo=1;rua=mailto:admin@iitm.ac.in;ruf=mailto:admin@iitm.ac.in"
+    ]
+  },
   "domain": "icandsr.iitm.ac.in",
   "mta_sts": [],
   "mx": [],

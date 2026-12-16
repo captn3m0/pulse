@@ -1,6 +1,12 @@
 {
   "dkim": [],
   "dmarc": [],
+  "dmarc_org": {
+    "domain": "aicte-india.org",
+    "record": [
+      "v=DMARC1; p=reject; rua=mailto:admin@aicte-india.org"
+    ]
+  },
   "domain": "ebsb.aicte-india.org",
   "mta_sts": [],
   "mx": [],
