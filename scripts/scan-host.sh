@@ -29,13 +29,14 @@ probe() {
   jq -n --arg c "${code%% *}" --arg r "${code#* }" --argjson rc "$rc" \
     '{status: ($c|tonumber? // 0), curl_exit: $rc, redirect: (if ($r|test("^https?://")) then ($r|sub("[?#].*$";"")) else null end)}'
 }
+tls_up='(.status? // 0) > 0 or ((.curl_exit? // 0) | IN(35, 51, 60))'
 probes() {
   http4=null; http6=null
   [ "$a" != "[]" ] && http4=$(jq -n --argjson s "$(probe 4 https)" --argjson p "$(probe 4 http)" '{https:$s, http:$p}')
   [ "$aaaa" != "[]" ] && http6=$(jq -n --argjson s "$(probe 6 https)" --argjson p "$(probe 6 http)" '{https:$s, http:$p}')
-  up=$(jq -n --argjson h "[$http4,$http6]" '[$h[] | .https.status? // 0] | max > 0')
+  up=$(jq -n --argjson h "[$http4,$http6]" "[\$h[] | .https? | $tls_up] | any")
 }
-was_up=$(jq '[.v4, .v6 | .https.status? // 0] | max > 0' "$out/http.json" 2>/dev/null || echo false)
+was_up=$(jq "[.v4, .v6 | .https? | $tls_up] | any" "$out/http.json" 2>/dev/null || echo false)
 probes
 [ "$up" = false ] && [ "$was_up" = true ] && { sleep 15; probes; }
 
@@ -103,7 +104,8 @@ jq -f "$root/scripts/canon.jq" "$tmp/t.json" >"$tmp/c.json"
 for part in protocols kex cert http other; do
   [ "$keep_tls" = true ] && continue
   jq --arg p "$part" -f "$root/scripts/part.jq" "$tmp/c.json" \
-    | jq --slurpfile old <(cat "$out/tls-$part.json" 2>/dev/null) -f "$root/scripts/keep.jq" | w "tls-$part.json"
+    | jq --slurpfile old <(cat "$out/tls-$part.json" 2>/dev/null) --slurpfile was <(cat "$out"/tls-*.json 2>/dev/null) \
+      --slurpfile now "$tmp/c.json" -f "$root/scripts/keep.jq" | w "tls-$part.json"
 done
 jq -rn --arg h "$host" --arg t "${SECONDS}s" --slurpfile d "$out/dns.json" --slurpfile w "$out/http.json" \
   --slurpfile p "$out/pqc.json" --slurpfile e "$out/email.json" --slurpfile c "$tmp/c.json" '
