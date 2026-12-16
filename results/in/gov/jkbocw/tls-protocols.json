@@ -15,6 +15,11 @@
     "severity": "INFO"
   },
   {
+    "finding": "not offered",
+    "id": "QUIC",
+    "severity": "INFO"
+  },
+  {
     "finding": "yes",
     "id": "SSL_sessionID_support",
     "severity": "INFO"
@@ -30,9 +35,9 @@
     "severity": "OK"
   },
   {
-    "finding": "offered (deprecated)",
+    "finding": "not offered",
     "id": "TLS1",
-    "severity": "LOW"
+    "severity": "INFO"
   },
   {
     "finding": "offered (deprecated)",
@@ -60,17 +65,22 @@
     "severity": "INFO"
   },
   {
-    "finding": "no -- no lifetime advertised",
+    "finding": "valid for 36000 seconds only (<daily)",
     "id": "TLS_session_ticket",
     "severity": "INFO"
   },
   {
-    "finding": "not supported",
+    "finding": "No early data",
+    "id": "early_data",
+    "severity": "OK"
+  },
+  {
+    "finding": "supported",
     "id": "sessionresumption_ID",
     "severity": "INFO"
   },
   {
-    "finding": "not supported",
+    "finding": "supported",
     "id": "sessionresumption_ticket",
     "severity": "INFO"
   }

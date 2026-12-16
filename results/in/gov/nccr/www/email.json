@@ -1,11 +1,20 @@
 {
-  "dkim": [],
+  "dkim": [
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
   "dmarc": [
     "v=DMARC1;p=quarantine;sp=quarantine;pct=100;rua=mailto:zextras@nccr.gov.in;ruf=mailto:zextras@nccr.gov.in;aspf=r;adkim=r;fo=1;"
   ],
   "domain": "nccr.gov.in",
   "mta_sts": [],
-  "mx": [],
+  "mx": [
+    "mail.nccr.gov.in"
+  ],
   "spf": [
     "v=spf1 a mx a:mail.nccr.gov.in ip4:14.139.191.54 include:spf.antispamcloud.com include:_spf.google.com ~all"
   ],
