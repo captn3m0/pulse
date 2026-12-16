@@ -1,38 +1,13 @@
 [
   {
-    "finding": "true",
-    "id": "Access-Control-Allow-Credentials",
-    "severity": "INFO"
-  },
-  {
-    "finding": "no-cache, no-store",
-    "id": "Cache-Control",
-    "severity": "INFO"
-  },
-  {
-    "finding": "same-origin",
-    "id": "Cross-Origin-Opener-Policy",
-    "severity": "INFO"
-  },
-  {
-    "finding": "same-site",
-    "id": "Cross-Origin-Resource-Policy",
-    "severity": "INFO"
-  },
-  {
     "finding": "no resource record found",
     "id": "DNS_HTTPS_rrecord",
     "severity": "INFO"
   },
   {
-    "finding": "no-cache",
-    "id": "Pragma",
-    "severity": "INFO"
-  },
-  {
-    "finding": "none",
-    "id": "clientAuth",
-    "severity": "INFO"
+    "finding": "repeated TCP connect problems (connect timeout), giving up",
+    "id": "scanProblem",
+    "severity": "FATAL"
   },
   {
     "finding": "HTTP",

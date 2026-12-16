@@ -1,1 +1,52 @@
-[]
+[
+  {
+    "finding": "default-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'; script-src 'self' 'unsafe-inline' https://cdn.ux4g.gov.in https://translation-plugin.bhashini.co.in; style-src 'self' 'unsafe-inline' https://cdn.ux4g.gov.in https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://translation-plugin.bhashini.co.in https://fonts.googleapis.com; img-src 'self' data: blob: https:; font-src 'self' data: https://cdn.ux4g.gov.in https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://translation-plugin.bhashini.co.in https://fonts.googleapis.com https://fonts.gstatic.com; connect-src 'self' https://cdn.ux4g.gov.in https://translation-plugin.bhashini.co.in https://bhashini.gov.in; frame-src 'self' https://www.google.com; media-src 'self' data: blob:; worker-src 'self' blob:; upgrade-insecure-requests",
+    "id": "Content-Security-Policy",
+    "severity": "OK"
+  },
+  {
+    "finding": "No support for HTTP Public Key Pinning",
+    "id": "HPKP",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "HSTS",
+    "severity": "LOW"
+  },
+  {
+    "finding": "302 Found ('/')",
+    "id": "HTTP_status_code",
+    "severity": "INFO"
+  },
+  {
+    "finding": "DENY",
+    "id": "X-Frame-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "X-Powered-By: PHP/8.2.36",
+    "id": "banner_application",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "banner_reverseproxy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "nginx/1.20.1",
+    "id": "banner_server",
+    "severity": "INFO"
+  },
+  {
+    "finding": "All (2) at '/' marked as HttpOnly (30x detected, better try target URL of 30x)",
+    "id": "cookie_httponly",
+    "severity": "OK"
+  },
+  {
+    "finding": "1/2 at '/' marked as secure",
+    "id": "cookie_secure",
+    "severity": "INFO"
+  }
+]

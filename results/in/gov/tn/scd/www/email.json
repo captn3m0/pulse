@@ -1,6 +1,12 @@
 {
   "dkim": [],
   "dmarc": [],
+  "dmarc_org": {
+    "domain": "tn.gov.in",
+    "record": [
+      "v=DMARC1; p=reject; rua=mailto:dmarc-report@tn.gov.in; ruf=mailto:dmarc-failed@tn.gov.in; sp=reject; pct=100; fo=1; ri=28800; adkim=s; aspf=s; "
+    ]
+  },
   "domain": "scd.tn.gov.in",
   "mta_sts": [],
   "mx": [],

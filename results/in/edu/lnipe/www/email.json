@@ -1,5 +1,12 @@
 {
-  "dkim": [],
+  "dkim": [
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "smtp",
+      "type": "rsa"
+    }
+  ],
   "dmarc": [
     "v=DMARC1; p=none;"
   ],
@@ -14,7 +21,7 @@
     "smtp.google.com"
   ],
   "spf": [
-    "v=spf1 include:_spf.google.com ~all"
+    "v=spf1 include:_spf.google.com include:eloleather.com ~all"
   ],
   "tls_rpt": []
 }

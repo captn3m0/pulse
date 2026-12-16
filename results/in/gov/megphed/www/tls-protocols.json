@@ -5,9 +5,9 @@
     "severity": "INFO"
   },
   {
-    "finding": "not possible for TLS 1.3-only hosts",
+    "finding": "not offered",
     "id": "NPN",
-    "severity": "WARN"
+    "severity": "INFO"
   },
   {
     "finding": "not offered",
@@ -45,24 +45,29 @@
     "severity": "OK"
   },
   {
-    "finding": "unexpected results",
+    "finding": "connection failed rather than downgrading to TLSv1.2",
     "id": "TLS1_3",
-    "severity": "WARN"
+    "severity": "CRITICAL"
   },
   {
-    "finding": "'server name/#0' 'supported versions/#43' 'key share/#51'",
+    "finding": "(none)",
     "id": "TLS_extensions",
     "severity": "INFO"
   },
   {
-    "finding": "valid for 300 seconds only (<daily)",
+    "finding": "No extended main secret extension, violates RFC 7627/9325 & may cause connection problems",
+    "id": "TLS_misses_extension_23",
+    "severity": "MEDIUM"
+  },
+  {
+    "finding": "no -- no lifetime advertised",
     "id": "TLS_session_ticket",
     "severity": "INFO"
   },
   {
-    "finding": "No early data",
+    "finding": "No TLS 1.3 offered",
     "id": "early_data",
-    "severity": "OK"
+    "severity": "INFO"
   },
   {
     "finding": "supported",
@@ -70,7 +75,7 @@
     "severity": "INFO"
   },
   {
-    "finding": "supported",
+    "finding": "not supported",
     "id": "sessionresumption_ticket",
     "severity": "INFO"
   }

@@ -1,6 +1,12 @@
 {
   "dkim": [],
   "dmarc": [],
+  "dmarc_org": {
+    "domain": "iitkgp.ac.in",
+    "record": [
+      "v=DMARC1; p=reject; rua=mailto:admin@iitkgp.ac.in; ruf=mailto:admin@iitkgp.ac.in; fo=1"
+    ]
+  },
   "domain": "gate.iitkgp.ac.in",
   "mta_sts": [],
   "mx": [],

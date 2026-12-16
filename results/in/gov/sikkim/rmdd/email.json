@@ -1,6 +1,12 @@
 {
   "dkim": [],
   "dmarc": [],
+  "dmarc_org": {
+    "domain": "sikkim.gov.in",
+    "record": [
+      "v=DMARC1; p=quarantine; fo=1; rua=mailto:pmaster-wlist@sikkim.gov.in; ruf=mailto:pmaster-wlist@sikkim.gov.in"
+    ]
+  },
   "domain": "rmdd.sikkim.gov.in",
   "mta_sts": [],
   "mx": [],
