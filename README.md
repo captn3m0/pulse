@@ -75,7 +75,7 @@ signals (DNSSEC, HSTS, CAA, PQC) and problems (legacy TLS, weak DKIM): one list 
 `/check/` pages. There is no score or grade. testssl.sh's SSL Labs grade is not
 used, since it only runs alongside the offensive checks (Heartbleed, ROBOT and others) and ignores PQC, IPv6 and email.
 It also writes `sitemap.xml`, `robots.txt`, `data.json` and `search.json`. Pages work without JavaScript except the
-home search; `filter.js` filters tables and lists. `scripts/mail.py` maps MX hosts to providers for `/meta/mail/`. All reading text (page intros, signal
+home search; `filter.js` filters tables and lists. `scripts/mail.py` maps MX hosts to providers for `/meta/mail/`, and `scripts/software.py` reads Server and X-Powered-By banners for `/meta/software/` and its end-of-life table. All reading text (page intros, signal
 labels and explanations, badge wording) is in `text.yml`, so copy edits need no Python.
 Prose fields are Markdown; a value like `@include/about.md` pulls in a file from `include/`.
 Dependencies are in `pyproject.toml`; after changing them, run

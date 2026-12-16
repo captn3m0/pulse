@@ -2,6 +2,8 @@
 import re
 from datetime import datetime, timezone
 
+from software import eol
+
 PASS, FAIL, NA, INFO = "pass", "fail", "n/a", "info"
 # Browsers honour any max-age above 0; under a day it lapses between most visits, so it counts as missing.
 HSTS_MIN = 86400
@@ -115,7 +117,11 @@ def cert_expiring(r, now=None):
 
 
 def cert_problem(r, now=None):
-    """'' if browsers accept the certificate, else 'expired ...', 'untrusted: ...' or 'hostname mismatch'."""
+    """'' if browsers accept the certificate, else 'expired ...', 'untrusted: ...', 'hostname mismatch' or 'weak: ...'."""
+    return "; ".join([p for p in [_cert_rejected(r, now)] if p] + cert_weak(r))
+
+
+def _cert_rejected(r, now=None):
     now = now or datetime.now(timezone.utc)
     for t, life in _leaf_certs(r):
         d = _ago(t["finding"], now)
@@ -142,6 +148,16 @@ def cert_problem(r, now=None):
     if any(t["severity"] in ("HIGH", "CRITICAL") for t in items(r, "cert_trust")):
         return "hostname mismatch: certificate does not name this host"
     return ""
+
+
+def cert_weak(r):
+    """Leaf certificate weaknesses browsers reject: short RSA keys, SHA-1, lifetimes over 398 days."""
+    out = [f"weak: RSA {m.group(1)}-bit key" for t in items(r, "cert_keySize")
+           for m in [re.match(r"RSA (\d+) bits", t["finding"])] if m and int(m.group(1)) < 2048]
+    out += ["weak: SHA-1 signature" for t in items(r, "cert_signatureAlgorithm") if t["finding"].startswith("SHA1")]
+    out += [f"weak: valid {m.group(1)} days, over the 398-day limit" for t in items(r, "cert_extlifeSpan")
+            for m in [re.match(r"(\d+)", t["finding"])] if m and int(m.group(1)) > 398 and t["severity"] not in ("OK", "INFO")]
+    return sorted(set(out))
 
 
 SPF_TERM = re.compile(r"[-~?+]?(all|include:\S+|a|a[:/]\S+|mx|mx[:/]\S+|ip4:\S+|ip6:\S+|exists:\S+|ptr|ptr:\S+)$|(redirect|exp)=\S+$")
@@ -215,6 +231,8 @@ def evaluate(r, s):
             c["hsts"] = (FAIL, "max-age is not a number, so browsers ignore it" if bad_age else "not sent")
         bad = sorted({t["id"].split(" ")[0] for t in r["testssl"] if t["severity"] in ("HIGH", "CRITICAL")})
         c["testssl"] = (FAIL, ", ".join(bad)) if bad else (PASS, "")
+    old = eol(r)
+    c["eol"] = (FAIL, ", ".join(f"{n} (since {d[:7]})" for n, d in old)) if old else (PASS, "")
     if not s["aaaa"]:
         c["ipv6"] = (FAIL, "no AAAA record")
     else:

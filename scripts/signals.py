@@ -70,7 +70,8 @@ def _pqc_badge(r):
 
 def _cert_badge(r):
     d = r["detail"]["cert"]
-    return _b("cert-problems")["expired" if d.startswith("expired") else "mismatch" if d.startswith("hostname") else "untrusted"]
+    return _b("cert-problems")["expired" if d.startswith("expired") else "mismatch" if d.startswith("hostname")
+                               else "weak" if d.startswith("weak") else "untrusted"]
 
 
 def _domain_badge(r):
@@ -120,6 +121,7 @@ BAD = [
     S("cert-expiring", False, "tls", lambda r: r["cert_due"] is not None, _cert_exp_badge),
     S("legacy-tls", False, "tls", lambda r: r["checks"]["legacy"] == FAIL),
     S("broken-ciphers", False, "tls", lambda r: r["checks"]["ciphers"] == FAIL),
+    S("eol-software", False, "live", lambda r: r["checks"]["eol"] == FAIL),
     S("no-pqc", False, "tls", lambda r: not r["pqc"], card=False, href="/check/pqc/#classical"),
     S("emsign", False, "tls", lambda r: bool(r["emsign"])),
     S("p256-root", False, "tls", lambda r: bool(r["p256_cas"])),

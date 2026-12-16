@@ -7,7 +7,7 @@ site:
     [About](/about/) · [CA chains](/meta/ca/) · [CAA](/meta/caa/) ·
     [Bad keys](/meta/badkeys/) · [Mail](/meta/mail/) ·
     [Geofencing](/meta/geofencing/) · [Registrars](/meta/registrar/) ·
-    [Hosting](/meta/geo/) · [Networks](/meta/asn/) ·
+    [Hosting](/meta/geo/) · [Networks](/meta/asn/) · [Software](/meta/software/) ·
     IP geolocation by [DB-IP](https://db-ip.com) (CC BY 4.0)
 
 common:
@@ -174,6 +174,18 @@ asn:
   mail_server: Mail server
   filter: Filter networks. Click a row to see its sites and mail servers.
 
+software:
+  title: Server software on Indian government sites · pulse.gov.in
+  description: Which web servers, languages and libraries Indian government websites announce in their headers.
+  heading: Server software
+  intro: >
+    {sites} of {total} sites announce {products} kinds of server software, with a version, in their Server or
+    X-Powered-By headers. Announcing versions helps attackers pick exploits, and versions marked
+    end of life no longer get security fixes. Click a row to see its sites.
+  eol: "end of life since {date}"
+  eol_link: Sites running end-of-life software →
+  filter: Filter software
+
 geofencing:
   title: Geofenced Indian Government websites · pulse.gov.in
   description: Reachability of Indian government sites from outside India
@@ -307,13 +319,16 @@ signals:
     why: Without HTTPS, anyone on the network path can read or change the page.
   cert-problems:
     label: Certificate problems
-    note: serve an expired, untrusted or mismatched certificate
-    why: Browsers block or warn on an untrusted or expired certificate.
+    note: serve an expired, untrusted, mismatched or weak certificate
+    why: >
+      Browsers block or warn on an untrusted or expired certificate, and reject RSA keys under 2048 bits,
+      SHA-1 signatures and certificates valid for more than 398 days.
     column: Problem
     badge:
       expired: Expired cert
       mismatch: Wrong-host cert
       untrusted: Untrusted cert
+      weak: Weak cert
   domain-expiring:
     label: Domain lapsed or expiring
     note: domains unregistered, expired, on hold or expiring within 30 days.
@@ -338,6 +353,15 @@ signals:
     note: offer SSL, TLS 1.0/1.1
     why: These versions are deprecated (RFC 8996).
     column: Legacy offered
+  eol-software:
+    label: End-of-life software
+    badge: EOL software
+    note: announce server software in their headers that no longer gets security fixes
+    why: >
+      Software past its end of life gets no security fixes. This counts only what a site announces in its
+      Server and X-Powered-By headers, judged against the upstream project or the operating system release
+      the version pins down, so sites that hide their versions can run old software unnoticed.
+    column: Past end of life
   broken-ciphers:
     label: Broken cipher suites
     badge: Broken ciphers
