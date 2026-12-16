@@ -1,8 +1,13 @@
 [
   {
-    "finding": "not offered",
+    "finding": "http/1.1",
     "id": "ALPN",
     "severity": "INFO"
+  },
+  {
+    "finding": "h2",
+    "id": "ALPN_HTTP2",
+    "severity": "OK"
   },
   {
     "finding": "not offered",
@@ -70,9 +75,9 @@
     "severity": "INFO"
   },
   {
-    "finding": "check failed because of connect problem",
+    "finding": "not supported",
     "id": "sessionresumption_ID",
-    "severity": "WARN"
+    "severity": "INFO"
   },
   {
     "finding": "not supported",

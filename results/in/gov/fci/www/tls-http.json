@@ -20,22 +20,27 @@
     "severity": "OK"
   },
   {
+    "finding": "Multiple X-Frame-Options headers. Using first header: SAMEORIGIN",
+    "id": "X-Frame-Options_multiple",
+    "severity": "MEDIUM"
+  },
+  {
     "finding": "1; mode=block",
     "id": "X-XSS-Protection",
     "severity": "INFO"
   },
   {
-    "finding": "No application banner found",
+    "finding": "X-Powered-By: Express",
     "id": "banner_application",
     "severity": "INFO"
   },
   {
-    "finding": "Via: 1.1 uproxy-7Via: 1.1 uproxy-7",
+    "finding": "Via: 1.1 uproxy-9Via: 1.1 uproxy-9",
     "id": "banner_reverseproxy",
     "severity": "INFO"
   },
   {
-    "finding": "nginx/1.29.4",
+    "finding": "xxx",
     "id": "banner_server",
     "severity": "INFO"
   },
