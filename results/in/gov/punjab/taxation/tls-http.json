@@ -1,6 +1,6 @@
 [
   {
-    "finding": "default-src 'self'; script-src 'self' https://www.google.com https://maps.googleapis.com https://maps.gstatic.com https://fonts.gstatic.com https://cdn.jsdelivr.net https://maxcdn.bootstrapcdn.com https://cdnjs.cloudflare.com 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net https://maxcdn.bootstrapcdn.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://maxcdn.bootstrapcdn.com https://cdnjs.cloudflare.com; frame-src https://www.google.com;",
+    "finding": "default-src 'self'; script-src 'self' 'nonce-ZQPzk7tvO2vV1sqT5ZIiTQ' https://www.google.com https://maps.googleapis.com https://maps.gstatic.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'nonce-ZQPzk7tvO2vV1sqT5ZIiTQ' https://fonts.googleapis.com https://cdn.jsdelivr.net https://maxcdn.bootstrapcdn.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com https://maxcdn.bootstrapcdn.com https://cdnjs.cloudflare.com; img-src 'self' data: https:; frame-src 'self' https://www.google.com https://maps.google.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self';",
     "id": "Content-Security-Policy",
     "severity": "OK"
   },
@@ -10,14 +10,14 @@
     "severity": "INFO"
   },
   {
-    "finding": "Multiple HSTS headers. Using first header: max-age=60000; includeSubDomains",
+    "finding": "Multiple HSTS headers. Using first header: max-age=31536000; includeSubDomains; preload",
     "id": "HSTS_multiple",
     "severity": "MEDIUM"
   },
   {
-    "finding": "domain is NOT marked for preloading",
+    "finding": "domain IS marked for preloading",
     "id": "HSTS_preload",
-    "severity": "INFO"
+    "severity": "OK"
   },
   {
     "finding": "includes subdomains",
@@ -25,9 +25,9 @@
     "severity": "OK"
   },
   {
-    "finding": "max-age too short. 0 days (=60000 seconds) < 15552000 seconds",
+    "finding": "365 days (=31536000 seconds) > 15552000 seconds",
     "id": "HSTS_time",
-    "severity": "MEDIUM"
+    "severity": "OK"
   },
   {
     "finding": "200 OK ('/')",
@@ -35,14 +35,24 @@
     "severity": "INFO"
   },
   {
-    "finding": "geolocation=(), camera=()",
+    "finding": "geolocation=(), camera=(), microphone=()",
     "id": "Permissions-Policy",
     "severity": "OK"
+  },
+  {
+    "finding": "Multiple Permissions-Policy headers. Using first header: geolocation=(), camera=(), microphone=()",
+    "id": "Permissions-Policy_multiple",
+    "severity": "MEDIUM"
   },
   {
     "finding": "strict-origin-when-cross-origin",
     "id": "Referrer-Policy",
     "severity": "INFO"
+  },
+  {
+    "finding": "Multiple Referrer-Policy headers. Using first header: strict-origin-when-cross-origin",
+    "id": "Referrer-Policy_multiple",
+    "severity": "MEDIUM"
   },
   {
     "finding": "nosniff",

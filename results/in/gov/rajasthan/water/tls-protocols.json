@@ -5,9 +5,9 @@
     "severity": "INFO"
   },
   {
-    "finding": "not possible for TLS 1.3-only hosts",
+    "finding": "not offered",
     "id": "NPN",
-    "severity": "WARN"
+    "severity": "INFO"
   },
   {
     "finding": "not offered",
@@ -15,7 +15,7 @@
     "severity": "INFO"
   },
   {
-    "finding": "no",
+    "finding": "yes",
     "id": "SSL_sessionID_support",
     "severity": "INFO"
   },
@@ -40,9 +40,9 @@
     "severity": "INFO"
   },
   {
-    "finding": "not offered",
+    "finding": "offered",
     "id": "TLS1_2",
-    "severity": "INFO"
+    "severity": "OK"
   },
   {
     "finding": "offered with final",
@@ -50,9 +50,14 @@
     "severity": "OK"
   },
   {
-    "finding": "'supported_groups/#10' 'supported versions/#43' 'key share/#51'",
+    "finding": "'supported_groups/#10' 'EC point formats/#11' 'application layer protocol negotiation/#16' 'supported versions/#43' 'key share/#51'",
     "id": "TLS_extensions",
     "severity": "INFO"
+  },
+  {
+    "finding": "No extended main secret extension, violates RFC 7627/9325 & may cause connection problems",
+    "id": "TLS_misses_extension_23",
+    "severity": "MEDIUM"
   },
   {
     "finding": "no -- no lifetime advertised",
@@ -60,14 +65,14 @@
     "severity": "INFO"
   },
   {
-    "finding": "No early data: no session SSL ID",
+    "finding": "check failed (no session data)",
     "id": "early_data",
-    "severity": "OK"
+    "severity": "WARN"
   },
   {
-    "finding": "No Session ID, no resumption",
+    "finding": "check failed because of connect problem",
     "id": "sessionresumption_ID",
-    "severity": "INFO"
+    "severity": "WARN"
   },
   {
     "finding": "not supported",
