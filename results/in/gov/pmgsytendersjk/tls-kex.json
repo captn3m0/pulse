@@ -1,7 +1,32 @@
 [
   {
+    "finding": "No ciphers supporting Forward Secrecy offered",
+    "id": "FS",
+    "severity": "MEDIUM"
+  },
+  {
+    "finding": "",
+    "id": "FS_ECDHE_curves",
+    "severity": "MEDIUM"
+  },
+  {
+    "finding": "No KEMs offered, no PQ safe key exchange",
+    "id": "FS_KEMs",
+    "severity": "MEDIUM"
+  },
+  {
+    "finding": "not offered",
+    "id": "cipherlist_3DES_IDEA",
+    "severity": "INFO"
+  },
+  {
     "finding": "not offered",
     "id": "cipherlist_EXPORT",
+    "severity": "OK"
+  },
+  {
+    "finding": "not offered",
+    "id": "cipherlist_LOW",
     "severity": "OK"
   },
   {
@@ -11,12 +36,27 @@
   },
   {
     "finding": "not offered",
+    "id": "cipherlist_OBSOLETED",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "cipherlist_STRONG_FS",
+    "severity": "MEDIUM"
+  },
+  {
+    "finding": "not offered",
+    "id": "cipherlist_STRONG_NOFS",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
     "id": "cipherlist_aNULL",
     "severity": "OK"
   },
   {
-    "finding": "128 cipher limit bug",
+    "finding": "No 128 cipher limit bug",
     "id": "pre_128cipher",
-    "severity": "MEDIUM"
+    "severity": "INFO"
   }
 ]

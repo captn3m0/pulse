@@ -1,33 +1,13 @@
 [
   {
-    "finding": "true",
-    "id": "Access-Control-Allow-Credentials",
-    "severity": "INFO"
-  },
-  {
-    "finding": "Multiple Access-Control-Allow-Credentials headers. Using first header: true",
-    "id": "Access-Control-Allow-Credentials_multiple",
-    "severity": "MEDIUM"
-  },
-  {
-    "finding": "https://righttorepairindia.gov.in/",
-    "id": "Access-Control-Allow-Origin",
-    "severity": "INFO"
-  },
-  {
-    "finding": "no-cache, private",
-    "id": "Cache-Control",
-    "severity": "INFO"
-  },
-  {
     "finding": "no resource record found",
     "id": "DNS_HTTPS_rrecord",
     "severity": "INFO"
   },
   {
-    "finding": "none",
-    "id": "clientAuth",
-    "severity": "INFO"
+    "finding": "repeated TCP connect problems (connect timeout), giving up",
+    "id": "scanProblem",
+    "severity": "FATAL"
   },
   {
     "finding": "HTTP",

@@ -1,58 +1,13 @@
 [
   {
-    "finding": "true",
-    "id": "Access-Control-Allow-Credentials",
-    "severity": "INFO"
-  },
-  {
-    "finding": "https://sportsdeptt.chd.gov.in/",
-    "id": "Access-Control-Allow-Origin",
-    "severity": "INFO"
-  },
-  {
-    "finding": "no-store, no-cache, must-revalidate",
-    "id": "Cache-Control",
-    "severity": "INFO"
-  },
-  {
-    "finding": "Multiple Cache-Control headers. Using first header: no-store, no-cache, must-revalidate",
-    "id": "Cache-Control_multiple",
-    "severity": "MEDIUM"
-  },
-  {
-    "finding": "require-corp",
-    "id": "Cross-Origin-Embedder-Policy",
-    "severity": "INFO"
-  },
-  {
-    "finding": "same-origin",
-    "id": "Cross-Origin-Opener-Policy",
-    "severity": "INFO"
-  },
-  {
-    "finding": "same-origin",
-    "id": "Cross-Origin-Resource-Policy",
-    "severity": "INFO"
-  },
-  {
     "finding": "no resource record found",
     "id": "DNS_HTTPS_rrecord",
     "severity": "INFO"
   },
   {
-    "finding": "no-cache",
-    "id": "Pragma",
-    "severity": "INFO"
-  },
-  {
-    "finding": "Multiple Pragma headers. Using first header: no-cache",
-    "id": "Pragma_multiple",
-    "severity": "MEDIUM"
-  },
-  {
-    "finding": "none",
-    "id": "clientAuth",
-    "severity": "INFO"
+    "finding": "repeated TCP connect problems, giving up",
+    "id": "scanProblem",
+    "severity": "FATAL"
   },
   {
     "finding": "HTTP",

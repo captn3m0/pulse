@@ -1,15 +1,5 @@
 [
   {
-    "finding": "private, no-cache, no-store, max-age=0, must-revalidate",
-    "id": "Cache-Control",
-    "severity": "INFO"
-  },
-  {
-    "finding": "same-origin",
-    "id": "Cross-Origin-Opener-Policy",
-    "severity": "INFO"
-  },
-  {
     "finding": "no resource record found",
     "id": "DNS_HTTPS_rrecord",
     "severity": "INFO"
@@ -18,6 +8,11 @@
     "finding": "none",
     "id": "clientAuth",
     "severity": "INFO"
+  },
+  {
+    "finding": "HTTP header was repeatedly zero.",
+    "id": "scanProblem",
+    "severity": "WARN"
   },
   {
     "finding": "HTTP",

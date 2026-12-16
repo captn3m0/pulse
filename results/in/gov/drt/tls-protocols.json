@@ -50,7 +50,7 @@
     "severity": "OK"
   },
   {
-    "finding": "'server name/#0' 'supported_groups/#10' 'EC point formats/#11' 'early_data/#42' 'supported versions/#43' 'key share/#51' 'renegotiation info/#65281'",
+    "finding": "'server name/#0' 'supported_groups/#10' 'EC point formats/#11' 'supported versions/#43' 'key share/#51' 'renegotiation info/#65281'",
     "id": "TLS_extensions",
     "severity": "INFO"
   },
@@ -60,22 +60,17 @@
     "severity": "MEDIUM"
   },
   {
-    "finding": "valid for 7200 seconds only (<daily)",
+    "finding": "no -- no lifetime advertised",
     "id": "TLS_session_ticket",
     "severity": "INFO"
   },
   {
-    "finding": "No early data",
-    "id": "early_data",
-    "severity": "OK"
-  },
-  {
-    "finding": "supported",
+    "finding": "check failed because of connect problem",
     "id": "sessionresumption_ID",
-    "severity": "INFO"
+    "severity": "WARN"
   },
   {
-    "finding": "supported",
+    "finding": "not supported",
     "id": "sessionresumption_ticket",
     "severity": "INFO"
   }

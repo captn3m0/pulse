@@ -1,12 +1,17 @@
 [
   {
-    "finding": "s-maxage=31536000",
+    "finding": "no-cache, no-store, must-revalidate",
     "id": "Cache-Control",
     "severity": "INFO"
   },
   {
     "finding": "no resource record found",
     "id": "DNS_HTTPS_rrecord",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no-cache",
+    "id": "Pragma",
     "severity": "INFO"
   },
   {

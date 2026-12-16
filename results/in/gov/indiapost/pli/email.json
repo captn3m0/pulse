@@ -1,6 +1,12 @@
 {
   "dkim": [],
   "dmarc": [],
+  "dmarc_org": {
+    "domain": "indiapost.gov.in",
+    "record": [
+      "v=DMARC1; p=quarantine; fo=1; rua=mailto:pmaster-rua@indiapost.gov.in ; ruf=mailto:pmaster-ruf@indiapost.gov.in"
+    ]
+  },
   "domain": "pli.indiapost.gov.in",
   "mta_sts": [],
   "mx": [],

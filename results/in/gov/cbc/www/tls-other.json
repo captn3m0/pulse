@@ -1,38 +1,13 @@
 [
   {
-    "finding": "true",
-    "id": "Access-Control-Allow-Credentials",
-    "severity": "INFO"
-  },
-  {
-    "finding": "Multiple Access-Control-Allow-Credentials headers. Using first header: true",
-    "id": "Access-Control-Allow-Credentials_multiple",
-    "severity": "MEDIUM"
-  },
-  {
-    "finding": "http://164.52.202.77:8081",
-    "id": "Access-Control-Allow-Origin",
-    "severity": "INFO"
-  },
-  {
-    "finding": "Multiple Access-Control-Allow-Origin headers. Using first header: http://164.52.202.77:8081",
-    "id": "Access-Control-Allow-Origin_multiple",
-    "severity": "MEDIUM"
-  },
-  {
-    "finding": "must-revalidate, no-cache, private",
-    "id": "Cache-Control",
-    "severity": "INFO"
-  },
-  {
     "finding": "cbc.gov.in.",
     "id": "DNS_HTTPS_rrecord",
     "severity": "OK"
   },
   {
-    "finding": "none",
-    "id": "clientAuth",
-    "severity": "INFO"
+    "finding": "repeated TCP connect problems (connect timeout), giving up",
+    "id": "scanProblem",
+    "severity": "FATAL"
   },
   {
     "finding": "HTTP",

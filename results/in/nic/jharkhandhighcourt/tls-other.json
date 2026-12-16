@@ -1,17 +1,22 @@
 [
   {
+    "finding": "no-cache, private",
+    "id": "Cache-Control",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no resource record found",
+    "id": "DNS_HTTPS_rrecord",
+    "severity": "INFO"
+  },
+  {
     "finding": "none",
     "id": "clientAuth",
     "severity": "INFO"
   },
   {
-    "finding": "Client problem: We need openssl supporting TLS 1.3. We can't continue with 'server defaults' as we cannot retrieve the certificate.",
-    "id": "scanProblem",
-    "severity": "WARN"
-  },
-  {
-    "finding": "Couldn't determine service, skipping all HTTP checks",
+    "finding": "HTTP",
     "id": "service",
-    "severity": "DEBUG"
+    "severity": "INFO"
   }
 ]

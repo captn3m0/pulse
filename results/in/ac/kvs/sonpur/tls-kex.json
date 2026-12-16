@@ -20,12 +20,7 @@
     "severity": "LOW"
   },
   {
-    "finding": "ECDSA+SHA256",
-    "id": "FS_TLS13_sig_algs",
-    "severity": "INFO"
-  },
-  {
-    "finding": "TLS_AES_256_GCM_SHA384 ECDHE-ECDSA-AES256-SHA384 TLS_AES_128_GCM_SHA256 ECDHE-ECDSA-AES128-SHA256",
+    "finding": "ECDHE-ECDSA-AES256-SHA384 ECDHE-ECDSA-AES128-SHA256",
     "id": "FS_ciphers",
     "severity": "INFO"
   },
@@ -50,9 +45,9 @@
     "severity": "OK"
   },
   {
-    "finding": "offered",
+    "finding": "not offered",
     "id": "cipherlist_OBSOLETED",
-    "severity": "LOW"
+    "severity": "INFO"
   },
   {
     "finding": "offered",
@@ -70,8 +65,8 @@
     "severity": "OK"
   },
   {
-    "finding": "No 128 cipher limit bug",
+    "finding": "128 cipher limit bug",
     "id": "pre_128cipher",
-    "severity": "INFO"
+    "severity": "MEDIUM"
   }
 ]

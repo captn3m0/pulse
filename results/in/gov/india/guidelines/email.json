@@ -1,6 +1,12 @@
 {
   "dkim": [],
   "dmarc": [],
+  "dmarc_org": {
+    "domain": "india.gov.in",
+    "record": [
+      "v=DMARC1; p=quarantine; fo=1;rua=mailto:pmaster-wlist@india.gov.in;ruf=mailto:pmaster-wlist@india.gov.in"
+    ]
+  },
   "domain": "guidelines.india.gov.in",
   "mta_sts": [],
   "mx": [],

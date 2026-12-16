@@ -1,17 +1,15 @@
 {
   "dkim": [],
   "dmarc": [],
+  "dmarc_org": {
+    "domain": "ihm-gsp.ac.in",
+    "record": [
+      "v=DMARC1; p=none;"
+    ]
+  },
   "domain": "mail.ihm-gsp.ac.in",
   "mta_sts": [],
-  "mx": [
-    "alt1.aspmx.l.google.com",
-    "alt2.aspmx.l.google.com",
-    "alt3.aspmx.l.google.com",
-    "alt4.aspmx.l.google.com",
-    "aspmx.l.google.com"
-  ],
-  "spf": [
-    "v=spf1 ip4:119.81.13.147 ip4:174.121.102.82 ip4:74.52.96.98 a mx ?all"
-  ],
+  "mx": [],
+  "spf": [],
   "tls_rpt": []
 }
