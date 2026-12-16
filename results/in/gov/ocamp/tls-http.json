@@ -20,7 +20,7 @@
     "severity": "OK"
   },
   {
-    "finding": "400 Bad Request ('/') -- better try another URL",
+    "finding": "200 OK ('/')",
     "id": "HTTP_status_code",
     "severity": "INFO"
   },
@@ -28,6 +28,11 @@
     "finding": "strict-origin-when-cross-origin",
     "id": "Referrer-Policy",
     "severity": "INFO"
+  },
+  {
+    "finding": "nosniff",
+    "id": "X-Content-Type-Options",
+    "severity": "OK"
   },
   {
     "finding": "SAMEORIGIN",
@@ -47,6 +52,16 @@
   {
     "finding": "Apache",
     "id": "banner_server",
+    "severity": "INFO"
+  },
+  {
+    "finding": "0/1 at '/' marked as HttpOnly",
+    "id": "cookie_httponly",
+    "severity": "INFO"
+  },
+  {
+    "finding": "0/1 at '/' marked as secure",
+    "id": "cookie_secure",
     "severity": "INFO"
   }
 ]

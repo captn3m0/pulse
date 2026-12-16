@@ -35,7 +35,7 @@
     "severity": "OK"
   },
   {
-    "finding": "request w/o SNI didn't succeed",
+    "finding": "*.punjab.gov.in",
     "id": "cert_commonName_wo_SNI",
     "severity": "INFO"
   },
@@ -138,6 +138,11 @@
     "finding": "Ok via SAN (SNI mandatory)",
     "id": "cert_trust",
     "severity": "OK"
+  },
+  {
+    "finding": "trust is via wildcard",
+    "id": "cert_trust_wildcard",
+    "severity": "LOW"
   },
   {
     "finding": "yes (certificate extension)",
