@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Scan one host into results/<reversed labels>/*.json, small canonical files (no timestamps, sorted keys)
 set -uo pipefail
+export LC_ALL=C
 host=$1
 root=$(cd "$(dirname "$0")/.." && pwd)
 testssl=${TESTSSL:-$root/testssl/testssl.sh}
@@ -13,6 +14,10 @@ q() { dig +short +time=3 +tries=2 "@$dns" "$@" 2>/dev/null | grep -v "^;"; }  # 
 ips() { q "$1" "$host" | grep -E "$2" | sort -u | jq -Rn '[inputs]'; }
 txt() { q TXT "$1" | sed 's/" "//g' | tr -d '"' | grep -iE "$2" | sort -u | jq -Rn '[inputs]'; }
 
+st() { dig +time=3 +tries=2 "@$1" A "$host" 2>/dev/null | sed -n 's/.*status: \([A-Z]*\).*/\1/p'; }
+for r in "$dns" 8.8.8.8 9.9.9.9; do s=$(st "$r"); [[ $s =~ ^(NOERROR|NXDOMAIN)$ ]] && { dns=$r; break; }; done
+[[ $s =~ ^(NOERROR|NXDOMAIN)$ ]] || ! jq -e '.a + .aaaa | length > 0' "$out/dns.json" >/dev/null 2>&1 \
+  || { echo "$host DNS ${s:-timeout}, kept old results"; exit 3; }
 a=$(ips A '^[0-9.]+$')
 aaaa=$(ips AAAA ':')
 
@@ -24,14 +29,21 @@ probe() {
   jq -n --arg c "${code%% *}" --arg r "${code#* }" --argjson rc "$rc" \
     '{status: ($c|tonumber? // 0), curl_exit: $rc, redirect: (if ($r|test("^https?://")) then ($r|sub("[?#].*$";"")) else null end)}'
 }
-http4=null; http6=null
-[ "$a" != "[]" ] && http4=$(jq -n --argjson s "$(probe 4 https)" --argjson p "$(probe 4 http)" '{https:$s, http:$p}')
-[ "$aaaa" != "[]" ] && http6=$(jq -n --argjson s "$(probe 6 https)" --argjson p "$(probe 6 http)" '{https:$s, http:$p}')
+probes() {
+  http4=null; http6=null
+  [ "$a" != "[]" ] && http4=$(jq -n --argjson s "$(probe 4 https)" --argjson p "$(probe 4 http)" '{https:$s, http:$p}')
+  [ "$aaaa" != "[]" ] && http6=$(jq -n --argjson s "$(probe 6 https)" --argjson p "$(probe 6 http)" '{https:$s, http:$p}')
+  up=$(jq -n --argjson h "[$http4,$http6]" '[$h[] | .https.status? // 0] | max > 0')
+}
+was_up=$(jq '[.v4, .v6 | .https.status? // 0] | max > 0' "$out/http.json" 2>/dev/null || echo false)
+probes
+[ "$up" = false ] && [ "$was_up" = true ] && { sleep 15; probes; }
 
 group() {
   timeout 10 openssl s_client -connect "$host:443" -servername "$host" -tls1_3 -groups "$1" -brief </dev/null 2>&1 \
     | sed -n 's/^Negotiated TLS1.3 group: //p' | head -1
 }
+tls_failed() { jq -e 'length < 5 or any(.[]; .id == "scanProblem" and .severity == "FATAL")' "$tmp/t.json" >/dev/null 2>&1 || [ ! -s "$tmp/t.json" ]; }
 pqc=null
 # server_prefers_hybrid: the client ranks X25519 first and sends only its share; picking hybrid
 # anyway costs the server a HelloRetryRequest, so it reflects the server's own preference.
@@ -42,8 +54,10 @@ if [ "$a$aaaa" != "[][]" ]; then
       browser_offer: (if $browser == "" then null else $browser end),
       server_prefers_hybrid: ($pref == "X25519MLKEM768")}')
   fam=(-4); [ "$a" = "[]" ] && fam=(-6)
-  timeout 900 "$testssl" --jsonfile "$tmp/t.json" --quiet --color 0 --warnings off --ip one --sneaky \
-    --connect-timeout 10 --openssl-timeout 10 "${fam[@]}" -p -S -f -h -s "$host" >/dev/null 2>&1
+  tls() { rm -f "$tmp/t.json"; timeout "$1" "$testssl" --jsonfile "$tmp/t.json" --quiet --color 0 --warnings off --ip one --sneaky \
+    --connect-timeout 10 --openssl-timeout 10 "${fam[@]}" -p -S -f -h -s "$host" >/dev/null 2>&1; }
+  tls 900
+  tls_failed && [ "$up" = true ] && { sleep 30; tls 400; }
 fi
 [ -s "$tmp/t.json" ] || echo '[]' >"$tmp/t.json"
 
@@ -76,15 +90,20 @@ caa=$(q CAA "$dom" | grep -Ei '^[0-9]+[[:space:]]+(issue|issuewild|iodef)[[:spac
 dnssec=$(dig +time=3 +tries=2 +adflag "@$dns" A "$host" 2>/dev/null | grep -q 'flags:.* ad[ ;]' && echo true || echo false)
 
 mkdir -p "$out"
+keep_tls=false
+tls_failed && [ -s "$out/tls-protocols.json" ] && [ "$up" = true -o "$was_up" = true ] \
+  && [ "$(jq length "$out/tls-protocols.json")" -gt 0 ] && keep_tls=true
 w() { jq -S . >"$out/$1.tmp" && mv "$out/$1.tmp" "$out/$1"; }
 jq -n --argjson a "$a" --argjson aaaa "$aaaa" --argjson caa "$caa" --argjson dnssec "$dnssec" \
   '{a:$a, aaaa:$aaaa, caa:$caa, dnssec:$dnssec}' | w dns.json
 jq -n --argjson h4 "$http4" --argjson h6 "$http6" '{v4:$h4, v6:$h6}' | w http.json
-jq -n --argjson pqc "$pqc" '$pqc' | w pqc.json
+[ "$keep_tls" = true ] || jq -n --argjson pqc "$pqc" '$pqc' | w pqc.json
 jq -n --argjson email "$email" '$email' | w email.json
 jq -f "$root/scripts/canon.jq" "$tmp/t.json" >"$tmp/c.json"
 for part in protocols kex cert http other; do
-  jq --arg p "$part" -f "$root/scripts/part.jq" "$tmp/c.json" | w "tls-$part.json"
+  [ "$keep_tls" = true ] && continue
+  jq --arg p "$part" -f "$root/scripts/part.jq" "$tmp/c.json" \
+    | jq --slurpfile old <(cat "$out/tls-$part.json" 2>/dev/null) -f "$root/scripts/keep.jq" | w "tls-$part.json"
 done
 jq -rn --arg h "$host" --arg t "${SECONDS}s" --slurpfile d "$out/dns.json" --slurpfile w "$out/http.json" \
   --slurpfile p "$out/pqc.json" --slurpfile e "$out/email.json" --slurpfile c "$tmp/c.json" '

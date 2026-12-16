@@ -46,7 +46,7 @@ spread out. Losing the ledger only resets the order. Hosts that `gh-hosts.sh` fi
 GitHub vantage, IPv4-only and not behind a CDN go to a parallel `ubuntu-26.04` job instead, which
 keeps its ledger in the Actions cache. Each host gets:
 
-1. `dig` against 1.1.1.1 for A, AAAA, CAA, MX, TXT and DKIM selectors
+1. `dig` against 1.1.1.1 (then 8.8.8.8, 9.9.9.9 if it fails) for A, AAAA, CAA, MX, TXT and DKIM selectors
 2. `curl -4` and `curl -6` for `https://` and `http://`, without following redirects
 3. Four `openssl s_client -groups` probes (OpenSSL 3.5+)
 4. `testssl.sh -p -S -f -h` from the 3.3dev branch, pinned by commit in the workflows
@@ -62,6 +62,9 @@ uv run scripts/build_site.py               # render public/; site copy lives in 
 ```
 
 testssl.sh exits nonzero on most real scans; the scripts ignore the exit code and read the JSON.
+A failed scan does not wipe good results: a DNS timeout on every resolver keeps the host's old files,
+a failed testssl run keeps the old TLS files unless HTTPS was also down on the previous scan, and
+findings a flaky connection broke are replaced with the last good ones for one scan.
 
 ## Site
 
