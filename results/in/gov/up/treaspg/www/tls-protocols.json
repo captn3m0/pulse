@@ -1,22 +1,12 @@
 [
   {
-    "finding": "http/1.1",
+    "finding": "not offered",
     "id": "ALPN",
     "severity": "INFO"
   },
   {
-    "finding": "h2",
-    "id": "ALPN_HTTP2",
-    "severity": "OK"
-  },
-  {
     "finding": "not offered",
     "id": "NPN",
-    "severity": "INFO"
-  },
-  {
-    "finding": "not offered",
-    "id": "QUIC",
     "severity": "INFO"
   },
   {
@@ -55,14 +45,14 @@
     "severity": "INFO"
   },
   {
-    "finding": "'status request/#5' 'application layer protocol negotiation/#16' 'extended main secret/#23' 'renegotiation info/#65281'",
+    "finding": "(none)",
     "id": "TLS_extensions",
     "severity": "INFO"
   },
   {
-    "finding": "Extended main secret extension detected",
+    "finding": "No extended main secret extension, violates RFC 7627/9325 & may cause connection problems",
     "id": "TLS_misses_extension_23",
-    "severity": "INFO"
+    "severity": "MEDIUM"
   },
   {
     "finding": "no -- no lifetime advertised",
@@ -75,9 +65,9 @@
     "severity": "INFO"
   },
   {
-    "finding": "supported",
+    "finding": "check failed because of connect problem",
     "id": "sessionresumption_ID",
-    "severity": "INFO"
+    "severity": "WARN"
   },
   {
     "finding": "not supported",

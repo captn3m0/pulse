@@ -20,7 +20,7 @@
     "severity": "OK"
   },
   {
-    "finding": "200 OK ('/')",
+    "finding": "403 Forbidden ('/')",
     "id": "HTTP_status_code",
     "severity": "INFO"
   },
@@ -37,16 +37,6 @@
   {
     "finding": "volt-adc",
     "id": "banner_server",
-    "severity": "INFO"
-  },
-  {
-    "finding": "All (3) at '/' marked as HttpOnly",
-    "id": "cookie_httponly",
-    "severity": "OK"
-  },
-  {
-    "finding": "2/3 at '/' marked as secure",
-    "id": "cookie_secure",
     "severity": "INFO"
   },
   {

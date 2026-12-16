@@ -1,6 +1,12 @@
 {
   "dkim": [],
   "dmarc": [],
+  "dmarc_org": {
+    "domain": "nedfi.com",
+    "record": [
+      "v=DMARC1; p=quarantine; sp=reject; adkim=r; aspf=r; pct=100; fo=1; rua=mailto:dmarc-reports@nedfi.com,mailto:rua@dmarc.brevo.com;"
+    ]
+  },
   "domain": "databank.nedfi.com",
   "mta_sts": [],
   "mx": [

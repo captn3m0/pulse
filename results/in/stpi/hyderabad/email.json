@@ -1,6 +1,12 @@
 {
   "dkim": [],
   "dmarc": [],
+  "dmarc_org": {
+    "domain": "stpi.in",
+    "record": [
+      "v=DMARC1; p=quarantine; fo=1; rua=mailto:pmaster-wlist@stpi.in; ruf=mailto:pmaster-wlist@stpi.in"
+    ]
+  },
   "domain": "hyderabad.stpi.in",
   "mta_sts": [],
   "mx": [],

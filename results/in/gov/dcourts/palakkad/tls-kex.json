@@ -5,7 +5,7 @@
     "severity": "OK"
   },
   {
-    "finding": "secp224r1 prime256v1 secp384r1 secp521r1",
+    "finding": "secp224r1 prime256v1 secp384r1",
     "id": "FS_ECDHE_curves",
     "severity": "INFO"
   },
@@ -28,6 +28,46 @@
     "finding": "TLS_AES_256_GCM_SHA384 ECDHE-ECDSA-AES256-SHA384 TLS_AES_128_GCM_SHA256 ECDHE-ECDSA-AES128-SHA256",
     "id": "FS_ciphers",
     "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "cipherlist_3DES_IDEA",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "cipherlist_EXPORT",
+    "severity": "OK"
+  },
+  {
+    "finding": "not offered",
+    "id": "cipherlist_LOW",
+    "severity": "OK"
+  },
+  {
+    "finding": "not offered",
+    "id": "cipherlist_NULL",
+    "severity": "OK"
+  },
+  {
+    "finding": "offered",
+    "id": "cipherlist_OBSOLETED",
+    "severity": "LOW"
+  },
+  {
+    "finding": "offered",
+    "id": "cipherlist_STRONG_FS",
+    "severity": "OK"
+  },
+  {
+    "finding": "not offered",
+    "id": "cipherlist_STRONG_NOFS",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "cipherlist_aNULL",
+    "severity": "OK"
   },
   {
     "finding": "No 128 cipher limit bug",

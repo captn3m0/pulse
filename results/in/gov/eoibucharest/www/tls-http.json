@@ -1,6 +1,6 @@
 [
   {
-    "finding": "frame-ancestors 'none'; media-src 'none'; object-src 'none';",
+    "finding": "frame-ancestors 'self'; object-src 'none'; base-uri 'self'",
     "id": "Content-Security-Policy",
     "severity": "OK"
   },
@@ -30,12 +30,12 @@
     "severity": "INFO"
   },
   {
-    "finding": "fullscreen=(self)",
+    "finding": "geolocation=(), camera=(), microphone=()",
     "id": "Permissions-Policy",
     "severity": "OK"
   },
   {
-    "finding": "no-referrer",
+    "finding": "strict-origin-when-cross-origin",
     "id": "Referrer-Policy",
     "severity": "INFO"
   },
@@ -48,11 +48,6 @@
     "finding": "SAMEORIGIN",
     "id": "X-Frame-Options",
     "severity": "OK"
-  },
-  {
-    "finding": "1; mode=block",
-    "id": "X-XSS-Protection",
-    "severity": "INFO"
   },
   {
     "finding": "No application banner found",
@@ -68,15 +63,5 @@
     "finding": "Apache/2.4.7 (Ubuntu) PHP/5.5.9-1ubuntu4.21 OpenSSL/1.0.1f",
     "id": "banner_server",
     "severity": "INFO"
-  },
-  {
-    "finding": "All (1) at '/' marked as HttpOnly",
-    "id": "cookie_httponly",
-    "severity": "OK"
-  },
-  {
-    "finding": "All (1) at '/' marked as secure",
-    "id": "cookie_secure",
-    "severity": "OK"
   }
 ]

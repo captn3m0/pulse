@@ -1,6 +1,6 @@
 [
   {
-    "finding": "http/1.1",
+    "finding": "not offered",
     "id": "ALPN",
     "severity": "INFO"
   },
@@ -10,7 +10,12 @@
     "severity": "WARN"
   },
   {
-    "finding": "yes",
+    "finding": "not offered",
+    "id": "QUIC",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
     "id": "SSL_sessionID_support",
     "severity": "INFO"
   },
@@ -45,27 +50,27 @@
     "severity": "OK"
   },
   {
-    "finding": "'server name/#0' 'supported versions/#43' 'key share/#51'",
+    "finding": "'server name/#0' 'supported_groups/#10' 'supported versions/#43' 'key share/#51'",
     "id": "TLS_extensions",
     "severity": "INFO"
   },
   {
-    "finding": "valid for 300 seconds only (<daily)",
+    "finding": "no -- no lifetime advertised",
     "id": "TLS_session_ticket",
     "severity": "INFO"
   },
   {
-    "finding": "No early data",
+    "finding": "No early data: no session SSL ID",
     "id": "early_data",
     "severity": "OK"
   },
   {
-    "finding": "supported",
+    "finding": "No Session ID, no resumption",
     "id": "sessionresumption_ID",
     "severity": "INFO"
   },
   {
-    "finding": "supported",
+    "finding": "not supported",
     "id": "sessionresumption_ticket",
     "severity": "INFO"
   }
