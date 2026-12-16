@@ -1,6 +1,12 @@
 {
   "dkim": [],
   "dmarc": [],
+  "dmarc_org": {
+    "domain": "nrsc.gov.in",
+    "record": [
+      "v=DMARC1;p=reject;sp=quarantine"
+    ]
+  },
   "domain": "bhuvan.nrsc.gov.in",
   "mta_sts": [],
   "mx": [],

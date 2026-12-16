@@ -1,6 +1,6 @@
 [
   {
-    "finding": "public, max-age=21600",
+    "finding": "no-store, no-cache, must-revalidate",
     "id": "Cache-Control",
     "severity": "INFO"
   },
@@ -10,7 +10,7 @@
     "severity": "INFO"
   },
   {
-    "finding": "public",
+    "finding": "no-cache",
     "id": "Pragma",
     "severity": "INFO"
   },

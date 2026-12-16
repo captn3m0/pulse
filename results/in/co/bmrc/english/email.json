@@ -1,6 +1,12 @@
 {
   "dkim": [],
   "dmarc": [],
+  "dmarc_org": {
+    "domain": "bmrc.co.in",
+    "record": [
+      "v=DMARC1; p=quarantine; pct=100; fo=1; rua=mailto:1614-685-0725@asdmhw.com,mailto:dmarcnotify@renascentbs.co.in; ruf=mailto:1614-685-0725-f@asdmhw.com,mailto:dmarcnotify@renascentbs.co.in;"
+    ]
+  },
   "domain": "english.bmrc.co.in",
   "mta_sts": [],
   "mx": [],
