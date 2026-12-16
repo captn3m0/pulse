@@ -5,9 +5,14 @@
     "severity": "INFO"
   },
   {
-    "finding": "repeated TCP connect problems (connect timeout), giving up",
+    "finding": "none",
+    "id": "clientAuth",
+    "severity": "INFO"
+  },
+  {
+    "finding": "HTTP header was repeatedly zero.",
     "id": "scanProblem",
-    "severity": "FATAL"
+    "severity": "WARN"
   },
   {
     "finding": "HTTP",

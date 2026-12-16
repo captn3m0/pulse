@@ -1,7 +1,32 @@
 [
   {
-    "finding": "Can't connect to '117.239.70.79:443' Make sure a firewall is not between you and your scanning target!",
-    "id": "scanProblem",
-    "severity": "FATAL"
+    "finding": "https://it.tn.gov.in",
+    "id": "Access-Control-Allow-Origin",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Multiple Access-Control-Allow-Origin headers. Using first header: https://it.tn.gov.in",
+    "id": "Access-Control-Allow-Origin_multiple",
+    "severity": "MEDIUM"
+  },
+  {
+    "finding": "max-age=0, must-revalidate, no-cache, no-store, post-check=0, pre-check=0, private",
+    "id": "Cache-Control",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no resource record found",
+    "id": "DNS_HTTPS_rrecord",
+    "severity": "INFO"
+  },
+  {
+    "finding": "none",
+    "id": "clientAuth",
+    "severity": "INFO"
+  },
+  {
+    "finding": "HTTP",
+    "id": "service",
+    "severity": "INFO"
   }
 ]

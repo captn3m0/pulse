@@ -1,1 +1,42 @@
-[]
+[
+  {
+    "finding": "true",
+    "id": "Access-Control-Allow-Credentials",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Multiple Access-Control-Allow-Credentials headers. Using first header: true",
+    "id": "Access-Control-Allow-Credentials_multiple",
+    "severity": "MEDIUM"
+  },
+  {
+    "finding": "http://164.52.202.77:8081",
+    "id": "Access-Control-Allow-Origin",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Multiple Access-Control-Allow-Origin headers. Using first header: http://164.52.202.77:8081",
+    "id": "Access-Control-Allow-Origin_multiple",
+    "severity": "MEDIUM"
+  },
+  {
+    "finding": "must-revalidate, no-cache, private",
+    "id": "Cache-Control",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no resource record found",
+    "id": "DNS_HTTPS_rrecord",
+    "severity": "INFO"
+  },
+  {
+    "finding": "none",
+    "id": "clientAuth",
+    "severity": "INFO"
+  },
+  {
+    "finding": "HTTP",
+    "id": "service",
+    "severity": "INFO"
+  }
+]

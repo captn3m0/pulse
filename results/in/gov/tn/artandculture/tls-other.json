@@ -1,12 +1,32 @@
 [
   {
-    "finding": "repeated openssl s_client connect problem, doesn't make sense to continue",
-    "id": "scanProblem",
-    "severity": "FATAL"
+    "finding": "no-cache, private, no-store, must-revalidate",
+    "id": "Cache-Control",
+    "severity": "INFO"
   },
   {
-    "finding": "Couldn't determine service, skipping all HTTP checks",
+    "finding": "no resource record found",
+    "id": "DNS_HTTPS_rrecord",
+    "severity": "INFO"
+  },
+  {
+    "finding": "max-age=1000, enforce",
+    "id": "Expect-CT",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no-cache",
+    "id": "Pragma",
+    "severity": "INFO"
+  },
+  {
+    "finding": "none",
+    "id": "clientAuth",
+    "severity": "INFO"
+  },
+  {
+    "finding": "HTTP",
     "id": "service",
-    "severity": "DEBUG"
+    "severity": "INFO"
   }
 ]
