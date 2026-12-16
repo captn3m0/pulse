@@ -1,6 +1,12 @@
 {
   "dkim": [],
   "dmarc": [],
+  "dmarc_org": {
+    "domain": "dgt.gov.in",
+    "record": [
+      "v=DMARC1; p=quarantine; fo=1;rua=mailto:pmaster-wlist@dgt.gov.in;ruf=mailto:pmaster-wlist@dgt.gov.in"
+    ]
+  },
   "domain": "rdsdemaharashtra.dgt.gov.in",
   "mta_sts": [],
   "mx": [],

@@ -10,6 +10,11 @@
     "severity": "INFO"
   },
   {
+    "finding": "no",
+    "id": "SSL_sessionID_support",
+    "severity": "INFO"
+  },
+  {
     "finding": "not offered",
     "id": "SSLv2",
     "severity": "OK"
@@ -38,5 +43,35 @@
     "finding": "not offered",
     "id": "TLS1_3",
     "severity": "LOW"
+  },
+  {
+    "finding": "(none)",
+    "id": "TLS_extensions",
+    "severity": "INFO"
+  },
+  {
+    "finding": "No extended main secret extension, violates RFC 7627/9325 & may cause connection problems",
+    "id": "TLS_misses_extension_23",
+    "severity": "MEDIUM"
+  },
+  {
+    "finding": "no -- no lifetime advertised",
+    "id": "TLS_session_ticket",
+    "severity": "INFO"
+  },
+  {
+    "finding": "No early data: no session SSL ID",
+    "id": "early_data",
+    "severity": "OK"
+  },
+  {
+    "finding": "No Session ID, no resumption",
+    "id": "sessionresumption_ID",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not supported",
+    "id": "sessionresumption_ticket",
+    "severity": "INFO"
   }
 ]

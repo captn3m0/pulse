@@ -1,6 +1,12 @@
 {
   "dkim": [],
   "dmarc": [],
+  "dmarc_org": {
+    "domain": "cmti.res.in",
+    "record": [
+      "v=DMARC1; p=quarantine; fo=1; rua= mailto:pmaster-wlist@cmti.res.in; ruf= mailto:pmaster-wlist@cmti.res.in"
+    ]
+  },
   "domain": "drishti.cmti.res.in",
   "mta_sts": [],
   "mx": [],

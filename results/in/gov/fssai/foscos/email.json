@@ -1,6 +1,12 @@
 {
   "dkim": [],
   "dmarc": [],
+  "dmarc_org": {
+    "domain": "fssai.gov.in",
+    "record": [
+      "v=DMARC1; p=quarantine; fo=1; rua= mailto: pmaster-wlist@fssai.gov.in ; ruf= mailto: pmaster-wlist@fssai.gov.in "
+    ]
+  },
   "domain": "foscos.fssai.gov.in",
   "mta_sts": [],
   "mx": [],

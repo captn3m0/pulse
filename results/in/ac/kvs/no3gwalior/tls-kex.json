@@ -5,9 +5,9 @@
     "severity": "OK"
   },
   {
-    "finding": "secp224r1 prime256v1 secp384r1 secp521r1",
+    "finding": "prime256v1 secp384r1",
     "id": "FS_ECDHE_curves",
-    "severity": "INFO"
+    "severity": "OK"
   },
   {
     "finding": "No KEMs offered, no PQ safe key exchange",
@@ -50,14 +50,14 @@
     "severity": "OK"
   },
   {
-    "finding": "offered",
+    "finding": "not offered",
     "id": "cipherlist_OBSOLETED",
-    "severity": "LOW"
+    "severity": "INFO"
   },
   {
-    "finding": "offered",
+    "finding": "not offered",
     "id": "cipherlist_STRONG_FS",
-    "severity": "OK"
+    "severity": "MEDIUM"
   },
   {
     "finding": "not offered",

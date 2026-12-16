@@ -1,22 +1,7 @@
 [
   {
-    "finding": "no-cache",
-    "id": "Cache-Control",
-    "severity": "INFO"
-  },
-  {
-    "finding": ";; communications error to 1.1.1.1#53: timed out",
-    "id": "DNS_HTTPS_rrecord",
-    "severity": "OK"
-  },
-  {
-    "finding": "none",
-    "id": "clientAuth",
-    "severity": "INFO"
-  },
-  {
-    "finding": "HTTP",
-    "id": "service",
-    "severity": "INFO"
+    "finding": "repeated IPv6 connect problems when IPv6-only scan requested",
+    "id": "scanProblem",
+    "severity": "FATAL"
   }
 ]
