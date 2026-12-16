@@ -10,6 +10,11 @@
     "severity": "INFO"
   },
   {
+    "finding": "not offered",
+    "id": "QUIC",
+    "severity": "INFO"
+  },
+  {
     "finding": "yes",
     "id": "SSL_sessionID_support",
     "severity": "INFO"
@@ -35,17 +40,17 @@
     "severity": "INFO"
   },
   {
-    "finding": "not offered",
+    "finding": "offered",
     "id": "TLS1_2",
-    "severity": "MEDIUM"
+    "severity": "OK"
   },
   {
-    "finding": "not offered",
+    "finding": "offered with final",
     "id": "TLS1_3",
-    "severity": "LOW"
+    "severity": "OK"
   },
   {
-    "finding": "'server name/#0' 'max fragment length/#1' 'EC point formats/#11' 'application layer protocol negotiation/#16' 'extended main secret/#23' 'renegotiation info/#65281'",
+    "finding": "'server name/#0' 'max fragment length/#1' 'supported_groups/#10' 'EC point formats/#11' 'application layer protocol negotiation/#16' 'extended main secret/#23' 'supported versions/#43' 'key share/#51' 'renegotiation info/#65281'",
     "id": "TLS_extensions",
     "severity": "INFO"
   },
@@ -60,9 +65,9 @@
     "severity": "INFO"
   },
   {
-    "finding": "No TLS 1.3 offered",
+    "finding": "No early data",
     "id": "early_data",
-    "severity": "INFO"
+    "severity": "OK"
   },
   {
     "finding": "supported",

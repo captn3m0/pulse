@@ -1,37 +1,7 @@
 [
   {
-    "finding": "unsafe-none; report-to='default', unsafe-none; report-to='default'",
-    "id": "Cross-Origin-Embedder-Policy",
-    "severity": "INFO"
-  },
-  {
-    "finding": "same-origin; report-to='default', same-origin; report-to='default'",
-    "id": "Cross-Origin-Opener-Policy",
-    "severity": "INFO"
-  },
-  {
-    "finding": "cross-origin, cross-origin",
-    "id": "Cross-Origin-Resource-Policy",
-    "severity": "INFO"
-  },
-  {
-    "finding": "no resource record found",
-    "id": "DNS_HTTPS_rrecord",
-    "severity": "INFO"
-  },
-  {
-    "finding": "max-age=7776000, enforce",
-    "id": "Expect-CT",
-    "severity": "INFO"
-  },
-  {
-    "finding": "none",
-    "id": "clientAuth",
-    "severity": "INFO"
-  },
-  {
-    "finding": "HTTP",
-    "id": "service",
-    "severity": "INFO"
+    "finding": "Can't connect to '164.100.62.131:443' Make sure a firewall is not between you and your scanning target!",
+    "id": "scanProblem",
+    "severity": "FATAL"
   }
 ]

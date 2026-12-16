@@ -1,6 +1,8 @@
 {
   "dkim": [],
-  "dmarc": [],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; fo=1; rua=mailto:pmaster-wlist@cdri.res.in; ruf=mailto:pmaster-wlist@cdri.res.in"
+  ],
   "domain": "cdri.res.in",
   "mta_sts": [],
   "mx": [
