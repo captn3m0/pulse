@@ -1,12 +1,187 @@
 [
   {
+    "finding": "not checked IP address scan, no domain to query",
+    "id": "DNS_CAArecord",
+    "severity": "INFO"
+  },
+  {
+    "finding": "offered",
+    "id": "OCSP_stapling",
+    "severity": "OK"
+  },
+  {
+    "finding": "-----BEGIN CERTIFICATE----- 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 -----END CERTIFICATE-----",
+    "id": "cert",
+    "severity": "INFO"
+  },
+  {
+    "finding": "SSL2BUY EMEA RSA Domain Validation Secure Server CA (SSL2BUY EMEA LLC from AE)",
+    "id": "cert_caIssuers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "cert_certificatePolicies_EV",
+    "severity": "INFO"
+  },
+  {
+    "finding": "passed.",
+    "id": "cert_chain_of_trust",
+    "severity": "OK"
+  },
+  {
+    "finding": "www.mumbaicustomszone1.gov.in",
+    "id": "cert_commonName",
+    "severity": "OK"
+  },
+  {
+    "finding": "www.mumbaicustomszone1.gov.in",
+    "id": "cert_commonName_wo_SNI",
+    "severity": "INFO"
+  },
+  {
     "finding": "N/A",
     "id": "cert_compression",
     "severity": "INFO"
   },
   {
-    "finding": "0",
+    "finding": "--",
+    "id": "cert_crlDistributionPoints",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not present",
+    "id": "cert_eTLS",
+    "severity": "INFO"
+  },
+  {
+    "finding": "TLS Web Server Authentication",
+    "id": "cert_extKeyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "certificate has no extended life time according to browser forum",
+    "id": "cert_extlifeSpan",
+    "severity": "OK"
+  },
+  {
+    "finding": "584C3D7ED14623F364883B1B5637930E94D8E7E8",
+    "id": "cert_fingerprintSHA1",
+    "severity": "INFO"
+  },
+  {
+    "finding": "F5E1E15EA9698CA26CD3E67ACE67B2EC864199FE63438B92BC1D44DD16A4CB5C",
+    "id": "cert_fingerprintSHA256",
+    "severity": "INFO"
+  },
+  {
+    "finding": "RSA 2048 bits (exponent is 65537)",
+    "id": "cert_keySize",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Digital Signature, Key Encipherment",
+    "id": "cert_keyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_mustStapleExtension",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2027-02-20 23:59",
+    "id": "cert_notAfter",
+    "severity": "OK"
+  },
+  {
+    "finding": "2026-01-21 00:00",
+    "id": "cert_notBefore",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1",
     "id": "cert_numbers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not revoked",
+    "id": "cert_ocspRevoked",
+    "severity": "OK"
+  },
+  {
+    "finding": "http://ocsp.sectigo.com",
+    "id": "cert_ocspURL",
+    "severity": "INFO"
+  },
+  {
+    "finding": "405854FC1399384A9172C13FB7F06196",
+    "id": "cert_serialNumber",
+    "severity": "INFO"
+  },
+  {
+    "finding": "16",
+    "id": "cert_serialNumberLen",
+    "severity": "INFO"
+  },
+  {
+    "finding": "SHA256 with RSA",
+    "id": "cert_signatureAlgorithm",
+    "severity": "OK"
+  },
+  {
+    "finding": "www.mumbaicustomszone1.gov.in mumbaicustomszone1.gov.in",
+    "id": "cert_subjectAltName",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Ok via SAN and CN (same w/o SNI)",
+    "id": "cert_trust",
+    "severity": "OK"
+  },
+  {
+    "finding": "yes (certificate extension)",
+    "id": "certificate_transparency",
+    "severity": "OK"
+  },
+  {
+    "finding": "2",
+    "id": "certs_countServer",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "certs_list_ordering_problem",
+    "severity": "INFO"
+  },
+  {
+    "finding": "-----BEGIN CERTIFICATE----- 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 -----END CERTIFICATE-----",
+    "id": "intermediate_cert <#1>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "intermediate certificate(s) is/are ok",
+    "id": "intermediate_cert_badOCSP",
+    "severity": "OK"
+  },
+  {
+    "finding": "SSL2BUY EMEA RSA Domain Validation Secure Server CA <-- Sectigo Public Server Authentication Root R46",
+    "id": "intermediate_cert_chain <#1>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "58F0F756758E93FB0B6B17A36A3850475D68BC0D6C99CBE22A1B18351C89FF1F",
+    "id": "intermediate_cert_fingerprintSHA256 <#1>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2034-07-30 23:59",
+    "id": "intermediate_cert_notAfter <#1>",
+    "severity": "OK"
+  },
+  {
+    "finding": "2024-07-31 00:00",
+    "id": "intermediate_cert_notBefore <#1>",
     "severity": "INFO"
   }
 ]

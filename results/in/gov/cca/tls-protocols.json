@@ -45,9 +45,9 @@
     "severity": "OK"
   },
   {
-    "finding": "connection failed rather than downgrading to TLSv1.2",
+    "finding": "not offered + downgraded to weaker protocol",
     "id": "TLS1_3",
-    "severity": "CRITICAL"
+    "severity": "INFO"
   },
   {
     "finding": "'server name/#0' 'EC point formats/#11' 'heartbeat/#15' 'renegotiation info/#65281'",

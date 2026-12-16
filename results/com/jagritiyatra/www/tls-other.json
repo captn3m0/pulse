@@ -1,13 +1,23 @@
 [
   {
+    "finding": "*",
+    "id": "Access-Control-Allow-Origin",
+    "severity": "INFO"
+  },
+  {
+    "finding": "public, max-age=0, must-revalidate",
+    "id": "Cache-Control",
+    "severity": "INFO"
+  },
+  {
     "finding": "e4a3df4046ed1626.vercel-dns-017.com.",
     "id": "DNS_HTTPS_rrecord",
     "severity": "OK"
   },
   {
-    "finding": "repeated TCP connect problems (connect timeout), giving up",
-    "id": "scanProblem",
-    "severity": "FATAL"
+    "finding": "none",
+    "id": "clientAuth",
+    "severity": "INFO"
   },
   {
     "finding": "HTTP",
