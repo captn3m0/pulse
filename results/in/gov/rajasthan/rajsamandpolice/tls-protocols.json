@@ -5,9 +5,14 @@
     "severity": "INFO"
   },
   {
-    "finding": "not possible for TLS 1.3-only hosts",
+    "finding": "not offered",
     "id": "NPN",
-    "severity": "WARN"
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "QUIC",
+    "severity": "INFO"
   },
   {
     "finding": "yes",
@@ -35,9 +40,9 @@
     "severity": "INFO"
   },
   {
-    "finding": "not offered",
+    "finding": "offered",
     "id": "TLS1_2",
-    "severity": "INFO"
+    "severity": "OK"
   },
   {
     "finding": "offered with final",
@@ -45,32 +50,32 @@
     "severity": "OK"
   },
   {
-    "finding": "'server name/#0' 'max fragment length/#1' 'application layer protocol negotiation/#16' 'encrypt-then-mac/#22' 'extended main secret/#23' 'session ticket/#35' 'renegotiation info/#65281'",
+    "finding": "'server name/#0' 'max fragment length/#1' 'EC point formats/#11' 'application layer protocol negotiation/#16' 'encrypt-then-mac/#22' 'extended main secret/#23' 'session ticket/#35' 'supported versions/#43' 'key share/#51' 'renegotiation info/#65281'",
     "id": "TLS_extensions",
     "severity": "INFO"
   },
   {
-    "finding": "Misconfiguration: Extended main secret extension detected for TLS 1.3-only",
+    "finding": "Extended main secret extension detected",
     "id": "TLS_misses_extension_23",
-    "severity": "LOW"
+    "severity": "INFO"
   },
   {
-    "finding": "no -- no lifetime advertised",
+    "finding": "valid for 86400 seconds only (<daily)",
     "id": "TLS_session_ticket",
     "severity": "INFO"
   },
   {
-    "finding": "check failed (no session data)",
+    "finding": "No early data",
     "id": "early_data",
-    "severity": "WARN"
+    "severity": "OK"
   },
   {
-    "finding": "check failed because of connect problem",
+    "finding": "supported",
     "id": "sessionresumption_ID",
-    "severity": "WARN"
+    "severity": "INFO"
   },
   {
-    "finding": "not supported",
+    "finding": "supported",
     "id": "sessionresumption_ticket",
     "severity": "INFO"
   }
