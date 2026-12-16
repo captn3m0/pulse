@@ -20,38 +20,8 @@
     "severity": "OK"
   },
   {
-    "finding": "200 OK ('/')",
+    "finding": "403 Forbidden ('/')",
     "id": "HTTP_status_code",
-    "severity": "INFO"
-  },
-  {
-    "finding": "camera=(), microphone=(), geolocation=(), fullscreen=(self)",
-    "id": "Permissions-Policy",
-    "severity": "OK"
-  },
-  {
-    "finding": "no-referrer-when-downgrade",
-    "id": "Referrer-Policy",
-    "severity": "INFO"
-  },
-  {
-    "finding": "nosniff",
-    "id": "X-Content-Type-Options",
-    "severity": "OK"
-  },
-  {
-    "finding": "SAMEORIGIN",
-    "id": "X-Frame-Options",
-    "severity": "OK"
-  },
-  {
-    "finding": "Multiple X-Frame-Options headers. Using first header: SAMEORIGIN",
-    "id": "X-Frame-Options_multiple",
-    "severity": "MEDIUM"
-  },
-  {
-    "finding": "1; mode=block",
-    "id": "X-XSS-Protection",
     "severity": "INFO"
   },
   {
@@ -70,13 +40,8 @@
     "severity": "INFO"
   },
   {
-    "finding": "All (2) at '/' marked as HttpOnly",
-    "id": "cookie_httponly",
-    "severity": "OK"
-  },
-  {
-    "finding": "1/2 at '/' marked as secure",
-    "id": "cookie_secure",
-    "severity": "INFO"
+    "finding": "--",
+    "id": "security_headers",
+    "severity": "MEDIUM"
   }
 ]

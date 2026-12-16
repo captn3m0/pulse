@@ -1,18 +1,28 @@
 [
   {
+    "finding": "must-revalidate, no-store, nocache, post-check=0, pre-check=0, private",
+    "id": "Cache-Control",
+    "severity": "INFO"
+  },
+  {
     "finding": "no resource record found",
     "id": "DNS_HTTPS_rrecord",
     "severity": "INFO"
   },
   {
-    "finding": "Sockets didn't work. Testing NODE:443 only succeeded using timeout --preserve-status 10 /usr/bin/openssl.",
-    "id": "optimal_proto",
-    "severity": "WARN"
+    "finding": "no-cache",
+    "id": "Pragma",
+    "severity": "INFO"
   },
   {
-    "finding": "repeated TCP connect problems (connect timeout), giving up",
-    "id": "scanProblem",
-    "severity": "FATAL"
+    "finding": "h2",
+    "id": "Upgrade",
+    "severity": "INFO"
+  },
+  {
+    "finding": "none",
+    "id": "clientAuth",
+    "severity": "INFO"
   },
   {
     "finding": "HTTP",

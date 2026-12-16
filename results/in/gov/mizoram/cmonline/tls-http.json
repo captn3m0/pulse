@@ -10,7 +10,7 @@
     "severity": "LOW"
   },
   {
-    "finding": "200 OK ('/')",
+    "finding": "403 Forbidden ('/')",
     "id": "HTTP_status_code",
     "severity": "INFO"
   },
@@ -25,18 +25,13 @@
     "severity": "INFO"
   },
   {
-    "finding": "nginx",
+    "finding": "No Server banner line in header, interesting!",
     "id": "banner_server",
     "severity": "INFO"
   },
   {
-    "finding": "0/2 at '/' marked as HttpOnly",
-    "id": "cookie_httponly",
-    "severity": "INFO"
-  },
-  {
-    "finding": "0/2 at '/' marked as secure",
-    "id": "cookie_secure",
-    "severity": "INFO"
+    "finding": "--",
+    "id": "security_headers",
+    "severity": "MEDIUM"
   }
 ]

@@ -1,18 +1,13 @@
 [
   {
-    "finding": "private, no-store, max-age=0",
-    "id": "Cache-Control",
-    "severity": "INFO"
-  },
-  {
     "finding": "e4a3df4046ed1626.vercel-dns-017.com.",
     "id": "DNS_HTTPS_rrecord",
     "severity": "OK"
   },
   {
-    "finding": "none",
-    "id": "clientAuth",
-    "severity": "INFO"
+    "finding": "repeated TCP connect problems (connect timeout), giving up",
+    "id": "scanProblem",
+    "severity": "FATAL"
   },
   {
     "finding": "HTTP",

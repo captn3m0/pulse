@@ -5,14 +5,9 @@
     "severity": "INFO"
   },
   {
-    "finding": "enforce, max-age=300, report-uri='E:/aeoindiapplication'",
-    "id": "Expect-CT",
-    "severity": "INFO"
-  },
-  {
-    "finding": "none",
-    "id": "clientAuth",
-    "severity": "INFO"
+    "finding": "repeated TCP connect problems (connect timeout), giving up",
+    "id": "scanProblem",
+    "severity": "FATAL"
   },
   {
     "finding": "HTTP",
