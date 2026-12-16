@@ -1,9 +1,30 @@
 {
-  "dkim": [],
-  "dmarc": [],
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "google",
+      "type": "rsa"
+    },
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "k2",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; rua=mailto:dmarc@daiict.ac.in; ruf=mailto:dmarc@daiict.ac.in; sp=quarantine"
+  ],
   "domain": "daiict.ac.in",
   "mta_sts": [],
-  "mx": [],
+  "mx": [
+    "alt1.aspmx.l.google.com",
+    "alt2.aspmx.l.google.com",
+    "alt3.aspmx.l.google.com",
+    "alt4.aspmx.l.google.com",
+    "aspmx.l.google.com"
+  ],
   "spf": [
     "v=spf1 a:mx2.daiict.ac.in a:mx3.daiict.ac.in include:_spf.mailhostbox.com include:_spf.google.com ~all "
   ],

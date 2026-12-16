@@ -10,9 +10,9 @@
     "severity": "INFO"
   },
   {
-    "finding": "only for this domain",
+    "finding": "includes subdomains",
     "id": "HSTS_subdomains",
-    "severity": "INFO"
+    "severity": "OK"
   },
   {
     "finding": "365 days (=31536000 seconds) > 15552000 seconds",
@@ -30,7 +30,22 @@
     "severity": "INFO"
   },
   {
-    "finding": "x-aspnet-version: 4.0.30319, x-powered-by: ASP.NET",
+    "finding": "strict-origin-when-cross-origin",
+    "id": "Referrer-Policy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "nosniff",
+    "id": "X-Content-Type-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "SAMEORIGIN",
+    "id": "X-Frame-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "x-aspnet-version: 4.0.30319",
     "id": "banner_application",
     "severity": "INFO"
   },

@@ -1,13 +1,8 @@
 [
   {
-    "finding": "http/1.1",
+    "finding": "not offered",
     "id": "ALPN",
     "severity": "INFO"
-  },
-  {
-    "finding": "h2",
-    "id": "ALPN_HTTP2",
-    "severity": "OK"
   },
   {
     "finding": "not offered",
@@ -55,7 +50,7 @@
     "severity": "OK"
   },
   {
-    "finding": "'server name/#0' 'max fragment length/#1' 'EC point formats/#11' 'application layer protocol negotiation/#16' 'encrypt-then-mac/#22' 'extended main secret/#23' 'supported versions/#43' 'key share/#51' 'renegotiation info/#65281'",
+    "finding": "'server name/#0' 'max fragment length/#1' 'EC point formats/#11' 'application layer protocol negotiation/#16' 'extended main secret/#23' 'renegotiation info/#65281'",
     "id": "TLS_extensions",
     "severity": "INFO"
   },
@@ -65,22 +60,22 @@
     "severity": "INFO"
   },
   {
-    "finding": "valid for 3600 seconds only (<daily)",
+    "finding": "no -- no lifetime advertised",
     "id": "TLS_session_ticket",
     "severity": "INFO"
   },
   {
-    "finding": "No early data",
+    "finding": "check failed (no session data)",
     "id": "early_data",
-    "severity": "OK"
+    "severity": "WARN"
   },
   {
-    "finding": "supported",
+    "finding": "check failed because of connect problem",
     "id": "sessionresumption_ID",
-    "severity": "INFO"
+    "severity": "WARN"
   },
   {
-    "finding": "supported",
+    "finding": "not supported",
     "id": "sessionresumption_ticket",
     "severity": "INFO"
   }
