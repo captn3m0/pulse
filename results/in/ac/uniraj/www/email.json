@@ -5,7 +5,11 @@
   ],
   "domain": "uniraj.ac.in",
   "mta_sts": [],
-  "mx": [],
-  "spf": [],
+  "mx": [
+    "daak.uniraj.ac.in"
+  ],
+  "spf": [
+    "v=spf1 a mx ip4:14.139.56.102 include:_spf.google.com -all"
+  ],
   "tls_rpt": []
 }
