@@ -1,6 +1,6 @@
 [
   {
-    "finding": "http/1.1",
+    "finding": "not offered",
     "id": "ALPN",
     "severity": "INFO"
   },
@@ -45,12 +45,12 @@
     "severity": "OK"
   },
   {
-    "finding": "offered with final",
+    "finding": "unexpected results",
     "id": "TLS1_3",
-    "severity": "OK"
+    "severity": "WARN"
   },
   {
-    "finding": "'server name/#0' 'max fragment length/#1' 'supported_groups/#10' 'EC point formats/#11' 'application layer protocol negotiation/#16' 'encrypt-then-mac/#22' 'extended main secret/#23' 'supported versions/#43' 'key share/#51' 'renegotiation info/#65281'",
+    "finding": "'server name/#0' 'max fragment length/#1' 'EC point formats/#11' 'application layer protocol negotiation/#16' 'extended main secret/#23' 'renegotiation info/#65281'",
     "id": "TLS_extensions",
     "severity": "INFO"
   },
@@ -63,11 +63,6 @@
     "finding": "no -- no lifetime advertised",
     "id": "TLS_session_ticket",
     "severity": "INFO"
-  },
-  {
-    "finding": "No early data",
-    "id": "early_data",
-    "severity": "OK"
   },
   {
     "finding": "supported",

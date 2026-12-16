@@ -1,10 +1,5 @@
 [
   {
-    "finding": "max-age=3, must-revalidate",
-    "id": "Cache-Control",
-    "severity": "INFO"
-  },
-  {
     "finding": "s372da7fd6d1302c0a159f6436d01e9eb0.s3waas.gov.in.",
     "id": "DNS_HTTPS_rrecord",
     "severity": "OK"
@@ -13,6 +8,11 @@
     "finding": "none",
     "id": "clientAuth",
     "severity": "INFO"
+  },
+  {
+    "finding": "HTTP header was repeatedly zero due to missing X25519/X448 curves.",
+    "id": "scanProblem",
+    "severity": "WARN"
   },
   {
     "finding": "HTTP",

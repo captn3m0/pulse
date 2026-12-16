@@ -1,5 +1,10 @@
 [
   {
+    "finding": "ffdhe2048 ffdhe3072 ffdhe4096",
+    "id": "DH_groups",
+    "severity": "OK"
+  },
+  {
     "finding": "offered",
     "id": "FS",
     "severity": "OK"
@@ -13,6 +18,11 @@
     "finding": "No KEMs offered, no PQ safe key exchange",
     "id": "FS_KEMs",
     "severity": "MEDIUM"
+  },
+  {
+    "finding": "RSA-PSS-RSAE+SHA512 RSA-PSS-RSAE+SHA384 RSA-PSS-RSAE+SHA256 RSA+SHA512 RSA+SHA384 RSA+SHA256 RSA+SHA224 RSA+SHA1",
+    "id": "FS_TLS12_sig_algs",
+    "severity": "LOW"
   },
   {
     "finding": "ECDHE-RSA-AES256-GCM-SHA384 DHE-RSA-AES256-GCM-SHA384 ECDHE-RSA-AES128-GCM-SHA256 DHE-RSA-AES128-GCM-SHA256",

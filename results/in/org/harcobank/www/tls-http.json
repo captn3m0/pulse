@@ -1,5 +1,10 @@
 [
   {
+    "finding": "upgrade-insecure-requests;",
+    "id": "Content-Security-Policy",
+    "severity": "OK"
+  },
+  {
     "finding": "No support for HTTP Public Key Pinning",
     "id": "HPKP",
     "severity": "INFO"
@@ -10,12 +15,22 @@
     "severity": "LOW"
   },
   {
-    "finding": "200 OK ('/')",
+    "finding": "403 Forbidden ('/')",
     "id": "HTTP_status_code",
     "severity": "INFO"
   },
   {
-    "finding": "X-Powered-By: PHP/8.5.13",
+    "finding": "nosniff",
+    "id": "X-Content-Type-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "SAMEORIGIN",
+    "id": "X-Frame-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "No application banner found",
     "id": "banner_application",
     "severity": "INFO"
   },
@@ -25,7 +40,7 @@
     "severity": "INFO"
   },
   {
-    "finding": "Apache",
+    "finding": "Sucuri/Cloudproxy",
     "id": "banner_server",
     "severity": "INFO"
   }
