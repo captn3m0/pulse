@@ -15,9 +15,9 @@
     "severity": "LOW"
   },
   {
-    "finding": "Unexpected 502 Bad Gateway @ '/'",
+    "finding": "200 OK ('/')",
     "id": "HTTP_status_code",
-    "severity": "WARN"
+    "severity": "INFO"
   },
   {
     "finding": "no-store, no-cache, must-revalidate, max-age=0",
@@ -45,7 +45,7 @@
     "severity": "INFO"
   },
   {
-    "finding": "X-Powered-By: ARR/3.0, X-Powered-By: Secure",
+    "finding": "X-Powered-By: PHP/8.5.12, X-Powered-By: ARR/3.0, X-Powered-By: Secure",
     "id": "banner_application",
     "severity": "INFO"
   },

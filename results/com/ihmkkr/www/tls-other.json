@@ -1,7 +1,22 @@
 [
   {
-    "finding": "Can't connect to '162.241.85.89:443' Make sure a firewall is not between you and your scanning target!",
-    "id": "scanProblem",
-    "severity": "FATAL"
+    "finding": "max-age=7200",
+    "id": "Cache-Control",
+    "severity": "INFO"
+  },
+  {
+    "finding": "ihmkkr.com.",
+    "id": "DNS_HTTPS_rrecord",
+    "severity": "OK"
+  },
+  {
+    "finding": "none",
+    "id": "clientAuth",
+    "severity": "INFO"
+  },
+  {
+    "finding": "HTTP",
+    "id": "service",
+    "severity": "INFO"
   }
 ]

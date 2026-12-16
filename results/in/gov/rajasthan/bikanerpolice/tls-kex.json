@@ -20,12 +20,12 @@
     "severity": "MEDIUM"
   },
   {
-    "finding": "RSA-PSS-RSAE+SHA256 RSA-PSS-RSAE+SHA384 RSA-PSS-RSAE+SHA512 RSA+SHA256 RSA+SHA384 RSA+SHA512 RSA+SHA224",
+    "finding": "",
     "id": "FS_TLS12_sig_algs",
-    "severity": "INFO"
+    "severity": "CRITICAL"
   },
   {
-    "finding": "RSA-PSS-RSAE+SHA256 RSA-PSS-RSAE+SHA384 RSA-PSS-RSAE+SHA512",
+    "finding": "RSA-PSS-RSAE+SHA256",
     "id": "FS_TLS13_sig_algs",
     "severity": "INFO"
   },
@@ -55,9 +55,9 @@
     "severity": "OK"
   },
   {
-    "finding": "offered",
+    "finding": "not offered",
     "id": "cipherlist_OBSOLETED",
-    "severity": "LOW"
+    "severity": "INFO"
   },
   {
     "finding": "offered",
@@ -65,9 +65,9 @@
     "severity": "OK"
   },
   {
-    "finding": "offered",
+    "finding": "not offered",
     "id": "cipherlist_STRONG_NOFS",
-    "severity": "OK"
+    "severity": "INFO"
   },
   {
     "finding": "not offered",

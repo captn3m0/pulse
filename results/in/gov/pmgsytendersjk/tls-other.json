@@ -1,13 +1,8 @@
 [
   {
-    "finding": "none",
-    "id": "clientAuth",
-    "severity": "INFO"
-  },
-  {
-    "finding": "Client problem: No server certificate could be retrieved. Thus we can't continue with 'server defaults'.",
+    "finding": "repeated TCP connect problems (connect timeout), giving up",
     "id": "scanProblem",
-    "severity": "WARN"
+    "severity": "FATAL"
   },
   {
     "finding": "Couldn't determine service, skipping all HTTP checks",
