@@ -50,12 +50,12 @@
     "severity": "OK"
   },
   {
-    "finding": "not offered + downgraded to weaker protocol",
+    "finding": "offered with final",
     "id": "TLS1_3",
-    "severity": "INFO"
+    "severity": "OK"
   },
   {
-    "finding": "'server name/#0' 'EC point formats/#11' 'application layer protocol negotiation/#16' 'extended main secret/#23' 'session ticket/#35' 'next protocol/#13172' 'renegotiation info/#65281'",
+    "finding": "'server name/#0' 'EC point formats/#11' 'application layer protocol negotiation/#16' 'extended main secret/#23' 'session ticket/#35' 'supported versions/#43' 'key share/#51' 'next protocol/#13172' 'renegotiation info/#65281'",
     "id": "TLS_extensions",
     "severity": "INFO"
   },
@@ -65,14 +65,14 @@
     "severity": "INFO"
   },
   {
-    "finding": "valid for 67745 seconds only (<daily)",
+    "finding": "valid for 61681 seconds only (<daily)",
     "id": "TLS_session_ticket",
     "severity": "INFO"
   },
   {
-    "finding": "No TLS 1.3 offered",
+    "finding": "No early data",
     "id": "early_data",
-    "severity": "INFO"
+    "severity": "OK"
   },
   {
     "finding": "supported",

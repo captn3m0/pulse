@@ -1,17 +1,27 @@
 [
   {
+    "finding": "no resource record found",
+    "id": "DNS_HTTPS_rrecord",
+    "severity": "INFO"
+  },
+  {
     "finding": "none",
     "id": "clientAuth",
     "severity": "INFO"
   },
   {
-    "finding": "Client problem: No server certificate could be retrieved. Thus we can't continue with 'server defaults'.",
+    "finding": "Client problem, shouldn't happen: Host certificate found but we can't continue with 'server defaults'.",
     "id": "scanProblem",
     "severity": "WARN"
   },
   {
-    "finding": "Couldn't determine service, skipping all HTTP checks",
+    "finding": "HTTP header was repeatedly zero.",
+    "id": "scanProblem",
+    "severity": "WARN"
+  },
+  {
+    "finding": "HTTP",
     "id": "service",
-    "severity": "DEBUG"
+    "severity": "INFO"
   }
 ]
