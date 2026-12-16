@@ -1,28 +1,8 @@
 [
   {
-    "finding": "RFC3526/Oakley Group 14",
-    "id": "DH_groups",
-    "severity": "OK"
-  },
-  {
     "finding": "offered",
     "id": "FS",
     "severity": "OK"
-  },
-  {
-    "finding": "secp256k1 prime256v1 secp384r1 secp521r1",
-    "id": "FS_ECDHE_curves",
-    "severity": "OK"
-  },
-  {
-    "finding": "No KEMs offered, no PQ safe key exchange",
-    "id": "FS_KEMs",
-    "severity": "MEDIUM"
-  },
-  {
-    "finding": "RSA+SHA512 RSA+SHA384 RSA+SHA256 RSA+SHA224 RSA+SHA1",
-    "id": "FS_TLS12_sig_algs",
-    "severity": "LOW"
   },
   {
     "finding": "ECDHE-RSA-AES256-GCM-SHA384 DHE-RSA-AES256-GCM-SHA384 ECDHE-RSA-AES128-GCM-SHA256 DHE-RSA-AES128-GCM-SHA256",
