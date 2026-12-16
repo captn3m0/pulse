@@ -1,1 +1,37 @@
-[]
+[
+  {
+    "finding": "No support for HTTP Public Key Pinning",
+    "id": "HPKP",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "HSTS",
+    "severity": "LOW"
+  },
+  {
+    "finding": "200 OK ('/')",
+    "id": "HTTP_status_code",
+    "severity": "INFO"
+  },
+  {
+    "finding": "X-Powered-By: PHP/8.3.8",
+    "id": "banner_application",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "banner_reverseproxy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Apache/2.4.6 (Red Hat Enterprise Linux) OpenSSL/1.0.2k-fips mod_auth_gssapi/1.5.1 mod_wsgi/3.4 Python/2.7.5 PHP/8.3.8",
+    "id": "banner_server",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "security_headers",
+    "severity": "MEDIUM"
+  }
+]
