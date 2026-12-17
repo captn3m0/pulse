@@ -104,7 +104,7 @@ jq -f "$root/scripts/canon.jq" "$tmp/t.json" >"$tmp/c.json"
 for part in protocols kex cert http other; do
   [ "$keep_tls" = true ] && continue
   jq --arg p "$part" -f "$root/scripts/part.jq" "$tmp/c.json" \
-    | jq --slurpfile old <(cat "$out/tls-$part.json" 2>/dev/null) --slurpfile was <(cat "$out"/tls-*.json 2>/dev/null) \
+    | jq --arg p "$part" --slurpfile old <(cat "$out/tls-$part.json" 2>/dev/null) --slurpfile was <(cat "$out"/tls-*.json 2>/dev/null) \
       --slurpfile now "$tmp/c.json" -f "$root/scripts/keep.jq" | w "tls-$part.json"
 done
 jq -rn --arg h "$host" --arg t "${SECONDS}s" --slurpfile d "$out/dns.json" --slurpfile w "$out/http.json" \
