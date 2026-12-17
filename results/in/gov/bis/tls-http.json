@@ -1,1 +1,92 @@
-[]
+[
+  {
+    "finding": "default-src 'self' www.bis.gov.in; script-src https://www.bis.gov.in/ https://platform.twitter.com/ https://www.youtube.com/ https://translation-plugin.bhashini.co.in/ 'unsafe-inline' 'unsafe-eval';style-src 'self' https://jquery.app/ https://www.jqueryscript.net/ https://amazingslider.com/ https://fonts.googleapis.com/ https://translation-plugin.bhashini.co.in/ 'unsafe-inline';font-src 'self' https://www.bis.gov.in/ https://fonts.gstatic.com/ https://amazingslider.com/ https://translation-plugin.bhashini.co.in/ data:;img-src * 'self' data: blob:;connect-src https://www.bis.gov.in/ https://translation-plugin.bhashini.co.in/;worker-src 'self' blob:https://translation-plugin.bhashini.co.in/;object-src 'none';media-src 'self' https://www.bis.gov.in/;manifest-src 'self';frame-src 'self' https://www.facebook.com/ https://platform.twitter.com/ https://syndication.twitter.com/ https://www.youtube.com/ https://translation-plugin.bhashini.co.in/ data:;child-src https://translation-plugin.bhashini.co.in/;form-action 'self';",
+    "id": "Content-Security-Policy",
+    "severity": "OK"
+  },
+  {
+    "finding": "None of the SPKI match your host certificate, intermediate CA or known root CAs. Bricked site?",
+    "id": "HPKP_SPKImatch",
+    "severity": "HIGH"
+  },
+  {
+    "finding": "2 keys pinned in header",
+    "id": "HPKP_SPKIs",
+    "severity": "OK"
+  },
+  {
+    "finding": "HPKP age is set to 60 days (5184000 sec)",
+    "id": "HPKP_age",
+    "severity": "OK"
+  },
+  {
+    "finding": "SPKI base64 doesn't match anything. This is ok for a backup for any certificate",
+    "id": "HPKP_base64",
+    "severity": "INFO"
+  },
+  {
+    "finding": "SPKI base64+primary doesn't match anything. This is ok for a backup for any certificate",
+    "id": "HPKP_base64+primary",
+    "severity": "INFO"
+  },
+  {
+    "finding": "NOT marked for browser preloading",
+    "id": "HPKP_preload",
+    "severity": "INFO"
+  },
+  {
+    "finding": "is valid for subdomains as well",
+    "id": "HPKP_subdomains",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "HSTS",
+    "severity": "LOW"
+  },
+  {
+    "finding": "302 Found ('/')",
+    "id": "HTTP_status_code",
+    "severity": "INFO"
+  },
+  {
+    "finding": "geolocation=(); midi=();notifications=();push=();sync-xhr=();accelerometer=(); gyroscope=(); magnetometer=(); payment=(); camera=(); microphone=();usb=(); xr=();speaker=(self);vibrate=();fullscreen=(self);",
+    "id": "Permissions-Policy",
+    "severity": "OK"
+  },
+  {
+    "finding": "strict-origin-when-cross-origin",
+    "id": "Referrer-Policy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "nosniff",
+    "id": "X-Content-Type-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "sameorigin",
+    "id": "X-Frame-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "1; mode=block",
+    "id": "X-XSS-Protection",
+    "severity": "INFO"
+  },
+  {
+    "finding": "No application banner found",
+    "id": "banner_application",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "banner_reverseproxy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Apache/2.4.62 (Red Hat Enterprise Linux) OpenSSL/3.5.9",
+    "id": "banner_server",
+    "severity": "INFO"
+  }
+]

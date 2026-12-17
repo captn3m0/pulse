@@ -50,7 +50,7 @@
     "severity": "OK"
   },
   {
-    "finding": "'server name/#0' 'EC point formats/#11' 'renegotiation info/#65281'",
+    "finding": "'server name/#0' 'supported_groups/#10' 'EC point formats/#11' 'supported versions/#43' 'key share/#51' 'renegotiation info/#65281'",
     "id": "TLS_extensions",
     "severity": "INFO"
   },
@@ -70,9 +70,9 @@
     "severity": "OK"
   },
   {
-    "finding": "check failed because of connect problem",
+    "finding": "supported",
     "id": "sessionresumption_ID",
-    "severity": "WARN"
+    "severity": "INFO"
   },
   {
     "finding": "not supported",
