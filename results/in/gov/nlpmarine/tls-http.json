@@ -1,18 +1,18 @@
 [
   {
+    "finding": "default-src 'self'; script-src 'self' https://*.nlpmarine.gov.in; style-src 'self' https://*.nlpmarine.gov.in https://fonts.googleapis.com; style-src-elem 'self' https://*.nlpmarine.gov.in https://fonts.googleapis.com; img-src 'self' https://*.nlpmarine.gov.in https://*.cloudinfinit.com data:; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' blob: https://*.nlpmarine.gov.in https://istor-air.cloudinfinit.com https://static.site24x7rum.in; frame-src 'self' blob: data: https://*.nlpmarine.gov.in https://app.powerbi.com; frame-ancestors 'self'; object-src 'none'; base-uri 'self';",
+    "id": "Content-Security-Policy",
+    "severity": "OK"
+  },
+  {
     "finding": "No support for HTTP Public Key Pinning",
     "id": "HPKP",
     "severity": "INFO"
   },
   {
-    "finding": "Multiple HSTS headers. Using first header: max-age=31536000; includeSubDomains",
-    "id": "HSTS_multiple",
-    "severity": "MEDIUM"
-  },
-  {
-    "finding": "domain is NOT marked for preloading",
+    "finding": "domain IS marked for preloading",
     "id": "HSTS_preload",
-    "severity": "INFO"
+    "severity": "OK"
   },
   {
     "finding": "includes subdomains",
@@ -30,6 +30,11 @@
     "severity": "INFO"
   },
   {
+    "finding": "accelerometer=(), camera=(), geolocation=(self), gyroscope=(), magnetometer=(), microphone=(), payment=(self), usb=()",
+    "id": "Permissions-Policy",
+    "severity": "OK"
+  },
+  {
     "finding": "strict-origin",
     "id": "Referrer-Policy",
     "severity": "INFO"
@@ -40,7 +45,7 @@
     "severity": "OK"
   },
   {
-    "finding": "DENY",
+    "finding": "SAMEORIGIN",
     "id": "X-Frame-Options",
     "severity": "OK"
   },
