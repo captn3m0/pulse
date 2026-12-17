@@ -35,7 +35,7 @@
     "severity": "OK"
   },
   {
-    "finding": "snasparsh.up.gov.in",
+    "finding": "request w/o SNI didn't succeed",
     "id": "cert_commonName_wo_SNI",
     "severity": "INFO"
   },
@@ -130,7 +130,7 @@
     "severity": "INFO"
   },
   {
-    "finding": "Ok via SAN and CN (same w/o SNI)",
+    "finding": "Ok via SAN and CN (SNI mandatory)",
     "id": "cert_trust",
     "severity": "OK"
   },
