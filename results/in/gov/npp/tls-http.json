@@ -1,6 +1,6 @@
 [
   {
-    "finding": "default-src 'self'; script-src 'self' 'nonce-V12q16HjGFxtUcUe8eKySA==' https://js.arcgis.com; script-src-attr 'none'; style-src 'self' 'nonce-V12q16HjGFxtUcUe8eKySA==' https://js.arcgis.com; img-src 'self' data: blob: https://*.arcgis.com https://*.arcgisonline.com https://js.arcgis.com; connect-src 'self' https://*.arcgis.com https://*.arcgisonline.com https://npdms.gov.in; font-src 'self' data: https://js.arcgis.com; worker-src 'self' blob:; child-src 'self' blob:; frame-src 'self' https://*.arcgis.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none';",
+    "finding": "default-src 'self'; script-src 'self' 'nonce' https://js.arcgis.com; script-src-attr 'none'; style-src 'self' 'nonce' https://js.arcgis.com; img-src 'self' data: blob: https://*.arcgis.com https://*.arcgisonline.com https://js.arcgis.com; connect-src 'self' https://*.arcgis.com https://*.arcgisonline.com https://npdms.gov.in; font-src 'self' data: https://js.arcgis.com; worker-src 'self' blob:; child-src 'self' blob:; frame-src 'self' https://*.arcgis.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none';",
     "id": "Content-Security-Policy",
     "severity": "OK"
   },

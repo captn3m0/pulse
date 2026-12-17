@@ -1,6 +1,6 @@
 [
   {
-    "finding": "default-src 'self'; script-src 'self' 'nonce-eCiR+jQgUPk2QPoevJLqGg==' https://bhashini.co.in https://*.bhashini.co.in; style-src 'self' 'unsafe-inline' https://*.googleapis.com https://bhashini.co.in https://*.bhashini.co.in; style-src-elem 'self' 'unsafe-inline' https://*.googleapis.com https://bhashini.co.in https://*.bhashini.co.in; style-src-attr 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data: https://*.gstatic.com; connect-src 'self' https://*.google.com https://google.com https://bisag.co.in https://ayush.gov.in https://bhashini.co.in https://*.bhashini.co.in; frame-src 'self' https://google.com https://*.google.com https://bhashini.co.in https://youtube.com https://*.youtube.com https://youtube-nocookie.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; worker-src 'self' blob:; media-src 'self' https:; object-src 'none'; upgrade-insecure-requests;",
+    "finding": "default-src 'self'; script-src 'self' 'nonce' https://bhashini.co.in https://*.bhashini.co.in; style-src 'self' 'unsafe-inline' https://*.googleapis.com https://bhashini.co.in https://*.bhashini.co.in; style-src-elem 'self' 'unsafe-inline' https://*.googleapis.com https://bhashini.co.in https://*.bhashini.co.in; style-src-attr 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data: https://*.gstatic.com; connect-src 'self' https://*.google.com https://google.com https://bisag.co.in https://ayush.gov.in https://bhashini.co.in https://*.bhashini.co.in; frame-src 'self' https://google.com https://*.google.com https://bhashini.co.in https://youtube.com https://*.youtube.com https://youtube-nocookie.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; worker-src 'self' blob:; media-src 'self' https:; object-src 'none'; upgrade-insecure-requests;",
     "id": "Content-Security-Policy",
     "severity": "OK"
   },
@@ -30,7 +30,7 @@
     "severity": "INFO"
   },
   {
-    "finding": "X-Cache: Hit from cloudfrontVia: 1.1 7340e5184f78f0f128d3dd67bb8d22cc.cloudfront.net (CloudFront)",
+    "finding": "X-Cache: from cloudfrontVia: 1.1 cloudfront.net (CloudFront)",
     "id": "banner_reverseproxy",
     "severity": "INFO"
   },

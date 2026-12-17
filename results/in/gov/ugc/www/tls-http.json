@@ -1,6 +1,6 @@
 [
   {
-    "finding": "default-src 'self' data: blob: https://www.ugc.gov.in/ https://fonts.googleapis.com/ https://fonts.gstatic.com https://www.google-analytics.com https://maps.googleapis.com https://maps.gstatic.com; script-src 'self' 'strict-dynamic' 'nonce-NcJjyLOH3Sux4tLEy5Bk' https://www.ugc.gov.in/ https://www.google-analytics.com https://www.google.com/recaptcha/api.js https://www.gstatic.com https://www.googletagmanager.com/gtag/js; script-src-elem 'strict-dynamic' 'nonce-NcJjyLOH3Sux4tLEy5Bk' https://www.ugc.gov.in/ https://www.google.com https://www.gstatic.com; style-src 'self' https://fonts.googleapis.com https://www.google.com https://www.gstatic.com; img-src 'self' data: blob: https://www.ugc.gov.in/ https://cbpssubscriber.mygov.in/assets/uploads/X0qP81f7lg3YqNFI?2 https://maps.googleapis.com https://www.google-analytics.com https://maps.gstatic.com https://www.gstatic.com https://www.google.com; frame-src 'self' blob: data: https://www.ugc.gov.in/ https://www.google.com/ https://www.gstatic.com/ https://twitter.com/ https://platform.twitter.com/ https://www.facebook.com/ https://www.youtube.com/ https://x.com/; manifest-src 'self'; object-src 'none'; base-uri 'none'; report-uri https://www.ugc.gov.in/;",
+    "finding": "default-src 'self' data: blob: https://www.ugc.gov.in/ https://fonts.googleapis.com/ https://fonts.gstatic.com https://www.google-analytics.com https://maps.googleapis.com https://maps.gstatic.com; script-src 'self' 'strict-dynamic' 'nonce' https://www.ugc.gov.in/ https://www.google-analytics.com https://www.google.com/recaptcha/api.js https://www.gstatic.com https://www.googletagmanager.com/gtag/js; script-src-elem 'strict-dynamic' 'nonce' https://www.ugc.gov.in/ https://www.google.com https://www.gstatic.com; style-src 'self' https://fonts.googleapis.com https://www.google.com https://www.gstatic.com; img-src 'self' data: blob: https://www.ugc.gov.in/ https://cbpssubscriber.mygov.in/assets/uploads/X0qP81f7lg3YqNFI?2 https://maps.googleapis.com https://www.google-analytics.com https://maps.gstatic.com https://www.gstatic.com https://www.google.com; frame-src 'self' blob: data: https://www.ugc.gov.in/ https://www.google.com/ https://www.gstatic.com/ https://twitter.com/ https://platform.twitter.com/ https://www.facebook.com/ https://www.youtube.com/ https://x.com/; manifest-src 'self'; object-src 'none'; base-uri 'none'; report-uri https://www.ugc.gov.in/;",
     "id": "Content-Security-Policy",
     "severity": "OK"
   },
@@ -55,12 +55,12 @@
     "severity": "INFO"
   },
   {
-    "finding": "X-POWERED-BY:",
+    "finding": "X-Powered-By:",
     "id": "banner_application",
     "severity": "INFO"
   },
   {
-    "finding": "X-Cache: Miss from cloudfrontVia: 1.1 175ad1930803ff9b27aa38a792abcb68.cloudfront.net (CloudFront)",
+    "finding": "X-Cache: from cloudfrontVia: 1.1 cloudfront.net (CloudFront)",
     "id": "banner_reverseproxy",
     "severity": "INFO"
   },

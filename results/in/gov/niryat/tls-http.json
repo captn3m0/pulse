@@ -1,6 +1,6 @@
 [
   {
-    "finding": "default-src 'none';frame-src 'self' blob: https://platform.twitter.com https://syndication.twitter.com;script-src 'self' 'nonce-3fb8526c-389a-4493-b3fa-731ad2c5d3b4' blob:;connect-src 'self' 'nonce-3fb8526c-389a-4493-b3fa-731ad2c5d3b4' *.commerce.gov.in https: 'self' *.commerce.gov.in http: 'self' *.commerce.gov.in;img-src 'self' *.commerce.gov.in blob: data:;style-src 'self' 'nonce-3fb8526c-389a-4493-b3fa-731ad2c5d3b4' *.commerce.gov.in;style-src-attr 'self' 'unsafe-inline';base-uri 'self';form-action *;object-src 'none';media-src 'self';font-src 'self' 'nonce-3fb8526c-389a-4493-b3fa-731ad2c5d3b4' data: https://fonts.gstatic.com;worker-src 'self' blob:;frame-ancestors 'self';",
+    "finding": "default-src 'none';frame-src 'self' blob: https://platform.twitter.com https://syndication.twitter.com;script-src 'self' 'nonce' blob:;connect-src 'self' 'nonce' *.commerce.gov.in https: 'self' *.commerce.gov.in http: 'self' *.commerce.gov.in;img-src 'self' *.commerce.gov.in blob: data:;style-src 'self' 'nonce' *.commerce.gov.in;style-src-attr 'self' 'unsafe-inline';base-uri 'self';form-action *;object-src 'none';media-src 'self';font-src 'self' 'nonce' data: https://fonts.gstatic.com;worker-src 'self' blob:;frame-ancestors 'self';",
     "id": "Content-Security-Policy",
     "severity": "OK"
   },

@@ -1,6 +1,6 @@
 [
   {
-    "finding": "default-src 'self'; script-src 'self' 'nonce-+/dWdzomk6jRM3H72aKFGA=='; style-src 'self' 'nonce-+/dWdzomk6jRM3H72aKFGA==' https://fonts.googleapis.com; style-src-attr 'unsafe-inline'; img-src 'self' data: https://www.google-analytics.com; font-src 'self' https://fonts.gstatic.com data:; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com; connect-src 'self' http://localhost:8080 https://www.google-analytics.com; object-src 'none'; base-uri 'self'; frame-ancestors 'none'",
+    "finding": "default-src 'self'; script-src 'self' 'nonce'; style-src 'self' 'nonce' https://fonts.googleapis.com; style-src-attr 'unsafe-inline'; img-src 'self' data: https://www.google-analytics.com; font-src 'self' https://fonts.gstatic.com data:; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com; connect-src 'self' http://localhost:8080 https://www.google-analytics.com; object-src 'none'; base-uri 'self'; frame-ancestors 'none'",
     "id": "Content-Security-Policy",
     "severity": "OK"
   },

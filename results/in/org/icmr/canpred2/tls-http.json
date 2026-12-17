@@ -1,11 +1,11 @@
 [
   {
-    "finding": "default-src 'self'; style-src 'self' 'nonce-70N5U45XoxgzPuTGh+D7uw=='; script-src 'self' 'nonce-70N5U45XoxgzPuTGh+D7uw==' https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js;",
+    "finding": "default-src 'self'; style-src 'self' 'nonce'; script-src 'self' 'nonce' https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js;",
     "id": "Content-Security-Policy",
     "severity": "OK"
   },
   {
-    "finding": "Multiple Content-Security-Policy headers. Using first header: default-src 'self'; style-src 'self' 'nonce-70N5U45XoxgzPuTGh+D7uw=='; script-src 'self' 'nonce-70N5U45XoxgzPuTGh+D7uw==' https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js;",
+    "finding": "Multiple Content-Security-Policy headers. Using first header: default-src 'self'; style-src 'self' 'nonce'; script-src 'self' 'nonce' https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js;",
     "id": "Content-Security-Policy_multiple",
     "severity": "MEDIUM"
   },
