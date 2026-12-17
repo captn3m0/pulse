@@ -25,7 +25,7 @@
     "severity": "OK"
   },
   {
-    "finding": "200 OK ('/')",
+    "finding": "302 Found ('/')",
     "id": "HTTP_status_code",
     "severity": "INFO"
   },
@@ -50,6 +50,11 @@
     "severity": "OK"
   },
   {
+    "finding": "Multiple X-Frame-Options headers. Using first header: SAMEORIGIN",
+    "id": "X-Frame-Options_multiple",
+    "severity": "MEDIUM"
+  },
+  {
     "finding": "1; mode=block",
     "id": "X-XSS-Protection",
     "severity": "INFO"
@@ -70,12 +75,12 @@
     "severity": "INFO"
   },
   {
-    "finding": "All (2) at '/' marked as HttpOnly",
+    "finding": "All (1) at '/' marked as HttpOnly (30x detected, better try target URL of 30x)",
     "id": "cookie_httponly",
     "severity": "OK"
   },
   {
-    "finding": "All (2) at '/' marked as secure",
+    "finding": "All (1) at '/' marked as secure",
     "id": "cookie_secure",
     "severity": "OK"
   }
