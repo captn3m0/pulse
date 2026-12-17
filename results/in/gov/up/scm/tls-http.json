@@ -10,9 +10,14 @@
     "severity": "LOW"
   },
   {
-    "finding": "Unexpected 503 Service Unavailable @ '/'",
+    "finding": "302 Found ('/')",
     "id": "HTTP_status_code",
-    "severity": "WARN"
+    "severity": "INFO"
+  },
+  {
+    "finding": "sameorigin",
+    "id": "X-Frame-Options",
+    "severity": "OK"
   },
   {
     "finding": "No application banner found",
@@ -25,13 +30,18 @@
     "severity": "INFO"
   },
   {
-    "finding": "Microsoft-HTTPAPI/2.0",
+    "finding": "No Server banner line in header, interesting!",
     "id": "banner_server",
     "severity": "INFO"
   },
   {
-    "finding": "--",
-    "id": "security_headers",
-    "severity": "MEDIUM"
+    "finding": "All (1) at '/' marked as HttpOnly (30x detected, better try target URL of 30x)",
+    "id": "cookie_httponly",
+    "severity": "OK"
+  },
+  {
+    "finding": "0/1 at '/' marked as secure",
+    "id": "cookie_secure",
+    "severity": "INFO"
   }
 ]

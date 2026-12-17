@@ -1,10 +1,5 @@
 [
   {
-    "finding": "manifest-src 'self'",
-    "id": "Content-Security-Policy",
-    "severity": "OK"
-  },
-  {
     "finding": "No support for HTTP Public Key Pinning",
     "id": "HPKP",
     "severity": "INFO"
@@ -15,9 +10,9 @@
     "severity": "INFO"
   },
   {
-    "finding": "only for this domain",
+    "finding": "includes subdomains",
     "id": "HSTS_subdomains",
-    "severity": "INFO"
+    "severity": "OK"
   },
   {
     "finding": "365 days (=31536000 seconds) > 15552000 seconds",
@@ -25,28 +20,8 @@
     "severity": "OK"
   },
   {
-    "finding": "200 OK ('/')",
+    "finding": "301 Moved Permanently ('/')",
     "id": "HTTP_status_code",
-    "severity": "INFO"
-  },
-  {
-    "finding": "origin-when-cross-origin",
-    "id": "Referrer-Policy",
-    "severity": "INFO"
-  },
-  {
-    "finding": "nosniff",
-    "id": "X-Content-Type-Options",
-    "severity": "OK"
-  },
-  {
-    "finding": "DENY",
-    "id": "X-Frame-Options",
-    "severity": "OK"
-  },
-  {
-    "finding": "1; mode=block",
-    "id": "X-XSS-Protection",
     "severity": "INFO"
   },
   {
@@ -60,18 +35,13 @@
     "severity": "INFO"
   },
   {
-    "finding": "Apache/2.4.52 (Ubuntu)",
+    "finding": "Apache/2.4.66 (Unix) OpenSSL/3.5.6",
     "id": "banner_server",
     "severity": "INFO"
   },
   {
-    "finding": "All (2) at '/' marked as HttpOnly",
-    "id": "cookie_httponly",
-    "severity": "OK"
-  },
-  {
-    "finding": "All (2) at '/' marked as secure",
-    "id": "cookie_secure",
-    "severity": "OK"
+    "finding": "--",
+    "id": "security_headers",
+    "severity": "MEDIUM"
   }
 ]
