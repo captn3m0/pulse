@@ -15,6 +15,16 @@
     "severity": "INFO"
   },
   {
+    "finding": "Client problem, shouldn't happen: Host certificate found but we can't continue with 'server defaults'.",
+    "id": "scanProblem",
+    "severity": "WARN"
+  },
+  {
+    "finding": "HTTP header was repeatedly zero.",
+    "id": "scanProblem",
+    "severity": "WARN"
+  },
+  {
     "finding": "HTTP",
     "id": "service",
     "severity": "INFO"

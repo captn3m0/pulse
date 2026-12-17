@@ -10,14 +10,19 @@
     "severity": "LOW"
   },
   {
-    "finding": "200 OK ('/')",
+    "finding": "403 Forbidden ('/')",
     "id": "HTTP_status_code",
     "severity": "INFO"
   },
   {
-    "finding": "nosniff",
-    "id": "X-Content-Type-Options",
-    "severity": "OK"
+    "finding": "{'report_to':'cf-nel','success_fraction':0.0,'max_age':604800}",
+    "id": "NEL",
+    "severity": "INFO"
+  },
+  {
+    "finding": "same-origin",
+    "id": "Referrer-Policy",
+    "severity": "INFO"
   },
   {
     "finding": "SAMEORIGIN",
@@ -35,18 +40,8 @@
     "severity": "INFO"
   },
   {
-    "finding": "Apache",
+    "finding": "cloudflare",
     "id": "banner_server",
     "severity": "INFO"
-  },
-  {
-    "finding": "All (6) at '/' marked as HttpOnly",
-    "id": "cookie_httponly",
-    "severity": "OK"
-  },
-  {
-    "finding": "All (6) at '/' marked as secure",
-    "id": "cookie_secure",
-    "severity": "OK"
   }
 ]

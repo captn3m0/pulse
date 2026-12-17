@@ -1,5 +1,10 @@
 [
   {
+    "finding": "default-src 'none'; script-src 'nonce-0UDDpbaVeg8CPmqupeNgWw=='; style-src 'nonce-0UDDpbaVeg8CPmqupeNgWw=='; img-src data:; connect-src 'self'; base-uri 'none'; frame-ancestors 'self'",
+    "id": "Content-Security-Policy",
+    "severity": "OK"
+  },
+  {
     "finding": "No support for HTTP Public Key Pinning",
     "id": "HPKP",
     "severity": "INFO"
@@ -15,7 +20,22 @@
     "severity": "INFO"
   },
   {
-    "finding": "x-powered-by: PHP/8.3.37",
+    "finding": "strict-origin-when-cross-origin",
+    "id": "Referrer-Policy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "nosniff",
+    "id": "X-Content-Type-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "SAMEORIGIN",
+    "id": "X-Frame-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "No application banner found",
     "id": "banner_application",
     "severity": "INFO"
   },
@@ -25,13 +45,8 @@
     "severity": "INFO"
   },
   {
-    "finding": "LiteSpeed",
+    "finding": "nginx/1.31.9",
     "id": "banner_server",
     "severity": "INFO"
-  },
-  {
-    "finding": "--",
-    "id": "security_headers",
-    "severity": "MEDIUM"
   }
 ]

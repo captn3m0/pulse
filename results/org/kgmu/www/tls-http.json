@@ -1,5 +1,10 @@
 [
   {
+    "finding": "default-src 'none'; script-src 'nonce-cKtiBdUBD4/lF6YMYtGDRg=='; style-src 'nonce-cKtiBdUBD4/lF6YMYtGDRg=='; img-src data:; connect-src 'self'; base-uri 'none'; frame-ancestors 'self'",
+    "id": "Content-Security-Policy",
+    "severity": "OK"
+  },
+  {
     "finding": "No support for HTTP Public Key Pinning",
     "id": "HPKP",
     "severity": "INFO"
@@ -15,6 +20,11 @@
     "severity": "INFO"
   },
   {
+    "finding": "strict-origin-when-cross-origin",
+    "id": "Referrer-Policy",
+    "severity": "INFO"
+  },
+  {
     "finding": "nosniff",
     "id": "X-Content-Type-Options",
     "severity": "OK"
@@ -25,7 +35,7 @@
     "severity": "OK"
   },
   {
-    "finding": "X-Powered-By: PHP/5.6.40",
+    "finding": "No application banner found",
     "id": "banner_application",
     "severity": "INFO"
   },
@@ -37,16 +47,6 @@
   {
     "finding": "Apache",
     "id": "banner_server",
-    "severity": "INFO"
-  },
-  {
-    "finding": "0/1 at '/' marked as HttpOnly",
-    "id": "cookie_httponly",
-    "severity": "INFO"
-  },
-  {
-    "finding": "0/1 at '/' marked as secure",
-    "id": "cookie_secure",
     "severity": "INFO"
   }
 ]

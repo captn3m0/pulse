@@ -1,5 +1,10 @@
 [
   {
+    "finding": "default-src 'none'; script-src 'nonce-peL0E6nORLTzkEFb+D+J+Q=='; style-src 'nonce-peL0E6nORLTzkEFb+D+J+Q=='; img-src data:; connect-src 'self'; base-uri 'none'; frame-ancestors 'self'",
+    "id": "Content-Security-Policy",
+    "severity": "OK"
+  },
+  {
     "finding": "No support for HTTP Public Key Pinning",
     "id": "HPKP",
     "severity": "INFO"
@@ -10,9 +15,24 @@
     "severity": "LOW"
   },
   {
-    "finding": "302 Moved Temporarily ('/')",
+    "finding": "200 OK ('/')",
     "id": "HTTP_status_code",
     "severity": "INFO"
+  },
+  {
+    "finding": "strict-origin-when-cross-origin",
+    "id": "Referrer-Policy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "nosniff",
+    "id": "X-Content-Type-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "SAMEORIGIN",
+    "id": "X-Frame-Options",
+    "severity": "OK"
   },
   {
     "finding": "No application banner found",

@@ -3,13 +3,24 @@
     "http": {
       "curl_exit": 0,
       "redirect": null,
-      "status": 200
+      "status": 403
     },
     "https": {
       "curl_exit": 0,
       "redirect": null,
-      "status": 200
+      "status": 403
     }
   },
-  "v6": null
+  "v6": {
+    "http": {
+      "curl_exit": 7,
+      "redirect": null,
+      "status": 0
+    },
+    "https": {
+      "curl_exit": 7,
+      "redirect": null,
+      "status": 0
+    }
+  }
 }

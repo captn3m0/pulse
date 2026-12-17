@@ -1,6 +1,6 @@
 [
   {
-    "finding": "default-src 'self'; connect-src 'self' telmac.co.in drstech.co.in *.googleapis.com; style-src 'self' 'unsafe-inline' telmac.co.in drstech.co.in *.google.com *.googleapis.com *.cloudflare.com code.jquery.com *.bootstrapcdn.com; font-src 'self' *.googleapis.com *.gstatic.com *.bootstrapcdn.com; script-src 'self' 'unsafe-eval' 'unsafe-inline' telmac.co.in drstech.co.in *.googleapis.com *.google.com *.cloudflare.com code.jquery.com *.bootstrapcdn.com ajax.googleapis.com; img-src 'self' telmac.co.in drstech.co.in *.google.com *.googleapis.com code.jquery.com data: *.gstatic.com *.histats.com; object-src *.histats.com; frame-src 'self' www.youtube.com *.google.com maps.googleapis.com;",
+    "finding": "default-src 'none'; script-src 'nonce-V4TnYXACi+3umQ26GLwEGg=='; style-src 'nonce-V4TnYXACi+3umQ26GLwEGg=='; img-src data:; connect-src 'self'; base-uri 'none'; frame-ancestors 'self'",
     "id": "Content-Security-Policy",
     "severity": "OK"
   },
@@ -20,7 +20,17 @@
     "severity": "INFO"
   },
   {
-    "finding": "DENY",
+    "finding": "strict-origin-when-cross-origin",
+    "id": "Referrer-Policy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "nosniff",
+    "id": "X-Content-Type-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "SAMEORIGIN",
     "id": "X-Frame-Options",
     "severity": "OK"
   },
@@ -37,16 +47,6 @@
   {
     "finding": "Apache",
     "id": "banner_server",
-    "severity": "INFO"
-  },
-  {
-    "finding": "All (1) at '/' marked as HttpOnly",
-    "id": "cookie_httponly",
-    "severity": "OK"
-  },
-  {
-    "finding": "0/1 at '/' marked as secure",
-    "id": "cookie_secure",
     "severity": "INFO"
   }
 ]
