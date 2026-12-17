@@ -1,13 +1,18 @@
 [
   {
+    "finding": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self';",
+    "id": "Content-Security-Policy",
+    "severity": "OK"
+  },
+  {
     "finding": "No support for HTTP Public Key Pinning",
     "id": "HPKP",
     "severity": "INFO"
   },
   {
-    "finding": "domain IS marked for preloading",
+    "finding": "domain is NOT marked for preloading",
     "id": "HSTS_preload",
-    "severity": "OK"
+    "severity": "INFO"
   },
   {
     "finding": "includes subdomains",
@@ -25,9 +30,29 @@
     "severity": "INFO"
   },
   {
+    "finding": "geolocation=(), microphone=(), camera=()",
+    "id": "Permissions-Policy",
+    "severity": "OK"
+  },
+  {
+    "finding": "strict-origin-when-cross-origin",
+    "id": "Referrer-Policy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "nosniff",
+    "id": "X-Content-Type-Options",
+    "severity": "OK"
+  },
+  {
     "finding": "SAMEORIGIN",
     "id": "X-Frame-Options",
     "severity": "OK"
+  },
+  {
+    "finding": "1; mode=block",
+    "id": "X-XSS-Protection",
+    "severity": "INFO"
   },
   {
     "finding": "No application banner found",
@@ -40,7 +65,7 @@
     "severity": "INFO"
   },
   {
-    "finding": "GoIServer",
+    "finding": "Apache",
     "id": "banner_server",
     "severity": "INFO"
   },
