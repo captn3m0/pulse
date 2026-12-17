@@ -1,17 +1,12 @@
 [
   {
-    "finding": "max-age=3600",
+    "finding": "no-cache, private",
     "id": "Cache-Control",
     "severity": "INFO"
   },
   {
     "finding": "no resource record found",
     "id": "DNS_HTTPS_rrecord",
-    "severity": "INFO"
-  },
-  {
-    "finding": "enforce, max-age=21600",
-    "id": "Expect-CT",
     "severity": "INFO"
   },
   {

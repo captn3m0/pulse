@@ -10,24 +10,9 @@
     "severity": "LOW"
   },
   {
-    "finding": "301 Moved Permanently ('/')",
+    "finding": "200 OK ('/')",
     "id": "HTTP_status_code",
     "severity": "INFO"
-  },
-  {
-    "finding": "geolocation=(), microphone=(), camera=()",
-    "id": "Permissions-Policy",
-    "severity": "OK"
-  },
-  {
-    "finding": "strict-origin-when-cross-origin",
-    "id": "Referrer-Policy",
-    "severity": "INFO"
-  },
-  {
-    "finding": "nosniff",
-    "id": "X-Content-Type-Options",
-    "severity": "OK"
   },
   {
     "finding": "SAMEORIGIN",
@@ -35,8 +20,8 @@
     "severity": "OK"
   },
   {
-    "finding": "none",
-    "id": "X-Permitted-Cross-Domain-Policies",
+    "finding": "1; mode=block",
+    "id": "X-XSS-Protection",
     "severity": "INFO"
   },
   {
@@ -53,5 +38,15 @@
     "finding": "",
     "id": "banner_server",
     "severity": "INFO"
+  },
+  {
+    "finding": "2/2 at '/' marked as HttpOnly",
+    "id": "cookie_httponly",
+    "severity": "INFO"
+  },
+  {
+    "finding": "All (2) at '/' marked as secure",
+    "id": "cookie_secure",
+    "severity": "OK"
   }
 ]
