@@ -22,10 +22,15 @@ a=$(ips A '^[0-9.]+$')
 aaaa=$(ips AAAA ':')
 
 probe() {
-  local fam=$1 scheme=$2 code
-  code=$(curl "-$fam" -sS -o /dev/null --max-redirs 0 -m 20 -A "pulse-scanner (+https://github.com/captn3m0/pulse)" \
-    -w '%{http_code} %{redirect_url}' "$scheme://$host/" 2>/dev/null)
-  local rc=$?
+  local fam=$1 scheme=$2 code rc try
+  for try in 1 2; do
+    code=$(curl "-$fam" -sS -o /dev/null --max-redirs 0 -m 20 -A "pulse-scanner (+https://github.com/captn3m0/pulse)" \
+      -w '%{http_code} %{redirect_url}' "$scheme://$host/" 2>/dev/null)
+    rc=$?
+    [ "$rc" -eq 0 ] || [ "$try" -eq 2 ] && break
+    jq -e --arg f "v$fam" --arg s "$scheme" '.[$f][$s].status > 0' "$out/http.json" >/dev/null 2>&1 || break
+    sleep 5
+  done
   jq -n --arg c "${code%% *}" --arg r "${code#* }" --argjson rc "$rc" \
     '{status: ($c|tonumber? // 0), curl_exit: $rc, redirect: (if ($r|test("^https?://")) then ($r|sub("[?#].*$";"")) else null end)}'
 }
