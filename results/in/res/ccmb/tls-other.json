@@ -5,9 +5,9 @@
     "severity": "INFO"
   },
   {
-    "finding": ";; communications error to 127.0.0.53#53: timed out",
+    "finding": "no resource record found",
     "id": "DNS_HTTPS_rrecord",
-    "severity": "OK"
+    "severity": "INFO"
   },
   {
     "finding": "no-cache",
@@ -18,6 +18,11 @@
     "finding": "none",
     "id": "clientAuth",
     "severity": "INFO"
+  },
+  {
+    "finding": "HTTP header was repeatedly zero due to missing X25519/X448 curves.",
+    "id": "scanProblem",
+    "severity": "WARN"
   },
   {
     "finding": "HTTP",

@@ -1,6 +1,6 @@
 [
   {
-    "finding": "default-src 'self'; script-src 'self' https://translate.google.com https://translate.googleapis.com https://translate-pa.googleapis.com https://www.gstatic.com; style-src 'self' https://translate.googleapis.com https://www.gstatic.com; img-src 'self' data: https://indembkwt.gov.in https://www.indembkwt.gov.in https://www.gstatic.com https://www.google.com https://translate.google.com https://translate.googleapis.com; font-src 'self'; connect-src 'self' https://translate.googleapis.com https://translate-pa.googleapis.com; frame-src https://www.facebook.com https://www.youtube-nocookie.com https://maps.google.com https://www.google.com; frame-ancestors 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests",
+    "finding": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://indembkwt.gov.in https://www.indembkwt.gov.in; font-src 'self'; connect-src 'self'; frame-src https://www.facebook.com https://www.youtube-nocookie.com https://maps.google.com https://www.google.com; frame-ancestors 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests",
     "id": "Content-Security-Policy",
     "severity": "OK"
   },
@@ -10,9 +10,9 @@
     "severity": "INFO"
   },
   {
-    "finding": "domain is NOT marked for preloading",
+    "finding": "domain IS marked for preloading",
     "id": "HSTS_preload",
-    "severity": "INFO"
+    "severity": "OK"
   },
   {
     "finding": "includes subdomains",
