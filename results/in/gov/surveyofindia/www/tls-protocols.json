@@ -15,6 +15,11 @@
     "severity": "INFO"
   },
   {
+    "finding": "no",
+    "id": "SSL_sessionID_support",
+    "severity": "INFO"
+  },
+  {
     "finding": "not offered",
     "id": "SSLv2",
     "severity": "OK"
@@ -43,5 +48,35 @@
     "finding": "offered with final",
     "id": "TLS1_3",
     "severity": "OK"
+  },
+  {
+    "finding": "'max fragment length/#1' 'EC point formats/#11' 'application layer protocol negotiation/#16' 'extended main secret/#23' 'supported versions/#43' 'key share/#51' 'renegotiation info/#65281'",
+    "id": "TLS_extensions",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Extended main secret extension detected",
+    "id": "TLS_misses_extension_23",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no -- no lifetime advertised",
+    "id": "TLS_session_ticket",
+    "severity": "INFO"
+  },
+  {
+    "finding": "No early data: no session SSL ID",
+    "id": "early_data",
+    "severity": "OK"
+  },
+  {
+    "finding": "No Session ID, no resumption",
+    "id": "sessionresumption_ID",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not supported",
+    "id": "sessionresumption_ticket",
+    "severity": "INFO"
   }
 ]

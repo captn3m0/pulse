@@ -1,13 +1,28 @@
 [
   {
+    "finding": "private",
+    "id": "Cache-Control",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Multiple Cache-Control headers. Using first header: private",
+    "id": "Cache-Control_multiple",
+    "severity": "MEDIUM"
+  },
+  {
     "finding": "no resource record found",
     "id": "DNS_HTTPS_rrecord",
     "severity": "INFO"
   },
   {
-    "finding": "repeated TCP connect problems, giving up",
-    "id": "scanProblem",
-    "severity": "FATAL"
+    "finding": "no-cache",
+    "id": "Pragma",
+    "severity": "INFO"
+  },
+  {
+    "finding": "none",
+    "id": "clientAuth",
+    "severity": "INFO"
   },
   {
     "finding": "HTTP",

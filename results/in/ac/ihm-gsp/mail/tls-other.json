@@ -1,8 +1,13 @@
 [
   {
-    "finding": "no resource record found",
-    "id": "DNS_HTTPS_rrecord",
+    "finding": "private, max-age=0, no-store, no-cache, must-revalidate, post-check=0, pre-check=0",
+    "id": "Cache-Control",
     "severity": "INFO"
+  },
+  {
+    "finding": "1 . alpn='h3,h2' ipv4hint=104.21.17.57,172.67.222.176 ech ipv6hint=2606:4700:3035::ac43:deb0,2606:4700:3037::6815:1139",
+    "id": "DNS_HTTPS_rrecord",
+    "severity": "OK"
   },
   {
     "finding": "none",
