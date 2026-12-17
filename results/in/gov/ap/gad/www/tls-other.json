@@ -1,22 +1,12 @@
 [
   {
-    "finding": "gad.ap.gov.in.",
-    "id": "DNS_HTTPS_rrecord",
-    "severity": "OK"
-  },
-  {
     "finding": "none",
     "id": "clientAuth",
     "severity": "INFO"
   },
   {
-    "finding": "repeated TCP connect problems (connect timeout), giving up",
-    "id": "scanProblem",
-    "severity": "FATAL"
-  },
-  {
-    "finding": "HTTP",
+    "finding": "Couldn't determine service, skipping all HTTP checks",
     "id": "service",
-    "severity": "INFO"
+    "severity": "DEBUG"
   }
 ]
