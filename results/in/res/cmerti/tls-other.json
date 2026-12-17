@@ -1,12 +1,17 @@
 [
   {
-    "finding": "no-cache, must-revalidate, max-age=0, no-store, private",
+    "finding": "no-store, no-cache, must-revalidate",
     "id": "Cache-Control",
     "severity": "INFO"
   },
   {
     "finding": "no resource record found",
     "id": "DNS_HTTPS_rrecord",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no-cache",
+    "id": "Pragma",
     "severity": "INFO"
   },
   {

@@ -45,12 +45,7 @@
     "severity": "INFO"
   },
   {
-    "finding": "1; mode=block",
-    "id": "X-XSS-Protection",
-    "severity": "INFO"
-  },
-  {
-    "finding": "x-aspnet-version: SAMEORIGIN",
+    "finding": "No application banner found",
     "id": "banner_application",
     "severity": "INFO"
   },
@@ -60,7 +55,7 @@
     "severity": "INFO"
   },
   {
-    "finding": "SAMEORIGIN",
+    "finding": "No Server banner line in header, interesting!",
     "id": "banner_server",
     "severity": "INFO"
   },
