@@ -1,5 +1,12 @@
 {
-  "dkim": [],
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
   "dmarc": [
     "v=DMARC1; p=quarantine; fo=1; rua= mailto:pmaster-wlist@nbcfdc.gov.in; ruf= mailto:pmaster-wlist@nbcfdc.gov.in"
   ],

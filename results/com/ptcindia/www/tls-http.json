@@ -1,6 +1,6 @@
 [
   {
-    "finding": "script-src 'nonce-PCqadT6hmVU3kqQt1mbodA=='; style-src 'nonce-PCqadT6hmVU3kqQt1mbodA=='; frame-ancestors 'self'",
+    "finding": "frame-ancestors 'self';",
     "id": "Content-Security-Policy",
     "severity": "OK"
   },
@@ -20,22 +20,22 @@
     "severity": "INFO"
   },
   {
-    "finding": "strict-origin-when-cross-origin",
-    "id": "Referrer-Policy",
-    "severity": "INFO"
-  },
-  {
     "finding": "nosniff",
     "id": "X-Content-Type-Options",
     "severity": "OK"
   },
   {
-    "finding": "SAMEORIGIN",
+    "finding": "SAMEORIGIN, SAMEORIGIN",
     "id": "X-Frame-Options",
     "severity": "OK"
   },
   {
-    "finding": "No application banner found",
+    "finding": "1; mode=block",
+    "id": "X-XSS-Protection",
+    "severity": "INFO"
+  },
+  {
+    "finding": "X-Powered-By: PHP/7.4.33, X-Powered-By: PleskLin",
     "id": "banner_application",
     "severity": "INFO"
   },
@@ -45,7 +45,7 @@
     "severity": "INFO"
   },
   {
-    "finding": "openresty/1.31.1.1",
+    "finding": "nginx",
     "id": "banner_server",
     "severity": "INFO"
   }
