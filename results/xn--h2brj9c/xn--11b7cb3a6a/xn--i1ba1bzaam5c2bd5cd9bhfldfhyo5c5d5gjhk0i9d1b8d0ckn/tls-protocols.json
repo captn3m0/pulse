@@ -5,6 +5,11 @@
     "severity": "INFO"
   },
   {
+    "finding": "h2",
+    "id": "ALPN_HTTP2",
+    "severity": "OK"
+  },
+  {
     "finding": "not offered",
     "id": "NPN",
     "severity": "INFO"
@@ -60,7 +65,7 @@
     "severity": "INFO"
   },
   {
-    "finding": "valid for 300 seconds only (<daily)",
+    "finding": "valid for 7200 seconds only (<daily)",
     "id": "TLS_session_ticket",
     "severity": "INFO"
   },

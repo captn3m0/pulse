@@ -1,5 +1,10 @@
 [
   {
+    "finding": "default-src 'self'; script-src 'self' 'unsafe-inline' https://platform.twitter.com https://platform.x.com https://cdn.syndication.twimg.com https://translation-plugin.bhashini.co.in https://*.bhashini.co.in ; style-src 'self' 'unsafe-inline' https:; img-src 'self' blob: data: https://staggings.in https://i.ytimg.com https://cbpssubscriber.mygov.in https://pbs.twimg.com https://abs.twimg.com https://platform.twitter.com https://syndication.twitter.com https://translation-plugin.bhashini.co.in https://*.bhashini.co.in https://mopng.gov.in; font-src 'self' data: https:; connect-src 'self' https://cdn.syndication.twimg.com https://syndication.twitter.com https://platform.twitter.com https://platform.x.com https://translation-plugin.bhashini.co.in https://*.bhashini.co.in https://*.bhashini.gov.in http://127.0.0.1:5001 https://mopng.gov.in; media-src 'self' blob: data: https://mopng.gov.in; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://www.google.com https://www.facebook.com https://www.instagram.com https://platform.twitter.com https://syndication.twitter.com https://twitter.com https://x.com; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests",
+    "id": "Content-Security-Policy",
+    "severity": "OK"
+  },
+  {
     "finding": "No support for HTTP Public Key Pinning",
     "id": "HPKP",
     "severity": "INFO"
@@ -10,9 +15,29 @@
     "severity": "LOW"
   },
   {
-    "finding": "302 Found ('/')",
+    "finding": "200 OK ('/')",
     "id": "HTTP_status_code",
     "severity": "INFO"
+  },
+  {
+    "finding": "camera=(), microphone=(), geolocation=(), browsing-topics=()",
+    "id": "Permissions-Policy",
+    "severity": "OK"
+  },
+  {
+    "finding": "strict-origin-when-cross-origin",
+    "id": "Referrer-Policy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "nosniff",
+    "id": "X-Content-Type-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "DENY",
+    "id": "X-Frame-Options",
+    "severity": "OK"
   },
   {
     "finding": "1; mode=block",
@@ -20,7 +45,7 @@
     "severity": "INFO"
   },
   {
-    "finding": "X-Powered-By: PHP/8.3.36",
+    "finding": "No application banner found",
     "id": "banner_application",
     "severity": "INFO"
   },
@@ -30,18 +55,8 @@
     "severity": "INFO"
   },
   {
-    "finding": "Apache/2.4.63 (Red Hat Enterprise Linux) OpenSSL/3.5.8",
+    "finding": "No Server banner line in header, interesting!",
     "id": "banner_server",
     "severity": "INFO"
-  },
-  {
-    "finding": "All (1) at '/' marked as HttpOnly (30x detected, better try target URL of 30x)",
-    "id": "cookie_httponly",
-    "severity": "OK"
-  },
-  {
-    "finding": "All (1) at '/' marked as secure",
-    "id": "cookie_secure",
-    "severity": "OK"
   }
 ]

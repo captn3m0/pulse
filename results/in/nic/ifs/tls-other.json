@@ -1,5 +1,20 @@
 [
   {
+    "finding": "no-cache, private",
+    "id": "Cache-Control",
+    "severity": "INFO"
+  },
+  {
+    "finding": "same-origin",
+    "id": "Cross-Origin-Opener-Policy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "same-origin",
+    "id": "Cross-Origin-Resource-Policy",
+    "severity": "INFO"
+  },
+  {
     "finding": "no resource record found",
     "id": "DNS_HTTPS_rrecord",
     "severity": "INFO"
@@ -8,16 +23,6 @@
     "finding": "none",
     "id": "clientAuth",
     "severity": "INFO"
-  },
-  {
-    "finding": "HTTP header was repeatedly zero due to missing X25519/X448 curves.",
-    "id": "scanProblem",
-    "severity": "WARN"
-  },
-  {
-    "finding": "Couldn't determine service, skipping all HTTP checks",
-    "id": "service",
-    "severity": "DEBUG"
   },
   {
     "finding": "HTTP",
