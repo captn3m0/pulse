@@ -15,9 +15,9 @@
     "severity": "MEDIUM"
   },
   {
-    "finding": "",
+    "finding": "ECDSA+SHA512 ECDSA+SHA384 ECDSA+SHA256",
     "id": "FS_TLS12_sig_algs",
-    "severity": "CRITICAL"
+    "severity": "INFO"
   },
   {
     "finding": "ECDSA+SHA256",
@@ -70,8 +70,8 @@
     "severity": "OK"
   },
   {
-    "finding": "No 128 cipher limit bug",
+    "finding": "128 cipher limit bug",
     "id": "pre_128cipher",
-    "severity": "INFO"
+    "severity": "MEDIUM"
   }
 ]

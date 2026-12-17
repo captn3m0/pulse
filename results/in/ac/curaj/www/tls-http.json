@@ -5,52 +5,17 @@
     "severity": "INFO"
   },
   {
-    "finding": "domain is NOT marked for preloading",
-    "id": "HSTS_preload",
-    "severity": "INFO"
+    "finding": "not offered",
+    "id": "HSTS",
+    "severity": "LOW"
   },
   {
-    "finding": "includes subdomains",
-    "id": "HSTS_subdomains",
-    "severity": "OK"
-  },
-  {
-    "finding": "180 days (=15552000 seconds) > 15552000 seconds",
-    "id": "HSTS_time",
-    "severity": "OK"
-  },
-  {
-    "finding": "200 OK ('/')",
+    "finding": "301 Moved Permanently ('/')",
     "id": "HTTP_status_code",
     "severity": "INFO"
   },
   {
-    "finding": "camera=(), microphone=(), geolocation=()",
-    "id": "Permissions-Policy",
-    "severity": "OK"
-  },
-  {
-    "finding": "strict-origin-when-cross-origin",
-    "id": "Referrer-Policy",
-    "severity": "INFO"
-  },
-  {
-    "finding": "nosniff",
-    "id": "X-Content-Type-Options",
-    "severity": "OK"
-  },
-  {
-    "finding": "SAMEORIGIN",
-    "id": "X-Frame-Options",
-    "severity": "OK"
-  },
-  {
-    "finding": "none",
-    "id": "X-Permitted-Cross-Domain-Policies",
-    "severity": "INFO"
-  },
-  {
-    "finding": "X-Powered-By: PHP/8.3.37",
+    "finding": "No application banner found",
     "id": "banner_application",
     "severity": "INFO"
   },
@@ -65,13 +30,8 @@
     "severity": "INFO"
   },
   {
-    "finding": "All (1) at '/' marked as HttpOnly",
-    "id": "cookie_httponly",
-    "severity": "OK"
-  },
-  {
-    "finding": "All (1) at '/' marked as secure",
-    "id": "cookie_secure",
-    "severity": "OK"
+    "finding": "--",
+    "id": "security_headers",
+    "severity": "MEDIUM"
   }
 ]
