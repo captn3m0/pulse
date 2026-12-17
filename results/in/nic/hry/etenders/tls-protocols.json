@@ -50,14 +50,14 @@
     "severity": "INFO"
   },
   {
-    "finding": "'server name/#0' 'EC point formats/#11' 'session ticket/#35' 'renegotiation info/#65281'",
+    "finding": "'server name/#0' 'max fragment length/#1' 'EC point formats/#11' 'application layer protocol negotiation/#16' 'extended main secret/#23' 'session ticket/#35' 'renegotiation info/#65281'",
     "id": "TLS_extensions",
     "severity": "INFO"
   },
   {
-    "finding": "No extended main secret extension, violates RFC 7627/9325 & may cause connection problems",
+    "finding": "Extended main secret extension detected",
     "id": "TLS_misses_extension_23",
-    "severity": "MEDIUM"
+    "severity": "INFO"
   },
   {
     "finding": "valid for 300 seconds only (<daily)",
