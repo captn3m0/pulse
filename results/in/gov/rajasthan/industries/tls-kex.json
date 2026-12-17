@@ -1,18 +1,28 @@
 [
   {
-    "finding": "No ciphers supporting Forward Secrecy offered",
+    "finding": "offered",
     "id": "FS",
-    "severity": "MEDIUM"
+    "severity": "OK"
   },
   {
-    "finding": "",
+    "finding": "prime256v1 secp384r1 secp521r1",
     "id": "FS_ECDHE_curves",
-    "severity": "MEDIUM"
+    "severity": "OK"
   },
   {
     "finding": "No KEMs offered, no PQ safe key exchange",
     "id": "FS_KEMs",
     "severity": "MEDIUM"
+  },
+  {
+    "finding": "RSA-PSS-RSAE+SHA256 RSA-PSS-RSAE+SHA384 RSA-PSS-RSAE+SHA512",
+    "id": "FS_TLS13_sig_algs",
+    "severity": "INFO"
+  },
+  {
+    "finding": "TLS_AES_256_GCM_SHA384 TLS_CHACHA20_POLY1305_SHA256 TLS_AES_128_GCM_SHA256",
+    "id": "FS_ciphers",
+    "severity": "INFO"
   },
   {
     "finding": "not offered",
