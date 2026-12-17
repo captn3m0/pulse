@@ -15,7 +15,7 @@
     "severity": "LOW"
   },
   {
-    "finding": "200 OK ('/')",
+    "finding": "301 Moved Permanently ('/')",
     "id": "HTTP_status_code",
     "severity": "INFO"
   },
@@ -25,7 +25,7 @@
     "severity": "INFO"
   },
   {
-    "finding": "Via: 1.1 uproxy-12Via: 1.1 uproxy-12",
+    "finding": "Via: 1.1 uproxy-16Via: 1.1 uproxy-16",
     "id": "banner_reverseproxy",
     "severity": "INFO"
   },
@@ -33,15 +33,5 @@
     "finding": "Apache",
     "id": "banner_server",
     "severity": "INFO"
-  },
-  {
-    "finding": "2/2 at '/' marked as HttpOnly",
-    "id": "cookie_httponly",
-    "severity": "INFO"
-  },
-  {
-    "finding": "All (2) at '/' marked as secure",
-    "id": "cookie_secure",
-    "severity": "OK"
   }
 ]
