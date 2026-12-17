@@ -1,18 +1,48 @@
 [
   {
+    "finding": "true",
+    "id": "Access-Control-Allow-Credentials",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no-cache, no-store, must-revalidate",
+    "id": "Cache-Control",
+    "severity": "INFO"
+  },
+  {
+    "finding": "unsafe-none",
+    "id": "Cross-Origin-Embedder-Policy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "same-origin",
+    "id": "Cross-Origin-Opener-Policy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "same-site",
+    "id": "Cross-Origin-Resource-Policy",
+    "severity": "INFO"
+  },
+  {
     "finding": "no resource record found",
     "id": "DNS_HTTPS_rrecord",
+    "severity": "INFO"
+  },
+  {
+    "finding": "enforce, max-age=43200",
+    "id": "Expect-CT",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no-cache",
+    "id": "Pragma",
     "severity": "INFO"
   },
   {
     "finding": "none",
     "id": "clientAuth",
     "severity": "INFO"
-  },
-  {
-    "finding": "HTTP header was repeatedly zero.",
-    "id": "scanProblem",
-    "severity": "WARN"
   },
   {
     "finding": "HTTP",

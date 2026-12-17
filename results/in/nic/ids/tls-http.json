@@ -1,10 +1,5 @@
 [
   {
-    "finding": "default-src 'self';script-src 'self' blob: 'nonce-doW29mH6wmrwVXuSTZJSyE5NUjK7J2qZFKHIsmt1r58=' https://cbpssubscriber.mygov.in https://*.bhashini.gov.in https://translation-plugin.bhashini.co.in https://cdn.tiny.cloud https://platform.twitter.com https://connect.facebook.net https://www.instagram.com;script-src-elem 'self' https://cbpssubscriber.mygov.in https://*.bhashini.gov.in https://translation-plugin.bhashini.co.in https://cdn.tiny.cloud https://platform.twitter.com https://connect.facebook.net https://www.instagram.com;style-src 'self' https://cbpssubscriber.mygov.in https://*.bhashini.gov.in https://translation-plugin.bhashini.co.in https://cdn.tiny.cloud;style-src-elem 'self' data: https://cbpssubscriber.mygov.in https://*.bhashini.gov.in https://translation-plugin.bhashini.co.in https://cdn.tiny.cloud;object-src 'self' https://cbpssubscriber.mygov.in blob: 'nonce-doW29mH6wmrwVXuSTZJSyE5NUjK7J2qZFKHIsmt1r58='; base-uri 'self';connect-src 'self' https://cbpssubscriber.mygov.in https://*.bhashini.gov.in https://translation-plugin.bhashini.co.in https://meity-auth.ulcacontrib.org data: blob: https://cdn.tiny.cloud https://ids.nic.in; font-src 'self' data: https://cdn.tiny.cloud;frame-src 'self' data: blob: https://cbpssubscriber.mygov.in https://platform.twitter.com https://syndication.twitter.com https://www.facebook.com https://web.facebook.com https://www.instagram.com;img-src 'self' https://cbpssubscriber.mygov.in https://*.bhashini.gov.in https://translation-plugin.bhashini.co.in https://cdn.tiny.cloud https://sp.tinymce.com https://syndication.twitter.com blob: data: https://*.facebook.com https://*.instagram.com;manifest-src 'self';media-src 'self' data: blob:;frame-ancestors 'self';",
-    "id": "Content-Security-Policy",
-    "severity": "OK"
-  },
-  {
     "finding": "No support for HTTP Public Key Pinning",
     "id": "HPKP",
     "severity": "INFO"
@@ -25,38 +20,13 @@
     "severity": "OK"
   },
   {
-    "finding": "200 ('/')",
+    "finding": "404 ('/')",
     "id": "HTTP_status_code",
     "severity": "INFO"
   },
   {
-    "finding": "geolocation=(self), microphone=()",
-    "id": "Permissions-Policy",
-    "severity": "OK"
-  },
-  {
     "finding": "same-origin",
     "id": "Referrer-Policy",
-    "severity": "INFO"
-  },
-  {
-    "finding": "nosniff",
-    "id": "X-Content-Type-Options",
-    "severity": "OK"
-  },
-  {
-    "finding": "DENY",
-    "id": "X-Frame-Options",
-    "severity": "OK"
-  },
-  {
-    "finding": "none",
-    "id": "X-Permitted-Cross-Domain-Policies",
-    "severity": "INFO"
-  },
-  {
-    "finding": "0",
-    "id": "X-XSS-Protection",
     "severity": "INFO"
   },
   {
@@ -73,15 +43,5 @@
     "finding": "nginx",
     "id": "banner_server",
     "severity": "INFO"
-  },
-  {
-    "finding": "All (1) at '/' marked as HttpOnly",
-    "id": "cookie_httponly",
-    "severity": "OK"
-  },
-  {
-    "finding": "All (1) at '/' marked as secure",
-    "id": "cookie_secure",
-    "severity": "OK"
   }
 ]

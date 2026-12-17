@@ -1,6 +1,12 @@
 {
   "dkim": [
     {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    },
+    {
       "bits": 2048,
       "revoked": false,
       "selector": "dkim",
@@ -10,7 +16,11 @@
   "dmarc": [],
   "domain": "wdra.gov.in",
   "mta_sts": [],
-  "mx": [],
-  "spf": [],
+  "mx": [
+    "mail.wdra.gov.in"
+  ],
+  "spf": [
+    "v=spf1 ip4:220.156.189.221 -all"
+  ],
   "tls_rpt": []
 }
