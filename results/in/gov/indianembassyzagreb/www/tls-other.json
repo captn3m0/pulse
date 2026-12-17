@@ -1,23 +1,23 @@
 [
   {
+    "finding": "no-cache, no-store, must-revalidate",
+    "id": "Cache-Control",
+    "severity": "INFO"
+  },
+  {
     "finding": "indianembassyzagreb.gov.in.",
     "id": "DNS_HTTPS_rrecord",
     "severity": "OK"
   },
   {
-    "finding": "none",
-    "id": "clientAuth",
+    "finding": "no-cache",
+    "id": "Pragma",
     "severity": "INFO"
   },
   {
-    "finding": "HTTP header was repeatedly zero due to missing X25519/X448 curves.",
-    "id": "scanProblem",
-    "severity": "WARN"
-  },
-  {
-    "finding": "Couldn't determine service, skipping all HTTP checks",
-    "id": "service",
-    "severity": "DEBUG"
+    "finding": "none",
+    "id": "clientAuth",
+    "severity": "INFO"
   },
   {
     "finding": "HTTP",

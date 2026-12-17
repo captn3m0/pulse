@@ -10,6 +10,11 @@
     "severity": "INFO"
   },
   {
+    "finding": "not offered",
+    "id": "QUIC",
+    "severity": "INFO"
+  },
+  {
     "finding": "yes",
     "id": "SSL_sessionID_support",
     "severity": "INFO"
@@ -55,7 +60,7 @@
     "severity": "INFO"
   },
   {
-    "finding": "no -- no lifetime advertised",
+    "finding": "valid for 86400 seconds only (<daily)",
     "id": "TLS_session_ticket",
     "severity": "INFO"
   },
