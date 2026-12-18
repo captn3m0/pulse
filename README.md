@@ -43,7 +43,7 @@ time (repo variable `SCAN_PARALLEL`), commits and exits; the hourly cron always 
 queued. The runner keeps a ledger of each host's last attempt in `~/.local/state/pulse/scanned.tsv`:
 never-scanned hosts go first, then the oldest, shuffled within each hour so siblings on one server are
 spread out. Losing the ledger only resets the order. Hosts that `gh-hosts.sh` finds open from the
-GitHub vantage, IPv4-only and not behind a CDN go to a parallel `ubuntu-26.04` job instead, which
+GitHub vantage, IPv4-only and not behind a CDN go to `scan-gh.yml` on `ubuntu-26.04` instead, which
 keeps its ledger in the Actions cache. Each host gets:
 
 1. `dig` against 1.1.1.1 (then 8.8.8.8, 9.9.9.9 if it fails) for A, AAAA, CAA, MX, TXT and DKIM selectors
