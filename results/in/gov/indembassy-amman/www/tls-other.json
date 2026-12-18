@@ -1,6 +1,6 @@
 [
   {
-    "finding": "max-age=3600",
+    "finding": "no-cache, private",
     "id": "Cache-Control",
     "severity": "INFO"
   },
@@ -8,11 +8,6 @@
     "finding": "indembassy-amman.gov.in.",
     "id": "DNS_HTTPS_rrecord",
     "severity": "OK"
-  },
-  {
-    "finding": "enforce, max-age=21600",
-    "id": "Expect-CT",
-    "severity": "INFO"
   },
   {
     "finding": "none",

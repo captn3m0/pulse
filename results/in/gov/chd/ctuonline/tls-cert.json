@@ -25,7 +25,7 @@
     "severity": "INFO"
   },
   {
-    "finding": "Some certificate trust checks failed -> Java (self signed CA in chain) , OK -> Mozilla Microsoft Linux Apple",
+    "finding": "failed (expired).",
     "id": "cert_chain_of_trust",
     "severity": "CRITICAL"
   },
@@ -87,7 +87,7 @@
   {
     "finding": "2026-12-17 10:17",
     "id": "cert_notAfter",
-    "severity": "HIGH"
+    "severity": "CRITICAL"
   },
   {
     "finding": "2026-09-18 10:17",
