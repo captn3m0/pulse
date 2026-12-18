@@ -13,7 +13,12 @@ echo "$summary"
 git commit -q -m "$1" -m "$(git diff --cached --stat HEAD~0 2>/dev/null | tail -1)"
 remote="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}"
 for _ in $(seq 1 10); do
-  git pull -q --rebase "$remote" master && git push -q "$remote" HEAD:master && exit 0
+  if ! git pull -q --rebase "$remote" master; then
+    # Both sides scanned the host; ours (theirs, in a rebase) is the newer scan
+    git diff --name-only --diff-filter=U -z | xargs -0 -r git checkout --theirs -- || true
+    git add -A results && GIT_EDITOR=true git rebase --continue || git rebase --abort
+  fi
+  git push -q "$remote" HEAD:master && exit 0
   sleep $((RANDOM % 20 + 5))
 done
 exit 1
