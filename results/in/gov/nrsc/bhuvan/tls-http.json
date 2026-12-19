@@ -1,7 +1,67 @@
 [
   {
-    "finding": "HTTP header request failed",
+    "finding": "default-src 'self' 'unsafe-inline' 'unsafe-eval'; font-src 'self' data: 'unsafe-inline' 'unsafe-eval' ;script-src 'self' 'unsafe-inline' 'unsafe-eval' https://openlayers.org/api/OpenLayers.js https://unwgic2022.in/ https://atlas.mapmyindia.com https://outpost.mapmyindia.com https://api.mapmyindia.com https://apis.mapmyindia.com https://tsicaddb.cgg.gov.in/ https://tsdps.telangana.gov.in/ https://export.highcharts.com/ ; img-src https://*.nrsc.gov.in https://unwgic2022.in/ https://openlayers.org/api/OpenLayers.js https://atlas.mapmyindia.com https://outpost.mapmyindia.com https://api.mapmyindia.com https://apis.mapmyindia.com https://tsicaddb.cgg.gov.in/ https://tsdps.telangana.gov.in/ https://export.highcharts.com/ 'unsafe-inline' data: blob: https: 'unsafe-eval';style-src * 'unsafe-inline' 'unsafe-eval' data: blob:; frame-src *.nrsc.gov.in https://openlayers.org/api/OpenLayers.js https://unwgic2022.in/ https://api.mapmyindia.com https://apis.mapmyindia.com https://atlas.mapmyindia.com https://outpost.mapmyindia.com 'unsafe-inline' 'unsafe-eval'; connect-src *.nrsc.gov.in wss://bhuvan.nrsc.gov.in https://unwgic2022.in/ https://openlayers.org/api/OpenLayers.js https://translation-plugin.bhashini.co.in https://bhuvan.nrsc.gov.in https://bhuvanmaps.nrsc.gov.in https://atlas.mapmyindia.com https://outpost.mapmyindia.com https://api.mapmyindia.com https://apis.mapmyindia.com https://tsicaddb.cgg.gov.in/ https://tsdps.telangana.gov.in/ https://export.highcharts.com/ https://cors-anywhere.herokuapp.com/ 'unsafe-inline' 'unsafe-eval'; frame-ancestors https://*.nrsc.gov.in https://unwgic2022.in/ https://www.iprc.gov.in/ ;worker-src 'self' blob: *.nrsc.gov.in 'unsafe-inline' 'unsafe-eval';",
+    "id": "Content-Security-Policy",
+    "severity": "OK"
+  },
+  {
+    "finding": "No support for HTTP Public Key Pinning",
+    "id": "HPKP",
+    "severity": "INFO"
+  },
+  {
+    "finding": "domain IS marked for preloading",
+    "id": "HSTS_preload",
+    "severity": "OK"
+  },
+  {
+    "finding": "includes subdomains",
+    "id": "HSTS_subdomains",
+    "severity": "OK"
+  },
+  {
+    "finding": "365 days (=31536000 seconds) > 15552000 seconds",
+    "id": "HSTS_time",
+    "severity": "OK"
+  },
+  {
+    "finding": "302 Found ('/')",
     "id": "HTTP_status_code",
-    "severity": "WARN"
+    "severity": "INFO"
+  },
+  {
+    "finding": "geolocation=(self), camera=(), microphone=()",
+    "id": "Permissions-Policy",
+    "severity": "OK"
+  },
+  {
+    "finding": "strict-origin-when-cross-origin",
+    "id": "Referrer-Policy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "nosniff",
+    "id": "X-Content-Type-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "SAMEORIGIN",
+    "id": "X-Frame-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "No application banner found",
+    "id": "banner_application",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "banner_reverseproxy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Apache",
+    "id": "banner_server",
+    "severity": "INFO"
   }
 ]
