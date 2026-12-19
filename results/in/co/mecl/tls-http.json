@@ -1,6 +1,6 @@
 [
   {
-    "finding": "default-src 'self' https: data: 'unsafe-inline' 'unsafe-eval'; img-src 'self' https: data: blob:; font-src 'self' https: data:; style-src 'self' https: 'unsafe-inline'; script-src 'self' https: 'unsafe-inline' 'unsafe-eval'; media-src 'self' https: data: blob:; object-src 'none'; base-uri 'self';",
+    "finding": "default-src 'self' https: data: 'unsafe-inline' 'unsafe-eval'; img-src 'self' https: data: blob:; font-src 'self' https: data:; style-src 'self' https: 'unsafe-inline'; script-src 'self' https: 'unsafe-inline' 'unsafe-eval'; media-src 'self' https: data: blob:; object-src 'none'; base-uri 'self'; upgrade-insecure-requests;",
     "id": "Content-Security-Policy",
     "severity": "OK"
   },

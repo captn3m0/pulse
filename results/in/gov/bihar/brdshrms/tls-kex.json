@@ -5,12 +5,12 @@
     "severity": "HIGH"
   },
   {
-    "finding": "offered",
+    "finding": "No ciphers supporting Forward Secrecy offered",
     "id": "FS",
-    "severity": "OK"
+    "severity": "MEDIUM"
   },
   {
-    "finding": "sect163k1 sect163r1 sect163r2 sect193r1 sect193r2 sect233k1 sect233r1 sect239k1 sect283k1 sect283r1 sect409k1 sect409r1 sect571k1 sect571r1 secp160k1 secp160r1 secp160r2 secp192k1 prime192v1 secp224k1 secp224r1 secp256k1 prime256v1 secp384r1 secp521r1",
+    "finding": "",
     "id": "FS_ECDHE_curves",
     "severity": "MEDIUM"
   },
@@ -30,9 +30,9 @@
     "severity": "INFO"
   },
   {
-    "finding": "offered",
+    "finding": "not offered",
     "id": "cipherlist_3DES_IDEA",
-    "severity": "MEDIUM"
+    "severity": "INFO"
   },
   {
     "finding": "not offered",
@@ -40,9 +40,9 @@
     "severity": "OK"
   },
   {
-    "finding": "offered",
+    "finding": "not offered",
     "id": "cipherlist_LOW",
-    "severity": "HIGH"
+    "severity": "OK"
   },
   {
     "finding": "not offered",
@@ -50,9 +50,9 @@
     "severity": "OK"
   },
   {
-    "finding": "offered",
+    "finding": "not offered",
     "id": "cipherlist_OBSOLETED",
-    "severity": "LOW"
+    "severity": "INFO"
   },
   {
     "finding": "not offered",
