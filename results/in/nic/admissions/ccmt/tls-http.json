@@ -5,11 +5,6 @@
     "severity": "OK"
   },
   {
-    "finding": "Multiple Content-Security-Policy headers. Using first header: img-src 'self' *.google-analytics.com *.twimg.com *.twitter.com img.youtube.com *.s3waas.gov.in secure.gravatar.com data: maps.gstatic.com maps.googleapis.com cbpssubscriber.mygov.in translation-plugin.bhashini.co.in; connect-src 'self' *.s3waas.gov.in *.google-analytics.com maps.googleapis.com www.google-analytics.com translation-plugin.bhashini.co.in www.instagram.com branding-resources.s3.ap-south-1.amazonaws.com vc-cc-templates.wpbakery.com;object-src 'none';media-src 'self' *.s3waas.gov.in playhls.media.nic.in data: blob:;child-src *;frame-src *;form-action *.s3waas.gov.in 'self';frame-ancestors 'self' *.s3waas.gov.in;upgrade-insecure-requests;worker-src 'self' *.s3waas.gov.in;",
-    "id": "Content-Security-Policy_multiple",
-    "severity": "MEDIUM"
-  },
-  {
     "finding": "No support for HTTP Public Key Pinning",
     "id": "HPKP",
     "severity": "INFO"
@@ -65,7 +60,7 @@
     "severity": "INFO"
   },
   {
-    "finding": "X-Varnish: 810593190 810186798X-Cache: HITX-Cache-Hits: 1",
+    "finding": "X-Varnish: 811721224 814083206X-Cache: HITX-Cache-Hits: 1",
     "id": "banner_reverseproxy",
     "severity": "INFO"
   },
