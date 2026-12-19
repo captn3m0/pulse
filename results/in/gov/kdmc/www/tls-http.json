@@ -1,10 +1,5 @@
 [
   {
-    "finding": "upgrade-insecure-requests;",
-    "id": "Content-Security-Policy",
-    "severity": "OK"
-  },
-  {
     "finding": "No support for HTTP Public Key Pinning",
     "id": "HPKP",
     "severity": "INFO"
@@ -15,9 +10,9 @@
     "severity": "LOW"
   },
   {
-    "finding": "301 Moved Permanently ('/')",
+    "finding": "Unexpected 503 Service Unavailable @ '/'",
     "id": "HTTP_status_code",
-    "severity": "INFO"
+    "severity": "WARN"
   },
   {
     "finding": "No application banner found",
@@ -25,7 +20,7 @@
     "severity": "INFO"
   },
   {
-    "finding": "Via: 1.1 uproxy-2",
+    "finding": "--",
     "id": "banner_reverseproxy",
     "severity": "INFO"
   },
@@ -35,13 +30,8 @@
     "severity": "INFO"
   },
   {
-    "finding": "1/1 at '/' marked as HttpOnly (30x detected, better try target URL of 30x)",
-    "id": "cookie_httponly",
-    "severity": "INFO"
-  },
-  {
-    "finding": "All (1) at '/' marked as secure",
-    "id": "cookie_secure",
-    "severity": "OK"
+    "finding": "--",
+    "id": "security_headers",
+    "severity": "MEDIUM"
   }
 ]
