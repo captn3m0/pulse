@@ -1,8 +1,13 @@
 [
   {
-    "finding": "object-src 'none'",
+    "finding": "frame-ancestors 'self';",
     "id": "Content-Security-Policy",
     "severity": "OK"
+  },
+  {
+    "finding": "Multiple Content-Security-Policy headers. Using first header: frame-ancestors 'self';",
+    "id": "Content-Security-Policy_multiple",
+    "severity": "MEDIUM"
   },
   {
     "finding": "No support for HTTP Public Key Pinning",
@@ -30,9 +35,9 @@
     "severity": "INFO"
   },
   {
-    "finding": "1; mode=block",
-    "id": "X-XSS-Protection",
-    "severity": "INFO"
+    "finding": "SAMEORIGIN",
+    "id": "X-Frame-Options",
+    "severity": "OK"
   },
   {
     "finding": "No application banner found",
@@ -48,5 +53,15 @@
     "finding": "Apache",
     "id": "banner_server",
     "severity": "INFO"
+  },
+  {
+    "finding": "1/1 at '/' marked as HttpOnly",
+    "id": "cookie_httponly",
+    "severity": "INFO"
+  },
+  {
+    "finding": "All (1) at '/' marked as secure",
+    "id": "cookie_secure",
+    "severity": "OK"
   }
 ]

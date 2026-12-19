@@ -25,29 +25,29 @@
     "severity": "OK"
   },
   {
-    "finding": "offered",
+    "finding": "not offered",
     "id": "SSLv3",
-    "severity": "HIGH"
-  },
-  {
-    "finding": "offered (deprecated)",
-    "id": "TLS1",
-    "severity": "LOW"
-  },
-  {
-    "finding": "offered (deprecated)",
-    "id": "TLS1_1",
-    "severity": "LOW"
-  },
-  {
-    "finding": "offered",
-    "id": "TLS1_2",
     "severity": "OK"
   },
   {
-    "finding": "not offered + downgraded to weaker protocol",
-    "id": "TLS1_3",
+    "finding": "not offered",
+    "id": "TLS1",
     "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "TLS1_1",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "TLS1_2",
+    "severity": "MEDIUM"
+  },
+  {
+    "finding": "server responded with version number 03.03",
+    "id": "TLS1_3",
+    "severity": "CRITICAL"
   },
   {
     "finding": "'EC point formats/#11' 'heartbeat/#15' 'session ticket/#35' 'renegotiation info/#65281'",
