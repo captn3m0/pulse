@@ -10,9 +10,9 @@
     "severity": "OK"
   },
   {
-    "finding": "",
+    "finding": "prime256v1 secp384r1 secp521r1 X25519",
     "id": "FS_ECDHE_curves",
-    "severity": "MEDIUM"
+    "severity": "OK"
   },
   {
     "finding": "No KEMs offered, no PQ safe key exchange",
@@ -20,9 +20,9 @@
     "severity": "MEDIUM"
   },
   {
-    "finding": "ECDSA+SHA512",
+    "finding": "",
     "id": "FS_TLS12_sig_algs",
-    "severity": "INFO"
+    "severity": "CRITICAL"
   },
   {
     "finding": "ECDSA+SHA256",
@@ -30,7 +30,7 @@
     "severity": "INFO"
   },
   {
-    "finding": "ECDHE-ECDSA-AES256-GCM-SHA384 ECDHE-ECDSA-CHACHA20-POLY1305",
+    "finding": "ECDHE-ECDSA-AES256-GCM-SHA384 ECDHE-ECDSA-CHACHA20-POLY1305 ECDHE-ECDSA-AES128-GCM-SHA256",
     "id": "FS_ciphers",
     "severity": "INFO"
   },
