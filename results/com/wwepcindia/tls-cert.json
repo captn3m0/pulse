@@ -35,7 +35,7 @@
     "severity": "OK"
   },
   {
-    "finding": "accountplusonline.in",
+    "finding": "00z.in",
     "id": "cert_commonName_wo_SNI",
     "severity": "INFO"
   },
@@ -130,7 +130,12 @@
     "severity": "OK"
   },
   {
-    "finding": "0002/Brotli",
+    "finding": "trust is via wildcard",
+    "id": "cert_trust_wildcard",
+    "severity": "LOW"
+  },
+  {
+    "finding": "none",
     "id": "certificate_compression",
     "severity": "INFO"
   },
