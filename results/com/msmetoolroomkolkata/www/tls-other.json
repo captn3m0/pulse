@@ -1,6 +1,6 @@
 [
   {
-    "finding": "private, no-cache, no-store, must-revalidate, max-age=0",
+    "finding": "no-store, no-cache, must-revalidate",
     "id": "Cache-Control",
     "severity": "INFO"
   },
@@ -8,6 +8,11 @@
     "finding": "msmetoolroomkolkata.com.",
     "id": "DNS_HTTPS_rrecord",
     "severity": "OK"
+  },
+  {
+    "finding": "no-cache",
+    "id": "Pragma",
+    "severity": "INFO"
   },
   {
     "finding": "none",

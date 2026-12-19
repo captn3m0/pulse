@@ -1,6 +1,6 @@
 [
   {
-    "finding": "ffdhe2048 ffdhe3072",
+    "finding": "RFC3526/Oakley Group 14",
     "id": "DH_groups",
     "severity": "OK"
   },
@@ -10,9 +10,9 @@
     "severity": "OK"
   },
   {
-    "finding": "",
+    "finding": "prime256v1 secp384r1 secp521r1 X25519",
     "id": "FS_ECDHE_curves",
-    "severity": "MEDIUM"
+    "severity": "OK"
   },
   {
     "finding": "No KEMs offered, no PQ safe key exchange",
@@ -20,17 +20,17 @@
     "severity": "MEDIUM"
   },
   {
-    "finding": "RSA-PSS-RSAE+SHA512 RSA-PSS-RSAE+SHA384 RSA-PSS-RSAE+SHA256 RSA+SHA512 RSA+SHA384 RSA+SHA256 RSA+SHA224",
+    "finding": "",
     "id": "FS_TLS12_sig_algs",
-    "severity": "INFO"
+    "severity": "CRITICAL"
   },
   {
-    "finding": "RSA-PSS-RSAE+SHA512 RSA-PSS-RSAE+SHA384",
+    "finding": "",
     "id": "FS_TLS13_sig_algs",
-    "severity": "INFO"
+    "severity": "CRITICAL"
   },
   {
-    "finding": "TLS_AES_256_GCM_SHA384",
+    "finding": "TLS_AES_256_GCM_SHA384 ECDHE-RSA-AES256-GCM-SHA384 ECDHE-RSA-AES256-SHA384 ECDHE-RSA-AES256-SHA DHE-RSA-AES256-GCM-SHA384 ECDHE-RSA-CHACHA20-POLY1305",
     "id": "FS_ciphers",
     "severity": "INFO"
   },
@@ -75,8 +75,8 @@
     "severity": "OK"
   },
   {
-    "finding": "128 cipher limit bug",
+    "finding": "No 128 cipher limit bug",
     "id": "pre_128cipher",
-    "severity": "MEDIUM"
+    "severity": "INFO"
   }
 ]

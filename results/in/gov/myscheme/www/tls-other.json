@@ -1,18 +1,8 @@
 [
   {
-    "finding": "max-age=0, no-cache, no-store, must-revalidate",
-    "id": "Cache-Control",
-    "severity": "INFO"
-  },
-  {
     "finding": "myscheme.gov.in.",
     "id": "DNS_HTTPS_rrecord",
     "severity": "OK"
-  },
-  {
-    "finding": "no-cache",
-    "id": "Pragma",
-    "severity": "INFO"
   },
   {
     "finding": "none",
@@ -23,11 +13,6 @@
     "finding": "HTTP header was repeatedly zero.",
     "id": "scanProblem",
     "severity": "WARN"
-  },
-  {
-    "finding": "kept from the previous scan",
-    "id": "scanProblem",
-    "severity": "INFO"
   },
   {
     "finding": "HTTP",
