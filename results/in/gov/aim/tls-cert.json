@@ -25,9 +25,9 @@
     "severity": "INFO"
   },
   {
-    "finding": "passed.",
+    "finding": "failed (expired).",
     "id": "cert_chain_of_trust",
-    "severity": "OK"
+    "severity": "CRITICAL"
   },
   {
     "finding": "*.aim.gov.in",
@@ -92,7 +92,7 @@
   {
     "finding": "2026-12-18 23:59",
     "id": "cert_notAfter",
-    "severity": "HIGH"
+    "severity": "CRITICAL"
   },
   {
     "finding": "2025-12-15 00:00",
@@ -192,7 +192,7 @@
   {
     "finding": "2026-12-18 23:59",
     "id": "intermediate_cert_notAfter <#1>",
-    "severity": "HIGH"
+    "severity": "CRITICAL"
   },
   {
     "finding": "2027-11-02 12:24",
