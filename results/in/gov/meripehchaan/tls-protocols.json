@@ -10,7 +10,7 @@
     "severity": "OK"
   },
   {
-    "finding": "not offered",
+    "finding": "offered with h2, http/1.1 (advertised)",
     "id": "NPN",
     "severity": "INFO"
   },
@@ -20,7 +20,7 @@
     "severity": "INFO"
   },
   {
-    "finding": "no",
+    "finding": "yes",
     "id": "SSL_sessionID_support",
     "severity": "INFO"
   },
@@ -55,7 +55,7 @@
     "severity": "OK"
   },
   {
-    "finding": "'server name/#0' 'EC point formats/#11' 'application layer protocol negotiation/#16' 'extended main secret/#23' 'supported versions/#43' 'key share/#51' 'renegotiation info/#65281'",
+    "finding": "'server name/#0' 'EC point formats/#11' 'application layer protocol negotiation/#16' 'extended main secret/#23' 'session ticket/#35' 'supported versions/#43' 'key share/#51' 'next protocol/#13172' 'renegotiation info/#65281'",
     "id": "TLS_extensions",
     "severity": "INFO"
   },
@@ -65,22 +65,22 @@
     "severity": "INFO"
   },
   {
-    "finding": "no -- no lifetime advertised",
+    "finding": "valid for less than a day (<daily)",
     "id": "TLS_session_ticket",
     "severity": "INFO"
   },
   {
-    "finding": "No early data: no session SSL ID",
+    "finding": "No early data",
     "id": "early_data",
     "severity": "OK"
   },
   {
-    "finding": "No Session ID, no resumption",
+    "finding": "supported",
     "id": "sessionresumption_ID",
     "severity": "INFO"
   },
   {
-    "finding": "not supported",
+    "finding": "supported",
     "id": "sessionresumption_ticket",
     "severity": "INFO"
   }
