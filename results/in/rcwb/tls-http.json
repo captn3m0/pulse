@@ -50,7 +50,7 @@
     "severity": "INFO"
   },
   {
-    "finding": "X-Cache: EXPIRED",
+    "finding": "X-Cache: HIT",
     "id": "banner_reverseproxy",
     "severity": "INFO"
   },
@@ -58,15 +58,5 @@
     "finding": "nginx",
     "id": "banner_server",
     "severity": "INFO"
-  },
-  {
-    "finding": "1/1 at '/' marked as HttpOnly",
-    "id": "cookie_httponly",
-    "severity": "INFO"
-  },
-  {
-    "finding": "All (1) at '/' marked as secure",
-    "id": "cookie_secure",
-    "severity": "OK"
   }
 ]

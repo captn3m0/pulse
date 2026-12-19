@@ -1,6 +1,6 @@
 [
   {
-    "finding": "script-src 'self' https://ziaagents.zoho.eu/ https://maxcdn.bootstrapcdn.com/ https://ajax.googleapis.com/ https://www.google-analytics.com/ https://www.facebook.com https://connect.facebook.net/ https://twitter.com/ https://platform.twitter.com/ https://cdn.syndication.twimg.com/ http://free.timeanddate.com/ https://www.youtube.com/ https://translate.google.com/ https://translate.googleapis.com/ https://www.gstatic.com/ https://code.jquery.com/ http://code.jquery.com/ https://www.googletagmanager.com/ https://cdnjs.cloudflare.com/ http://crypto-js.googlecode.com/ https://www.counter12.com/ https://translate-pa.googleapis.com/ 'unsafe-inline' 'unsafe-eval';",
+    "finding": "default-src 'self'; script-src 'self' https://ziaagents.zoho.eu https://www.googletagmanager.com https://www.google-analytics.com https://translate.google.com https://translate.googleapis.com https://translate-pa.googleapis.com https://www.gstatic.com https://platform.twitter.com https://cdn.syndication.twimg.com; style-src 'self' https://ziaagents.zoho.eu https://www.gstatic.com https://translate.googleapis.com; img-src 'self' data: https://www.eoimadrid.gov.in https://www.google-analytics.com https://www.googletagmanager.com https://www.gstatic.com https://translate.google.com https://translate.googleapis.com https://ziaagents.zoho.eu https://pbs.twimg.com https://syndication.twitter.com; font-src 'self' https://ziaagents.zoho.eu https://fonts.gstatic.com; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://translate.googleapis.com https://translate-pa.googleapis.com https://ziaagents.zoho.eu wss://ziaagents.zoho.eu; frame-src https://www.youtube.com https://www.youtube-nocookie.com https://www.facebook.com https://platform.twitter.com https://syndication.twitter.com https://maps.google.com https://maps.google.es https://www.google.com https://ziaagents.zoho.eu; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests",
     "id": "Content-Security-Policy",
     "severity": "OK"
   },
@@ -37,11 +37,6 @@
   {
     "finding": "no-referrer",
     "id": "Referrer-Policy",
-    "severity": "INFO"
-  },
-  {
-    "finding": "allow 'self';",
-    "id": "X-Content-Security-Policy",
     "severity": "INFO"
   },
   {
