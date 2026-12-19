@@ -10,14 +10,9 @@
     "severity": "LOW"
   },
   {
-    "finding": "200 OK ('/')",
+    "finding": "403 Forbidden ('/')",
     "id": "HTTP_status_code",
     "severity": "INFO"
-  },
-  {
-    "finding": "SAMEORIGIN",
-    "id": "X-Frame-Options",
-    "severity": "OK"
   },
   {
     "finding": "No application banner found",
@@ -30,18 +25,13 @@
     "severity": "INFO"
   },
   {
-    "finding": "Apache/2.4.62 (Red Hat Enterprise Linux)",
+    "finding": "awselb/2.0",
     "id": "banner_server",
     "severity": "INFO"
   },
   {
-    "finding": "0/1 at '/' marked as HttpOnly",
-    "id": "cookie_httponly",
-    "severity": "INFO"
-  },
-  {
-    "finding": "0/1 at '/' marked as secure",
-    "id": "cookie_secure",
-    "severity": "INFO"
+    "finding": "--",
+    "id": "security_headers",
+    "severity": "MEDIUM"
   }
 ]
