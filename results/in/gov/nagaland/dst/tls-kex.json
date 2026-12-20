@@ -1,8 +1,8 @@
 [
   {
-    "finding": "No ciphers supporting Forward Secrecy offered",
+    "finding": "offered",
     "id": "FS",
-    "severity": "MEDIUM"
+    "severity": "OK"
   },
   {
     "finding": "",
@@ -13,6 +13,11 @@
     "finding": "No KEMs offered, no PQ safe key exchange",
     "id": "FS_KEMs",
     "severity": "MEDIUM"
+  },
+  {
+    "finding": "",
+    "id": "FS_ciphers",
+    "severity": "INFO"
   },
   {
     "finding": "not offered",

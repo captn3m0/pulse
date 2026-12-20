@@ -8,6 +8,8 @@
   "mx": [
     "mscbank-com.mail.protection.outlook.com"
   ],
-  "spf": [],
+  "spf": [
+    "v=spf1 include:spf.protection.outlook.com -all"
+  ],
   "tls_rpt": []
 }

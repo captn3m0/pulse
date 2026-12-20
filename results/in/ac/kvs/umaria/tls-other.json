@@ -1,18 +1,8 @@
 [
   {
-    "finding": "max-age=3, must-revalidate",
-    "id": "Cache-Control",
-    "severity": "INFO"
-  },
-  {
     "finding": "s3kv02aaec2192556588456854f5279f83.s3waas.gov.in.",
     "id": "DNS_HTTPS_rrecord",
     "severity": "OK"
-  },
-  {
-    "finding": "enforce,max-age=2592000",
-    "id": "Expect-CT",
-    "severity": "INFO"
   },
   {
     "finding": "none",
@@ -20,9 +10,9 @@
     "severity": "INFO"
   },
   {
-    "finding": "kept from the previous scan",
+    "finding": "HTTP header was repeatedly zero.",
     "id": "scanProblem",
-    "severity": "INFO"
+    "severity": "WARN"
   },
   {
     "finding": "HTTP",
