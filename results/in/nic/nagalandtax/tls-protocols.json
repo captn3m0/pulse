@@ -40,9 +40,9 @@
     "severity": "LOW"
   },
   {
-    "finding": "offered (deprecated)",
+    "finding": "connection failed rather than downgrading to TLSv1.0",
     "id": "TLS1_1",
-    "severity": "LOW"
+    "severity": "CRITICAL"
   },
   {
     "finding": "offered",
@@ -50,9 +50,9 @@
     "severity": "OK"
   },
   {
-    "finding": "not offered + downgraded to weaker protocol",
+    "finding": "connection failed rather than downgrading to TLSv1.2",
     "id": "TLS1_3",
-    "severity": "INFO"
+    "severity": "CRITICAL"
   },
   {
     "finding": "'server name/#0' 'application layer protocol negotiation/#16' 'extended main secret/#23' 'renegotiation info/#65281'",
