@@ -13,7 +13,9 @@
       "type": "rsa"
     }
   ],
-  "dmarc": [],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; fo=1; rua=mailto:pmaster-wlist@trai.gov.in; ruf=mailto:pmaster-wlist@trai.gov.in"
+  ],
   "domain": "trai.gov.in",
   "mta_sts": [],
   "mx": [
