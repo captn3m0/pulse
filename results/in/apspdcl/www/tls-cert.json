@@ -35,7 +35,7 @@
     "severity": "OK"
   },
   {
-    "finding": "*.apspdcl.in",
+    "finding": "localhost",
     "id": "cert_commonName_wo_SNI",
     "severity": "INFO"
   },
@@ -125,7 +125,7 @@
     "severity": "INFO"
   },
   {
-    "finding": "Ok via CN wildcard and SAN (same w/o SNI)",
+    "finding": "Ok via CN wildcard and SAN (SNI mandatory)",
     "id": "cert_trust",
     "severity": "OK"
   },
