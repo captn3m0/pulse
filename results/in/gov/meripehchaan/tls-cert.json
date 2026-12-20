@@ -25,9 +25,9 @@
     "severity": "INFO"
   },
   {
-    "finding": "passed.",
+    "finding": "failed (chain incomplete).",
     "id": "cert_chain_of_trust",
-    "severity": "OK"
+    "severity": "CRITICAL"
   },
   {
     "finding": "*.meripehchaan.gov.in",
@@ -35,7 +35,7 @@
     "severity": "OK"
   },
   {
-    "finding": "*.digilocker.gov.in",
+    "finding": "*.meripehchaan.gov.in",
     "id": "cert_commonName_wo_SNI",
     "severity": "INFO"
   },
@@ -125,7 +125,7 @@
     "severity": "INFO"
   },
   {
-    "finding": "Ok via SAN (SNI mandatory)",
+    "finding": "Ok via SAN (same w/o SNI)",
     "id": "cert_trust",
     "severity": "OK"
   },
@@ -145,14 +145,14 @@
     "severity": "OK"
   },
   {
-    "finding": "4",
+    "finding": "1",
     "id": "certs_countServer",
     "severity": "INFO"
   },
   {
-    "finding": "yes",
+    "finding": "no",
     "id": "certs_list_ordering_problem",
-    "severity": "LOW"
+    "severity": "INFO"
   },
   {
     "finding": "-----BEGIN CERTIFICATE----- MIIFGTCCBAGgAwIBAgISBl1/J0BGTQRGn97VvI/Y08O4MA0GCSqGSIb3DQEBCwUAMDMxCzAJBgNVBAYTAlVTMRYwFAYDVQQKEw1MZXQncyBFbmNyeXB0MQwwCgYDVQQDEwNZUjEwHhcNMjYxMjEwMDU0OTMzWhcNMjcwMzEwMDU0OTMyWjAgMR4wHAYDVQQDDBUqLm1lcmlwZWhjaGFhbi5nb3YuaW4wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDlz1iXDOxnK4ByhGT+ZlmjG5J1VUKbphnzvL4JoO+FOPWDkSJISN+hAY2S1GM15XtFkfzKaqlhXKJsBK9MmJHgUmZEN/buwaWxxoaAUxGhd/eOCThTrVGOIlyQXPFtyViRiR7GPSamAOsvyVsHZuJGJA8WJY04rWe5JOmKiS50U/VCd5BgfQC0WtKbM8rlF03s0PCQoU6U0yCahC1g+xZ1rloETe7LogygcDWwfOYIIW1mg85HzX97DwJcxNGuSUhMROJtFiKC8htCtYFVHEyRQVG89TB0u45P+xFAbyzp7mG0ea8TyZJ9a3vRo+ZdjZZkOkJVTfZA31ag2BFJEfqzAgMBAAGjggI4MIICNDAOBgNVHQ8BAf8EBAMCBaAwEwYDVR0lBAwwCgYIKwYBBQUHAwEwDAYDVR0TAQH/BAIwADAdBgNVHQ4EFgQUYnyZ6o0gdze2YZkHbskLNSY9vfUwHwYDVR0jBBgwFoAUHy81vkYUgs1Asa55LFV4+vfUaPswMwYIKwYBBQUHAQEEJzAlMCMGCCsGAQUFBzAChhdodHRwOi8veXIxLmkubGVuY3Iub3JnLzA1BgNVHREELjAsghUqLm1lcmlwZWhjaGFhbi5nb3YuaW6CE21lcmlwZWhjaGFhbi5nb3YuaW4wEwYDVR0gBAwwCjAIBgZngQwBAgEwLgYDVR0fBCcwJTAjoCGgH4YdaHR0cDovL3lyMS5jLmxlbmNyLm9yZy81Ny5jcmwwggEMBgorBgEEAdZ5AgQCBIH9BIH6APgAdgBMY9yY5Zwdq4j2Hoo93q6Pq0SjN3tfm5TD+6Gc/MG+JgAAAaJetYH9AAAEAwBHMEUCIQDZ5JmWmLjyW3QSRLncOtfR8FQr1iO+j/SAT1slT11EeAIgbHeEUAVDqM5XMVgjgjZWQ0BRiw0U/e63k7c8XIn7KPkAfgCigQAYc04Xbh1H4JVA84G6VGaXzWOoQ1BxbrgJTtrxDQAAAaJetYWjAAgAAAUAY+SdXAQDAEcwRQIhAIZdFip8W5OAUg10oQLWsjwRMS+5BR73CKdZtnX2pcZYAiBnkKlSzL1RMGsdbHEu6lD4+UnAP4784zvgNyU6CuWsHjANBgkqhkiG9w0BAQsFAAOCAQEAACRTbXkIIHzVHUemHbtE8KKDWAiyYgCULcBtyQUxBlK3E7TpOAuCUijzupCzJ607Qsa4zjesLVyq30slBFTlL8nVlTIjlrrfm9jYggmj02/GC+vPpK85PqNH45XmnaR1TJjnfsb4tinnXk67vXQ2G0ofKCKzvja2C1JmEncO11Der+U+V+FWQHzFnwiS0VAvr/WrevKbKG2OMmy//KIUEz+HOmryW0p7XtKNxzqpAdbK02fWPDHJ+xWODVapKTM9X/HvpH5FMDh+etR0RKQlKqDo7eQ3ZeqnDXEqkcI+ggOLrwqwaCnToRV6wSBQv89DwZzKxHt/WCSJ3DfhuoiJlA== -----END CERTIFICATE-----",

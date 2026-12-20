@@ -5,6 +5,11 @@
     "severity": "OK"
   },
   {
+    "finding": "script-src 'self';; object-src 'none';; frame-src 'self';; frame-ancestors 'self';; child-src 'self';; report-uri /report-csp-violation",
+    "id": "Content-Security-Policy-Report-Only",
+    "severity": "OK"
+  },
+  {
     "finding": "No support for HTTP Public Key Pinning",
     "id": "HPKP",
     "severity": "INFO"
@@ -20,8 +25,18 @@
     "severity": "INFO"
   },
   {
+    "finding": "no-referrer-when-downgrade",
+    "id": "Referrer-Policy",
+    "severity": "INFO"
+  },
+  {
     "finding": "nosniff",
     "id": "X-Content-Type-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "SAMEORIGIN",
+    "id": "X-Frame-Options",
     "severity": "OK"
   },
   {

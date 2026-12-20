@@ -1,13 +1,8 @@
 [
   {
-    "finding": "ffdhe2048 ffdhe3072 ffdhe4096 ffdhe6144 ffdhe8192",
-    "id": "DH_groups",
-    "severity": "OK"
-  },
-  {
-    "finding": "offered",
+    "finding": "No ciphers supporting Forward Secrecy offered",
     "id": "FS",
-    "severity": "OK"
+    "severity": "MEDIUM"
   },
   {
     "finding": "",
@@ -18,16 +13,6 @@
     "finding": "No KEMs offered, no PQ safe key exchange",
     "id": "FS_KEMs",
     "severity": "MEDIUM"
-  },
-  {
-    "finding": "RSA-PSS-RSAE+SHA512 RSA-PSS-RSAE+SHA384 RSA-PSS-RSAE+SHA256",
-    "id": "FS_TLS13_sig_algs",
-    "severity": "INFO"
-  },
-  {
-    "finding": "",
-    "id": "FS_ciphers",
-    "severity": "INFO"
   },
   {
     "finding": "not offered",
@@ -55,9 +40,9 @@
     "severity": "INFO"
   },
   {
-    "finding": "not offered",
+    "finding": "offered",
     "id": "cipherlist_STRONG_FS",
-    "severity": "MEDIUM"
+    "severity": "OK"
   },
   {
     "finding": "not offered",

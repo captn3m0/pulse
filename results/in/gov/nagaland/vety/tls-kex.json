@@ -1,10 +1,5 @@
 [
   {
-    "finding": "ffdhe2048 ffdhe3072 ffdhe4096 ffdhe6144 ffdhe8192",
-    "id": "DH_groups",
-    "severity": "OK"
-  },
-  {
     "finding": "offered",
     "id": "FS",
     "severity": "OK"
@@ -21,11 +16,6 @@
   },
   {
     "finding": "",
-    "id": "FS_TLS13_sig_algs",
-    "severity": "CRITICAL"
-  },
-  {
-    "finding": "TLS_AES_256_GCM_SHA384 TLS_CHACHA20_POLY1305_SHA256 TLS_AES_128_GCM_SHA256",
     "id": "FS_ciphers",
     "severity": "INFO"
   },
