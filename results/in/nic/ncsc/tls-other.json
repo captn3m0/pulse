@@ -1,57 +1,12 @@
 [
   {
-    "finding": "true",
-    "id": "Access-Control-Allow-Credentials",
-    "severity": "INFO"
-  },
-  {
-    "finding": "https://ncsc.nic.in/",
-    "id": "Access-Control-Allow-Origin",
-    "severity": "INFO"
-  },
-  {
-    "finding": "no-cache, private",
-    "id": "Cache-Control",
-    "severity": "INFO"
-  },
-  {
-    "finding": "unsafe-none",
-    "id": "Cross-Origin-Embedder-Policy",
-    "severity": "INFO"
-  },
-  {
-    "finding": "same-origin",
-    "id": "Cross-Origin-Opener-Policy",
-    "severity": "INFO"
-  },
-  {
-    "finding": "cross-origin",
-    "id": "Cross-Origin-Resource-Policy",
-    "severity": "INFO"
-  },
-  {
-    "finding": "no resource record found",
-    "id": "DNS_HTTPS_rrecord",
-    "severity": "INFO"
-  },
-  {
     "finding": "none",
     "id": "clientAuth",
     "severity": "INFO"
   },
   {
-    "finding": "HTTP header was repeatedly zero.",
-    "id": "scanProblem",
-    "severity": "WARN"
-  },
-  {
-    "finding": "kept from the previous scan",
-    "id": "scanProblem",
-    "severity": "INFO"
-  },
-  {
-    "finding": "HTTP",
+    "finding": "Couldn't determine service, skipping all HTTP checks",
     "id": "service",
-    "severity": "INFO"
+    "severity": "DEBUG"
   }
 ]

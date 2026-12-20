@@ -1,5 +1,10 @@
 [
   {
+    "finding": "no resource record found",
+    "id": "DNS_HTTPS_rrecord",
+    "severity": "INFO"
+  },
+  {
     "finding": "none",
     "id": "clientAuth",
     "severity": "INFO"
@@ -10,8 +15,13 @@
     "severity": "WARN"
   },
   {
-    "finding": "Couldn't determine service, skipping all HTTP checks",
+    "finding": "kept from the previous scan",
+    "id": "scanProblem",
+    "severity": "INFO"
+  },
+  {
+    "finding": "HTTP",
     "id": "service",
-    "severity": "DEBUG"
+    "severity": "INFO"
   }
 ]

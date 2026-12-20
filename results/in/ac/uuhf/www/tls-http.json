@@ -10,7 +10,7 @@
     "severity": "LOW"
   },
   {
-    "finding": "302 Found ('/')",
+    "finding": "200 OK ('/')",
     "id": "HTTP_status_code",
     "severity": "INFO"
   },
@@ -38,10 +38,5 @@
     "finding": "nginx",
     "id": "banner_server",
     "severity": "INFO"
-  },
-  {
-    "finding": "Redirect to insecure URL: 'http://error201'",
-    "id": "insecure_redirect",
-    "severity": "HIGH"
   }
 ]
