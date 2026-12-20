@@ -5,9 +5,9 @@
     "severity": "INFO"
   },
   {
-    "finding": "domain is NOT marked for preloading",
+    "finding": "domain IS marked for preloading",
     "id": "HSTS_preload",
-    "severity": "INFO"
+    "severity": "OK"
   },
   {
     "finding": "includes subdomains",
@@ -22,16 +22,6 @@
   {
     "finding": "302 Found ('/')",
     "id": "HTTP_status_code",
-    "severity": "INFO"
-  },
-  {
-    "finding": "geolocation=(), microphone=(), camera=()",
-    "id": "Permissions-Policy",
-    "severity": "OK"
-  },
-  {
-    "finding": "strict-origin-when-cross-origin",
-    "id": "Referrer-Policy",
     "severity": "INFO"
   },
   {
@@ -60,7 +50,7 @@
     "severity": "INFO"
   },
   {
-    "finding": "Server banner is empty",
+    "finding": "",
     "id": "banner_server",
     "severity": "INFO"
   },
