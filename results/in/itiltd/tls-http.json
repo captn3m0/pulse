@@ -1,10 +1,5 @@
 [
   {
-    "finding": "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://ajax.googleapis.com https://code.jquery.com https://maxcdn.bootstrapcdn.com https://cdn.datatables.net https://translation-plugin.bhashini.co.in; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://code.jquery.com https://cdnjs.cloudflare.com https://maxcdn.bootstrapcdn.com https://cdn.datatables.net https://translation-plugin.bhashini.co.in; img-src 'self' data: https://code.jquery.com/ui/1.14.2/themes/base/images/ https://translation-plugin.bhashini.co.in; font-src 'self' https://cdnjs.cloudflare.com https://maxcdn.bootstrapcdn.com; connect-src 'self' https://translation-plugin.bhashini.co.in; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'",
-    "id": "Content-Security-Policy",
-    "severity": "OK"
-  },
-  {
     "finding": "No support for HTTP Public Key Pinning",
     "id": "HPKP",
     "severity": "INFO"
@@ -25,29 +20,14 @@
     "severity": "OK"
   },
   {
-    "finding": "200 OK ('/')",
+    "finding": "301 Moved Permanently ('/')",
     "id": "HTTP_status_code",
-    "severity": "INFO"
-  },
-  {
-    "finding": "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
-    "id": "Permissions-Policy",
-    "severity": "OK"
-  },
-  {
-    "finding": "strict-origin-when-cross-origin",
-    "id": "Referrer-Policy",
     "severity": "INFO"
   },
   {
     "finding": "nosniff",
     "id": "X-Content-Type-Options",
     "severity": "OK"
-  },
-  {
-    "finding": "Multiple X-Content-Type-Options headers. Using first header: nosniff",
-    "id": "X-Content-Type-Options_multiple",
-    "severity": "MEDIUM"
   },
   {
     "finding": "SAMEORIGIN",
@@ -60,11 +40,6 @@
     "severity": "INFO"
   },
   {
-    "finding": "Multiple X-XSS-Protection headers. Using first header: 1; mode=block",
-    "id": "X-XSS-Protection_multiple",
-    "severity": "MEDIUM"
-  },
-  {
     "finding": "No application banner found",
     "id": "banner_application",
     "severity": "INFO"
@@ -75,18 +50,8 @@
     "severity": "INFO"
   },
   {
-    "finding": "Server banner is empty",
+    "finding": "Apache",
     "id": "banner_server",
     "severity": "INFO"
-  },
-  {
-    "finding": "1/1 at '/' marked as HttpOnly",
-    "id": "cookie_httponly",
-    "severity": "INFO"
-  },
-  {
-    "finding": "All (1) at '/' marked as secure",
-    "id": "cookie_secure",
-    "severity": "OK"
   }
 ]
