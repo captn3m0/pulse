@@ -1,20 +1,34 @@
 {
   "dkim": [
     {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "mail",
+      "type": "rsa"
+    },
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "selector1",
+      "type": "rsa"
+    },
+    {
       "bits": 1024,
       "revoked": false,
       "selector": "selector2",
       "type": "rsa"
     }
   ],
-  "dmarc": [],
+  "dmarc": [
+    "v=DMARC1; p=none; pct=100; rua=mailto:axpmonitor0@gmail.com"
+  ],
   "domain": "nta.ac.in",
   "mta_sts": [],
   "mx": [
     "nta-ac-in.mail.protection.outlook.com"
   ],
   "spf": [
-    "v=spf1 include:spf.protection.outlook.com -all"
+    "v=spf1 ip4:188.165.69.41 include:spf.protection.outlook.com -all"
   ],
   "tls_rpt": []
 }
