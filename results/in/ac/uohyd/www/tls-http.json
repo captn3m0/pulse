@@ -1,6 +1,6 @@
 [
   {
-    "finding": "default-src 'self'; script-src 'self' 'sha256-9XwKfgLXoy283eTS+cRNWaOJpsXi0bpwGfTbaQ5pViw=' 'sha256-OBTN3RiyCV4Bq7dFqZ5a2pAXjnCcCYeTJMO2I/LYKeo=' 'sha256-TlbIgnynxFxj6XFyZhE5VyzHDxoVsq9zdFlneyVkgEs=' 'sha256-Cz1Ndh5NWq/BW3zO6KFdpQrbwZZbQNcIbqwyOn3y59c=' 'sha256-SxzQnWCn8waj3N1y1G+r2makPoh6HIW0i8rrEJRpotk=' 'sha256-p97CKOB5ONJrsXvKMqcX79KsCfxTn0QQEhneHuL2EN8=' 'sha256-G17T+3vg/g4dVMN9pQBtXyN9E850IS5TBEakWZpLUI0=' 'sha256-9Bukuxqp7fgcGvug6oPEHZwJttESQDvY6vlQSgekH3E='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; object-src 'none'; frame-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests",
+    "finding": "default-src 'self'; script-src 'self' 'sha256-9XwKfgLXoy283eTS+cRNWaOJpsXi0bpwGfTbaQ5pViw=' 'sha256-OBTN3RiyCV4Bq7dFqZ5a2pAXjnCcCYeTJMO2I/LYKeo=' 'sha256-G9Xa+jWd26lvag/9psWjeN/HmM6gnhHGMvD18UM5rxM=' 'sha256-wGYvJ4a03oKCpsWNj4y0Cj6ERqhxgJiLITRlMjcIk2w=' 'sha256-2hBpcF+MyCM7UDo1rNDclr0uO/0py/brP8liCOs14Ko=' 'sha256-hgRUUKza+c7phzBTLTXi6UxOLLG3O9RfMG5HrEIZiiM=' 'sha256-gxaxZCwIx1vy7mLpKP3aNDmsrIlSDDsEnR2YviO50kk=' 'sha256-BuSE55pC0Jn7X6oeHQ0k3x58Nh5JaB2sbihYM0z28UI=' https://translate.google.com https://translate.googleapis.com https://translate-pa.googleapis.com https://www.gstatic.com/_/translate_http/; style-src 'self' 'unsafe-inline' https://www.gstatic.com/_/translate_http/ https://translate.googleapis.com; img-src 'self' data: https://www.gstatic.com https://translate.googleapis.com https://translate.google.com https://www.google.com/images/; font-src 'self'; connect-src 'self' https://translate.googleapis.com https://translate-pa.googleapis.com; media-src 'self'; object-src 'none'; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests",
     "id": "Content-Security-Policy",
     "severity": "OK"
   },
@@ -30,7 +30,7 @@
     "severity": "INFO"
   },
   {
-    "finding": "camera=(), microphone=(), geolocation=(), payment=(), usb=(), magnetometer=(), gyroscope=(), accelerometer=(), browsing-topics=()",
+    "finding": "camera=(), microphone=(self), geolocation=(), payment=(), usb=(), magnetometer=(), gyroscope=(), accelerometer=(), browsing-topics=()",
     "id": "Permissions-Policy",
     "severity": "OK"
   },
@@ -45,7 +45,7 @@
     "severity": "OK"
   },
   {
-    "finding": "DENY",
+    "finding": "SAMEORIGIN",
     "id": "X-Frame-Options",
     "severity": "OK"
   },

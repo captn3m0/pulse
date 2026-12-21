@@ -1,28 +1,13 @@
 [
   {
-    "finding": "media-src https://niot.res.in/",
-    "id": "Content-Security-Policy",
-    "severity": "OK"
-  },
-  {
     "finding": "No support for HTTP Public Key Pinning",
     "id": "HPKP",
     "severity": "INFO"
   },
   {
-    "finding": "domain is NOT marked for preloading",
-    "id": "HSTS_preload",
-    "severity": "INFO"
-  },
-  {
-    "finding": "includes subdomains",
-    "id": "HSTS_subdomains",
-    "severity": "OK"
-  },
-  {
-    "finding": "misconfiguration, specified not a number for max-age",
-    "id": "HSTS_time",
-    "severity": "MEDIUM"
+    "finding": "not offered",
+    "id": "HSTS",
+    "severity": "LOW"
   },
   {
     "finding": "200 OK ('/')",
@@ -35,14 +20,9 @@
     "severity": "OK"
   },
   {
-    "finding": "strict-origin-when-cross-origin",
+    "finding": "strict-origin",
     "id": "Referrer-Policy",
     "severity": "INFO"
-  },
-  {
-    "finding": "Multiple Referrer-Policy headers. Using first header: strict-origin-when-cross-origin",
-    "id": "Referrer-Policy_multiple",
-    "severity": "MEDIUM"
   },
   {
     "finding": "nosniff",
@@ -50,27 +30,12 @@
     "severity": "OK"
   },
   {
-    "finding": "Multiple X-Content-Type-Options headers. Using first header: nosniff",
-    "id": "X-Content-Type-Options_multiple",
-    "severity": "MEDIUM"
-  },
-  {
     "finding": "SAMEORIGIN",
     "id": "X-Frame-Options",
     "severity": "OK"
   },
   {
-    "finding": "Multiple X-Frame-Options headers. Using first header: SAMEORIGIN",
-    "id": "X-Frame-Options_multiple",
-    "severity": "MEDIUM"
-  },
-  {
-    "finding": "1; mode=block",
-    "id": "X-XSS-Protection",
-    "severity": "INFO"
-  },
-  {
-    "finding": "No application banner found",
+    "finding": "X-Powered-By: PHP/8.2.35",
     "id": "banner_application",
     "severity": "INFO"
   },
@@ -85,13 +50,13 @@
     "severity": "INFO"
   },
   {
-    "finding": "1/2 at '/' marked as HttpOnly",
+    "finding": "2/2 at '/' marked as HttpOnly",
     "id": "cookie_httponly",
     "severity": "INFO"
   },
   {
-    "finding": "1/2 at '/' marked as secure",
+    "finding": "All (2) at '/' marked as secure",
     "id": "cookie_secure",
-    "severity": "INFO"
+    "severity": "OK"
   }
 ]
