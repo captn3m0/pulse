@@ -25,14 +25,19 @@
     "severity": "OK"
   },
   {
-    "finding": "Unexpected 500 Internal Server Error @ '/'",
+    "finding": "200 OK ('/')",
     "id": "HTTP_status_code",
-    "severity": "WARN"
+    "severity": "INFO"
   },
   {
     "finding": "geolocation=(), microphone=(), camera=()",
     "id": "Permissions-Policy",
     "severity": "OK"
+  },
+  {
+    "finding": "Multiple Permissions-Policy headers. Using first header: geolocation=(), microphone=(), camera=()",
+    "id": "Permissions-Policy_multiple",
+    "severity": "MEDIUM"
   },
   {
     "finding": "strict-origin-when-cross-origin",
@@ -90,7 +95,7 @@
     "severity": "INFO"
   },
   {
-    "finding": "0/1 at '/' marked as HttpOnly (maybe missed the application)",
+    "finding": "0/1 at '/' marked as HttpOnly",
     "id": "cookie_httponly",
     "severity": "INFO"
   },

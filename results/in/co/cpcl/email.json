@@ -5,6 +5,12 @@
       "revoked": false,
       "selector": "selector1",
       "type": "rsa"
+    },
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "zmail",
+      "type": "rsa"
     }
   ],
   "dmarc": [
@@ -16,7 +22,7 @@
     "cpcl-co-in.mail.protection.outlook.com"
   ],
   "spf": [
-    "v=spf1 include:spf.protection.outlook.com ~all"
+    "v=spf1 include:zohomail.in include:spf.protection.outlook.com ~all"
   ],
   "tls_rpt": []
 }

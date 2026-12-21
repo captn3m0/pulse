@@ -35,7 +35,7 @@
     "severity": "OK"
   },
   {
-    "finding": "arunachaltenders.gov.in",
+    "finding": "request w/o SNI didn't succeed",
     "id": "cert_commonName_wo_SNI",
     "severity": "INFO"
   },
@@ -92,7 +92,7 @@
   {
     "finding": "2027-01-18 16:59",
     "id": "cert_notAfter",
-    "severity": "OK"
+    "severity": "MEDIUM"
   },
   {
     "finding": "2026-10-20 16:59",
@@ -130,7 +130,7 @@
     "severity": "INFO"
   },
   {
-    "finding": "Ok via SAN and CN (same w/o SNI)",
+    "finding": "Ok via SAN and CN (SNI mandatory)",
     "id": "cert_trust",
     "severity": "OK"
   },

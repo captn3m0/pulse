@@ -10,14 +10,14 @@
     "severity": "INFO"
   },
   {
-    "finding": "domain IS marked for preloading",
+    "finding": "domain is NOT marked for preloading",
     "id": "HSTS_preload",
-    "severity": "OK"
+    "severity": "INFO"
   },
   {
-    "finding": "includes subdomains",
+    "finding": "only for this domain",
     "id": "HSTS_subdomains",
-    "severity": "OK"
+    "severity": "INFO"
   },
   {
     "finding": "365 days (=31536000 seconds) > 15552000 seconds",
@@ -30,24 +30,24 @@
     "severity": "INFO"
   },
   {
-    "finding": "geolocation=self",
+    "finding": "geolocation=()",
     "id": "Permissions-Policy",
     "severity": "OK"
   },
   {
-    "finding": "strict-origin",
+    "finding": "strict-origin-when-cross-origin",
     "id": "Referrer-Policy",
     "severity": "INFO"
+  },
+  {
+    "finding": "nosniff",
+    "id": "X-Content-Type-Options",
+    "severity": "OK"
   },
   {
     "finding": "SAMEORIGIN",
     "id": "X-Frame-Options",
     "severity": "OK"
-  },
-  {
-    "finding": "1; mode=block",
-    "id": "X-XSS-Protection",
-    "severity": "INFO"
   },
   {
     "finding": "No application banner found",
@@ -60,7 +60,7 @@
     "severity": "INFO"
   },
   {
-    "finding": "No Server banner line in header, interesting!",
+    "finding": "nginx",
     "id": "banner_server",
     "severity": "INFO"
   }

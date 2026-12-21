@@ -1,22 +1,17 @@
 [
   {
-    "finding": "no-cache, no-store, must-revalidate",
+    "finding": "max-age=3600",
     "id": "Cache-Control",
     "severity": "INFO"
   },
   {
+    "finding": "Multiple Cache-Control headers. Using first header: max-age=3600",
+    "id": "Cache-Control_multiple",
+    "severity": "MEDIUM"
+  },
+  {
     "finding": "no resource record found",
     "id": "DNS_HTTPS_rrecord",
-    "severity": "INFO"
-  },
-  {
-    "finding": "'max-age=0, enforce, report-uri=\\'https://example.report-uri.com/r/d/ct/enforce\\''",
-    "id": "Expect-CT",
-    "severity": "INFO"
-  },
-  {
-    "finding": "no-cache",
-    "id": "Pragma",
     "severity": "INFO"
   },
   {

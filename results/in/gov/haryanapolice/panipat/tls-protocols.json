@@ -55,7 +55,7 @@
     "severity": "OK"
   },
   {
-    "finding": "'server name/#0' 'application layer protocol negotiation/#16' 'extended main secret/#23' 'supported versions/#43' 'key share/#51' 'renegotiation info/#65281'",
+    "finding": "'application layer protocol negotiation/#16' 'extended main secret/#23' 'supported versions/#43' 'key share/#51' 'renegotiation info/#65281'",
     "id": "TLS_extensions",
     "severity": "INFO"
   },
@@ -80,8 +80,8 @@
     "severity": "INFO"
   },
   {
-    "finding": "supported",
+    "finding": "check failed because of connect problem",
     "id": "sessionresumption_ticket",
-    "severity": "INFO"
+    "severity": "WARN"
   }
 ]
