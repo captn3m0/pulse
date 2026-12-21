@@ -1,6 +1,6 @@
 [
   {
-    "finding": "default-src 'self'; script-src 'unsafe-inline' 'unsafe-eval' http: https:; connect-src 'self' https://gateway-s3-blo.eci.gov.in; img-src 'self' http://www.ceodelhi.nic.in http://ceodelhi.nic.in/ceodelhi/; style-src 'self' 'unsafe-inline'; frame-src 'self' https://www.youtube.com/ http://ceodelhi.nic.in/ http://ceodelhi.gov.in/; object-src 'self' https://www.youtube.com/; base-uri 'self'",
+    "finding": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.ceodelhi.nic.in https://ceodelhi.nic.in; font-src 'self' data:; connect-src 'self' https://gateway-s3-blo.eci.gov.in; frame-src 'self' https://www.youtube.com https://ceodelhi.nic.in https://ceodelhi.gov.in; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests",
     "id": "Content-Security-Policy",
     "severity": "OK"
   },
@@ -30,7 +30,7 @@
     "severity": "INFO"
   },
   {
-    "finding": "accelerometer 'none'; camera 'none'; geolocation 'none'; gyroscope 'none'; magnetometer 'none'; microphone 'none'; payment 'none'; usb 'none'",
+    "finding": "accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()",
     "id": "Permissions-Policy",
     "severity": "OK"
   },
@@ -50,7 +50,7 @@
     "severity": "OK"
   },
   {
-    "finding": "1; mode=block",
+    "finding": "0",
     "id": "X-XSS-Protection",
     "severity": "INFO"
   },

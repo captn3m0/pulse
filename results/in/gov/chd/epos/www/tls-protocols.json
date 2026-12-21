@@ -65,18 +65,18 @@
     "severity": "INFO"
   },
   {
-    "finding": "check failed (no session data)",
+    "finding": "No early data",
     "id": "early_data",
+    "severity": "OK"
+  },
+  {
+    "finding": "check failed because of connect problem",
+    "id": "sessionresumption_ID",
     "severity": "WARN"
   },
   {
     "finding": "supported",
-    "id": "sessionresumption_ID",
-    "severity": "INFO"
-  },
-  {
-    "finding": "check failed because of connect problem",
     "id": "sessionresumption_ticket",
-    "severity": "WARN"
+    "severity": "INFO"
   }
 ]

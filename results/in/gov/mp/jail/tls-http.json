@@ -5,24 +5,24 @@
     "severity": "INFO"
   },
   {
-    "finding": "not offered",
-    "id": "HSTS",
-    "severity": "LOW"
+    "finding": "domain IS marked for preloading",
+    "id": "HSTS_preload",
+    "severity": "OK"
+  },
+  {
+    "finding": "includes subdomains",
+    "id": "HSTS_subdomains",
+    "severity": "OK"
+  },
+  {
+    "finding": "7309 days (=631536000 seconds) > 15552000 seconds",
+    "id": "HSTS_time",
+    "severity": "OK"
   },
   {
     "finding": "403 Forbidden ('/')",
     "id": "HTTP_status_code",
     "severity": "INFO"
-  },
-  {
-    "finding": "nosniff",
-    "id": "X-Content-Type-Options",
-    "severity": "OK"
-  },
-  {
-    "finding": "SAMEORIGIN",
-    "id": "X-Frame-Options",
-    "severity": "OK"
   },
   {
     "finding": "No application banner found",
@@ -35,8 +35,13 @@
     "severity": "INFO"
   },
   {
-    "finding": "Apache",
+    "finding": "No Server banner line in header, interesting!",
     "id": "banner_server",
     "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "security_headers",
+    "severity": "MEDIUM"
   }
 ]

@@ -1,6 +1,6 @@
 [
   {
-    "finding": "upgrade-insecure-requests",
+    "finding": "frame-ancestors *",
     "id": "Content-Security-Policy",
     "severity": "OK"
   },
@@ -15,12 +15,22 @@
     "severity": "LOW"
   },
   {
-    "finding": "200 OK ('/')",
+    "finding": "403 Forbidden ('/')",
     "id": "HTTP_status_code",
     "severity": "INFO"
   },
   {
-    "finding": "X-Powered-By: PHP/8.3.37",
+    "finding": "accelerometer=(),autoplay=(),camera=(),clipboard-read=(),clipboard-write=(),geolocation=(),gyroscope=(),hid=(),interest-cohort=(),magnetometer=(),microphone=(),payment=(),publickey-credentials-get=(),screen-wake-lock=(),serial=(),sync-xhr=(),usb=()",
+    "id": "Permissions-Policy",
+    "severity": "OK"
+  },
+  {
+    "finding": "strict-origin-when-cross-origin",
+    "id": "Referrer-Policy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "No application banner found",
     "id": "banner_application",
     "severity": "INFO"
   },

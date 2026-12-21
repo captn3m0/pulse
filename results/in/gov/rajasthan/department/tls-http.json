@@ -10,14 +10,14 @@
     "severity": "INFO"
   },
   {
-    "finding": "domain IS marked for preloading",
+    "finding": "domain is NOT marked for preloading",
     "id": "HSTS_preload",
-    "severity": "OK"
+    "severity": "INFO"
   },
   {
-    "finding": "includes subdomains",
+    "finding": "only for this domain",
     "id": "HSTS_subdomains",
-    "severity": "OK"
+    "severity": "INFO"
   },
   {
     "finding": "365 days (=31536000 seconds) > 15552000 seconds",
