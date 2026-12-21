@@ -10,22 +10,12 @@
     "severity": "LOW"
   },
   {
-    "finding": "302 Found ('/')",
+    "finding": "200 OK ('/')",
     "id": "HTTP_status_code",
     "severity": "INFO"
   },
   {
-    "finding": "DENY",
-    "id": "X-Frame-Options",
-    "severity": "OK"
-  },
-  {
-    "finding": "Multiple X-Frame-Options headers. Using first header: DENY",
-    "id": "X-Frame-Options_multiple",
-    "severity": "MEDIUM"
-  },
-  {
-    "finding": "No application banner found",
+    "finding": "X-Powered-By: ASP.NET",
     "id": "banner_application",
     "severity": "INFO"
   },
@@ -35,18 +25,13 @@
     "severity": "INFO"
   },
   {
-    "finding": "No Server banner line in header, interesting!",
+    "finding": "Microsoft-IIS/10.0",
     "id": "banner_server",
     "severity": "INFO"
   },
   {
-    "finding": "All (1) at '/' marked as HttpOnly (30x detected, better try target URL of 30x)",
-    "id": "cookie_httponly",
-    "severity": "OK"
-  },
-  {
-    "finding": "All (1) at '/' marked as secure",
-    "id": "cookie_secure",
-    "severity": "OK"
+    "finding": "--",
+    "id": "security_headers",
+    "severity": "MEDIUM"
   }
 ]

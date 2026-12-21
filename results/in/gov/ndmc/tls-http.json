@@ -10,17 +10,12 @@
     "severity": "LOW"
   },
   {
-    "finding": "200 OK ('/')",
+    "finding": "Unexpected 503 Service Unavailable @ '/'",
     "id": "HTTP_status_code",
-    "severity": "INFO"
+    "severity": "WARN"
   },
   {
-    "finding": "DENY",
-    "id": "X-Frame-Options",
-    "severity": "OK"
-  },
-  {
-    "finding": "X-Powered-By: ASP.NET",
+    "finding": "No application banner found",
     "id": "banner_application",
     "severity": "INFO"
   },
@@ -30,18 +25,13 @@
     "severity": "INFO"
   },
   {
-    "finding": "My httpd server",
+    "finding": "Microsoft-HTTPAPI/2.0",
     "id": "banner_server",
     "severity": "INFO"
   },
   {
-    "finding": "All (1) at '/' marked as HttpOnly",
-    "id": "cookie_httponly",
-    "severity": "OK"
-  },
-  {
-    "finding": "0/1 at '/' marked as secure",
-    "id": "cookie_secure",
-    "severity": "INFO"
+    "finding": "--",
+    "id": "security_headers",
+    "severity": "MEDIUM"
   }
 ]

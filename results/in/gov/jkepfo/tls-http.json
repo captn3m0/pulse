@@ -25,9 +25,9 @@
     "severity": "OK"
   },
   {
-    "finding": "200 OK ('/')",
+    "finding": "Unexpected 503 Service Unavailable @ '/'",
     "id": "HTTP_status_code",
-    "severity": "INFO"
+    "severity": "WARN"
   },
   {
     "finding": "geolocation=(), camera=(), microphone=(), payment=(), usb=()",
@@ -70,18 +70,8 @@
     "severity": "INFO"
   },
   {
-    "finding": "No Server banner line in header, interesting!",
+    "finding": "Microsoft-IIS/10.0",
     "id": "banner_server",
-    "severity": "INFO"
-  },
-  {
-    "finding": "All (2) at '/' marked as HttpOnly",
-    "id": "cookie_httponly",
-    "severity": "OK"
-  },
-  {
-    "finding": "1/2 at '/' marked as secure",
-    "id": "cookie_secure",
     "severity": "INFO"
   }
 ]

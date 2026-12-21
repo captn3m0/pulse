@@ -1,5 +1,12 @@
 {
-  "dkim": [],
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "google",
+      "type": "rsa"
+    }
+  ],
   "dmarc": [
     "v=DMARC1; p=none; rua=mailto:; ruf=mailto:; pct=100"
   ],

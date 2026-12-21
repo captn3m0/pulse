@@ -1,22 +1,37 @@
 [
   {
+    "finding": "private, no-cache, no-store, max-age=0, must-revalidate",
+    "id": "Cache-Control",
+    "severity": "INFO"
+  },
+  {
+    "finding": "require-corp",
+    "id": "Cross-Origin-Embedder-Policy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "same-origin",
+    "id": "Cross-Origin-Opener-Policy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "same-origin",
+    "id": "Cross-Origin-Resource-Policy",
+    "severity": "INFO"
+  },
+  {
     "finding": "no resource record found",
     "id": "DNS_HTTPS_rrecord",
     "severity": "INFO"
   },
   {
-    "finding": "none",
-    "id": "clientAuth",
+    "finding": "?1",
+    "id": "Origin-Agent-Cluster",
     "severity": "INFO"
   },
   {
-    "finding": "HTTP header was repeatedly zero due to missing X25519/X448 curves.",
-    "id": "scanProblem",
-    "severity": "WARN"
-  },
-  {
-    "finding": "kept from the previous scan",
-    "id": "scanProblem",
+    "finding": "none",
+    "id": "clientAuth",
     "severity": "INFO"
   },
   {

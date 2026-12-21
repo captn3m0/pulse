@@ -1,32 +1,7 @@
 [
   {
-    "finding": "https://bsip.res.in",
-    "id": "Access-Control-Allow-Origin",
-    "severity": "INFO"
-  },
-  {
-    "finding": "max-age=0, must-revalidate, no-cache, no-store, private",
-    "id": "Cache-Control",
-    "severity": "INFO"
-  },
-  {
-    "finding": "no resource record found",
-    "id": "DNS_HTTPS_rrecord",
-    "severity": "INFO"
-  },
-  {
-    "finding": "no-cache",
-    "id": "Pragma",
-    "severity": "INFO"
-  },
-  {
-    "finding": "none",
-    "id": "clientAuth",
-    "severity": "INFO"
-  },
-  {
-    "finding": "HTTP",
-    "id": "service",
-    "severity": "INFO"
+    "finding": "Can't connect to '27.100.38.7:443' Make sure a firewall is not between you and your scanning target!",
+    "id": "scanProblem",
+    "severity": "FATAL"
   }
 ]

@@ -1,6 +1,6 @@
 [
   {
-    "finding": "script-src http: 'unsafe-inline' 'unsafe-eval'; style-src http: 'unsafe-inline' 'unsafe-eval'; img-src http: data:; font-src http: data:;",
+    "finding": "script-src 'self' http: https: 'unsafe-inline' 'unsafe-eval'; style-src 'self' http: https: 'unsafe-inline' 'unsafe-eval'; img-src 'self' http: https: data:; font-src 'self' http: https: data:;",
     "id": "Content-Security-Policy",
     "severity": "OK"
   },

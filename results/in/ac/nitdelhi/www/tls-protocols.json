@@ -65,9 +65,9 @@
     "severity": "INFO"
   },
   {
-    "finding": "no -- no lifetime advertised",
+    "finding": "valid for 604800 seconds (>daily)",
     "id": "TLS_session_ticket",
-    "severity": "INFO"
+    "severity": "LOW"
   },
   {
     "finding": "No early data",
@@ -75,12 +75,12 @@
     "severity": "OK"
   },
   {
-    "finding": "not supported",
+    "finding": "supported",
     "id": "sessionresumption_ID",
     "severity": "INFO"
   },
   {
-    "finding": "not supported",
+    "finding": "supported",
     "id": "sessionresumption_ticket",
     "severity": "INFO"
   }
