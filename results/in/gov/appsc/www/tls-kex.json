@@ -1,18 +1,33 @@
 [
   {
-    "finding": "No ciphers supporting Forward Secrecy offered",
-    "id": "FS",
-    "severity": "MEDIUM"
+    "finding": "ffdhe2048 ffdhe3072",
+    "id": "DH_groups",
+    "severity": "OK"
   },
   {
-    "finding": "",
+    "finding": "offered",
+    "id": "FS",
+    "severity": "OK"
+  },
+  {
+    "finding": "prime256v1 secp384r1 secp521r1 X25519",
     "id": "FS_ECDHE_curves",
-    "severity": "MEDIUM"
+    "severity": "OK"
   },
   {
     "finding": "No KEMs offered, no PQ safe key exchange",
     "id": "FS_KEMs",
     "severity": "MEDIUM"
+  },
+  {
+    "finding": "RSA-PSS-RSAE+SHA512 RSA-PSS-RSAE+SHA384",
+    "id": "FS_TLS13_sig_algs",
+    "severity": "INFO"
+  },
+  {
+    "finding": "TLS_AES_256_GCM_SHA384 TLS_CHACHA20_POLY1305_SHA256",
+    "id": "FS_ciphers",
+    "severity": "INFO"
   },
   {
     "finding": "not offered",
@@ -35,14 +50,14 @@
     "severity": "OK"
   },
   {
-    "finding": "offered",
+    "finding": "not offered",
     "id": "cipherlist_OBSOLETED",
-    "severity": "LOW"
+    "severity": "INFO"
   },
   {
-    "finding": "not offered",
+    "finding": "offered",
     "id": "cipherlist_STRONG_FS",
-    "severity": "MEDIUM"
+    "severity": "OK"
   },
   {
     "finding": "not offered",
@@ -55,8 +70,8 @@
     "severity": "OK"
   },
   {
-    "finding": "No 128 cipher limit bug",
+    "finding": "128 cipher limit bug",
     "id": "pre_128cipher",
-    "severity": "INFO"
+    "severity": "MEDIUM"
   }
 ]

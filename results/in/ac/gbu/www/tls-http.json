@@ -1,5 +1,10 @@
 [
   {
+    "finding": "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'self'; script-src 'self' https://static.cloudflareinsights.com; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob:; connect-src 'self' https://website-api.gbu.ac.in https://cloudflareinsights.com https://nss-new.gbu.ac.in; frame-src 'self' https://www.google.com https://maps.google.com https://www.youtube.com https://www.youtube-nocookie.com https://drive.google.com; worker-src 'self' blob:; upgrade-insecure-requests",
+    "id": "Content-Security-Policy",
+    "severity": "OK"
+  },
+  {
     "finding": "No support for HTTP Public Key Pinning",
     "id": "HPKP",
     "severity": "INFO"
@@ -30,12 +35,27 @@
     "severity": "INFO"
   },
   {
+    "finding": "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
+    "id": "Permissions-Policy",
+    "severity": "OK"
+  },
+  {
+    "finding": "strict-origin-when-cross-origin",
+    "id": "Referrer-Policy",
+    "severity": "INFO"
+  },
+  {
     "finding": "nosniff",
     "id": "X-Content-Type-Options",
     "severity": "OK"
   },
   {
-    "finding": "x-aspnet-version: 4.0.30319",
+    "finding": "SAMEORIGIN",
+    "id": "X-Frame-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "No application banner found",
     "id": "banner_application",
     "severity": "INFO"
   },
@@ -47,16 +67,6 @@
   {
     "finding": "cloudflare",
     "id": "banner_server",
-    "severity": "INFO"
-  },
-  {
-    "finding": "0/1 at '/' marked as HttpOnly",
-    "id": "cookie_httponly",
-    "severity": "INFO"
-  },
-  {
-    "finding": "0/1 at '/' marked as secure",
-    "id": "cookie_secure",
     "severity": "INFO"
   }
 ]

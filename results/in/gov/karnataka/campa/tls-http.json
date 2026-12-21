@@ -10,12 +10,12 @@
     "severity": "LOW"
   },
   {
-    "finding": "404 Not Found ('/')",
+    "finding": "200 OK ('/')",
     "id": "HTTP_status_code",
     "severity": "INFO"
   },
   {
-    "finding": "No application banner found",
+    "finding": "X-Powered-By: Next.js, X-Powered-By: ARR/3.0",
     "id": "banner_application",
     "severity": "INFO"
   },
@@ -25,13 +25,8 @@
     "severity": "INFO"
   },
   {
-    "finding": "Microsoft-HTTPAPI/2.0",
+    "finding": "No Server banner line in header, interesting!",
     "id": "banner_server",
     "severity": "INFO"
-  },
-  {
-    "finding": "--",
-    "id": "security_headers",
-    "severity": "MEDIUM"
   }
 ]

@@ -20,12 +20,32 @@
     "severity": "INFO"
   },
   {
+    "finding": "camera=(), microphone=(), geolocation=()",
+    "id": "Permissions-Policy",
+    "severity": "OK"
+  },
+  {
+    "finding": "strict-origin-when-cross-origin",
+    "id": "Referrer-Policy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "nosniff",
+    "id": "X-Content-Type-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "DENY",
+    "id": "X-Frame-Options",
+    "severity": "OK"
+  },
+  {
     "finding": "No application banner found",
     "id": "banner_application",
     "severity": "INFO"
   },
   {
-    "finding": "--",
+    "finding": "x-cache-status: HIT",
     "id": "banner_reverseproxy",
     "severity": "INFO"
   },
@@ -33,15 +53,5 @@
     "finding": "cloudflare",
     "id": "banner_server",
     "severity": "INFO"
-  },
-  {
-    "finding": "2/2 at '/' marked as HttpOnly",
-    "id": "cookie_httponly",
-    "severity": "INFO"
-  },
-  {
-    "finding": "All (2) at '/' marked as secure",
-    "id": "cookie_secure",
-    "severity": "OK"
   }
 ]
