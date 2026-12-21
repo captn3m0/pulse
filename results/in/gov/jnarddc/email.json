@@ -1,9 +1,16 @@
 {
   "dkim": [],
-  "dmarc": [],
+  "dmarc": [
+    "v=DMARC1; p=none; rua=mailto:rua@dmarc.brevo.com",
+    "v=DMARC1; p=quarantine; fo=1; rua=mailto:pmaster-wlist@jnarddc.gov.in; ruf=mailto:pmaster-wlist@jnarddc.gov.in"
+  ],
   "domain": "jnarddc.gov.in",
   "mta_sts": [],
-  "mx": [],
+  "mx": [
+    "mx.mgovcloud.in",
+    "mx2.mgovcloud.in",
+    "mx3.mgovcloud.in"
+  ],
   "spf": [],
   "tls_rpt": []
 }

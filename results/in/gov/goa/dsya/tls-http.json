@@ -1,6 +1,6 @@
 [
   {
-    "finding": "frame-ancestors 'self'",
+    "finding": "default-src 'self' https: data: blob:; script-src 'self' https: 'unsafe-inline' 'unsafe-eval'; style-src 'self' https: 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self' https: data:; connect-src 'self' https: wss:; frame-src 'self' https:; media-src 'self' https: blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https:; frame-ancestors 'self'; upgrade-insecure-requests",
     "id": "Content-Security-Policy",
     "severity": "OK"
   },
@@ -15,9 +15,9 @@
     "severity": "INFO"
   },
   {
-    "finding": "only for this domain",
+    "finding": "includes subdomains",
     "id": "HSTS_subdomains",
-    "severity": "INFO"
+    "severity": "OK"
   },
   {
     "finding": "365 days (=31536000 seconds) > 15552000 seconds",
@@ -28,6 +28,11 @@
     "finding": "200 OK ('/')",
     "id": "HTTP_status_code",
     "severity": "INFO"
+  },
+  {
+    "finding": "camera=(), microphone=(), geolocation=()",
+    "id": "Permissions-Policy",
+    "severity": "OK"
   },
   {
     "finding": "strict-origin-when-cross-origin",
@@ -43,11 +48,6 @@
     "finding": "SAMEORIGIN",
     "id": "X-Frame-Options",
     "severity": "OK"
-  },
-  {
-    "finding": "1; mode=block",
-    "id": "X-XSS-Protection",
-    "severity": "INFO"
   },
   {
     "finding": "No application banner found",
