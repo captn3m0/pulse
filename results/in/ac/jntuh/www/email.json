@@ -10,7 +10,10 @@
   "dmarc": [],
   "domain": "jntuh.ac.in",
   "mta_sts": [],
-  "mx": [],
+  "mx": [
+    "alt1.aspmx.l.google.com",
+    "aspmx.l.google.com"
+  ],
   "spf": [
     "v=spf1 a ip4:182.18.139.85 +a +mx +ip4:182.18.139.25 include:_spf.google.com mx ~all"
   ],
