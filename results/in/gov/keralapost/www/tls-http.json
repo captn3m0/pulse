@@ -10,9 +10,9 @@
     "severity": "LOW"
   },
   {
-    "finding": "Unexpected 503 Service Unavailable @ '/'",
+    "finding": "404 Not Found ('/')",
     "id": "HTTP_status_code",
-    "severity": "WARN"
+    "severity": "INFO"
   },
   {
     "finding": "No application banner found",
@@ -25,8 +25,13 @@
     "severity": "INFO"
   },
   {
-    "finding": "No Server banner line in header, interesting!",
+    "finding": "Microsoft-HTTPAPI/2.0",
     "id": "banner_server",
     "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "security_headers",
+    "severity": "MEDIUM"
   }
 ]

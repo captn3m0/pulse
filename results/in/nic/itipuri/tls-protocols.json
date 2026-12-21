@@ -15,6 +15,11 @@
     "severity": "INFO"
   },
   {
+    "finding": "not offered",
+    "id": "QUIC",
+    "severity": "INFO"
+  },
+  {
     "finding": "yes",
     "id": "SSL_sessionID_support",
     "severity": "INFO"
@@ -30,14 +35,14 @@
     "severity": "OK"
   },
   {
-    "finding": "not offered",
+    "finding": "offered (deprecated)",
     "id": "TLS1",
-    "severity": "INFO"
+    "severity": "LOW"
   },
   {
-    "finding": "not offered",
+    "finding": "offered (deprecated)",
     "id": "TLS1_1",
-    "severity": "INFO"
+    "severity": "LOW"
   },
   {
     "finding": "offered",
@@ -45,19 +50,19 @@
     "severity": "OK"
   },
   {
-    "finding": "connection failed rather than downgrading to TLSv1.2",
+    "finding": "not offered + downgraded to weaker protocol",
     "id": "TLS1_3",
-    "severity": "CRITICAL"
+    "severity": "INFO"
   },
   {
-    "finding": "(none)",
+    "finding": "'application layer protocol negotiation/#16' 'extended main secret/#23' 'renegotiation info/#65281'",
     "id": "TLS_extensions",
     "severity": "INFO"
   },
   {
-    "finding": "No extended main secret extension, violates RFC 7627/9325 & may cause connection problems",
+    "finding": "Extended main secret extension detected",
     "id": "TLS_misses_extension_23",
-    "severity": "MEDIUM"
+    "severity": "INFO"
   },
   {
     "finding": "no -- no lifetime advertised",

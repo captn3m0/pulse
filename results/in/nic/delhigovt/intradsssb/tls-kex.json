@@ -20,7 +20,7 @@
     "severity": "INFO"
   },
   {
-    "finding": "ECDHE-RSA-AES256-GCM-SHA384 ECDHE-RSA-AES256-SHA384 ECDHE-RSA-CHACHA20-POLY1305 ECDHE-RSA-AES128-GCM-SHA256 ECDHE-RSA-AES128-SHA256",
+    "finding": "ECDHE-RSA-AES256-GCM-SHA384 ECDHE-RSA-AES128-GCM-SHA256",
     "id": "FS_ciphers",
     "severity": "INFO"
   },
@@ -45,9 +45,9 @@
     "severity": "OK"
   },
   {
-    "finding": "offered",
+    "finding": "not offered",
     "id": "cipherlist_OBSOLETED",
-    "severity": "LOW"
+    "severity": "INFO"
   },
   {
     "finding": "offered",

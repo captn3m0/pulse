@@ -15,13 +15,28 @@
     "severity": "MEDIUM"
   },
   {
-    "finding": ";; communications error to 1.1.1.1#53: timed out",
+    "finding": "no resource record found",
     "id": "DNS_HTTPS_rrecord",
-    "severity": "OK"
+    "severity": "INFO"
   },
   {
     "finding": "none",
     "id": "clientAuth",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Sockets didn't work. Testing NODE:443 only succeeded using timeout --preserve-status 10 /home/runner/work/pulse/pulse/testssl/bin/openssl.Linux.x86_64.",
+    "id": "optimal_proto",
+    "severity": "WARN"
+  },
+  {
+    "finding": "Client problem: No server certificate could be retrieved. Thus we can't continue with 'server defaults'.",
+    "id": "scanProblem",
+    "severity": "WARN"
+  },
+  {
+    "finding": "kept from the previous scan",
+    "id": "scanProblem",
     "severity": "INFO"
   },
   {
