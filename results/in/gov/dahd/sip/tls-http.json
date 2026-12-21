@@ -1,6 +1,6 @@
 [
   {
-    "finding": "default-src 'self'; img-src 'self' data:; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'",
+    "finding": "default-src 'self'; img-src 'self' data:; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; frame-ancestors 'self';",
     "id": "Content-Security-Policy",
     "severity": "OK"
   },
@@ -25,9 +25,9 @@
     "severity": "OK"
   },
   {
-    "finding": "Unexpected 500 Internal Server Error @ '/'",
+    "finding": "200 OK ('/')",
     "id": "HTTP_status_code",
-    "severity": "WARN"
+    "severity": "INFO"
   },
   {
     "finding": "geolocation=(), microphone=()",

@@ -5,9 +5,19 @@
     "severity": "INFO"
   },
   {
-    "finding": "not offered",
-    "id": "HSTS",
-    "severity": "LOW"
+    "finding": "domain IS marked for preloading",
+    "id": "HSTS_preload",
+    "severity": "OK"
+  },
+  {
+    "finding": "includes subdomains",
+    "id": "HSTS_subdomains",
+    "severity": "OK"
+  },
+  {
+    "finding": "7309 days (=631536000 seconds) > 15552000 seconds",
+    "id": "HSTS_time",
+    "severity": "OK"
   },
   {
     "finding": "403 Forbidden ('/')",
@@ -25,7 +35,7 @@
     "severity": "INFO"
   },
   {
-    "finding": "Apache/2.4.62 (Red Hat Enterprise Linux) OpenSSL/3.5.8",
+    "finding": "No Server banner line in header, interesting!",
     "id": "banner_server",
     "severity": "INFO"
   },
