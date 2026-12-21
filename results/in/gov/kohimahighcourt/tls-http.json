@@ -10,11 +10,6 @@
     "severity": "INFO"
   },
   {
-    "finding": "Multiple HSTS headers. Using first header: max-age=63072000; includeSubDomains; preload",
-    "id": "HSTS_multiple",
-    "severity": "MEDIUM"
-  },
-  {
     "finding": "domain IS marked for preloading",
     "id": "HSTS_preload",
     "severity": "OK"
@@ -35,14 +30,9 @@
     "severity": "INFO"
   },
   {
-    "finding": "accelerometer=(self 'https://www.youtube.com' 'https://www.youtube-nocookie.com'), autoplay=(self 'https://www.youtube.com' 'https://www.youtube-nocookie.com'), camera=(), display-capture=(), encrypted-media=(self 'https://www.youtube.com' 'https://www.youtube-nocookie.com'), fullscreen=(self 'https://www.youtube.com' 'https://www.youtube-nocookie.com'), geolocation=(), gyroscope=(self 'https://www.youtube.com' 'https://www.youtube-nocookie.com'), magnetometer=(), microphone=(), midi=(), payment=(), picture-in-picture=(self 'https://www.youtube.com' 'https://www.youtube-nocookie.com'), sync-xhr=(self), usb=(), web-share=(), xr-spatial-tracking=()",
+    "finding": "geolocation=(), microphone=(), camera=(), fullscreen=(self)",
     "id": "Permissions-Policy",
     "severity": "OK"
-  },
-  {
-    "finding": "Multiple Permissions-Policy headers. Using first header: accelerometer=(self 'https://www.youtube.com' 'https://www.youtube-nocookie.com'), autoplay=(self 'https://www.youtube.com' 'https://www.youtube-nocookie.com'), camera=(), display-capture=(), encrypted-media=(self 'https://www.youtube.com' 'https://www.youtube-nocookie.com'), fullscreen=(self 'https://www.youtube.com' 'https://www.youtube-nocookie.com'), geolocation=(), gyroscope=(self 'https://www.youtube.com' 'https://www.youtube-nocookie.com'), magnetometer=(), microphone=(), midi=(), payment=(), picture-in-picture=(self 'https://www.youtube.com' 'https://www.youtube-nocookie.com'), sync-xhr=(self), usb=(), web-share=(), xr-spatial-tracking=()",
-    "id": "Permissions-Policy_multiple",
-    "severity": "MEDIUM"
   },
   {
     "finding": "strict-origin-when-cross-origin",
@@ -50,34 +40,14 @@
     "severity": "INFO"
   },
   {
-    "finding": "Multiple Referrer-Policy headers. Using first header: strict-origin-when-cross-origin",
-    "id": "Referrer-Policy_multiple",
-    "severity": "MEDIUM"
-  },
-  {
     "finding": "nosniff",
     "id": "X-Content-Type-Options",
     "severity": "OK"
   },
   {
-    "finding": "Multiple X-Content-Type-Options headers. Using first header: nosniff",
-    "id": "X-Content-Type-Options_multiple",
-    "severity": "MEDIUM"
-  },
-  {
-    "finding": "SAMEORIGIN",
+    "finding": "DENY",
     "id": "X-Frame-Options",
     "severity": "OK"
-  },
-  {
-    "finding": "Multiple X-Frame-Options headers. Using first header: SAMEORIGIN",
-    "id": "X-Frame-Options_multiple",
-    "severity": "MEDIUM"
-  },
-  {
-    "finding": "1; mode=block",
-    "id": "X-XSS-Protection",
-    "severity": "INFO"
   },
   {
     "finding": "No application banner found",
@@ -90,7 +60,7 @@
     "severity": "INFO"
   },
   {
-    "finding": "Apache",
+    "finding": "Apache/2.4.66 (Ubuntu)",
     "id": "banner_server",
     "severity": "INFO"
   },
