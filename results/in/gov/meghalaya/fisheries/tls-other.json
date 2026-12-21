@@ -1,22 +1,7 @@
 [
   {
-    "finding": "no resource record found",
-    "id": "DNS_HTTPS_rrecord",
-    "severity": "INFO"
-  },
-  {
-    "finding": "none",
-    "id": "clientAuth",
-    "severity": "INFO"
-  },
-  {
-    "finding": "Client problem, shouldn't happen: Host certificate found but we can't continue with 'server defaults'.",
+    "finding": "Can't connect to '164.100.123.96:443' Make sure a firewall is not between you and your scanning target!",
     "id": "scanProblem",
-    "severity": "WARN"
-  },
-  {
-    "finding": "HTTP",
-    "id": "service",
-    "severity": "INFO"
+    "severity": "FATAL"
   }
 ]
