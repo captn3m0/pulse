@@ -1,8 +1,12 @@
 {
   "dkim": [],
-  "dmarc": [
-    "v=DMARC1; p=reject;"
-  ],
+  "dmarc": [],
+  "dmarc_org": {
+    "domain": "tn.nic.in",
+    "record": [
+      "v=DMARC1; p=quarantine; fo=1; rua=mailto:pmaster-wlist@tn.nic.in; ruf=mailto:pmaster-wlist@tn.nic.in"
+    ]
+  },
   "domain": "drt3chennai.tn.nic.in",
   "mta_sts": [],
   "mx": [],
