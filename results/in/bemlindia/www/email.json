@@ -5,12 +5,24 @@
       "revoked": false,
       "selector": "selector1",
       "type": "rsa"
+    },
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "selector2",
+      "type": "rsa"
     }
   ],
-  "dmarc": [],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; pct=100; rua=mailto:dmarc@bemlindia.in"
+  ],
   "domain": "bemlindia.in",
   "mta_sts": [],
-  "mx": [],
-  "spf": [],
+  "mx": [
+    "bemlindia-in.mail.protection.outlook.com"
+  ],
+  "spf": [
+    "v=spf1 include:spf.protection.outlook.com -all"
+  ],
   "tls_rpt": []
 }
