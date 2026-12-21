@@ -1,11 +1,11 @@
 [
   {
-    "finding": "max-age=86400, public",
+    "finding": "must-revalidate, no-cache, private",
     "id": "Cache-Control",
     "severity": "INFO"
   },
   {
-    "finding": "Multiple Cache-Control headers. Using first header: max-age=86400, public",
+    "finding": "Multiple Cache-Control headers. Using first header: must-revalidate, no-cache, private",
     "id": "Cache-Control_multiple",
     "severity": "MEDIUM"
   },
