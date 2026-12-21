@@ -1,8 +1,28 @@
 [
   {
+    "finding": "s-maxage=31536000, stale-while-revalidate",
+    "id": "Cache-Control",
+    "severity": "INFO"
+  },
+  {
+    "finding": "same-origin",
+    "id": "Cross-Origin-Opener-Policy",
+    "severity": "INFO"
+  },
+  {
     "finding": "morya.iitp.ac.in.",
     "id": "DNS_HTTPS_rrecord",
     "severity": "OK"
+  },
+  {
+    "finding": "none",
+    "id": "clientAuth",
+    "severity": "INFO"
+  },
+  {
+    "finding": "kept from the previous scan",
+    "id": "scanProblem",
+    "severity": "INFO"
   },
   {
     "finding": "repeated TCP connect problems (connect timeout), giving up",

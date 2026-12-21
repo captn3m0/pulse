@@ -25,9 +25,9 @@
     "severity": "OK"
   },
   {
-    "finding": "Unexpected 500 Internal Server Error @ '/'",
+    "finding": "200 OK ('/')",
     "id": "HTTP_status_code",
-    "severity": "WARN"
+    "severity": "INFO"
   },
   {
     "finding": "geolocation=(), microphone=(), camera=(), payment=(), usb=()",
@@ -65,7 +65,7 @@
     "severity": "INFO"
   },
   {
-    "finding": "0/1 at '/' marked as HttpOnly (maybe missed the application)",
+    "finding": "0/1 at '/' marked as HttpOnly",
     "id": "cookie_httponly",
     "severity": "INFO"
   },

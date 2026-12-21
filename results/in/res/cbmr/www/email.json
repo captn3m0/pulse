@@ -1,6 +1,8 @@
 {
   "dkim": [],
-  "dmarc": [],
+  "dmarc": [
+    "v=DMARC1; p=reject; rua=mailto:ff794cb5@mxtoolbox.dmarc-report.com; ruf=mailto:ff794cb5@forensics.dmarc-report.com; fo=0:1; ri=86398; adkim=r; aspf=r"
+  ],
   "domain": "cbmr.res.in",
   "mta_sts": [],
   "mx": [

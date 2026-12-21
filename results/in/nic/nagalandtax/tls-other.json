@@ -1,32 +1,7 @@
 [
   {
-    "finding": "private",
-    "id": "Cache-Control",
-    "severity": "INFO"
-  },
-  {
-    "finding": "no resource record found",
-    "id": "DNS_HTTPS_rrecord",
-    "severity": "INFO"
-  },
-  {
-    "finding": "none",
-    "id": "clientAuth",
-    "severity": "INFO"
-  },
-  {
-    "finding": "Sockets didn't work. Testing NODE:443 only succeeded using timeout --preserve-status 10 /home/runner/work/pulse/pulse/testssl/bin/openssl.Linux.x86_64.",
-    "id": "optimal_proto",
-    "severity": "WARN"
-  },
-  {
-    "finding": "kept from the previous scan",
+    "finding": "Can't connect to '164.100.125.67:443' Make sure a firewall is not between you and your scanning target!",
     "id": "scanProblem",
-    "severity": "INFO"
-  },
-  {
-    "finding": "HTTP",
-    "id": "service",
-    "severity": "INFO"
+    "severity": "FATAL"
   }
 ]
