@@ -5,24 +5,14 @@
     "severity": "INFO"
   },
   {
-    "finding": "domain IS marked for preloading",
-    "id": "HSTS_preload",
-    "severity": "OK"
+    "finding": "not offered",
+    "id": "HSTS",
+    "severity": "LOW"
   },
   {
-    "finding": "includes subdomains",
-    "id": "HSTS_subdomains",
-    "severity": "OK"
-  },
-  {
-    "finding": "7309 days (=631536000 seconds) > 15552000 seconds",
-    "id": "HSTS_time",
-    "severity": "OK"
-  },
-  {
-    "finding": "403 Forbidden ('/')",
+    "finding": "Unexpected 503 Service Unavailable @ '/'",
     "id": "HTTP_status_code",
-    "severity": "INFO"
+    "severity": "WARN"
   },
   {
     "finding": "No application banner found",

@@ -5,9 +5,9 @@
     "severity": "INFO"
   },
   {
-    "finding": "not possible for TLS 1.3-only hosts",
+    "finding": "not offered",
     "id": "NPN",
-    "severity": "WARN"
+    "severity": "INFO"
   },
   {
     "finding": "not offered",
@@ -40,9 +40,9 @@
     "severity": "INFO"
   },
   {
-    "finding": "not offered",
+    "finding": "offered",
     "id": "TLS1_2",
-    "severity": "INFO"
+    "severity": "OK"
   },
   {
     "finding": "offered with final",
@@ -50,8 +50,13 @@
     "severity": "OK"
   },
   {
-    "finding": "'supported_groups/#10' 'supported versions/#43' 'key share/#51'",
+    "finding": "'max fragment length/#1' 'supported_groups/#10' 'EC point formats/#11' 'application layer protocol negotiation/#16' 'extended main secret/#23' 'supported versions/#43' 'key share/#51' 'renegotiation info/#65281'",
     "id": "TLS_extensions",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Extended main secret extension detected",
+    "id": "TLS_misses_extension_23",
     "severity": "INFO"
   },
   {

@@ -15,48 +15,28 @@
     "severity": "INFO"
   },
   {
-    "finding": "Multiple HSTS headers. Using first header: max-age=300",
-    "id": "HSTS_multiple",
-    "severity": "MEDIUM"
-  },
-  {
-    "finding": "domain is NOT marked for preloading",
+    "finding": "domain IS marked for preloading",
     "id": "HSTS_preload",
-    "severity": "INFO"
+    "severity": "OK"
   },
   {
-    "finding": "only for this domain",
+    "finding": "includes subdomains",
     "id": "HSTS_subdomains",
-    "severity": "INFO"
+    "severity": "OK"
   },
   {
-    "finding": "max-age too short. 0 days (=300 seconds) < 15552000 seconds",
+    "finding": "365 days (=31536000 seconds) > 15552000 seconds",
     "id": "HSTS_time",
-    "severity": "MEDIUM"
+    "severity": "OK"
   },
   {
-    "finding": "302 Found ('/')",
+    "finding": "Unexpected 503 Service Unavailable @ '/'",
     "id": "HTTP_status_code",
-    "severity": "INFO"
+    "severity": "WARN"
   },
   {
     "finding": "strict-origin-when-cross-origin",
     "id": "Referrer-Policy",
-    "severity": "INFO"
-  },
-  {
-    "finding": "nosniff",
-    "id": "X-Content-Type-Options",
-    "severity": "OK"
-  },
-  {
-    "finding": "DENY",
-    "id": "X-Frame-Options",
-    "severity": "OK"
-  },
-  {
-    "finding": "1; mode=block",
-    "id": "X-XSS-Protection",
     "severity": "INFO"
   },
   {
@@ -70,18 +50,8 @@
     "severity": "INFO"
   },
   {
-    "finding": "No Server banner line in header, interesting!",
+    "finding": "Microsoft-IIS/10.0",
     "id": "banner_server",
     "severity": "INFO"
-  },
-  {
-    "finding": "All (12) at '/' marked as HttpOnly (30x detected, better try target URL of 30x)",
-    "id": "cookie_httponly",
-    "severity": "OK"
-  },
-  {
-    "finding": "All (12) at '/' marked as secure",
-    "id": "cookie_secure",
-    "severity": "OK"
   }
 ]

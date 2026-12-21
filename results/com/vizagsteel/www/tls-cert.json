@@ -1,12 +1,162 @@
 [
   {
-    "finding": "N/A",
-    "id": "cert_compression",
+    "finding": "not checked IP address scan, no domain to query",
+    "id": "DNS_CAArecord",
     "severity": "INFO"
   },
   {
-    "finding": "0",
+    "finding": "not offered",
+    "id": "OCSP_stapling",
+    "severity": "LOW"
+  },
+  {
+    "finding": "-----BEGIN CERTIFICATE----- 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 -----END CERTIFICATE-----",
+    "id": "cert",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Sectigo Public Server Authentication CA DV R36 (Sectigo Limited from GB)",
+    "id": "cert_caIssuers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "cert_certificatePolicies_EV",
+    "severity": "INFO"
+  },
+  {
+    "finding": "failed (chain incomplete).",
+    "id": "cert_chain_of_trust",
+    "severity": "CRITICAL"
+  },
+  {
+    "finding": "*.vizagsteel.com",
+    "id": "cert_commonName",
+    "severity": "OK"
+  },
+  {
+    "finding": "*.vizagsteel.com",
+    "id": "cert_commonName_wo_SNI",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_crlDistributionPoints",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not present",
+    "id": "cert_eTLS",
+    "severity": "INFO"
+  },
+  {
+    "finding": "TLS Web Server Authentication",
+    "id": "cert_extKeyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "certificate has no extended life time according to browser forum",
+    "id": "cert_extlifeSpan",
+    "severity": "OK"
+  },
+  {
+    "finding": "B55614953194398C25AFC3CEBB88FA815366885D",
+    "id": "cert_fingerprintSHA1",
+    "severity": "INFO"
+  },
+  {
+    "finding": "EA89EF4F122A1F89C9A2EF13BC6F939C7C8B8C2787128039C8D50823167A2C48",
+    "id": "cert_fingerprintSHA256",
+    "severity": "INFO"
+  },
+  {
+    "finding": "RSA 2048 bits (exponent is 65537)",
+    "id": "cert_keySize",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Digital Signature, Key Encipherment",
+    "id": "cert_keyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_mustStapleExtension",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2027-05-27 23:59",
+    "id": "cert_notAfter",
+    "severity": "OK"
+  },
+  {
+    "finding": "2026-11-10 00:00",
+    "id": "cert_notBefore",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1",
     "id": "cert_numbers",
     "severity": "INFO"
+  },
+  {
+    "finding": "http://ocsp.sectigo.com",
+    "id": "cert_ocspURL",
+    "severity": "INFO"
+  },
+  {
+    "finding": "9052D90A949FF56CC86F4BA5B18B07E8",
+    "id": "cert_serialNumber",
+    "severity": "INFO"
+  },
+  {
+    "finding": "16",
+    "id": "cert_serialNumberLen",
+    "severity": "INFO"
+  },
+  {
+    "finding": "SHA256 with RSA",
+    "id": "cert_signatureAlgorithm",
+    "severity": "OK"
+  },
+  {
+    "finding": "*.vizagsteel.com vizagsteel.com",
+    "id": "cert_subjectAltName",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Ok via SAN wildcard and CN wildcard (same w/o SNI)",
+    "id": "cert_trust",
+    "severity": "OK"
+  },
+  {
+    "finding": "trust is via wildcard",
+    "id": "cert_trust_wildcard",
+    "severity": "LOW"
+  },
+  {
+    "finding": "none",
+    "id": "certificate_compression",
+    "severity": "INFO"
+  },
+  {
+    "finding": "yes (certificate extension)",
+    "id": "certificate_transparency",
+    "severity": "OK"
+  },
+  {
+    "finding": "1",
+    "id": "certs_countServer",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "certs_list_ordering_problem",
+    "severity": "INFO"
+  },
+  {
+    "finding": "intermediate certificate(s) is/are ok",
+    "id": "intermediate_cert_badOCSP",
+    "severity": "OK"
   }
 ]

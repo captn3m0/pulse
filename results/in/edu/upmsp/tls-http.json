@@ -1,10 +1,5 @@
 [
   {
-    "finding": "frame-ancestors 'none';",
-    "id": "Content-Security-Policy",
-    "severity": "OK"
-  },
-  {
     "finding": "No support for HTTP Public Key Pinning",
     "id": "HPKP",
     "severity": "INFO"
@@ -35,7 +30,12 @@
     "severity": "INFO"
   },
   {
-    "finding": "no-referrer",
+    "finding": "camera=(), microphone=(), geolocation=(), magnetometer=(), gyroscope=()",
+    "id": "Permissions-Policy",
+    "severity": "OK"
+  },
+  {
+    "finding": "strict-origin-when-cross-origin",
     "id": "Referrer-Policy",
     "severity": "INFO"
   },
@@ -50,7 +50,12 @@
     "severity": "OK"
   },
   {
-    "finding": "x-powered-by-plesk: PleskWin",
+    "finding": "1; mode=block",
+    "id": "X-XSS-Protection",
+    "severity": "INFO"
+  },
+  {
+    "finding": "No application banner found",
     "id": "banner_application",
     "severity": "INFO"
   },
@@ -63,5 +68,15 @@
     "finding": "cloudflare",
     "id": "banner_server",
     "severity": "INFO"
+  },
+  {
+    "finding": "All (1) at '/' marked as HttpOnly",
+    "id": "cookie_httponly",
+    "severity": "OK"
+  },
+  {
+    "finding": "All (1) at '/' marked as secure",
+    "id": "cookie_secure",
+    "severity": "OK"
   }
 ]
