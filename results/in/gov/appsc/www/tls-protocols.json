@@ -1,17 +1,12 @@
 [
   {
-    "finding": "not offered",
+    "finding": "http/1.1",
     "id": "ALPN",
     "severity": "INFO"
   },
   {
     "finding": "not offered",
     "id": "NPN",
-    "severity": "INFO"
-  },
-  {
-    "finding": "not offered",
-    "id": "QUIC",
     "severity": "INFO"
   },
   {
@@ -65,9 +60,9 @@
     "severity": "INFO"
   },
   {
-    "finding": "No early data",
+    "finding": "check failed (no session data)",
     "id": "early_data",
-    "severity": "OK"
+    "severity": "WARN"
   },
   {
     "finding": "supported",

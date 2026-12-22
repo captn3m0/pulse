@@ -1,28 +1,8 @@
 [
   {
-    "finding": "public, max-age=0",
-    "id": "Cache-Control",
-    "severity": "INFO"
-  },
-  {
-    "finding": "Multiple Cache-Control headers. Using first header: public, max-age=0",
-    "id": "Cache-Control_multiple",
-    "severity": "MEDIUM"
-  },
-  {
-    "finding": "itiltd.in.",
+    "finding": "1 . alpn='h2'",
     "id": "DNS_HTTPS_rrecord",
     "severity": "OK"
-  },
-  {
-    "finding": "no-cache",
-    "id": "Pragma",
-    "severity": "INFO"
-  },
-  {
-    "finding": "Multiple Pragma headers. Using first header: no-cache",
-    "id": "Pragma_multiple",
-    "severity": "MEDIUM"
   },
   {
     "finding": "none",

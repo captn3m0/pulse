@@ -1,5 +1,10 @@
 [
   {
+    "finding": "http/1.1",
+    "id": "ALPN",
+    "severity": "INFO"
+  },
+  {
     "finding": "h2",
     "id": "ALPN_HTTP2",
     "severity": "OK"
@@ -45,9 +50,9 @@
     "severity": "INFO"
   },
   {
-    "finding": "unexpected results",
+    "finding": "offered with final",
     "id": "TLS1_3",
-    "severity": "WARN"
+    "severity": "OK"
   },
   {
     "finding": "'server name/#0' 'supported versions/#43' 'key share/#51'",
