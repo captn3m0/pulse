@@ -5,9 +5,9 @@
     "severity": "INFO"
   },
   {
-    "finding": "not sure what's going on here, 'OCSP response: ====================================== OCSP Response Data: OCSP Response Status: trylater (0x3)'",
+    "finding": "stapled OCSP response contained an error response from OCSP responder: trylater",
     "id": "OCSP_stapling",
-    "severity": "OK"
+    "severity": "WARN"
   },
   {
     "finding": "-----BEGIN CERTIFICATE----- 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 -----END CERTIFICATE-----",
@@ -35,7 +35,7 @@
     "severity": "OK"
   },
   {
-    "finding": "request w/o SNI didn't succeed",
+    "finding": "ncvet.gov.in",
     "id": "cert_commonName_wo_SNI",
     "severity": "INFO"
   },
@@ -125,7 +125,7 @@
     "severity": "INFO"
   },
   {
-    "finding": "Ok via SAN (SNI mandatory)",
+    "finding": "Ok via SAN (same w/o SNI)",
     "id": "cert_trust",
     "severity": "OK"
   },
