@@ -1,5 +1,10 @@
 [
   {
+    "finding": "default-src 'self'; script-src 'self';",
+    "id": "Content-Security-Policy",
+    "severity": "OK"
+  },
+  {
     "finding": "No support for HTTP Public Key Pinning",
     "id": "HPKP",
     "severity": "INFO"

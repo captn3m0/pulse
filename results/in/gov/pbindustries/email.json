@@ -1,9 +1,16 @@
 {
   "dkim": [],
-  "dmarc": [],
+  "dmarc": [
+    "v=DMARC1; p=reject"
+  ],
   "domain": "pbindustries.gov.in",
   "mta_sts": [],
-  "mx": [],
-  "spf": [],
+  "mx": [
+    "mailgw.nic.in"
+  ],
+  "spf": [
+    "v=spf1 include:pbispf.jiocx.com -all",
+    "v=spf1 mx ip4:164.100.14.0/24 ip4:111.118.177.222 ip4:164.100.2.0/24 ip4:164.100.10.0/24 ip4:164.100.15.0/24 ip4:164.100.13.0/24 ~all"
+  ],
   "tls_rpt": []
 }
