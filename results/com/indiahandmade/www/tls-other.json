@@ -1,8 +1,23 @@
 [
   {
+    "finding": "true",
+    "id": "Access-Control-Allow-Credentials",
+    "severity": "INFO"
+  },
+  {
+    "finding": "max-age=0, must-revalidate, no-cache, no-store",
+    "id": "Cache-Control",
+    "severity": "INFO"
+  },
+  {
     "finding": "1 . alpn='h2'",
     "id": "DNS_HTTPS_rrecord",
     "severity": "OK"
+  },
+  {
+    "finding": "no-cache",
+    "id": "Pragma",
+    "severity": "INFO"
   },
   {
     "finding": "none",

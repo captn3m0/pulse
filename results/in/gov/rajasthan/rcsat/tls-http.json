@@ -15,16 +15,6 @@
     "severity": "INFO"
   },
   {
-    "finding": "HTTP header reply empty",
-    "id": "HTTP_status_code",
-    "severity": "WARN"
-  },
-  {
-    "finding": "No HTTP status code",
-    "id": "HTTP_status_code",
-    "severity": "WARN"
-  },
-  {
     "finding": "default-src 'self'; img-src *; script-src 'self'; style-src 'self' 'unsafe-inline';",
     "id": "X-Content-Security-Policy",
     "severity": "INFO"
@@ -60,13 +50,13 @@
     "severity": "INFO"
   },
   {
-    "finding": "1/3 at '/' marked as HttpOnly",
+    "finding": "All (1) at '/' marked as HttpOnly",
     "id": "cookie_httponly",
-    "severity": "INFO"
+    "severity": "OK"
   },
   {
-    "finding": "1/3 at '/' marked as secure",
+    "finding": "All (1) at '/' marked as secure",
     "id": "cookie_secure",
-    "severity": "INFO"
+    "severity": "OK"
   }
 ]
