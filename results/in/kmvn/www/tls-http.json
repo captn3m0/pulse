@@ -1,7 +1,7 @@
 [
   {
-    "finding": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; connect-src 'self' https:; frame-src 'self' https:; worker-src 'self' blob:; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://secure.ccavenue.com https://test.ccavenue.com; report-uri /common/csp_report.php",
-    "id": "Content-Security-Policy-Report-Only",
+    "finding": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; font-src 'self' data: https:; connect-src 'self' https:; frame-src 'self' https:; worker-src 'self' blob:; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://secure.ccavenue.com https://test.ccavenue.com; report-uri /common/csp_report.php",
+    "id": "Content-Security-Policy",
     "severity": "OK"
   },
   {
