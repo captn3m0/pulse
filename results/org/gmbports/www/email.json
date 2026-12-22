@@ -1,14 +1,9 @@
 {
   "dkim": [],
-  "dmarc": [
-    "v=DMARC1; p=quarantine; rua=mailto:dmarc-ru@gmbports.org; ruf=mailto:dmarc-ru@gmbports.org; fo=1; ri=60"
-  ],
+  "dmarc": [],
   "domain": "gmbports.org",
   "mta_sts": [],
-  "mx": [
-    "postmaster.gmbports.org",
-    "postmaster1.gmbports.org"
-  ],
+  "mx": [],
   "spf": [
     "v=spf1 ip4:103.234.162.53 ip4:103.234.162.60 mx -all"
   ],

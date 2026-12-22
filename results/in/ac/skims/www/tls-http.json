@@ -10,12 +10,12 @@
     "severity": "LOW"
   },
   {
-    "finding": "200 OK ('/')",
+    "finding": "403 Forbidden ('/')",
     "id": "HTTP_status_code",
     "severity": "INFO"
   },
   {
-    "finding": "X-Powered-By: PHP/5.6.40",
+    "finding": "No application banner found",
     "id": "banner_application",
     "severity": "INFO"
   },
@@ -30,13 +30,8 @@
     "severity": "INFO"
   },
   {
-    "finding": "0/1 at '/' marked as HttpOnly",
-    "id": "cookie_httponly",
-    "severity": "INFO"
-  },
-  {
-    "finding": "0/1 at '/' marked as secure",
-    "id": "cookie_secure",
-    "severity": "INFO"
+    "finding": "--",
+    "id": "security_headers",
+    "severity": "MEDIUM"
   }
 ]

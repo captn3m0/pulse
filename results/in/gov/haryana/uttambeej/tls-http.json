@@ -10,7 +10,7 @@
     "severity": "LOW"
   },
   {
-    "finding": "302 Found ('/')",
+    "finding": "200 OK ('/')",
     "id": "HTTP_status_code",
     "severity": "INFO"
   },
@@ -30,18 +30,13 @@
     "severity": "INFO"
   },
   {
-    "finding": "All (1) at '/' marked as HttpOnly (30x detected, better try target URL of 30x)",
+    "finding": "All (2) at '/' marked as HttpOnly",
     "id": "cookie_httponly",
     "severity": "OK"
   },
   {
-    "finding": "All (1) at '/' marked as secure",
+    "finding": "1/2 at '/' marked as secure",
     "id": "cookie_secure",
-    "severity": "OK"
-  },
-  {
-    "finding": "--",
-    "id": "security_headers",
-    "severity": "MEDIUM"
+    "severity": "INFO"
   }
 ]

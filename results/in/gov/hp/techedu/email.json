@@ -1,6 +1,12 @@
 {
   "dkim": [],
   "dmarc": [],
+  "dmarc_org": {
+    "domain": "hp.gov.in",
+    "record": [
+      "v=DMARC1; p=quarantine; fo=1; rua=mailto:pmaster-rua@hp.gov.in; ruf=mailto:pmaster-ruf@hp.gov.in"
+    ]
+  },
   "domain": "techedu.hp.gov.in",
   "mta_sts": [],
   "mx": [],

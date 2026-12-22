@@ -1,6 +1,15 @@
 {
-  "dkim": [],
-  "dmarc": [],
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "google",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; rua=mailto:it@ils.res.in"
+  ],
   "domain": "ils.res.in",
   "mta_sts": [],
   "mx": [

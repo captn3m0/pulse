@@ -1,10 +1,5 @@
 [
   {
-    "finding": "ffdhe2048 ffdhe3072 ffdhe4096 ffdhe6144 ffdhe8192",
-    "id": "DH_groups",
-    "severity": "OK"
-  },
-  {
     "finding": "offered",
     "id": "FS",
     "severity": "OK"
@@ -18,11 +13,6 @@
     "finding": "SecP256r1MLKEM768 X25519MLKEM768 SecP384r1MLKEM1024",
     "id": "FS_KEMs",
     "severity": "OK"
-  },
-  {
-    "finding": "RSA-PSS-RSAE+SHA256 RSA-PSS-RSAE+SHA384 RSA-PSS-RSAE+SHA512 RSA+SHA256 RSA+SHA384 RSA+SHA512 RSA+SHA224",
-    "id": "FS_TLS12_sig_algs",
-    "severity": "INFO"
   },
   {
     "finding": "RSA-PSS-RSAE+SHA512 RSA-PSS-RSAE+SHA384 RSA-PSS-RSAE+SHA256",
