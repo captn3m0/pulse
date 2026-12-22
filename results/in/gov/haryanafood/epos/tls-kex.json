@@ -1,6 +1,6 @@
 [
   {
-    "finding": "ffdhe2048 ffdhe3072 ffdhe4096 ffdhe6144 ffdhe8192",
+    "finding": "ffdhe2048 ffdhe3072 ffdhe4096",
     "id": "DH_groups",
     "severity": "OK"
   },
@@ -60,9 +60,9 @@
     "severity": "OK"
   },
   {
-    "finding": "offered",
+    "finding": "not offered",
     "id": "cipherlist_STRONG_NOFS",
-    "severity": "OK"
+    "severity": "INFO"
   },
   {
     "finding": "not offered",

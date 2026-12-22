@@ -45,7 +45,7 @@
     "severity": "INFO"
   },
   {
-    "finding": "X-AspNet-Version: 4.0.30319",
+    "finding": "No application banner found",
     "id": "banner_application",
     "severity": "INFO"
   },
@@ -55,7 +55,7 @@
     "severity": "INFO"
   },
   {
-    "finding": "Microsoft-IIS/10.0",
+    "finding": "No Server banner line in header, interesting!",
     "id": "banner_server",
     "severity": "INFO"
   },
@@ -68,5 +68,10 @@
     "finding": "All (1) at '/' marked as secure",
     "id": "cookie_secure",
     "severity": "OK"
+  },
+  {
+    "finding": "Redirect to insecure URL: 'http://10.192.209.43/auth/revamp/login1.cshtml'",
+    "id": "insecure_redirect",
+    "severity": "HIGH"
   }
 ]

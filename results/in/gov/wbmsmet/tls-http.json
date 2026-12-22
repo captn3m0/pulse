@@ -1,5 +1,10 @@
 [
   {
+    "finding": "default-src 'self'; connect-src 'self'; style-src 'self' 'unsafe-inline' *.googleapis.com *.cloudflare.com *.bookcdn.com; font-src 'self' *.googleapis.com *.gstatic.com ; script-src 'self' 'unsafe-eval' 'unsafe-inline' *.googleapis.com *.google.com *.googletagmanager.com *.google-analytics.com *.cloudflare.com *.fontawesome.com *.histats.com *.fx-exchange.com *.booked.net; img-src 'self' *.google.com *.googleapis.com *.google-analytics.com *.doubleclick.net data: *.gstatic.com *.histats.com *.bookcdn.com; object-src *.histats.com; frame-src 'self' www.youtube.com *.google.com;",
+    "id": "Content-Security-Policy",
+    "severity": "OK"
+  },
+  {
     "finding": "No support for HTTP Public Key Pinning",
     "id": "HPKP",
     "severity": "INFO"
@@ -10,9 +15,24 @@
     "severity": "LOW"
   },
   {
-    "finding": "Unexpected 500 Internal Server Error @ '/'",
+    "finding": "200 OK ('/')",
     "id": "HTTP_status_code",
-    "severity": "WARN"
+    "severity": "INFO"
+  },
+  {
+    "finding": "nosniff",
+    "id": "X-Content-Type-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "DENY",
+    "id": "X-Frame-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "1; mode=block",
+    "id": "X-XSS-Protection",
+    "severity": "INFO"
   },
   {
     "finding": "No application banner found",
@@ -30,8 +50,13 @@
     "severity": "INFO"
   },
   {
-    "finding": "--",
-    "id": "security_headers",
-    "severity": "MEDIUM"
+    "finding": "All (1) at '/' marked as HttpOnly",
+    "id": "cookie_httponly",
+    "severity": "OK"
+  },
+  {
+    "finding": "0/1 at '/' marked as secure",
+    "id": "cookie_secure",
+    "severity": "INFO"
   }
 ]
