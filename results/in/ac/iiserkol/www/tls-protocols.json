@@ -45,9 +45,9 @@
     "severity": "OK"
   },
   {
-    "finding": "not offered + downgraded to weaker protocol",
+    "finding": "connection failed rather than downgrading to TLSv1.2",
     "id": "TLS1_3",
-    "severity": "INFO"
+    "severity": "CRITICAL"
   },
   {
     "finding": "'server name/#0' 'EC point formats/#11' 'heartbeat/#15' 'session ticket/#35' 'renegotiation info/#65281'",
@@ -70,13 +70,13 @@
     "severity": "INFO"
   },
   {
-    "finding": "supported",
+    "finding": "check failed because of connect problem",
     "id": "sessionresumption_ID",
-    "severity": "INFO"
+    "severity": "WARN"
   },
   {
-    "finding": "supported",
+    "finding": "check failed because of connect problem",
     "id": "sessionresumption_ticket",
-    "severity": "INFO"
+    "severity": "WARN"
   }
 ]
