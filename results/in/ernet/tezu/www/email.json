@@ -1,5 +1,12 @@
 {
-  "dkim": [],
+  "dkim": [
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "google",
+      "type": "rsa"
+    }
+  ],
   "dmarc": [
     "v=DMARC1; p=none; rua=mailto:root@tezu.ernet.in; ruf=mailto:root@tezu.ernet.in; fo=1"
   ],
