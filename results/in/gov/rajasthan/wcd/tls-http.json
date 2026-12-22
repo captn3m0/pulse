@@ -1,6 +1,6 @@
 [
   {
-    "finding": "default-src 'self' *.rajasthan.gov.in https://department.rajasthan.gov.in https://medicalportal.rajasthan.gov.in https://cdn.ux4g.gov.in; frame-src 'self' https://rajadvt.rajasthan.gov.in https://youtu.be https://www.youtube.com https://jankalyanfile.rajasthan.gov.in/ https://vabsdc.rajasthan.gov.in https://cdn.ux4g.gov.in; font-src 'self' https://fonts.gstatic.com https://use.fontawesome.com https://cdn.jsdelivr.net https://cdn.ux4g.gov.in; media-src 'self' https://jankalyanfile.rajasthan.gov.in; img-src 'self' data: blob: https://cdnjs.cloudflare.com https://jankalyanfile.rajasthan.gov.in *.rajasthan.gov.in https://department.rajasthan.gov.in https://cdn.ux4g.gov.in; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdnjs.cloudflare.com https://cdn.ux4g.gov.in; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://use.fontawesome.com https://fonts.googleapis.com https://cdn.ux4g.gov.in; connect-src 'self' *.rajasthan.gov.in https://department.rajasthan.gov.in https://medicalportal.rajasthan.gov.in https://www.ux4g.gov.in",
+    "finding": "default-src 'self' *.rajasthan.gov.in https://department.rajasthan.gov.in https://medicalportal.rajasthan.gov.in; frame-src 'self' https://rajadvt.rajasthan.gov.in https://youtu.be https://www.youtube.com https://jankalyanfile.rajasthan.gov.in/ https://vabsdc.rajasthan.gov.in; font-src 'self' https://fonts.gstatic.com https://use.fontawesome.com https://cdn.jsdelivr.net; media-src 'self' https://jankalyanfile.rajasthan.gov.in; img-src 'self' data: blob: https://cdnjs.cloudflare.com https://jankalyanfile.rajasthan.gov.in *.rajasthan.gov.in https://department.rajasthan.gov.in; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://use.fontawesome.com https://fonts.googleapis.com; connect-src 'self' *.rajasthan.gov.in https://department.rajasthan.gov.in https://medicalportal.rajasthan.gov.in",
     "id": "Content-Security-Policy",
     "severity": "OK"
   },
@@ -28,6 +28,16 @@
     "finding": "200 OK ('/')",
     "id": "HTTP_status_code",
     "severity": "INFO"
+  },
+  {
+    "finding": "HTTP header reply empty",
+    "id": "HTTP_status_code",
+    "severity": "WARN"
+  },
+  {
+    "finding": "No HTTP status code",
+    "id": "HTTP_status_code",
+    "severity": "WARN"
   },
   {
     "finding": "fullscreen=()",

@@ -10,7 +10,7 @@
     "severity": "OK"
   },
   {
-    "finding": "prime256v1 secp384r1 secp521r1 X25519 X448 brainpoolP256r1tls13 brainpoolP384r1tls13",
+    "finding": "prime256v1 secp384r1 secp521r1 X25519 X448 brainpoolP256r1tls13",
     "id": "FS_ECDHE_curves",
     "severity": "OK"
   },
@@ -20,9 +20,9 @@
     "severity": "MEDIUM"
   },
   {
-    "finding": "RSA-PSS-RSAE+SHA512 RSA-PSS-RSAE+SHA384 RSA-PSS-RSAE+SHA256 RSA+SHA512 RSA+SHA384 RSA+SHA256 RSA+SHA224 RSA+SHA1",
+    "finding": "RSA-PSS-RSAE+SHA512 RSA-PSS-RSAE+SHA384 RSA-PSS-RSAE+SHA256 RSA+SHA512 RSA+SHA384 RSA+SHA256 RSA+SHA224",
     "id": "FS_TLS12_sig_algs",
-    "severity": "LOW"
+    "severity": "INFO"
   },
   {
     "finding": "RSA-PSS-RSAE+SHA512 RSA-PSS-RSAE+SHA384 RSA-PSS-RSAE+SHA256",

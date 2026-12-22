@@ -10,9 +10,9 @@
     "severity": "LOW"
   },
   {
-    "finding": "401 Unauthorized ('/') --",
+    "finding": "Unexpected 503 Service Unavailable @ '/'",
     "id": "HTTP_status_code",
-    "severity": "INFO"
+    "severity": "WARN"
   },
   {
     "finding": "No application banner found",
@@ -25,7 +25,7 @@
     "severity": "INFO"
   },
   {
-    "finding": "Microsoft-IIS/10.0",
+    "finding": "Microsoft-HTTPAPI/2.0",
     "id": "banner_server",
     "severity": "INFO"
   },
