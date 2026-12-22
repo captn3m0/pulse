@@ -1,11 +1,20 @@
 {
-  "dkim": [],
+  "dkim": [
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
   "dmarc": [
     "v=DMARC1;p=none;pct=100;rua=mailto:postmaster@iiap.res.in"
   ],
   "domain": "iiap.res.in",
   "mta_sts": [],
-  "mx": [],
+  "mx": [
+    "iiap.res.in"
+  ],
   "spf": [
     "v=spf1 mx a ptr ip4:14.139.159.169 ip4:14.139.159.175 ~all"
   ],
