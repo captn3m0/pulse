@@ -30,6 +30,11 @@
     "severity": "INFO"
   },
   {
+    "finding": "ALLOW-FROM https://fulfilment.gem.gov.in",
+    "id": "X-Frame-Options",
+    "severity": "OK"
+  },
+  {
     "finding": "1; mode=block",
     "id": "X-XSS-Protection",
     "severity": "INFO"
@@ -40,7 +45,7 @@
     "severity": "INFO"
   },
   {
-    "finding": "X-Varnish: 1181257 1082853Via: 1.1 varnish (Varnish/6.0)",
+    "finding": "X-Varnish: 29362030 40895316Via: 1.1 varnish (Varnish/6.0)",
     "id": "banner_reverseproxy",
     "severity": "INFO"
   },
