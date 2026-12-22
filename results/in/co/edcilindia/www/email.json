@@ -1,5 +1,12 @@
 {
-  "dkim": [],
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "dkim",
+      "type": "rsa"
+    }
+  ],
   "dmarc": [],
   "domain": "edcilindia.co.in",
   "mta_sts": [],
@@ -8,6 +15,8 @@
     "mx.dcservices.in",
     "mx02.dcservices.in"
   ],
-  "spf": [],
+  "spf": [
+    "v=spf1  ip4:220.156.188.100 ip4:220.156.189.10 ip4:220.156.188.153 ip4:220.156.188.66 ip6:2404:4100:0:1000::188:100  ip6:2404:4100:0:1000::189:10  ip6:2404:4100:0:1000::188:153 ip6:2404:4100:0:1000::188:66 -all"
+  ],
   "tls_rpt": []
 }

@@ -10,6 +10,11 @@
     "severity": "INFO"
   },
   {
+    "finding": "not offered",
+    "id": "QUIC",
+    "severity": "INFO"
+  },
+  {
     "finding": "yes",
     "id": "SSL_sessionID_support",
     "severity": "INFO"
@@ -40,9 +45,9 @@
     "severity": "OK"
   },
   {
-    "finding": "offered with final",
+    "finding": "unexpected results",
     "id": "TLS1_3",
-    "severity": "OK"
+    "severity": "WARN"
   },
   {
     "finding": "'max fragment length/#1' 'supported_groups/#10' 'extended main secret/#23' 'session ticket/#35' 'supported versions/#43' 'key share/#51' 'renegotiation info/#65281'",
