@@ -15,6 +15,8 @@
     "mx2.mgovcloud.in",
     "mx3.mgovcloud.in"
   ],
-  "spf": [],
+  "spf": [
+    "v=spf1 include:mgovcloud.in  ip4:210.212.34.180  ip4:210.212.34.187 -all"
+  ],
   "tls_rpt": []
 }

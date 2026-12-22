@@ -1,5 +1,12 @@
 {
-  "dkim": [],
+  "dkim": [
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "dkim",
+      "type": "rsa"
+    }
+  ],
   "dmarc": [
     "v=DMARC1; p=quarantine; fo=1; rua=mailto:pmaster-wlist@npstrust.org.in; ruf=mailto:pmaster-wlist@npstrust.org.in"
   ],
