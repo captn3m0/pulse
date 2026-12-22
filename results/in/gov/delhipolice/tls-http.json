@@ -1,6 +1,6 @@
 [
   {
-    "finding": "default-src 'self' 'unsafe-inline' 'unsafe-hashes' 'unsafe-eval' https://www.youtube.com https://fonts.googleapis.com/; script-src 'self' 'unsafe-inline' 'unsafe-hashes' 'unsafe-eval' https://www.googletagmanager.com https://.google-analytics.com https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.3/umd/popper.min.js; style-src 'self' 'unsafe-inline' 'unsafe-hashes' 'unsafe-eval' https://fonts.googleapis.com/; img-src 'self' 'unsafe-inline' https://counter9.stat.ovh/private/freecounterstat.php www.googletagmanager.com data: https:; connect-src 'self' 'unsafe-inline' 'unsafe-hashes' 'unsafe-eval' .google-analytics.com; script-src-elem 'self' 'unsafe-inline' www.googletagmanager.com; font-src 'self' https://fonts.gstatic.com/ data:;",
+    "finding": "default-src 'self' 'unsafe-inline' 'unsafe-hashes' 'unsafe-eval' script-src 'self' 'nonce'; https://www.youtube.com https://fonts.googleapis.com/; script-src 'self' 'unsafe-inline' 'unsafe-hashes' 'unsafe-eval' https://www.googletagmanager.com https://*.google-analytics.com https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.3/umd/popper.min.js; style-src 'self' 'unsafe-inline' 'unsafe-hashes' 'unsafe-eval' https://fonts.googleapis.com/; img-src 'self' 'unsafe-inline' https://counter9.stat.ovh/private/freecounterstat.php www.googletagmanager.com data: https:*; connect-src 'self' 'unsafe-inline' 'unsafe-hashes' 'unsafe-eval' *.google-analytics.com; script-src-elem 'self' 'unsafe-inline' www.googletagmanager.com; font-src 'self' https://fonts.gstatic.com/ data:; frame-src 'self' https://x.com/ https://www.youtube.com/ ; frame-ancestors 'self'; form-action 'self' https://example.com; object-src 'none'; base-uri 'self';",
     "id": "Content-Security-Policy",
     "severity": "OK"
   },
@@ -10,14 +10,14 @@
     "severity": "INFO"
   },
   {
-    "finding": "domain is NOT marked for preloading",
+    "finding": "domain IS marked for preloading",
     "id": "HSTS_preload",
-    "severity": "INFO"
+    "severity": "OK"
   },
   {
-    "finding": "only for this domain",
+    "finding": "includes subdomains",
     "id": "HSTS_subdomains",
-    "severity": "INFO"
+    "severity": "OK"
   },
   {
     "finding": "365 days (=31536000 seconds) > 15552000 seconds",

@@ -1,15 +1,6 @@
 {
-  "dkim": [
-    {
-      "bits": 1024,
-      "revoked": false,
-      "selector": "default",
-      "type": "rsa"
-    }
-  ],
-  "dmarc": [
-    "v=DMARC1;p=quarantine;sp=quarantine;pct=100;rua=mailto:zextras@nccr.gov.in;ruf=mailto:zextras@nccr.gov.in;aspf=r;adkim=r;fo=1;"
-  ],
+  "dkim": [],
+  "dmarc": [],
   "domain": "nccr.gov.in",
   "mta_sts": [],
   "mx": [
