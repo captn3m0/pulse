@@ -10,7 +10,13 @@
   "dmarc": [],
   "domain": "aecsmum1.ac.in",
   "mta_sts": [],
-  "mx": [],
-  "spf": [],
+  "mx": [
+    "mx.zoho.in",
+    "mx2.zoho.in",
+    "mx3.zoho.in"
+  ],
+  "spf": [
+    "v=spf1 include:zohomail.in ~all"
+  ],
   "tls_rpt": []
 }
