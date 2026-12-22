@@ -20,9 +20,9 @@
     "severity": "MEDIUM"
   },
   {
-    "finding": "RSA-PSS-RSAE+SHA256 RSA-PSS-RSAE+SHA384 RSA-PSS-RSAE+SHA512 RSA+SHA256 RSA+SHA384 RSA+SHA512 RSA+SHA224 RSA+SHA1",
+    "finding": "RSA-PSS-RSAE+SHA256 RSA-PSS-RSAE+SHA384 RSA-PSS-RSAE+SHA512 RSA+SHA256 RSA+SHA384",
     "id": "FS_TLS12_sig_algs",
-    "severity": "LOW"
+    "severity": "INFO"
   },
   {
     "finding": "RSA-PSS-RSAE+SHA256 RSA-PSS-RSAE+SHA384 RSA-PSS-RSAE+SHA512",
@@ -75,8 +75,8 @@
     "severity": "OK"
   },
   {
-    "finding": "128 cipher limit bug",
+    "finding": "No 128 cipher limit bug",
     "id": "pre_128cipher",
-    "severity": "MEDIUM"
+    "severity": "INFO"
   }
 ]
