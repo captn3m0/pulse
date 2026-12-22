@@ -1,21 +1,61 @@
 [
   {
+    "finding": "default-src 'self' 'unsafe-inline' 'unsafe-eval' data: https: http://c.statcounter.com https://www.google.com http://www.google.com http://csi.gstatic.com http://localhost:29838; frame-ancestors 'self' X-Frame-Options: SAMEORIGIN",
+    "id": "Content-Security-Policy",
+    "severity": "OK"
+  },
+  {
     "finding": "No support for HTTP Public Key Pinning",
     "id": "HPKP",
     "severity": "INFO"
   },
   {
-    "finding": "not offered",
-    "id": "HSTS",
-    "severity": "LOW"
+    "finding": "Multiple HSTS headers. Using first header: max-age=31536000",
+    "id": "HSTS_multiple",
+    "severity": "MEDIUM"
   },
   {
-    "finding": "Unexpected 503 Service Unavailable @ '/'",
+    "finding": "domain is NOT marked for preloading",
+    "id": "HSTS_preload",
+    "severity": "INFO"
+  },
+  {
+    "finding": "only for this domain",
+    "id": "HSTS_subdomains",
+    "severity": "INFO"
+  },
+  {
+    "finding": "365 days (=31536000 seconds) > 15552000 seconds",
+    "id": "HSTS_time",
+    "severity": "OK"
+  },
+  {
+    "finding": "200 OK ('/')",
     "id": "HTTP_status_code",
-    "severity": "WARN"
+    "severity": "INFO"
   },
   {
-    "finding": "No application banner found",
+    "finding": "nosniff",
+    "id": "X-Content-Type-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "Multiple X-Content-Type-Options headers. Using first header: nosniff",
+    "id": "X-Content-Type-Options_multiple",
+    "severity": "MEDIUM"
+  },
+  {
+    "finding": "SAMEORIGIN",
+    "id": "X-Frame-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "1; mode=block",
+    "id": "X-XSS-Protection",
+    "severity": "INFO"
+  },
+  {
+    "finding": "X-Powered-By: NA",
     "id": "banner_application",
     "severity": "INFO"
   },
@@ -25,13 +65,18 @@
     "severity": "INFO"
   },
   {
-    "finding": "Microsoft-HTTPAPI/2.0",
+    "finding": "NA",
     "id": "banner_server",
     "severity": "INFO"
   },
   {
-    "finding": "--",
-    "id": "security_headers",
-    "severity": "MEDIUM"
+    "finding": "All (1) at '/' marked as HttpOnly",
+    "id": "cookie_httponly",
+    "severity": "OK"
+  },
+  {
+    "finding": "All (1) at '/' marked as secure",
+    "id": "cookie_secure",
+    "severity": "OK"
   }
 ]

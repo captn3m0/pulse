@@ -10,11 +10,6 @@
     "severity": "INFO"
   },
   {
-    "finding": "not offered",
-    "id": "HSTS",
-    "severity": "LOW"
-  },
-  {
     "finding": "domain IS marked for preloading",
     "id": "HSTS_preload",
     "severity": "OK"
@@ -33,16 +28,6 @@
     "finding": "200 ('/')",
     "id": "HTTP_status_code",
     "severity": "INFO"
-  },
-  {
-    "finding": "HTTP header reply empty",
-    "id": "HTTP_status_code",
-    "severity": "WARN"
-  },
-  {
-    "finding": "No HTTP status code",
-    "id": "HTTP_status_code",
-    "severity": "WARN"
   },
   {
     "finding": "no-referrer",
@@ -98,10 +83,5 @@
     "finding": "0/1 at '/' marked as secure",
     "id": "cookie_secure",
     "severity": "INFO"
-  },
-  {
-    "finding": "--",
-    "id": "security_headers",
-    "severity": "MEDIUM"
   }
 ]

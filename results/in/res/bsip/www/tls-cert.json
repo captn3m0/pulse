@@ -1,1 +1,162 @@
-[]
+[
+  {
+    "finding": "not checked IP address scan, no domain to query",
+    "id": "DNS_CAArecord",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "OCSP_stapling",
+    "severity": "INFO"
+  },
+  {
+    "finding": "-----BEGIN CERTIFICATE----- MIIEITCCAwmgAwIBAgIKAMSiOH1Rv3J3WTANBgkqhkiG9w0BAQsFADBSMSwwKgYJKoZIhvcNAQkBFh1zc2xAMTAzLTE5NC04LTIxOC5jcHJhcGlkLmNvbTEiMCAGA1UEAwwZMTAzLTE5NC04LTIxOC5jcHJhcGlkLmNvbTAeFw0yNjEyMjExNTM3NTdaFw0yNzEyMjExNTM3NTdaMFIxLDAqBgkqhkiG9w0BCQEWHXNzbEAxMDMtMTk0LTgtMjE4LmNwcmFwaWQuY29tMSIwIAYDVQQDDBkxMDMtMTk0LTgtMjE4LmNwcmFwaWQuY29tMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAzR+fthLhTNHkkyxZ5DcawoMIYcjFr9k9AEmEvNcfyNX7QT368Wp7tWnxB5IZ4KCUlqo2xO0MBV9968ZzmhGXWQxgdGUWr/lCw+xXOIj3OUmB4DJLORjiIvAHRwW9DzShImvmpfD8sgdEPYbwcXg6MX3bhrFZ+oDJwrBKnrt/5Qzq3qcohbbBVTzExygK9KwjMTQ2RAYxCf/modOFCJWsaxGl9ofmJGyzr7uhXDHIpTp4T2D264kJBUG7by4eMM/CuxunzR2zSaPQnb+2Qmek/LScQvFFyChwOW+Tf6wZzNSPjySrexTJPQbXl+ip+QQ3vhJ8nqxN5haGpO/2cUvigwIDAQABo4H4MIH1MB0GA1UdDgQWBBRElHocgF3B244fjmWxfCwBXYjpazAJBgNVHRMEAjAAMIGDBgNVHSMEfDB6gBRElHocgF3B244fjmWxfCwBXYjpa6FWpFQwUjEsMCoGCSqGSIb3DQEJARYdc3NsQDEwMy0xOTQtOC0yMTguY3ByYXBpZC5jb20xIjAgBgNVBAMMGTEwMy0xOTQtOC0yMTguY3ByYXBpZC5jb22CCgDEojh9Ub9yd1kwHQYDVR0lBBYwFAYIKwYBBQUHAwEGCCsGAQUFBwMCMCQGA1UdEQQdMBuCGTEwMy0xOTQtOC0yMTguY3ByYXBpZC5jb20wDQYJKoZIhvcNAQELBQADggEBAALrIxwzCXnOasVXxMzuPeuJ1hpwsD1Wflub3RUgVMuv7a918fUeaOoiD7g+7v3hUOV2GTXWkbyd5bYg6m7pD65v/61Hqd+Gmr+6B3zcfjuK77biH4Rq0D1eKHXbM8NyyGV/evy6cY6Sch1ADVY8Gw22YTZVk5Rv/5WwdBycALPAUE2c162zYI/SNZNS+hd5eQaw1uKCb3wKptwwn3tupAR1muYujnTkC+rKf3wuDbWumUiUb9Eo0bSwWb8+xCo4VCin94CJdgaYlFf+zU3msApZxuIjkr188P/4fvAzGOTDNoyh45YkXGpxCXQVdyppjJJTLvwyQLGvf7usFOSUaUc= -----END CERTIFICATE-----",
+    "id": "cert",
+    "severity": "INFO"
+  },
+  {
+    "finding": "103-194-8-218.cprapid.com",
+    "id": "cert_caIssuers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "cert_certificatePolicies_EV",
+    "severity": "INFO"
+  },
+  {
+    "finding": "failed (self signed).",
+    "id": "cert_chain_of_trust",
+    "severity": "CRITICAL"
+  },
+  {
+    "finding": "103-194-8-218.cprapid.com",
+    "id": "cert_commonName",
+    "severity": "OK"
+  },
+  {
+    "finding": "103-194-8-218.cprapid.com",
+    "id": "cert_commonName_wo_SNI",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_crlDistributionPoints",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not present",
+    "id": "cert_eTLS",
+    "severity": "INFO"
+  },
+  {
+    "finding": "TLS Web Server Authentication, TLS Web Client Authentication",
+    "id": "cert_extKeyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "certificate has no extended life time according to browser forum",
+    "id": "cert_extlifeSpan",
+    "severity": "OK"
+  },
+  {
+    "finding": "ABA8C65D9586EE1D2297D00FD9390BE5D5629D4C",
+    "id": "cert_fingerprintSHA1",
+    "severity": "INFO"
+  },
+  {
+    "finding": "34CF0F98353639DDD8D6CD089018EDFEBD600EDF1AEB9596FA924945127D658D",
+    "id": "cert_fingerprintSHA256",
+    "severity": "INFO"
+  },
+  {
+    "finding": "RSA 2048 bits (exponent is 65537)",
+    "id": "cert_keySize",
+    "severity": "INFO"
+  },
+  {
+    "finding": "No server key usage information",
+    "id": "cert_keyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_mustStapleExtension",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2027-12-21 15:37",
+    "id": "cert_notAfter",
+    "severity": "OK"
+  },
+  {
+    "finding": "2026-12-21 15:37",
+    "id": "cert_notBefore",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1",
+    "id": "cert_numbers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_ocspURL",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Neither CRL nor OCSP URI provided",
+    "id": "cert_revocation",
+    "severity": "HIGH"
+  },
+  {
+    "finding": "C4A2387D51BF727759",
+    "id": "cert_serialNumber",
+    "severity": "INFO"
+  },
+  {
+    "finding": "9",
+    "id": "cert_serialNumberLen",
+    "severity": "INFO"
+  },
+  {
+    "finding": "SHA256 with RSA",
+    "id": "cert_signatureAlgorithm",
+    "severity": "OK"
+  },
+  {
+    "finding": "103-194-8-218.cprapid.com",
+    "id": "cert_subjectAltName",
+    "severity": "INFO"
+  },
+  {
+    "finding": "certificate does not match supplied URI (same w/o SNI)",
+    "id": "cert_trust",
+    "severity": "HIGH"
+  },
+  {
+    "finding": "none",
+    "id": "certificate_compression",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "certificate_transparency",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1",
+    "id": "certs_countServer",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "certs_list_ordering_problem",
+    "severity": "INFO"
+  },
+  {
+    "finding": "intermediate certificate(s) is/are ok",
+    "id": "intermediate_cert_badOCSP",
+    "severity": "OK"
+  }
+]
