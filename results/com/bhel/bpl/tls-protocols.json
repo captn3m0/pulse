@@ -15,7 +15,7 @@
     "severity": "INFO"
   },
   {
-    "finding": "yes",
+    "finding": "no",
     "id": "SSL_sessionID_support",
     "severity": "INFO"
   },
@@ -55,22 +55,22 @@
     "severity": "INFO"
   },
   {
-    "finding": "valid for less than a day (<daily)",
+    "finding": "no -- no lifetime advertised",
     "id": "TLS_session_ticket",
     "severity": "INFO"
   },
   {
-    "finding": "No early data",
+    "finding": "No early data: no session SSL ID",
     "id": "early_data",
     "severity": "OK"
   },
   {
-    "finding": "supported",
+    "finding": "No Session ID, no resumption",
     "id": "sessionresumption_ID",
     "severity": "INFO"
   },
   {
-    "finding": "supported",
+    "finding": "not supported",
     "id": "sessionresumption_ticket",
     "severity": "INFO"
   }

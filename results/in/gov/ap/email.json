@@ -1,6 +1,8 @@
 {
   "dkim": [],
-  "dmarc": [],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; fo=1; rua=mailto:pmaster-wlist@ap.gov.in; ruf=mailto:pmaster-wlist@ap.gov.in"
+  ],
   "domain": "ap.gov.in",
   "mta_sts": [],
   "mx": [
