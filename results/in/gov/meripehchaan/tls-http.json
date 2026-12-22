@@ -1,11 +1,11 @@
 [
   {
-    "finding": "default-src 'self'; script-src 'self' https://code.jquery.com https://cdn.jsdelivr.net 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://meripehchaan.gov.in",
+    "finding": "default-src 'self'; script-src 'self' https://code.jquery.com https://cdn.jsdelivr.net 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://meripehchaan.gov.in; connect-src 'self' https://meripehchaan.gov.in;",
     "id": "Content-Security-Policy",
     "severity": "OK"
   },
   {
-    "finding": "Multiple Content-Security-Policy headers. Using first header: default-src 'self'; script-src 'self' https://code.jquery.com https://cdn.jsdelivr.net 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://meripehchaan.gov.in",
+    "finding": "Multiple Content-Security-Policy headers. Using first header: default-src 'self'; script-src 'self' https://code.jquery.com https://cdn.jsdelivr.net 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://meripehchaan.gov.in; connect-src 'self' https://meripehchaan.gov.in;",
     "id": "Content-Security-Policy_multiple",
     "severity": "MEDIUM"
   },
@@ -85,22 +85,22 @@
     "severity": "INFO"
   },
   {
-    "finding": "via: 1.1 google",
+    "finding": "--",
     "id": "banner_reverseproxy",
     "severity": "INFO"
   },
   {
-    "finding": "Google Frontend",
+    "finding": "Apache",
     "id": "banner_server",
     "severity": "INFO"
   },
   {
-    "finding": "All (1) at '/' marked as HttpOnly",
+    "finding": "All (2) at '/' marked as HttpOnly",
     "id": "cookie_httponly",
     "severity": "OK"
   },
   {
-    "finding": "0/1 at '/' marked as secure",
+    "finding": "0/2 at '/' marked as secure",
     "id": "cookie_secure",
     "severity": "INFO"
   }

@@ -1,72 +1,7 @@
 [
   {
-    "finding": "default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https: data: blob:; style-src 'self' 'unsafe-inline' https: data: blob:; font-src 'self' https: data:; img-src 'self' https: data: blob:; connect-src 'self' https: data: blob:; frame-src 'self' https: data: blob:; media-src 'self' https: data: blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'self';",
-    "id": "Content-Security-Policy",
-    "severity": "OK"
-  },
-  {
-    "finding": "No support for HTTP Public Key Pinning",
-    "id": "HPKP",
-    "severity": "INFO"
-  },
-  {
-    "finding": "not offered",
-    "id": "HSTS",
-    "severity": "LOW"
-  },
-  {
-    "finding": "200 OK ('/')",
+    "finding": "HTTP header request failed",
     "id": "HTTP_status_code",
-    "severity": "INFO"
-  },
-  {
-    "finding": "nosniff",
-    "id": "X-Content-Type-Options",
-    "severity": "OK"
-  },
-  {
-    "finding": "Multiple X-Content-Type-Options headers. Using first header: nosniff",
-    "id": "X-Content-Type-Options_multiple",
-    "severity": "MEDIUM"
-  },
-  {
-    "finding": "SAMEORIGIN",
-    "id": "X-Frame-Options",
-    "severity": "OK"
-  },
-  {
-    "finding": "1; mode=block",
-    "id": "X-XSS-Protection",
-    "severity": "INFO"
-  },
-  {
-    "finding": "Multiple X-XSS-Protection headers. Using first header: 1; mode=block",
-    "id": "X-XSS-Protection_multiple",
-    "severity": "MEDIUM"
-  },
-  {
-    "finding": "No application banner found",
-    "id": "banner_application",
-    "severity": "INFO"
-  },
-  {
-    "finding": "--",
-    "id": "banner_reverseproxy",
-    "severity": "INFO"
-  },
-  {
-    "finding": "Apache/2.4.37 (Oracle Linux Server) OpenSSL/1.1.1k",
-    "id": "banner_server",
-    "severity": "INFO"
-  },
-  {
-    "finding": "0/1 at '/' marked as HttpOnly",
-    "id": "cookie_httponly",
-    "severity": "INFO"
-  },
-  {
-    "finding": "0/1 at '/' marked as secure",
-    "id": "cookie_secure",
-    "severity": "INFO"
+    "severity": "WARN"
   }
 ]

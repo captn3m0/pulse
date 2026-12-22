@@ -1,18 +1,18 @@
 [
   {
-    "finding": "ffdhe2048",
+    "finding": "ffdhe2048 ffdhe3072 ffdhe4096 ffdhe6144 ffdhe8192",
     "id": "DH_groups",
     "severity": "OK"
   },
   {
-    "finding": "No ciphers supporting Forward Secrecy offered",
+    "finding": "offered",
     "id": "FS",
-    "severity": "MEDIUM"
+    "severity": "OK"
   },
   {
-    "finding": "",
+    "finding": "prime256v1 secp384r1 secp521r1 X25519 X448",
     "id": "FS_ECDHE_curves",
-    "severity": "MEDIUM"
+    "severity": "OK"
   },
   {
     "finding": "No KEMs offered, no PQ safe key exchange",
@@ -20,12 +20,12 @@
     "severity": "MEDIUM"
   },
   {
-    "finding": "",
+    "finding": "RSA-PSS-RSAE+SHA512 RSA-PSS-RSAE+SHA384 RSA-PSS-RSAE+SHA256",
     "id": "FS_TLS13_sig_algs",
-    "severity": "CRITICAL"
+    "severity": "INFO"
   },
   {
-    "finding": "TLS_AES_256_GCM_SHA384",
+    "finding": "TLS_AES_256_GCM_SHA384 TLS_CHACHA20_POLY1305_SHA256 TLS_AES_128_GCM_SHA256",
     "id": "FS_ciphers",
     "severity": "INFO"
   },
@@ -55,9 +55,9 @@
     "severity": "INFO"
   },
   {
-    "finding": "not offered",
+    "finding": "offered",
     "id": "cipherlist_STRONG_FS",
-    "severity": "MEDIUM"
+    "severity": "OK"
   },
   {
     "finding": "not offered",
