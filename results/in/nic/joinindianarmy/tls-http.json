@@ -1,12 +1,7 @@
 [
   {
-    "finding": "Object-src 'self'; frame-ancestors 'self'; Script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.google-analytics.com/analytics.js https://www.google.com/jsapi https://s7.addthis.com/js/250/addthis_widget.js;",
+    "finding": "Object-src 'self'; frame-ancestors 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.google-analytics.com/analytics.js https://google-analytics.com/analytics.js https://google.com/jsapi https://s7.addthis.com/js/250/addthis_widget.jshttps://www.google.com/jsapi https://s7.addthis.com/js/250/addthis_widget.js https://www.googletagmanager.com https://googletagmanager.com/;",
     "id": "Content-Security-Policy",
-    "severity": "OK"
-  },
-  {
-    "finding": "https://joinindianarmy.nic.in;",
-    "id": "Content-Security-Policy-Report-Only",
     "severity": "OK"
   },
   {

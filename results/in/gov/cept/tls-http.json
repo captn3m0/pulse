@@ -10,12 +10,12 @@
     "severity": "LOW"
   },
   {
-    "finding": "Unexpected 503 Service Unavailable @ '/'",
+    "finding": "403 Forbidden ('/')",
     "id": "HTTP_status_code",
-    "severity": "WARN"
+    "severity": "INFO"
   },
   {
-    "finding": "No application banner found",
+    "finding": "X-Powered-By: ASP.NET",
     "id": "banner_application",
     "severity": "INFO"
   },
@@ -25,7 +25,7 @@
     "severity": "INFO"
   },
   {
-    "finding": "Microsoft-HTTPAPI/2.0",
+    "finding": "Microsoft-IIS/10.0",
     "id": "banner_server",
     "severity": "INFO"
   },
