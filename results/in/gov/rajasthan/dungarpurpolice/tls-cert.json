@@ -35,8 +35,13 @@
     "severity": "OK"
   },
   {
-    "finding": "*.rajasthan.gov.in",
+    "finding": "request w/o SNI didn't succeed",
     "id": "cert_commonName_wo_SNI",
+    "severity": "INFO"
+  },
+  {
+    "finding": "N/A",
+    "id": "cert_compression",
     "severity": "INFO"
   },
   {
@@ -125,7 +130,7 @@
     "severity": "INFO"
   },
   {
-    "finding": "Ok via SAN wildcard and CN wildcard (same w/o SNI)",
+    "finding": "Ok via SAN wildcard and CN wildcard (SNI mandatory)",
     "id": "cert_trust",
     "severity": "OK"
   },
@@ -133,11 +138,6 @@
     "finding": "trust is via wildcard",
     "id": "cert_trust_wildcard",
     "severity": "LOW"
-  },
-  {
-    "finding": "none",
-    "id": "certificate_compression",
-    "severity": "INFO"
   },
   {
     "finding": "yes (certificate extension)",

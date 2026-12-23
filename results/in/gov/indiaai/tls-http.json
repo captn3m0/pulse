@@ -1,5 +1,15 @@
 [
   {
+    "finding": "base-uri 'self'; object-src 'none'",
+    "id": "Content-Security-Policy",
+    "severity": "OK"
+  },
+  {
+    "finding": "default-src 'self'; frame-ancestors 'self'; form-action 'self'",
+    "id": "Content-Security-Policy-Report-Only",
+    "severity": "OK"
+  },
+  {
     "finding": "No support for HTTP Public Key Pinning",
     "id": "HPKP",
     "severity": "INFO"
@@ -15,7 +25,17 @@
     "severity": "INFO"
   },
   {
-    "finding": "No application banner found",
+    "finding": "payment=(), usb=()",
+    "id": "Permissions-Policy",
+    "severity": "OK"
+  },
+  {
+    "finding": "strict-origin-when-cross-origin",
+    "id": "Referrer-Policy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "X-Powered-By: Nuxt",
     "id": "banner_application",
     "severity": "INFO"
   },
@@ -28,20 +48,5 @@
     "finding": "nginx",
     "id": "banner_server",
     "severity": "INFO"
-  },
-  {
-    "finding": "0/1 at '/' marked as HttpOnly",
-    "id": "cookie_httponly",
-    "severity": "INFO"
-  },
-  {
-    "finding": "0/1 at '/' marked as secure",
-    "id": "cookie_secure",
-    "severity": "INFO"
-  },
-  {
-    "finding": "--",
-    "id": "security_headers",
-    "severity": "MEDIUM"
   }
 ]

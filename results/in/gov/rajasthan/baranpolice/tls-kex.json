@@ -5,14 +5,14 @@
     "severity": "OK"
   },
   {
-    "finding": "offered",
+    "finding": "No ciphers supporting Forward Secrecy offered",
     "id": "FS",
-    "severity": "OK"
+    "severity": "MEDIUM"
   },
   {
-    "finding": "prime256v1 secp384r1 secp521r1 X25519 X448",
+    "finding": "",
     "id": "FS_ECDHE_curves",
-    "severity": "OK"
+    "severity": "MEDIUM"
   },
   {
     "finding": "No KEMs offered, no PQ safe key exchange",
@@ -60,14 +60,14 @@
     "severity": "LOW"
   },
   {
-    "finding": "offered",
+    "finding": "not offered",
     "id": "cipherlist_STRONG_FS",
-    "severity": "OK"
+    "severity": "MEDIUM"
   },
   {
-    "finding": "offered",
+    "finding": "not offered",
     "id": "cipherlist_STRONG_NOFS",
-    "severity": "OK"
+    "severity": "INFO"
   },
   {
     "finding": "not offered",
@@ -75,8 +75,8 @@
     "severity": "OK"
   },
   {
-    "finding": "No 128 cipher limit bug",
+    "finding": "128 cipher limit bug",
     "id": "pre_128cipher",
-    "severity": "INFO"
+    "severity": "MEDIUM"
   }
 ]

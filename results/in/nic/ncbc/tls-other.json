@@ -1,7 +1,22 @@
 [
   {
-    "finding": "Can't connect to '164.100.192.161:443' Make sure a firewall is not between you and your scanning target!",
+    "finding": "no resource record found",
+    "id": "DNS_HTTPS_rrecord",
+    "severity": "INFO"
+  },
+  {
+    "finding": "none",
+    "id": "clientAuth",
+    "severity": "INFO"
+  },
+  {
+    "finding": "HTTP header was repeatedly zero.",
     "id": "scanProblem",
-    "severity": "FATAL"
+    "severity": "WARN"
+  },
+  {
+    "finding": "HTTP",
+    "id": "service",
+    "severity": "INFO"
   }
 ]
