@@ -15,17 +15,12 @@
     "severity": "OK"
   },
   {
-    "finding": "ECDSA+SHA256 ECDSA+SHA384 ECDSA+SHA512 ECDSA+SHA1",
-    "id": "FS_TLS12_sig_algs",
-    "severity": "LOW"
-  },
-  {
     "finding": "ECDSA+SHA256",
     "id": "FS_TLS13_sig_algs",
     "severity": "INFO"
   },
   {
-    "finding": "TLS_AES_256_GCM_SHA384 TLS_CHACHA20_POLY1305_SHA256 ECDHE-ECDSA-AES256-GCM-SHA384 ECDHE-ECDSA-AES256-SHA384 ECDHE-ECDSA-AES256-SHA ECDHE-ECDSA-CHACHA20-POLY1305 TLS_AES_128_GCM_SHA256 ECDHE-ECDSA-AES128-GCM-SHA256 ECDHE-ECDSA-AES128-SHA256 ECDHE-ECDSA-AES128-SHA",
+    "finding": "TLS_AES_256_GCM_SHA384 TLS_CHACHA20_POLY1305_SHA256 TLS_AES_128_GCM_SHA256",
     "id": "FS_ciphers",
     "severity": "INFO"
   },
@@ -50,9 +45,9 @@
     "severity": "OK"
   },
   {
-    "finding": "offered",
+    "finding": "not offered",
     "id": "cipherlist_OBSOLETED",
-    "severity": "LOW"
+    "severity": "INFO"
   },
   {
     "finding": "offered",

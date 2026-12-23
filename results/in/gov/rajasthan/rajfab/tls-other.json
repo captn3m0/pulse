@@ -1,17 +1,17 @@
 [
   {
-    "finding": "origin",
-    "id": "Access-Control-Allow-Origin",
-    "severity": "INFO"
-  },
-  {
-    "finding": "private,no-cache, no-store, must-revalidate",
+    "finding": "no-cache",
     "id": "Cache-Control",
     "severity": "INFO"
   },
   {
     "finding": "no resource record found",
     "id": "DNS_HTTPS_rrecord",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no-cache",
+    "id": "Pragma",
     "severity": "INFO"
   },
   {
