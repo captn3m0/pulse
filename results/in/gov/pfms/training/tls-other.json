@@ -1,13 +1,28 @@
 [
   {
+    "finding": "true",
+    "id": "Access-Control-Allow-Credentials",
+    "severity": "INFO"
+  },
+  {
+    "finding": "https://training.pfms.gov.in",
+    "id": "Access-Control-Allow-Origin",
+    "severity": "INFO"
+  },
+  {
+    "finding": "private,no-cache, no-store, must-revalidate",
+    "id": "Cache-Control",
+    "severity": "INFO"
+  },
+  {
     "finding": "no resource record found",
     "id": "DNS_HTTPS_rrecord",
     "severity": "INFO"
   },
   {
-    "finding": "repeated openssl s_client connect problem, doesn't make sense to continue",
-    "id": "scanProblem",
-    "severity": "FATAL"
+    "finding": "none",
+    "id": "clientAuth",
+    "severity": "INFO"
   },
   {
     "finding": "HTTP",

@@ -1,17 +1,7 @@
 [
   {
-    "finding": "1 . alpn='h3,h2' ipv4hint=104.21.51.182,172.67.183.149 ech ipv6hint=2606:4700:3036::ac43:b795,2606:4700:3037::6815:33b6",
-    "id": "DNS_HTTPS_rrecord",
-    "severity": "OK"
-  },
-  {
-    "finding": "none",
-    "id": "clientAuth",
-    "severity": "INFO"
-  },
-  {
-    "finding": "HTTP",
-    "id": "service",
-    "severity": "INFO"
+    "finding": "Can't connect to '146.59.87.209:443' Make sure a firewall is not between you and your scanning target!",
+    "id": "scanProblem",
+    "severity": "FATAL"
   }
 ]
