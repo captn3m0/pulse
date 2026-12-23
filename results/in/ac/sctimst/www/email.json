@@ -1,6 +1,8 @@
 {
   "dkim": [],
-  "dmarc": [],
+  "dmarc": [
+    "v=DMARC1;p=quarantine;pct=100;rua=mailto:dmarc_agg@sctimst.ac.in;ruf=mailto:dmarc_afrf@sctimst.ac.in;ri=86400;fo=1;"
+  ],
   "domain": "sctimst.ac.in",
   "mta_sts": [],
   "mx": [
