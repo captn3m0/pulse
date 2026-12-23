@@ -1,6 +1,6 @@
 [
   {
-    "finding": "max-age=3, must-revalidate",
+    "finding": "no-store, no-cache, must-revalidate",
     "id": "Cache-Control",
     "severity": "INFO"
   },
@@ -8,6 +8,11 @@
     "finding": "s3258be18e31c8188555c2ff05b4d542c3.s3waas.gov.in.",
     "id": "DNS_HTTPS_rrecord",
     "severity": "OK"
+  },
+  {
+    "finding": "no-cache",
+    "id": "Pragma",
+    "severity": "INFO"
   },
   {
     "finding": "none",

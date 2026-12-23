@@ -35,7 +35,7 @@
     "severity": "OK"
   },
   {
-    "finding": "*.cstt.education.gov.in",
+    "finding": "request w/o SNI didn't succeed",
     "id": "cert_commonName_wo_SNI",
     "severity": "INFO"
   },
@@ -125,7 +125,7 @@
     "severity": "INFO"
   },
   {
-    "finding": "Ok via SAN wildcard and CN wildcard (same w/o SNI)",
+    "finding": "Ok via SAN wildcard and CN wildcard (SNI mandatory)",
     "id": "cert_trust",
     "severity": "OK"
   },
