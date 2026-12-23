@@ -1,6 +1,6 @@
 [
   {
-    "finding": "frame-ancestors 'self';",
+    "finding": "default-src 'none'; script-src 'nonce'; style-src 'nonce'; img-src data:; connect-src 'self'; base-uri 'none'; frame-ancestors 'self'",
     "id": "Content-Security-Policy",
     "severity": "OK"
   },
@@ -20,22 +20,22 @@
     "severity": "INFO"
   },
   {
+    "finding": "strict-origin-when-cross-origin",
+    "id": "Referrer-Policy",
+    "severity": "INFO"
+  },
+  {
     "finding": "nosniff",
     "id": "X-Content-Type-Options",
     "severity": "OK"
   },
   {
-    "finding": "SAMEORIGIN, SAMEORIGIN",
+    "finding": "SAMEORIGIN",
     "id": "X-Frame-Options",
     "severity": "OK"
   },
   {
-    "finding": "1; mode=block",
-    "id": "X-XSS-Protection",
-    "severity": "INFO"
-  },
-  {
-    "finding": "X-Powered-By: PHP/7.4.33, X-Powered-By: PleskLin",
+    "finding": "X-Powered-By: PleskLin",
     "id": "banner_application",
     "severity": "INFO"
   },
