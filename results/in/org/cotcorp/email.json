@@ -10,6 +10,8 @@
     "mail2.qlc.co.in",
     "mail3.qlc.co.in"
   ],
-  "spf": [],
+  "spf": [
+    "v=spf1 include:spf.qlc.co.in include:spf.maildirect.co.in ~all"
+  ],
   "tls_rpt": []
 }

@@ -5,14 +5,19 @@
     "severity": "INFO"
   },
   {
+    "finding": "h2",
+    "id": "ALPN_HTTP2",
+    "severity": "OK"
+  },
+  {
     "finding": "not offered",
     "id": "NPN",
     "severity": "INFO"
   },
   {
-    "finding": "not offered",
+    "finding": "offered",
     "id": "QUIC",
-    "severity": "INFO"
+    "severity": "OK"
   },
   {
     "finding": "yes",
@@ -70,7 +75,7 @@
     "severity": "OK"
   },
   {
-    "finding": "supported",
+    "finding": "not supported",
     "id": "sessionresumption_ID",
     "severity": "INFO"
   },
