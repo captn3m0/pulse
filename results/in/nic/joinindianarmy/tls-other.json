@@ -1,7 +1,7 @@
 [
   {
-    "finding": "https://joinindianarmy.nic.in",
-    "id": "Access-Control-Allow-Origin",
+    "finding": "private",
+    "id": "Cache-Control",
     "severity": "INFO"
   },
   {
@@ -10,8 +10,8 @@
     "severity": "INFO"
   },
   {
-    "finding": "max-age=7776000, report-uri='https://joinindianarmy.nic.in'",
-    "id": "Expect-CT",
+    "finding": "no-cache",
+    "id": "Pragma",
     "severity": "INFO"
   },
   {

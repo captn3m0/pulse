@@ -30,6 +30,16 @@
     "severity": "INFO"
   },
   {
+    "finding": "HTTP header reply empty",
+    "id": "HTTP_status_code",
+    "severity": "WARN"
+  },
+  {
+    "finding": "No HTTP status code",
+    "id": "HTTP_status_code",
+    "severity": "WARN"
+  },
+  {
     "finding": "geolocation=(), camera=(), microphone=()",
     "id": "Permissions-Policy",
     "severity": "OK"
@@ -85,13 +95,13 @@
     "severity": "INFO"
   },
   {
-    "finding": "All (3) at '/' marked as HttpOnly",
+    "finding": "3/5 at '/' marked as HttpOnly",
     "id": "cookie_httponly",
-    "severity": "OK"
+    "severity": "INFO"
   },
   {
-    "finding": "All (3) at '/' marked as secure",
+    "finding": "3/5 at '/' marked as secure",
     "id": "cookie_secure",
-    "severity": "OK"
+    "severity": "INFO"
   }
 ]

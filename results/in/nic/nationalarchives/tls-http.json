@@ -5,6 +5,11 @@
     "severity": "INFO"
   },
   {
+    "finding": "not offered",
+    "id": "HSTS",
+    "severity": "LOW"
+  },
+  {
     "finding": "domain IS marked for preloading",
     "id": "HSTS_preload",
     "severity": "OK"
@@ -23,6 +28,16 @@
     "finding": "200 OK ('/')",
     "id": "HTTP_status_code",
     "severity": "INFO"
+  },
+  {
+    "finding": "HTTP header reply empty",
+    "id": "HTTP_status_code",
+    "severity": "WARN"
+  },
+  {
+    "finding": "No HTTP status code",
+    "id": "HTTP_status_code",
+    "severity": "WARN"
   },
   {
     "finding": "nosniff",
@@ -63,5 +78,10 @@
     "finding": "Apache/2.4.58 (Ubuntu)",
     "id": "banner_server",
     "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "security_headers",
+    "severity": "MEDIUM"
   }
 ]
