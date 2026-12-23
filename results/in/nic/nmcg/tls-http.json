@@ -25,7 +25,7 @@
     "severity": "OK"
   },
   {
-    "finding": "200 OK ('/')",
+    "finding": "302 Found ('/')",
     "id": "HTTP_status_code",
     "severity": "INFO"
   },
@@ -70,7 +70,7 @@
     "severity": "INFO"
   },
   {
-    "finding": "All (3) at '/' marked as HttpOnly",
+    "finding": "All (3) at '/' marked as HttpOnly (30x detected, better try target URL of 30x)",
     "id": "cookie_httponly",
     "severity": "OK"
   },
