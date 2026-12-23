@@ -15,21 +15,6 @@
     "severity": "INFO"
   },
   {
-    "finding": "nosniff",
-    "id": "X-Content-Type-Options",
-    "severity": "OK"
-  },
-  {
-    "finding": "DENY",
-    "id": "X-Frame-Options",
-    "severity": "OK"
-  },
-  {
-    "finding": "1; mode=block",
-    "id": "X-XSS-Protection",
-    "severity": "INFO"
-  },
-  {
     "finding": "No application banner found",
     "id": "banner_application",
     "severity": "INFO"
@@ -53,5 +38,10 @@
     "finding": "All (1) at '/' marked as secure",
     "id": "cookie_secure",
     "severity": "OK"
+  },
+  {
+    "finding": "--",
+    "id": "security_headers",
+    "severity": "MEDIUM"
   }
 ]
