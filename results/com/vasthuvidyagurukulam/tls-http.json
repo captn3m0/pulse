@@ -1,6 +1,6 @@
 [
   {
-    "finding": "default-src 'none'; script-src 'nonce'; style-src 'nonce'; img-src data:; connect-src 'self'; base-uri 'none'; frame-ancestors 'self'",
+    "finding": "frame-ancestors 'self' https://paynetzuat.atomtech.in https://caller.atomtech.in https://pgtest.atomtech.in",
     "id": "Content-Security-Policy",
     "severity": "OK"
   },
@@ -20,22 +20,7 @@
     "severity": "INFO"
   },
   {
-    "finding": "strict-origin-when-cross-origin",
-    "id": "Referrer-Policy",
-    "severity": "INFO"
-  },
-  {
-    "finding": "nosniff",
-    "id": "X-Content-Type-Options",
-    "severity": "OK"
-  },
-  {
-    "finding": "SAMEORIGIN",
-    "id": "X-Frame-Options",
-    "severity": "OK"
-  },
-  {
-    "finding": "No application banner found",
+    "finding": "X-Powered-By: PHP/8.3.38",
     "id": "banner_application",
     "severity": "INFO"
   },
@@ -48,5 +33,15 @@
     "finding": "Apache",
     "id": "banner_server",
     "severity": "INFO"
+  },
+  {
+    "finding": "All (1) at '/' marked as HttpOnly",
+    "id": "cookie_httponly",
+    "severity": "OK"
+  },
+  {
+    "finding": "All (1) at '/' marked as secure",
+    "id": "cookie_secure",
+    "severity": "OK"
   }
 ]

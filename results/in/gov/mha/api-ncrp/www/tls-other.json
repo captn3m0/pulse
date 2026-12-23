@@ -1,17 +1,22 @@
 [
   {
+    "finding": "no resource record found",
+    "id": "DNS_HTTPS_rrecord",
+    "severity": "INFO"
+  },
+  {
     "finding": "none",
     "id": "clientAuth",
     "severity": "INFO"
   },
   {
-    "finding": "kept from the previous scan",
+    "finding": "HTTP header was repeatedly zero due to missing X25519/X448 curves.",
     "id": "scanProblem",
-    "severity": "INFO"
+    "severity": "WARN"
   },
   {
-    "finding": "Couldn't determine service, skipping all HTTP checks",
+    "finding": "HTTP",
     "id": "service",
-    "severity": "DEBUG"
+    "severity": "INFO"
   }
 ]

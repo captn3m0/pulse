@@ -1,5 +1,10 @@
 [
   {
+    "finding": "http/1.1",
+    "id": "ALPN",
+    "severity": "INFO"
+  },
+  {
     "finding": "h2",
     "id": "ALPN_HTTP2",
     "severity": "OK"
@@ -70,13 +75,13 @@
     "severity": "OK"
   },
   {
-    "finding": "not supported",
+    "finding": "check failed, pls report",
     "id": "sessionresumption_ID",
-    "severity": "INFO"
+    "severity": "WARN"
   },
   {
-    "finding": "not supported",
+    "finding": "check failed because of connect problem",
     "id": "sessionresumption_ticket",
-    "severity": "INFO"
+    "severity": "WARN"
   }
 ]
