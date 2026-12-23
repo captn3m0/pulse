@@ -1,6 +1,6 @@
 [
   {
-    "finding": "default-src 'unsafe-inline' 'unsafe-eval' https://*.lichrms.in; base-uri 'self'; upgrade-insecure-requests; worker-src 'self' blob:; img-src 'self' data: https:; report-uri https://cspreport.lichrms.in/csp-report",
+    "finding": "default-src 'self' 'unsafe-inline' 'unsafe-eval' https://hrms.licindia.in https://*.hrms.licindia.in; base-uri 'self'; upgrade-insecure-requests; worker-src 'self' blob:; img-src 'self' data: https:; report-uri https://cspreport.lichrms.in/csp-report",
     "id": "Content-Security-Policy-Report-Only",
     "severity": "OK"
   },
