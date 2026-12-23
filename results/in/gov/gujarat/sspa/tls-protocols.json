@@ -35,24 +35,24 @@
     "severity": "INFO"
   },
   {
-    "finding": "offered",
+    "finding": "not offered",
     "id": "TLS1_2",
-    "severity": "OK"
+    "severity": "MEDIUM"
   },
   {
-    "finding": "connection failed rather than downgrading to TLSv1.2",
+    "finding": "not offered",
     "id": "TLS1_3",
-    "severity": "CRITICAL"
+    "severity": "LOW"
   },
   {
-    "finding": "'server name/#0' 'max fragment length/#1' 'EC point formats/#11' 'application layer protocol negotiation/#16' 'encrypt-then-mac/#22' 'extended main secret/#23' 'session ticket/#35' 'renegotiation info/#65281'",
+    "finding": "(none)",
     "id": "TLS_extensions",
     "severity": "INFO"
   },
   {
-    "finding": "Extended main secret extension detected",
+    "finding": "No extended main secret extension, violates RFC 7627/9325 & may cause connection problems",
     "id": "TLS_misses_extension_23",
-    "severity": "INFO"
+    "severity": "MEDIUM"
   },
   {
     "finding": "no -- no lifetime advertised",
