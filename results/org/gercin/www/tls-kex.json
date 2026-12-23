@@ -1,11 +1,16 @@
 [
   {
+    "finding": "ffdhe2048 ffdhe3072 ffdhe4096 ffdhe6144 ffdhe8192",
+    "id": "DH_groups",
+    "severity": "OK"
+  },
+  {
     "finding": "offered",
     "id": "FS",
     "severity": "OK"
   },
   {
-    "finding": "prime256v1 secp384r1 secp521r1 X25519",
+    "finding": "prime256v1 secp384r1 secp521r1 X25519 X448",
     "id": "FS_ECDHE_curves",
     "severity": "OK"
   },
@@ -15,7 +20,7 @@
     "severity": "MEDIUM"
   },
   {
-    "finding": "RSA-PSS-RSAE+SHA512 RSA-PSS-RSAE+SHA384 RSA-PSS-RSAE+SHA256 RSA+SHA512 RSA+SHA384 RSA+SHA256 RSA+SHA224",
+    "finding": "RSA-PSS-RSAE+SHA512",
     "id": "FS_TLS12_sig_algs",
     "severity": "INFO"
   },
@@ -25,7 +30,7 @@
     "severity": "INFO"
   },
   {
-    "finding": "TLS_AES_256_GCM_SHA384 ECDHE-RSA-AES256-GCM-SHA384 ECDHE-RSA-AES256-SHA384 ECDHE-RSA-AES256-SHA",
+    "finding": "TLS_AES_256_GCM_SHA384 ECDHE-RSA-AES256-GCM-SHA384 ECDHE-RSA-AES256-SHA384 ECDHE-RSA-AES256-SHA DHE-RSA-AES256-GCM-SHA384 ECDHE-RSA-CHACHA20-POLY1305",
     "id": "FS_ciphers",
     "severity": "INFO"
   },
@@ -50,9 +55,9 @@
     "severity": "OK"
   },
   {
-    "finding": "offered",
+    "finding": "not offered",
     "id": "cipherlist_OBSOLETED",
-    "severity": "LOW"
+    "severity": "INFO"
   },
   {
     "finding": "offered",
@@ -60,9 +65,9 @@
     "severity": "OK"
   },
   {
-    "finding": "offered",
+    "finding": "not offered",
     "id": "cipherlist_STRONG_NOFS",
-    "severity": "OK"
+    "severity": "INFO"
   },
   {
     "finding": "not offered",
