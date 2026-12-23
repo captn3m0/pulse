@@ -35,7 +35,7 @@
     "severity": "OK"
   },
   {
-    "finding": "business168.web-hosting.com",
+    "finding": "*.web-hosting.com",
     "id": "cert_commonName_wo_SNI",
     "severity": "INFO"
   },
@@ -128,6 +128,11 @@
     "finding": "Ok via SAN (SNI mandatory)",
     "id": "cert_trust",
     "severity": "OK"
+  },
+  {
+    "finding": "trust is via wildcard",
+    "id": "cert_trust_wildcard",
+    "severity": "LOW"
   },
   {
     "finding": "none",
