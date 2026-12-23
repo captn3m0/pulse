@@ -1,6 +1,6 @@
 [
   {
-    "finding": "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://cdn.datatables.net https://netdna.bootstrapcdn.com https://www.google.com https://www.gstatic.com https://apis.google.com https://connect.facebook.net http://connect.facebook.net; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://cdn.datatables.net https://netdna.bootstrapcdn.com https://fonts.googleapis.com http://fonts.googleapis.com; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://netdna.bootstrapcdn.com; frame-src 'self' https://www.google.com https://accounts.google.com; connect-src 'self' https://www.google.com https://www.gstatic.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://cdn.datatables.net https://connect.facebook.net; worker-src 'self' blob: https://cdnjs.cloudflare.com; media-src 'self' blob: https://rcb.res.in https://www.bric.nic.in; object-src 'none'; base-uri 'self'; form-action 'self' https:; frame-ancestors 'self' https://bric.nic.in https://www.bric.nic.in",
+    "finding": "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://cdn.datatables.net https://netdna.bootstrapcdn.com https://www.google.com https://www.gstatic.com https://apis.google.com https://connect.facebook.net http://connect.facebook.net; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://cdn.datatables.net https://netdna.bootstrapcdn.com https://fonts.googleapis.com http://fonts.googleapis.com; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://netdna.bootstrapcdn.com; frame-src 'self' https://www.google.com https://accounts.google.com; connect-src 'self' https://api.open-meteo.com https://www.google.com https://www.gstatic.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://cdn.datatables.net https://connect.facebook.net; worker-src 'self' blob: https://cdnjs.cloudflare.com; media-src 'self' blob: https://rcb.res.in https://www.bric.nic.in; object-src 'none'; base-uri 'self'; form-action 'self' https:; frame-ancestors 'self' https://bric.nic.in https://www.bric.nic.in",
     "id": "Content-Security-Policy",
     "severity": "OK"
   },
@@ -52,6 +52,11 @@
   {
     "finding": "www.ils.res.in",
     "id": "X-Served-By",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1; mode=block",
+    "id": "X-XSS-Protection",
     "severity": "INFO"
   },
   {
