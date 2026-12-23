@@ -1,7 +1,17 @@
 [
   {
-    "finding": "Can't connect to '175.111.188.10:443' Make sure a firewall is not between you and your scanning target!",
+    "finding": "no resource record found",
+    "id": "DNS_HTTPS_rrecord",
+    "severity": "INFO"
+  },
+  {
+    "finding": "repeated openssl s_client connect problem, doesn't make sense to continue",
     "id": "scanProblem",
     "severity": "FATAL"
+  },
+  {
+    "finding": "HTTP",
+    "id": "service",
+    "severity": "INFO"
   }
 ]
