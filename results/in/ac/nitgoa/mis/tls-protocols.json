@@ -30,12 +30,12 @@
     "severity": "OK"
   },
   {
-    "finding": "not offered",
+    "finding": "offered (deprecated)",
     "id": "TLS1",
-    "severity": "INFO"
+    "severity": "LOW"
   },
   {
-    "finding": "server responded with version number 03.01",
+    "finding": "TLSv1.1 is not offered, and downgraded to a weaker protocol",
     "id": "TLS1_1",
     "severity": "CRITICAL"
   },
