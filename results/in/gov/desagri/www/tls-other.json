@@ -1,17 +1,7 @@
 [
   {
-    "finding": "no-store, no-cache, must-revalidate",
-    "id": "Cache-Control",
-    "severity": "INFO"
-  },
-  {
     "finding": "no resource record found",
     "id": "DNS_HTTPS_rrecord",
-    "severity": "INFO"
-  },
-  {
-    "finding": "no-cache",
-    "id": "Pragma",
     "severity": "INFO"
   },
   {
@@ -20,9 +10,9 @@
     "severity": "INFO"
   },
   {
-    "finding": "kept from the previous scan",
+    "finding": "HTTP header was repeatedly zero.",
     "id": "scanProblem",
-    "severity": "INFO"
+    "severity": "WARN"
   },
   {
     "finding": "HTTP",
