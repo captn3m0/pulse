@@ -13,6 +13,8 @@
     "us2.mx2.mailhostbox.com",
     "us2.mx3.mailhostbox.com"
   ],
-  "spf": [],
+  "spf": [
+    "v=spf1 redirect=_spf.mailhostbox.com"
+  ],
   "tls_rpt": []
 }

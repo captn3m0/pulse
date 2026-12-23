@@ -1,17 +1,7 @@
 [
   {
-    "finding": "no-cache, no-store, must-revalidate",
-    "id": "Cache-Control",
-    "severity": "INFO"
-  },
-  {
     "finding": "no resource record found",
     "id": "DNS_HTTPS_rrecord",
-    "severity": "INFO"
-  },
-  {
-    "finding": "no-cache",
-    "id": "Pragma",
     "severity": "INFO"
   },
   {
@@ -23,11 +13,6 @@
     "finding": "HTTP header was repeatedly zero due to missing X25519/X448 curves.",
     "id": "scanProblem",
     "severity": "WARN"
-  },
-  {
-    "finding": "kept from the previous scan",
-    "id": "scanProblem",
-    "severity": "INFO"
   },
   {
     "finding": "HTTP",
