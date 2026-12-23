@@ -10,23 +10,8 @@
     "severity": "LOW"
   },
   {
-    "finding": "200 OK ('/')",
+    "finding": "302 Moved Temporarily ('/')",
     "id": "HTTP_status_code",
-    "severity": "INFO"
-  },
-  {
-    "finding": "nosniff",
-    "id": "X-Content-Type-Options",
-    "severity": "OK"
-  },
-  {
-    "finding": "SAMEORIGIN",
-    "id": "X-Frame-Options",
-    "severity": "OK"
-  },
-  {
-    "finding": "1; mode=block",
-    "id": "X-XSS-Protection",
     "severity": "INFO"
   },
   {
@@ -40,18 +25,13 @@
     "severity": "INFO"
   },
   {
-    "finding": "No Server banner line in header, interesting!",
+    "finding": "BigIP",
     "id": "banner_server",
     "severity": "INFO"
   },
   {
-    "finding": "0/2 at '/' marked as HttpOnly",
-    "id": "cookie_httponly",
-    "severity": "INFO"
-  },
-  {
-    "finding": "0/2 at '/' marked as secure",
-    "id": "cookie_secure",
-    "severity": "INFO"
+    "finding": "--",
+    "id": "security_headers",
+    "severity": "MEDIUM"
   }
 ]

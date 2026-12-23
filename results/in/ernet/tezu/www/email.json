@@ -1,8 +1,13 @@
 {
-  "dkim": [],
-  "dmarc": [
-    "v=DMARC1; p=none; rua=mailto:root@tezu.ernet.in; ruf=mailto:root@tezu.ernet.in; fo=1"
+  "dkim": [
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "google",
+      "type": "rsa"
+    }
   ],
+  "dmarc": [],
   "domain": "tezu.ernet.in",
   "mta_sts": [],
   "mx": [

@@ -1,6 +1,15 @@
 {
-  "dkim": [],
-  "dmarc": [],
+  "dkim": [
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "zmail",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; rua=mailto:se-is@apgenco.gov.in; ruf=mailto:se-is@apgenco.gov.in; fo=1"
+  ],
   "domain": "apgenco.gov.in",
   "mta_sts": [],
   "mx": [

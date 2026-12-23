@@ -1,37 +1,12 @@
 [
   {
-    "finding": "No support for HTTP Public Key Pinning",
-    "id": "HPKP",
-    "severity": "INFO"
-  },
-  {
-    "finding": "not offered",
-    "id": "HSTS",
-    "severity": "LOW"
-  },
-  {
-    "finding": "302 Found ('/')",
+    "finding": "HTTP header reply empty",
     "id": "HTTP_status_code",
-    "severity": "INFO"
+    "severity": "WARN"
   },
   {
-    "finding": "strict-origin-when-cross-origin",
-    "id": "Referrer-Policy",
-    "severity": "INFO"
-  },
-  {
-    "finding": "No application banner found",
-    "id": "banner_application",
-    "severity": "INFO"
-  },
-  {
-    "finding": "--",
-    "id": "banner_reverseproxy",
-    "severity": "INFO"
-  },
-  {
-    "finding": "Apache",
-    "id": "banner_server",
-    "severity": "INFO"
+    "finding": "No HTTP status code",
+    "id": "HTTP_status_code",
+    "severity": "WARN"
   }
 ]
