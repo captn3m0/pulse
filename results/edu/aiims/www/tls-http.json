@@ -10,14 +10,9 @@
     "severity": "LOW"
   },
   {
-    "finding": "Unexpected 303 See Other @ '/'",
+    "finding": "Unexpected 500 Internal Server Error @ '/'",
     "id": "HTTP_status_code",
     "severity": "WARN"
-  },
-  {
-    "finding": "SAMEORIGIN",
-    "id": "X-Frame-Options",
-    "severity": "OK"
   },
   {
     "finding": "No application banner found",
@@ -33,5 +28,10 @@
     "finding": "nginx",
     "id": "banner_server",
     "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "security_headers",
+    "severity": "MEDIUM"
   }
 ]
