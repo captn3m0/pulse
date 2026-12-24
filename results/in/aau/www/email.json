@@ -23,6 +23,8 @@
     "aspmx2.googlemail.com",
     "aspmx3.googlemail.com"
   ],
-  "spf": [],
+  "spf": [
+    "v=spf1 include:_spf.google.com include:mailgun.org ip4:203.153.39.147 ~all"
+  ],
   "tls_rpt": []
 }

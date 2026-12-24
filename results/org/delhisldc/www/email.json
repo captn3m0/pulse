@@ -7,7 +7,9 @@
       "type": "rsa"
     }
   ],
-  "dmarc": [],
+  "dmarc": [
+    "v=DMARC1;p=none;rua=mailto:postmaster@delhisldc.org;ruf=mailto:postmaster@delhisldc.org;fo=1;"
+  ],
   "domain": "delhisldc.org",
   "mta_sts": [],
   "mx": [
