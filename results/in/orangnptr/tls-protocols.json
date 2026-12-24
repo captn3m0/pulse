@@ -35,9 +35,9 @@
     "severity": "INFO"
   },
   {
-    "finding": "offered (deprecated)",
+    "finding": "not offered",
     "id": "TLS1_1",
-    "severity": "LOW"
+    "severity": "INFO"
   },
   {
     "finding": "offered",
@@ -45,12 +45,12 @@
     "severity": "OK"
   },
   {
-    "finding": "not offered + downgraded to weaker protocol",
+    "finding": "connection failed rather than downgrading to TLSv1.2",
     "id": "TLS1_3",
-    "severity": "INFO"
+    "severity": "CRITICAL"
   },
   {
-    "finding": "'server name/#0' 'EC point formats/#11' 'heartbeat/#15' 'session ticket/#35' 'renegotiation info/#65281'",
+    "finding": "(none)",
     "id": "TLS_extensions",
     "severity": "INFO"
   },
