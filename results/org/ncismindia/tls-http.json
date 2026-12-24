@@ -10,9 +10,9 @@
     "severity": "LOW"
   },
   {
-    "finding": "200 OK ('/')",
+    "finding": "Unexpected 409 Conflict @ '/'",
     "id": "HTTP_status_code",
-    "severity": "INFO"
+    "severity": "WARN"
   },
   {
     "finding": "No application banner found",
@@ -28,5 +28,10 @@
     "finding": "Apache",
     "id": "banner_server",
     "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "security_headers",
+    "severity": "MEDIUM"
   }
 ]
