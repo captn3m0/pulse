@@ -1,42 +1,12 @@
 [
   {
-    "finding": "domain",
-    "id": "Access-Control-Allow-Origin",
-    "severity": "INFO"
-  },
-  {
-    "finding": "no-cache, no-store, must-revalidate",
-    "id": "Cache-Control",
-    "severity": "INFO"
-  },
-  {
-    "finding": "no resource record found",
-    "id": "DNS_HTTPS_rrecord",
-    "severity": "INFO"
-  },
-  {
-    "finding": "enforce, max-age=31536000",
-    "id": "Expect-CT",
-    "severity": "INFO"
-  },
-  {
-    "finding": "no-cache",
-    "id": "Pragma",
-    "severity": "INFO"
-  },
-  {
     "finding": "none",
     "id": "clientAuth",
     "severity": "INFO"
   },
   {
-    "finding": "kept from the previous scan",
-    "id": "scanProblem",
-    "severity": "INFO"
-  },
-  {
-    "finding": "HTTP",
+    "finding": "Couldn't determine service, skipping all HTTP checks",
     "id": "service",
-    "severity": "INFO"
+    "severity": "DEBUG"
   }
 ]
