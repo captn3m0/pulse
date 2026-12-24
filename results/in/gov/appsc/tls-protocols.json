@@ -1,17 +1,12 @@
 [
   {
-    "finding": "http/1.1",
+    "finding": "not offered",
     "id": "ALPN",
     "severity": "INFO"
   },
   {
     "finding": "not offered",
     "id": "NPN",
-    "severity": "INFO"
-  },
-  {
-    "finding": "not offered",
-    "id": "QUIC",
     "severity": "INFO"
   },
   {
@@ -40,24 +35,24 @@
     "severity": "INFO"
   },
   {
-    "finding": "not offered",
+    "finding": "offered",
     "id": "TLS1_2",
-    "severity": "INFO"
-  },
-  {
-    "finding": "offered with final",
-    "id": "TLS1_3",
     "severity": "OK"
   },
   {
-    "finding": "'server name/#0' 'max fragment length/#1' 'EC point formats/#11' 'application layer protocol negotiation/#16' 'encrypt-then-mac/#22' 'extended main secret/#23' 'supported versions/#43' 'key share/#51' 'renegotiation info/#65281'",
+    "finding": "unexpected results",
+    "id": "TLS1_3",
+    "severity": "WARN"
+  },
+  {
+    "finding": "'server name/#0' 'supported versions/#43' 'key share/#51'",
     "id": "TLS_extensions",
     "severity": "INFO"
   },
   {
-    "finding": "Extended main secret extension detected",
+    "finding": "No extended main secret extension, violates RFC 7627/9325 & may cause connection problems",
     "id": "TLS_misses_extension_23",
-    "severity": "INFO"
+    "severity": "MEDIUM"
   },
   {
     "finding": "no -- no lifetime advertised",
@@ -65,9 +60,9 @@
     "severity": "INFO"
   },
   {
-    "finding": "No early data",
+    "finding": "check failed (no session data)",
     "id": "early_data",
-    "severity": "OK"
+    "severity": "WARN"
   },
   {
     "finding": "supported",

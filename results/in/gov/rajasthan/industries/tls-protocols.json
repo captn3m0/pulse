@@ -1,6 +1,6 @@
 [
   {
-    "finding": "not offered",
+    "finding": "http/1.1",
     "id": "ALPN",
     "severity": "INFO"
   },
@@ -8,11 +8,6 @@
     "finding": "not possible for TLS 1.3-only hosts",
     "id": "NPN",
     "severity": "WARN"
-  },
-  {
-    "finding": "not offered",
-    "id": "QUIC",
-    "severity": "INFO"
   },
   {
     "finding": "no",
@@ -45,12 +40,12 @@
     "severity": "INFO"
   },
   {
-    "finding": "unexpected results",
+    "finding": "offered with final",
     "id": "TLS1_3",
-    "severity": "WARN"
+    "severity": "OK"
   },
   {
-    "finding": "(none)",
+    "finding": "'supported_groups/#10' 'supported versions/#43' 'key share/#51'",
     "id": "TLS_extensions",
     "severity": "INFO"
   },

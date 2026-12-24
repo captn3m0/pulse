@@ -5,14 +5,14 @@
     "severity": "OK"
   },
   {
-    "finding": "No ciphers supporting Forward Secrecy offered",
+    "finding": "offered",
     "id": "FS",
-    "severity": "MEDIUM"
+    "severity": "OK"
   },
   {
-    "finding": "",
+    "finding": "prime256v1 secp384r1 secp521r1 X25519 X448",
     "id": "FS_ECDHE_curves",
-    "severity": "MEDIUM"
+    "severity": "OK"
   },
   {
     "finding": "No KEMs offered, no PQ safe key exchange",
@@ -20,7 +20,7 @@
     "severity": "MEDIUM"
   },
   {
-    "finding": "RSA-PSS-RSAE+SHA256 RSA-PSS-RSAE+SHA384 RSA-PSS-RSAE+SHA512 RSA+SHA256 RSA+SHA384",
+    "finding": "RSA-PSS-RSAE+SHA256 RSA-PSS-RSAE+SHA384 RSA-PSS-RSAE+SHA512 RSA+SHA256 RSA+SHA384 RSA+SHA512 RSA+SHA224",
     "id": "FS_TLS12_sig_algs",
     "severity": "INFO"
   },
@@ -65,9 +65,9 @@
     "severity": "OK"
   },
   {
-    "finding": "not offered",
+    "finding": "offered",
     "id": "cipherlist_STRONG_NOFS",
-    "severity": "INFO"
+    "severity": "OK"
   },
   {
     "finding": "not offered",

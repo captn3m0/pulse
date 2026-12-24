@@ -10,39 +10,14 @@
     "severity": "INFO"
   },
   {
-    "finding": "domain is NOT marked for preloading",
-    "id": "HSTS_preload",
-    "severity": "INFO"
-  },
-  {
-    "finding": "includes subdomains",
-    "id": "HSTS_subdomains",
-    "severity": "OK"
-  },
-  {
-    "finding": "186 days (=16070400 seconds) > 15552000 seconds",
-    "id": "HSTS_time",
-    "severity": "OK"
+    "finding": "not offered",
+    "id": "HSTS",
+    "severity": "LOW"
   },
   {
     "finding": "200 ('/')",
     "id": "HTTP_status_code",
     "severity": "INFO"
-  },
-  {
-    "finding": "HTTP header reply empty",
-    "id": "HTTP_status_code",
-    "severity": "WARN"
-  },
-  {
-    "finding": "No HTTP status code",
-    "id": "HTTP_status_code",
-    "severity": "WARN"
-  },
-  {
-    "finding": "nosniff",
-    "id": "X-Content-Type-Options",
-    "severity": "OK"
   },
   {
     "finding": "SAMEORIGIN",

@@ -45,9 +45,9 @@
     "severity": "OK"
   },
   {
-    "finding": "not offered + downgraded to weaker protocol",
+    "finding": "unexpected results",
     "id": "TLS1_3",
-    "severity": "INFO"
+    "severity": "WARN"
   },
   {
     "finding": "'max fragment length/#1' 'EC point formats/#11' 'extended main secret/#23' 'session ticket/#35' 'renegotiation info/#65281'",
@@ -65,9 +65,9 @@
     "severity": "INFO"
   },
   {
-    "finding": "No TLS 1.3 offered",
+    "finding": "check failed (no session data)",
     "id": "early_data",
-    "severity": "INFO"
+    "severity": "WARN"
   },
   {
     "finding": "supported",

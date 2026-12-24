@@ -7,7 +7,9 @@
       "type": "rsa"
     }
   ],
-  "dmarc": [],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; rua=mailto:registrar@nsu.ac.in; ruf=mailto:registrar@nsu.ac.in; sp=quarantine; adkim=r; aspf=r"
+  ],
   "domain": "nsu.ac.in",
   "mta_sts": [],
   "mx": [
@@ -15,6 +17,8 @@
     "mx2.mgovcloud.in",
     "mx3.mgovcloud.in"
   ],
-  "spf": [],
+  "spf": [
+    "v=spf1 include:mgovcloud.in mx ip4:164.100.14.0/24 ip4:164.100.2.0/24 ip4:164.100.10.0/24 ip4:164.100.15.0/24 ~all"
+  ],
   "tls_rpt": []
 }
