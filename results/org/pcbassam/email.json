@@ -1,12 +1,6 @@
 {
   "dkim": [
     {
-      "bits": 1024,
-      "revoked": false,
-      "selector": "default",
-      "type": "rsa"
-    },
-    {
       "bits": 2048,
       "revoked": false,
       "selector": "selector1",
@@ -20,15 +14,11 @@
     }
   ],
   "dmarc": [
-    "v=DMARC1; p=reject; rua=mailto:postmaster@pcbassam.org; adkim=s; aspf=s;"
+    "v=DMARC1; p=quarantine; adkim=r; aspf=r; rua=mailto:dmarc_rua@onsecureserver.net;"
   ],
   "domain": "pcbassam.org",
   "mta_sts": [],
-  "mx": [
-    "pcbassam-org.mail.protection.outlook.com"
-  ],
-  "spf": [
-    "v=spf1 include:spf.protection.outlook.com -all"
-  ],
+  "mx": [],
+  "spf": [],
   "tls_rpt": []
 }

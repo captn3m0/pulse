@@ -1,12 +1,17 @@
 [
   {
-    "finding": "not offered",
+    "finding": "http/1.1",
     "id": "ALPN",
     "severity": "INFO"
   },
   {
     "finding": "not offered",
     "id": "NPN",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "QUIC",
     "severity": "INFO"
   },
   {
@@ -60,13 +65,18 @@
     "severity": "INFO"
   },
   {
-    "finding": "check failed because of connect problem",
-    "id": "sessionresumption_ID",
-    "severity": "WARN"
+    "finding": "No early data",
+    "id": "early_data",
+    "severity": "OK"
   },
   {
-    "finding": "check failed because of connect problem",
+    "finding": "supported",
+    "id": "sessionresumption_ID",
+    "severity": "INFO"
+  },
+  {
+    "finding": "supported",
     "id": "sessionresumption_ticket",
-    "severity": "WARN"
+    "severity": "INFO"
   }
 ]
