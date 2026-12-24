@@ -19,7 +19,9 @@
       "type": "rsa"
     }
   ],
-  "dmarc": [],
+  "dmarc": [
+    "v=DMARC1; p=reject; sp=reject; pct=100; rua=mailto:jp@iiit.ac.in;"
+  ],
   "domain": "iiit.ac.in",
   "mta_sts": [],
   "mx": [
