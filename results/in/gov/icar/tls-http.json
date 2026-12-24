@@ -1,5 +1,10 @@
 [
   {
+    "finding": "report-uri /report-csp-violation",
+    "id": "Content-Security-Policy",
+    "severity": "OK"
+  },
+  {
     "finding": "No support for HTTP Public Key Pinning",
     "id": "HPKP",
     "severity": "INFO"
@@ -20,7 +25,7 @@
     "severity": "OK"
   },
   {
-    "finding": "400 Bad Request ('/') -- better try another URL",
+    "finding": "200 OK ('/')",
     "id": "HTTP_status_code",
     "severity": "INFO"
   },
@@ -33,6 +38,16 @@
     "finding": "nosniff",
     "id": "X-Content-Type-Options",
     "severity": "OK"
+  },
+  {
+    "finding": "SAMEORIGIN",
+    "id": "X-Frame-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "1; mode=block",
+    "id": "X-XSS-Protection",
+    "severity": "INFO"
   },
   {
     "finding": "No application banner found",
