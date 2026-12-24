@@ -1,13 +1,18 @@
 [
   {
+    "finding": "default-src 'self'; script-src 'self' https://www.googletagmanager.com https://www.clarity.ms https://scripts.clarity.ms https://static.addtoany.com https://gsaar.gujarat.gov.in https://img1.digitallocker.gov.in; style-src 'self' 'unsafe-inline' https://img1.digitallocker.gov.in; font-src 'self'; img-src 'self' data: https:;",
+    "id": "Content-Security-Policy-Report-Only",
+    "severity": "OK"
+  },
+  {
     "finding": "No support for HTTP Public Key Pinning",
     "id": "HPKP",
     "severity": "INFO"
   },
   {
-    "finding": "domain is NOT marked for preloading",
+    "finding": "domain IS marked for preloading",
     "id": "HSTS_preload",
-    "severity": "INFO"
+    "severity": "OK"
   },
   {
     "finding": "includes subdomains",
@@ -25,6 +30,16 @@
     "severity": "INFO"
   },
   {
+    "finding": "camera=(), geolocation=(), payment=(), usb=()",
+    "id": "Permissions-Policy",
+    "severity": "OK"
+  },
+  {
+    "finding": "strict-origin-when-cross-origin",
+    "id": "Referrer-Policy",
+    "severity": "INFO"
+  },
+  {
     "finding": "nosniff",
     "id": "X-Content-Type-Options",
     "severity": "OK"
@@ -33,11 +48,6 @@
     "finding": "SAMEORIGIN",
     "id": "X-Frame-Options",
     "severity": "OK"
-  },
-  {
-    "finding": "Multiple X-Frame-Options headers. Using first header: SAMEORIGIN",
-    "id": "X-Frame-Options_multiple",
-    "severity": "MEDIUM"
   },
   {
     "finding": "1; mode=block",

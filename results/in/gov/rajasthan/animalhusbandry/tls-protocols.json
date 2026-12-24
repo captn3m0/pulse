@@ -1,17 +1,12 @@
 [
   {
-    "finding": "not offered",
+    "finding": "http/1.1",
     "id": "ALPN",
     "severity": "INFO"
   },
   {
-    "finding": "not possible for TLS 1.3-only hosts",
-    "id": "NPN",
-    "severity": "WARN"
-  },
-  {
     "finding": "not offered",
-    "id": "QUIC",
+    "id": "NPN",
     "severity": "INFO"
   },
   {
@@ -45,12 +40,12 @@
     "severity": "OK"
   },
   {
-    "finding": "unexpected results",
+    "finding": "offered with final",
     "id": "TLS1_3",
-    "severity": "WARN"
+    "severity": "OK"
   },
   {
-    "finding": "'application layer protocol negotiation/#16'",
+    "finding": "'supported_groups/#10' 'EC point formats/#11' 'application layer protocol negotiation/#16' 'supported versions/#43' 'key share/#51'",
     "id": "TLS_extensions",
     "severity": "INFO"
   },

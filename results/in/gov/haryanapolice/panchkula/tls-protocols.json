@@ -5,6 +5,11 @@
     "severity": "INFO"
   },
   {
+    "finding": "h2",
+    "id": "ALPN_HTTP2",
+    "severity": "OK"
+  },
+  {
     "finding": "not offered",
     "id": "NPN",
     "severity": "INFO"
@@ -60,7 +65,7 @@
     "severity": "INFO"
   },
   {
-    "finding": "no -- no lifetime advertised",
+    "finding": "valid for less than a day (<daily)",
     "id": "TLS_session_ticket",
     "severity": "INFO"
   },
@@ -75,7 +80,7 @@
     "severity": "INFO"
   },
   {
-    "finding": "not supported",
+    "finding": "supported",
     "id": "sessionresumption_ticket",
     "severity": "INFO"
   }

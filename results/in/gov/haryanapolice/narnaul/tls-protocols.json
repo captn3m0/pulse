@@ -40,6 +40,11 @@
     "severity": "INFO"
   },
   {
+    "finding": "not offered",
+    "id": "TLS1_1",
+    "severity": "INFO"
+  },
+  {
     "finding": "offered",
     "id": "TLS1_2",
     "severity": "OK"
@@ -60,7 +65,7 @@
     "severity": "INFO"
   },
   {
-    "finding": "no -- no lifetime advertised",
+    "finding": "valid for less than a day (<daily)",
     "id": "TLS_session_ticket",
     "severity": "INFO"
   },
@@ -75,7 +80,7 @@
     "severity": "INFO"
   },
   {
-    "finding": "not supported",
+    "finding": "supported",
     "id": "sessionresumption_ticket",
     "severity": "INFO"
   }
