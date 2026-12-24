@@ -1,7 +1,17 @@
 [
   {
-    "finding": "no-cache, no-store, must-revalidate",
-    "id": "Cache-Control",
+    "finding": "require-corp",
+    "id": "Cross-Origin-Embedder-Policy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "same-origin",
+    "id": "Cross-Origin-Opener-Policy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "same-origin",
+    "id": "Cross-Origin-Resource-Policy",
     "severity": "INFO"
   },
   {
@@ -10,8 +20,8 @@
     "severity": "OK"
   },
   {
-    "finding": "no-cache",
-    "id": "Pragma",
+    "finding": "?1",
+    "id": "Origin-Agent-Cluster",
     "severity": "INFO"
   },
   {

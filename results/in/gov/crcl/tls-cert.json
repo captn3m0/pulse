@@ -1,1 +1,157 @@
-[]
+[
+  {
+    "finding": "not checked IP address scan, no domain to query",
+    "id": "DNS_CAArecord",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "OCSP_stapling",
+    "severity": "LOW"
+  },
+  {
+    "finding": "-----BEGIN CERTIFICATE----- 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 -----END CERTIFICATE-----",
+    "id": "cert",
+    "severity": "INFO"
+  },
+  {
+    "finding": "ZeroSSL RSA Domain Secure Site CA (ZeroSSL from AT)",
+    "id": "cert_caIssuers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "cert_certificatePolicies_EV",
+    "severity": "INFO"
+  },
+  {
+    "finding": "failed (chain incomplete).",
+    "id": "cert_chain_of_trust",
+    "severity": "CRITICAL"
+  },
+  {
+    "finding": "crcl.gov.in",
+    "id": "cert_commonName",
+    "severity": "OK"
+  },
+  {
+    "finding": "crcl.gov.in",
+    "id": "cert_commonName_wo_SNI",
+    "severity": "INFO"
+  },
+  {
+    "finding": "N/A",
+    "id": "cert_compression",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_crlDistributionPoints",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not present",
+    "id": "cert_eTLS",
+    "severity": "INFO"
+  },
+  {
+    "finding": "TLS Web Server Authentication",
+    "id": "cert_extKeyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "certificate has no extended life time according to browser forum",
+    "id": "cert_extlifeSpan",
+    "severity": "OK"
+  },
+  {
+    "finding": "83DD2B00E17AD973FEA884707BD00F51B10FDB20",
+    "id": "cert_fingerprintSHA1",
+    "severity": "INFO"
+  },
+  {
+    "finding": "D0A8C9FA5D0F3088361CCCC4A4295D21B526487D49AA2FA66477E1EB9816F646",
+    "id": "cert_fingerprintSHA256",
+    "severity": "INFO"
+  },
+  {
+    "finding": "RSA 2048 bits (exponent is 65537)",
+    "id": "cert_keySize",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Digital Signature, Key Encipherment",
+    "id": "cert_keyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_mustStapleExtension",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2026-06-14 23:59",
+    "id": "cert_notAfter",
+    "severity": "CRITICAL"
+  },
+  {
+    "finding": "2026-03-16 00:00",
+    "id": "cert_notBefore",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1",
+    "id": "cert_numbers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "http://zerossl.ocsp.sectigo.com",
+    "id": "cert_ocspURL",
+    "severity": "INFO"
+  },
+  {
+    "finding": "D4F0FE5092F0AC4B605284CE3E8D70AD",
+    "id": "cert_serialNumber",
+    "severity": "INFO"
+  },
+  {
+    "finding": "16",
+    "id": "cert_serialNumberLen",
+    "severity": "INFO"
+  },
+  {
+    "finding": "SHA384 with RSA",
+    "id": "cert_signatureAlgorithm",
+    "severity": "OK"
+  },
+  {
+    "finding": "crcl.gov.in www.crcl.gov.in",
+    "id": "cert_subjectAltName",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Ok via SAN and CN (same w/o SNI)",
+    "id": "cert_trust",
+    "severity": "OK"
+  },
+  {
+    "finding": "yes (certificate extension)",
+    "id": "certificate_transparency",
+    "severity": "OK"
+  },
+  {
+    "finding": "1",
+    "id": "certs_countServer",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "certs_list_ordering_problem",
+    "severity": "INFO"
+  },
+  {
+    "finding": "intermediate certificate(s) is/are ok",
+    "id": "intermediate_cert_badOCSP",
+    "severity": "OK"
+  }
+]
