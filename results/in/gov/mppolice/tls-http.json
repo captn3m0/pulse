@@ -15,19 +15,14 @@
     "severity": "INFO"
   },
   {
-    "finding": "geolocation=self",
+    "finding": "geolocation=(self)",
     "id": "Permissions-Policy",
     "severity": "OK"
   },
   {
-    "finding": "no-referrer",
+    "finding": "same-origin",
     "id": "Referrer-Policy",
     "severity": "INFO"
-  },
-  {
-    "finding": "Multiple Referrer-Policy headers. Using first header: no-referrer",
-    "id": "Referrer-Policy_multiple",
-    "severity": "MEDIUM"
   },
   {
     "finding": "nosniff",
@@ -40,7 +35,7 @@
     "severity": "MEDIUM"
   },
   {
-    "finding": "SAMEORIGIN, SAMEORIGIN, SAMEORIGIN",
+    "finding": "SAMEORIGIN",
     "id": "X-Frame-Options",
     "severity": "OK"
   },
@@ -55,12 +50,7 @@
     "severity": "INFO"
   },
   {
-    "finding": "Multiple X-XSS-Protection headers. Using first header: 1;mode=block",
-    "id": "X-XSS-Protection_multiple",
-    "severity": "MEDIUM"
-  },
-  {
-    "finding": "X-Powered-By: PHP/8.3.36",
+    "finding": "No application banner found",
     "id": "banner_application",
     "severity": "INFO"
   },
@@ -80,8 +70,8 @@
     "severity": "OK"
   },
   {
-    "finding": "All (1) at '/' marked as secure",
+    "finding": "0/1 at '/' marked as secure",
     "id": "cookie_secure",
-    "severity": "OK"
+    "severity": "INFO"
   }
 ]
