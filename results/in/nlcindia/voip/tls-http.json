@@ -1,47 +1,17 @@
 [
   {
-    "finding": "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
-    "id": "Content-Security-Policy",
-    "severity": "OK"
-  },
-  {
     "finding": "No support for HTTP Public Key Pinning",
     "id": "HPKP",
     "severity": "INFO"
   },
   {
-    "finding": "domain is NOT marked for preloading",
-    "id": "HSTS_preload",
-    "severity": "INFO"
-  },
-  {
-    "finding": "includes subdomains",
-    "id": "HSTS_subdomains",
-    "severity": "OK"
-  },
-  {
-    "finding": "max-age too short. 7 days (=604800 seconds) < 15552000 seconds",
-    "id": "HSTS_time",
-    "severity": "MEDIUM"
+    "finding": "not offered",
+    "id": "HSTS",
+    "severity": "LOW"
   },
   {
     "finding": "200 OK ('/')",
     "id": "HTTP_status_code",
-    "severity": "INFO"
-  },
-  {
-    "finding": "nosniff",
-    "id": "X-Content-Type-Options",
-    "severity": "OK"
-  },
-  {
-    "finding": "SAMEORIGIN",
-    "id": "X-Frame-Options",
-    "severity": "OK"
-  },
-  {
-    "finding": "1;mode=block",
-    "id": "X-XSS-Protection",
     "severity": "INFO"
   },
   {
@@ -55,7 +25,7 @@
     "severity": "INFO"
   },
   {
-    "finding": "No Server banner line in header, interesting!",
+    "finding": "Apache/2.4.59 (Debian)",
     "id": "banner_server",
     "severity": "INFO"
   }

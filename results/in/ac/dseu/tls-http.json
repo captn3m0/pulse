@@ -10,7 +10,7 @@
     "severity": "LOW"
   },
   {
-    "finding": "Unexpected 500 Internal Server Error @ '/'",
+    "finding": "Unexpected 502 Bad Gateway @ '/'",
     "id": "HTTP_status_code",
     "severity": "WARN"
   },
@@ -28,5 +28,10 @@
     "finding": "openresty",
     "id": "banner_server",
     "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "security_headers",
+    "severity": "MEDIUM"
   }
 ]
