@@ -50,12 +50,12 @@
     "severity": "OK"
   },
   {
-    "finding": "offered with final",
+    "finding": "connection failed rather than downgrading to TLSv1.2",
     "id": "TLS1_3",
-    "severity": "OK"
+    "severity": "CRITICAL"
   },
   {
-    "finding": "'server name/#0' 'max fragment length/#1' 'supported_groups/#10' 'EC point formats/#11' 'application layer protocol negotiation/#16' 'extended main secret/#23' 'session ticket/#35' 'supported versions/#43' 'key share/#51' 'renegotiation info/#65281'",
+    "finding": "'server name/#0' 'max fragment length/#1' 'EC point formats/#11' 'application layer protocol negotiation/#16' 'extended main secret/#23' 'session ticket/#35' 'renegotiation info/#65281'",
     "id": "TLS_extensions",
     "severity": "INFO"
   },
@@ -70,9 +70,9 @@
     "severity": "INFO"
   },
   {
-    "finding": "supported",
+    "finding": "No TLS 1.3 offered",
     "id": "early_data",
-    "severity": "HIGH"
+    "severity": "INFO"
   },
   {
     "finding": "supported",
@@ -80,7 +80,7 @@
     "severity": "INFO"
   },
   {
-    "finding": "not supported",
+    "finding": "supported",
     "id": "sessionresumption_ticket",
     "severity": "INFO"
   }

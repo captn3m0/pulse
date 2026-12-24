@@ -1,5 +1,12 @@
 {
-  "dkim": [],
+  "dkim": [
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
   "dmarc": [
     "v=DMARC1;p=none;pct=100;rua=mailto:postmaster@iiap.res.in"
   ],
