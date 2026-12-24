@@ -7,7 +7,9 @@
       "type": "rsa"
     }
   ],
-  "dmarc": [],
+  "dmarc": [
+    "v=DMARC1; p=none; rua=mailto:root@tezu.ernet.in; ruf=mailto:root@tezu.ernet.in; fo=1"
+  ],
   "domain": "tezu.ernet.in",
   "mta_sts": [],
   "mx": [

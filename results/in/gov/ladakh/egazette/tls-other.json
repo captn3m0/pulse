@@ -1,12 +1,17 @@
 [
   {
-    "finding": "SAMEORIGIN",
+    "finding": "true",
     "id": "Access-Control-Allow-Credentials",
     "severity": "INFO"
   },
   {
     "finding": "gov.in,nic.in",
     "id": "Access-Control-Allow-Origin",
+    "severity": "INFO"
+  },
+  {
+    "finding": "No-Cache, No-Store, Must-Revalidate",
+    "id": "Cache-Control",
     "severity": "INFO"
   },
   {

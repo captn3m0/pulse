@@ -1,6 +1,6 @@
 [
   {
-    "finding": "POST",
+    "finding": "frame-ancestors 'self' https://egazette.ladakh.gov.in;",
     "id": "Content-Security-Policy",
     "severity": "OK"
   },
@@ -20,17 +20,27 @@
     "severity": "INFO"
   },
   {
-    "finding": "No-Cache, No-Store, Must-Revalidate",
+    "finding": "HTTP header reply empty",
+    "id": "HTTP_status_code",
+    "severity": "WARN"
+  },
+  {
+    "finding": "No HTTP status code",
+    "id": "HTTP_status_code",
+    "severity": "WARN"
+  },
+  {
+    "finding": "nosniff",
     "id": "X-Content-Type-Options",
     "severity": "OK"
   },
   {
-    "finding": "1; mode=block",
+    "finding": "SAMEORIGIN",
     "id": "X-Frame-Options",
     "severity": "OK"
   },
   {
-    "finding": "nosniff",
+    "finding": "1; mode=block",
     "id": "X-XSS-Protection",
     "severity": "INFO"
   },
