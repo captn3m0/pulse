@@ -4,9 +4,10 @@
   "domain": "mcludhiana.gov.in",
   "mta_sts": [],
   "mx": [
-    "mailstore1.secureserver.net",
-    "smtp.secureserver.net"
+    "mail.mcludhiana.gov.in"
   ],
-  "spf": [],
+  "spf": [
+    "v=spf1 include:webhostbox.net ~all"
+  ],
   "tls_rpt": []
 }

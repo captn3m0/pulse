@@ -1,6 +1,11 @@
 [
   {
-    "finding": "max-age=3, must-revalidate",
+    "finding": "https://shahdara.dcourts.gov.in",
+    "id": "Access-Control-Allow-Origin",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no-store, no-cache, must-revalidate",
     "id": "Cache-Control",
     "severity": "INFO"
   },
@@ -12,6 +17,11 @@
   {
     "finding": "enforce,max-age=2592000",
     "id": "Expect-CT",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no-cache",
+    "id": "Pragma",
     "severity": "INFO"
   },
   {
