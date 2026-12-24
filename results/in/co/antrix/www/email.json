@@ -11,7 +11,9 @@
     "v=DMARC1; p=quarantine; rua=mailto:admin@antrix.co.in; ruf=mailto:admin@antrix.co.in; sp=quarantine; adkim=r; aspf=r; pct=100"
   ],
   "domain": "antrix.co.in",
-  "mta_sts": [],
+  "mta_sts": [
+    "v=STSv1; id=1798103608152Z"
+  ],
   "mx": [
     "mx.zoho.in",
     "mx2.zoho.in",

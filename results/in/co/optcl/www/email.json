@@ -1,18 +1,5 @@
 {
-  "dkim": [
-    {
-      "bits": 2048,
-      "revoked": false,
-      "selector": "mail",
-      "type": "rsa"
-    },
-    {
-      "bits": 1024,
-      "revoked": false,
-      "selector": "s1",
-      "type": "rsa"
-    }
-  ],
+  "dkim": [],
   "dmarc": [
     "v=DMARC1;p=reject;rua=mailto:dmarc@optcl.co.in;ruf=mailto:dmarc@optcl.co.in;fo=1"
   ],

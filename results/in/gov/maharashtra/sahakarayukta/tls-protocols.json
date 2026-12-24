@@ -25,11 +25,6 @@
     "severity": "OK"
   },
   {
-    "finding": "not offered",
-    "id": "SSLv3",
-    "severity": "OK"
-  },
-  {
     "finding": "offered (deprecated)",
     "id": "TLS1",
     "severity": "LOW"
@@ -45,9 +40,9 @@
     "severity": "OK"
   },
   {
-    "finding": "not offered + downgraded to weaker protocol",
+    "finding": "connection failed rather than downgrading to TLSv1.2",
     "id": "TLS1_3",
-    "severity": "INFO"
+    "severity": "CRITICAL"
   },
   {
     "finding": "'extended main secret/#23' 'renegotiation info/#65281'",

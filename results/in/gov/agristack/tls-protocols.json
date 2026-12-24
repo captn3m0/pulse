@@ -50,12 +50,12 @@
     "severity": "OK"
   },
   {
-    "finding": "offered with final",
+    "finding": "connection failed rather than downgrading to TLSv1.2",
     "id": "TLS1_3",
-    "severity": "OK"
+    "severity": "CRITICAL"
   },
   {
-    "finding": "'server name/#0' 'EC point formats/#11' 'application layer protocol negotiation/#16' 'extended main secret/#23' 'supported versions/#43' 'key share/#51' 'renegotiation info/#65281'",
+    "finding": "'server name/#0' 'EC point formats/#11' 'application layer protocol negotiation/#16' 'extended main secret/#23' 'renegotiation info/#65281'",
     "id": "TLS_extensions",
     "severity": "INFO"
   },
