@@ -35,6 +35,11 @@
     "severity": "LOW"
   },
   {
+    "finding": "offered (deprecated)",
+    "id": "TLS1_1",
+    "severity": "LOW"
+  },
+  {
     "finding": "offered",
     "id": "TLS1_2",
     "severity": "OK"
@@ -65,9 +70,9 @@
     "severity": "INFO"
   },
   {
-    "finding": "not supported",
+    "finding": "check failed because of connect problem",
     "id": "sessionresumption_ID",
-    "severity": "INFO"
+    "severity": "WARN"
   },
   {
     "finding": "not supported",
