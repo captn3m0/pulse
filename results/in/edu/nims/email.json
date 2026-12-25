@@ -1,6 +1,8 @@
 {
   "dkim": [],
-  "dmarc": [],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; fo=1; rua=mailto:pmaster-wlist@nims.edu.in; ruf=mailto:pmaster-wlist@nims.edu.in;"
+  ],
   "domain": "nims.edu.in",
   "mta_sts": [],
   "mx": [
@@ -9,7 +11,7 @@
     "mx3.mgovcloud.in"
   ],
   "spf": [
-    "v=spf1 include:mgovcloud.in mx ip4:164.100.14.0/24 ip4:164.100.2.0/24 ip4:164.100.10.0/24 ip4:164.100.15.0/24 ~allnimszmdkim._domainkey.nims.edu.in.INTXTv=DKIM1; k=rsa; p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCBX1yI+VYyvykgqh2uifCad4gxY/DiSf8dX6+F/swbOJkEE63dyCAH6tv0tx5NjwZ8rmr3ID6okNdr18lMrfDcoYmA2UGF+SxVTNaKN9+OzWSbU2TS+d1by3Dgtho48P00niQ85ph42EWL+dg/wxhpLNABqRQ/8BC+f9AswIlF0QIDAQAB;nimszmcaldkim._domainkey.nims.edu.in.INTXTv=DKIM1; k=rsa; p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCc/bq5lCNPKzxL+DVGJ6lBxKg98SigIma2l2RW4fPebk2vFGyxk3upoQweYaSCVMOZGnrDuIHCemqB+ydwhLWhkvfUxFiG1W6Ps14TOAkxD8WmW1rg3sdwQOIThrtaHwJux46xH0XeTvecm0KbE03dUODfbsJpptcqlmBNACw6YwIDAQAB;"
+    "v=spf1 include:mgovcloud.in mx ip4:164.100.14.0/24 ip4:164.100.2.0/24 ip4:164.100.10.0/24 ip4:164.100.15.0/24 ~all"
   ],
   "tls_rpt": []
 }

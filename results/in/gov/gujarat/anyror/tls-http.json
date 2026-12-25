@@ -20,9 +20,14 @@
     "severity": "OK"
   },
   {
-    "finding": "Unexpected 503 Service Unavailable @ '/'",
+    "finding": "200 OK ('/')",
     "id": "HTTP_status_code",
-    "severity": "WARN"
+    "severity": "INFO"
+  },
+  {
+    "finding": "deny",
+    "id": "X-Frame-Options",
+    "severity": "OK"
   },
   {
     "finding": "No application banner found",
@@ -40,7 +45,7 @@
     "severity": "INFO"
   },
   {
-    "finding": "All (1) at '/' marked as HttpOnly (maybe missed the application)",
+    "finding": "All (1) at '/' marked as HttpOnly",
     "id": "cookie_httponly",
     "severity": "OK"
   },
