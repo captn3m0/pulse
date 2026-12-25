@@ -1,9 +1,15 @@
 {
   "dkim": [],
-  "dmarc": [],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; rua=mailto:postmaster@nehu.ac.in; ruf=mailto:postmaster@nehu.ac.in"
+  ],
   "domain": "nehu.ac.in",
   "mta_sts": [],
-  "mx": [],
-  "spf": [],
+  "mx": [
+    "mail.nehu.ac.in"
+  ],
+  "spf": [
+    "v=spf1 mx a:mail.nehu.ac.in -all"
+  ],
   "tls_rpt": []
 }

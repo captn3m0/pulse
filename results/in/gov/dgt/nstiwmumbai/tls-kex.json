@@ -5,14 +5,14 @@
     "severity": "OK"
   },
   {
-    "finding": "No ciphers supporting Forward Secrecy offered",
+    "finding": "offered",
     "id": "FS",
-    "severity": "MEDIUM"
+    "severity": "OK"
   },
   {
-    "finding": "",
+    "finding": "sect283k1 sect283r1 sect409k1 sect409r1 sect571k1 sect571r1 secp256k1 prime256v1 secp384r1 secp521r1 brainpoolP256r1 brainpoolP384r1 brainpoolP512r1",
     "id": "FS_ECDHE_curves",
-    "severity": "MEDIUM"
+    "severity": "OK"
   },
   {
     "finding": "No KEMs offered, no PQ safe key exchange",
@@ -50,19 +50,19 @@
     "severity": "OK"
   },
   {
-    "finding": "not offered",
+    "finding": "offered",
     "id": "cipherlist_OBSOLETED",
-    "severity": "INFO"
+    "severity": "LOW"
   },
   {
-    "finding": "not offered",
+    "finding": "offered",
     "id": "cipherlist_STRONG_FS",
-    "severity": "MEDIUM"
+    "severity": "OK"
   },
   {
-    "finding": "not offered",
+    "finding": "offered",
     "id": "cipherlist_STRONG_NOFS",
-    "severity": "INFO"
+    "severity": "OK"
   },
   {
     "finding": "not offered",
