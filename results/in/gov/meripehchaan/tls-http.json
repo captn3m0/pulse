@@ -1,13 +1,8 @@
 [
   {
-    "finding": "default-src 'self'; script-src 'self' https://code.jquery.com https://cdn.jsdelivr.net 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://meripehchaan.gov.in",
+    "finding": "default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' https://cdn.jsdelivr.net 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self'; media-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self';",
     "id": "Content-Security-Policy",
     "severity": "OK"
-  },
-  {
-    "finding": "Multiple Content-Security-Policy headers. Using first header: default-src 'self'; script-src 'self' https://code.jquery.com https://cdn.jsdelivr.net 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://meripehchaan.gov.in",
-    "id": "Content-Security-Policy_multiple",
-    "severity": "MEDIUM"
   },
   {
     "finding": "No support for HTTP Public Key Pinning",
@@ -25,7 +20,7 @@
     "severity": "OK"
   },
   {
-    "finding": "365 days (=31536000 seconds) > 15552000 seconds",
+    "finding": "730 days (=63072000 seconds) > 15552000 seconds",
     "id": "HSTS_time",
     "severity": "OK"
   },
@@ -40,19 +35,9 @@
     "severity": "OK"
   },
   {
-    "finding": "Multiple Permissions-Policy headers. Using first header: geolocation=(), microphone=(), camera=()",
-    "id": "Permissions-Policy_multiple",
-    "severity": "MEDIUM"
-  },
-  {
     "finding": "strict-origin-when-cross-origin",
     "id": "Referrer-Policy",
     "severity": "INFO"
-  },
-  {
-    "finding": "Multiple Referrer-Policy headers. Using first header: strict-origin-when-cross-origin",
-    "id": "Referrer-Policy_multiple",
-    "severity": "MEDIUM"
   },
   {
     "finding": "nosniff",
@@ -60,24 +45,9 @@
     "severity": "OK"
   },
   {
-    "finding": "Multiple X-Content-Type-Options headers. Using first header: nosniff",
-    "id": "X-Content-Type-Options_multiple",
-    "severity": "MEDIUM"
-  },
-  {
-    "finding": "DENY",
+    "finding": "SAMEORIGIN",
     "id": "X-Frame-Options",
     "severity": "OK"
-  },
-  {
-    "finding": "Multiple X-Frame-Options headers. Using first header: DENY",
-    "id": "X-Frame-Options_multiple",
-    "severity": "MEDIUM"
-  },
-  {
-    "finding": "1; mode=block",
-    "id": "X-XSS-Protection",
-    "severity": "INFO"
   },
   {
     "finding": "No application banner found",
@@ -85,23 +55,13 @@
     "severity": "INFO"
   },
   {
-    "finding": "via: 1.1 google",
+    "finding": "--",
     "id": "banner_reverseproxy",
     "severity": "INFO"
   },
   {
-    "finding": "Google Frontend",
+    "finding": "nginx",
     "id": "banner_server",
-    "severity": "INFO"
-  },
-  {
-    "finding": "All (1) at '/' marked as HttpOnly",
-    "id": "cookie_httponly",
-    "severity": "OK"
-  },
-  {
-    "finding": "0/1 at '/' marked as secure",
-    "id": "cookie_secure",
     "severity": "INFO"
   }
 ]

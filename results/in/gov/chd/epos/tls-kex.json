@@ -1,16 +1,11 @@
 [
   {
-    "finding": "ffdhe2048 ffdhe3072 ffdhe4096 ffdhe6144 ffdhe8192",
-    "id": "DH_groups",
-    "severity": "OK"
-  },
-  {
     "finding": "offered",
     "id": "FS",
     "severity": "OK"
   },
   {
-    "finding": "prime256v1 secp384r1 secp521r1 X25519",
+    "finding": "prime256v1 secp384r1 secp521r1 X25519 X448",
     "id": "FS_ECDHE_curves",
     "severity": "OK"
   },
@@ -20,17 +15,12 @@
     "severity": "MEDIUM"
   },
   {
-    "finding": "",
-    "id": "FS_TLS12_sig_algs",
-    "severity": "CRITICAL"
-  },
-  {
-    "finding": "RSA-PSS-RSAE+SHA512",
+    "finding": "RSA-PSS-RSAE+SHA512 RSA-PSS-RSAE+SHA384 RSA-PSS-RSAE+SHA256",
     "id": "FS_TLS13_sig_algs",
     "severity": "INFO"
   },
   {
-    "finding": "ECDHE-RSA-AES256-GCM-SHA384 ECDHE-RSA-AES256-SHA384 DHE-RSA-AES256-GCM-SHA384 ECDHE-RSA-CHACHA20-POLY1305 ECDHE-RSA-AES128-GCM-SHA256 DHE-RSA-AES128-GCM-SHA256",
+    "finding": "TLS_AES_256_GCM_SHA384 TLS_AES_128_GCM_SHA256",
     "id": "FS_ciphers",
     "severity": "INFO"
   },

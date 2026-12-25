@@ -45,19 +45,19 @@
     "severity": "OK"
   },
   {
-    "finding": "offered with final",
+    "finding": "unexpected results",
     "id": "TLS1_3",
-    "severity": "OK"
+    "severity": "WARN"
   },
   {
-    "finding": "'max fragment length/#1' 'EC point formats/#11' 'application layer protocol negotiation/#16' 'extended main secret/#23' 'renegotiation info/#65281'",
+    "finding": "'EC point formats/#11' 'supported versions/#43' 'key share/#51' 'renegotiation info/#65281'",
     "id": "TLS_extensions",
     "severity": "INFO"
   },
   {
-    "finding": "Extended main secret extension detected",
+    "finding": "No extended main secret extension, violates RFC 7627/9325 & may cause connection problems",
     "id": "TLS_misses_extension_23",
-    "severity": "INFO"
+    "severity": "MEDIUM"
   },
   {
     "finding": "no -- no lifetime advertised",
