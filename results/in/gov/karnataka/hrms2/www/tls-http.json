@@ -1,10 +1,5 @@
 [
   {
-    "finding": "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; connect-src 'self' http://localhost:* https://localhost:* ws://localhost:* wss://localhost:*;",
-    "id": "Content-Security-Policy",
-    "severity": "OK"
-  },
-  {
     "finding": "No support for HTTP Public Key Pinning",
     "id": "HPKP",
     "severity": "INFO"
@@ -15,14 +10,9 @@
     "severity": "LOW"
   },
   {
-    "finding": "302 Found ('/')",
+    "finding": "Unexpected 502 Bad Gateway @ '/'",
     "id": "HTTP_status_code",
-    "severity": "INFO"
-  },
-  {
-    "finding": "DENY",
-    "id": "X-Frame-Options",
-    "severity": "OK"
+    "severity": "WARN"
   },
   {
     "finding": "No application banner found",
@@ -40,13 +30,8 @@
     "severity": "INFO"
   },
   {
-    "finding": "All (1) at '/' marked as HttpOnly (30x detected, better try target URL of 30x)",
-    "id": "cookie_httponly",
-    "severity": "OK"
-  },
-  {
-    "finding": "All (1) at '/' marked as secure",
-    "id": "cookie_secure",
-    "severity": "OK"
+    "finding": "--",
+    "id": "security_headers",
+    "severity": "MEDIUM"
   }
 ]

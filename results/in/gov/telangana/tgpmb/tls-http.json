@@ -30,6 +30,16 @@
     "severity": "OK"
   },
   {
+    "finding": "Multiple Permissions-Policy headers. Using first header: accelerometer=(), autoplay=(), camera=(), encrypted-media=(), fullscreen=(self), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()",
+    "id": "Permissions-Policy_multiple",
+    "severity": "MEDIUM"
+  },
+  {
+    "finding": "strict-origin-when-cross-origin",
+    "id": "Referrer-Policy",
+    "severity": "INFO"
+  },
+  {
     "finding": "nosniff",
     "id": "X-Content-Type-Options",
     "severity": "OK"
@@ -40,12 +50,12 @@
     "severity": "MEDIUM"
   },
   {
-    "finding": "SAMEORIGIN",
+    "finding": "DENY",
     "id": "X-Frame-Options",
     "severity": "OK"
   },
   {
-    "finding": "Multiple X-Frame-Options headers. Using first header: SAMEORIGIN",
+    "finding": "Multiple X-Frame-Options headers. Using first header: DENY",
     "id": "X-Frame-Options_multiple",
     "severity": "MEDIUM"
   },
@@ -55,9 +65,19 @@
     "severity": "INFO"
   },
   {
-    "finding": "1;mode=block",
+    "finding": "Multiple X-Permitted-Cross-Domain-Policies headers. Using first header: none",
+    "id": "X-Permitted-Cross-Domain-Policies_multiple",
+    "severity": "MEDIUM"
+  },
+  {
+    "finding": "1; mode=block",
     "id": "X-XSS-Protection",
     "severity": "INFO"
+  },
+  {
+    "finding": "Multiple X-XSS-Protection headers. Using first header: 1; mode=block",
+    "id": "X-XSS-Protection_multiple",
+    "severity": "MEDIUM"
   },
   {
     "finding": "No application banner found",
