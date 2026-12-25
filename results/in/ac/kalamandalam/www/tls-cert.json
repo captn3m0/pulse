@@ -5,9 +5,9 @@
     "severity": "INFO"
   },
   {
-    "finding": "offered",
+    "finding": "not offered",
     "id": "OCSP_stapling",
-    "severity": "OK"
+    "severity": "LOW"
   },
   {
     "finding": "-----BEGIN CERTIFICATE----- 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 -----END CERTIFICATE-----",
@@ -35,7 +35,7 @@
     "severity": "OK"
   },
   {
-    "finding": "resellerhiox.com",
+    "finding": "2deal.my",
     "id": "cert_commonName_wo_SNI",
     "severity": "INFO"
   },
@@ -100,11 +100,6 @@
     "severity": "INFO"
   },
   {
-    "finding": "not revoked",
-    "id": "cert_ocspRevoked",
-    "severity": "OK"
-  },
-  {
     "finding": "http://ocsp.sectigo.com",
     "id": "cert_ocspURL",
     "severity": "INFO"
@@ -135,7 +130,12 @@
     "severity": "OK"
   },
   {
-    "finding": "0002/Brotli",
+    "finding": "trust is via wildcard",
+    "id": "cert_trust_wildcard",
+    "severity": "LOW"
+  },
+  {
+    "finding": "none",
     "id": "certificate_compression",
     "severity": "INFO"
   },

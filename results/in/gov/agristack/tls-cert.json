@@ -40,11 +40,6 @@
     "severity": "INFO"
   },
   {
-    "finding": "N/A",
-    "id": "cert_compression",
-    "severity": "INFO"
-  },
-  {
     "finding": "http://crl.godaddy.com/gdr1v1dv_s1-15.crl",
     "id": "cert_crlDistributionPoints",
     "severity": "INFO"
@@ -138,6 +133,11 @@
     "finding": "trust is via wildcard",
     "id": "cert_trust_wildcard",
     "severity": "LOW"
+  },
+  {
+    "finding": "none",
+    "id": "certificate_compression",
+    "severity": "INFO"
   },
   {
     "finding": "yes (certificate extension)",
