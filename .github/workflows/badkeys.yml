@@ -39,7 +39,7 @@ jobs:
           git add domains/badkeys.json
           git diff --cached --quiet && { echo "No changes"; exit 0; }
           git diff --cached --shortstat
-          git commit -q -m "[badkeys] Refresh weak-key scan"
+          git commit -q -m "[badkeys] Refresh weak-key scan" -m "[skip netlify]"
           remote="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}"
           for _ in $(seq 1 10); do
             git pull -q --rebase "$remote" master && git push -q "$remote" HEAD:master && exit 0

@@ -81,6 +81,9 @@ Prose fields are Markdown; a value like `@include/about.md` pulls in a file from
 Dependencies are in `pyproject.toml`; after changing them, run
 `uv lock && uv export --no-hashes --no-header --format requirements-txt > requirements.txt` for Netlify.
 
+Scan and refresh commits carry `[skip netlify]` to save build minutes. `.github/workflows/netlify.yml`
+publishes them twice a day using the build hook in the `netlify` environment's `NETLIFY_BUILD_HOOK` secret. Other pushes deploy at once.
+
 ## Runner
 
 The runner is a rootless podman quadlet on `blr1-srv`, set up by the `blr1-srv.yml` playbook in the

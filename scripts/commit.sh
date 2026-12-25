@@ -10,7 +10,7 @@ git diff --cached --shortstat
 summary=$("$(dirname "$0")/summary.sh") || summary="(summary.sh failed: $?)"
 echo "$summary"
 [ -n "${GITHUB_STEP_SUMMARY:-}" ] && echo "$summary" >>"$GITHUB_STEP_SUMMARY"
-git commit -q -m "$1" -m "$(git diff --cached --stat HEAD~0 2>/dev/null | tail -1)"
+git commit -q -m "$1" -m "$(git diff --cached --stat HEAD~0 2>/dev/null | tail -1)" -m "[skip netlify]"
 remote="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}"
 for _ in $(seq 1 10); do
   if ! git pull -q --rebase "$remote" master; then

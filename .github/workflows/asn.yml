@@ -32,7 +32,7 @@ jobs:
           git add results
           git diff --cached --quiet && { echo "No changes"; exit 0; }
           git diff --cached --shortstat
-          git commit -q -m "[asn] Refresh hosting networks and countries"
+          git commit -q -m "[asn] Refresh hosting networks and countries" -m "[skip netlify]"
           remote="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}"
           for _ in $(seq 1 10); do
             git pull -q --rebase "$remote" master && git push -q "$remote" HEAD:master && exit 0

@@ -1,0 +1,20 @@
+name: netlify
+on:
+  # Bot commits skip Netlify, so this publishes their data after the nightly jobs and 12h later
+  schedule:
+    - cron: "37 5,17 * * *"
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: netlify
+    steps:
+      - name: Trigger a Netlify build
+        env:
+          HOOK: ${{ secrets.NETLIFY_BUILD_HOOK }}
+        run: curl -fsS --retry 3 -X POST -d '{}' "$HOOK"

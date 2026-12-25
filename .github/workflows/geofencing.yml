@@ -49,7 +49,7 @@ jobs:
           git add results-de
           git diff --cached --quiet && { echo "No changes"; exit 0; }
           git diff --cached --shortstat
-          git commit -q -m "[geo] Update Berlin reachability" -m "$(git diff --cached --shortstat)"
+          git commit -q -m "[geo] Update Berlin reachability" -m "$(git diff --cached --shortstat)" -m "[skip netlify]"
           remote="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}"
           for _ in $(seq 1 10); do
             git pull -q --rebase "$remote" master && git push -q "$remote" HEAD:master && exit 0
