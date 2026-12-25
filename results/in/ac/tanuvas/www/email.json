@@ -1,11 +1,20 @@
 {
-  "dkim": [],
+  "dkim": [
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "google",
+      "type": "rsa"
+    }
+  ],
   "dmarc": [],
   "domain": "tanuvas.ac.in",
   "mta_sts": [],
   "mx": [
     "smtp.google.com"
   ],
-  "spf": [],
+  "spf": [
+    "v=spf1 include:_spf.google.com ~all"
+  ],
   "tls_rpt": []
 }

@@ -1,9 +1,17 @@
 {
   "dkim": [],
   "dmarc": [],
+  "dmarc_org": {
+    "domain": "ap.gov.in",
+    "record": [
+      "v=DMARC1; p=quarantine; fo=1; rua=mailto:pmaster-wlist@ap.gov.in; ruf=mailto:pmaster-wlist@ap.gov.in"
+    ]
+  },
   "domain": "anakapalli.ap.gov.in",
   "mta_sts": [],
   "mx": [],
-  "spf": [],
+  "spf": [
+    "v=spf1 -all"
+  ],
   "tls_rpt": []
 }

@@ -25,9 +25,9 @@
     "severity": "OK"
   },
   {
-    "finding": "200 OK ('/')",
+    "finding": "Unexpected 504 Gateway Time-out @ '/'",
     "id": "HTTP_status_code",
-    "severity": "INFO"
+    "severity": "WARN"
   },
   {
     "finding": "no-referrer-when-downgrade",
@@ -55,7 +55,7 @@
     "severity": "INFO"
   },
   {
-    "finding": "X-Cache: HITX-Cache-Hits: 1",
+    "finding": "X-Cache: HITX-Cache-Hits: 194",
     "id": "banner_reverseproxy",
     "severity": "INFO"
   },
@@ -65,7 +65,7 @@
     "severity": "INFO"
   },
   {
-    "finding": "1/2 at '/' marked as HttpOnly",
+    "finding": "1/2 at '/' marked as HttpOnly (maybe missed the application)",
     "id": "cookie_httponly",
     "severity": "INFO"
   },
