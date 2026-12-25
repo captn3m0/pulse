@@ -1,22 +1,7 @@
 [
   {
-    "finding": "none",
-    "id": "clientAuth",
-    "severity": "INFO"
-  },
-  {
-    "finding": "Client problem: No server certificate could be retrieved. Thus we can't continue with 'server defaults'.",
+    "finding": "Can't connect to '103.195.218.49:443' Make sure a firewall is not between you and your scanning target!",
     "id": "scanProblem",
-    "severity": "WARN"
-  },
-  {
-    "finding": "kept from the previous scan",
-    "id": "scanProblem",
-    "severity": "INFO"
-  },
-  {
-    "finding": "Couldn't determine service, skipping all HTTP checks",
-    "id": "service",
-    "severity": "DEBUG"
+    "severity": "FATAL"
   }
 ]
