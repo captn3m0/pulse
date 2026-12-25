@@ -1,10 +1,5 @@
 [
   {
-    "finding": "sameorigin",
-    "id": "Content-Security-Policy",
-    "severity": "OK"
-  },
-  {
     "finding": "No support for HTTP Public Key Pinning",
     "id": "HPKP",
     "severity": "INFO"
@@ -30,29 +25,9 @@
     "severity": "INFO"
   },
   {
-    "finding": "geolocation=self",
-    "id": "Permissions-Policy",
-    "severity": "OK"
-  },
-  {
-    "finding": "no-referrer",
-    "id": "Referrer-Policy",
-    "severity": "INFO"
-  },
-  {
-    "finding": "nosniff",
-    "id": "X-Content-Type-Options",
-    "severity": "OK"
-  },
-  {
     "finding": "SAMEORIGIN",
     "id": "X-Frame-Options",
     "severity": "OK"
-  },
-  {
-    "finding": "none",
-    "id": "X-Permitted-Cross-Domain-Policies",
-    "severity": "INFO"
   },
   {
     "finding": "1; mode=block",
