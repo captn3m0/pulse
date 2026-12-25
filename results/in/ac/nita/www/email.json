@@ -7,7 +7,9 @@
       "type": "rsa"
     }
   ],
-  "dmarc": [],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; fo=1; rua=mailto:pmaster-wlist@nita.ac.in; ruf=mailto:pmaster-wlist@nita.ac.in"
+  ],
   "domain": "nita.ac.in",
   "mta_sts": [],
   "mx": [
