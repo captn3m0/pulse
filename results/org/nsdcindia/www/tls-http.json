@@ -1,12 +1,67 @@
 [
   {
-    "finding": "HTTP header reply empty",
-    "id": "HTTP_status_code",
-    "severity": "WARN"
+    "finding": "default-src 'self'; img-src 'self' https: http: data:; font-src 'self' https: data:; script-src 'self' 'nonce' https://www.youtube.com https://www.googletagmanager.com https://translation-plugin.bhashini.co.in https://static.zohocdn.com https://maps.googleapis.com; style-src 'self' https: 'unsafe-inline'; connect-src 'self' https://www.youtube.com https://*.youtube.com https://translation-plugin.bhashini.co.in https://cmschatbot.nsdcdigital.org https://*.nsdcindia.org https://*.nsdcdigital.org https://stag-api.nsdcindia.org https://static.zohocdn.com https://*.zohorecruit.in https://www.google-analytics.com https://*.google-analytics.com https://www.googletagmanager.com https://www.google.com https://maps.googleapis.com; media-src 'self' https://*.nsdcindia.org http://*.nsdcindia.org https://*.nsdcdigital.org http://*.nsdcdigital.org https://stag-api.nsdcindia.org http://stag-api.nsdcindia.org https://api1.nsdcindia.org http://api1.nsdcindia.org/; frame-src https://www.youtube.com https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none';",
+    "id": "Content-Security-Policy",
+    "severity": "OK"
   },
   {
-    "finding": "No HTTP status code",
+    "finding": "No support for HTTP Public Key Pinning",
+    "id": "HPKP",
+    "severity": "INFO"
+  },
+  {
+    "finding": "domain IS marked for preloading",
+    "id": "HSTS_preload",
+    "severity": "OK"
+  },
+  {
+    "finding": "includes subdomains",
+    "id": "HSTS_subdomains",
+    "severity": "OK"
+  },
+  {
+    "finding": "730 days (=63072000 seconds) > 15552000 seconds",
+    "id": "HSTS_time",
+    "severity": "OK"
+  },
+  {
+    "finding": "200 OK ('/')",
     "id": "HTTP_status_code",
-    "severity": "WARN"
+    "severity": "INFO"
+  },
+  {
+    "finding": "geolocation=(), microphone=(), camera=()",
+    "id": "Permissions-Policy",
+    "severity": "OK"
+  },
+  {
+    "finding": "no-referrer",
+    "id": "Referrer-Policy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "nosniff",
+    "id": "X-Content-Type-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "DENY",
+    "id": "X-Frame-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "No application banner found",
+    "id": "banner_application",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "banner_reverseproxy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "No Server banner line in header, interesting!",
+    "id": "banner_server",
+    "severity": "INFO"
   }
 ]

@@ -1,5 +1,10 @@
 [
   {
+    "finding": "private, no-cache, no-store, max-age=0, must-revalidate",
+    "id": "Cache-Control",
+    "severity": "INFO"
+  },
+  {
     "finding": "nsdc-prod-website-frontend-alb-1342346057.ap-south-1.elb.amazonaws.com.",
     "id": "DNS_HTTPS_rrecord",
     "severity": "OK"
@@ -8,11 +13,6 @@
     "finding": "none",
     "id": "clientAuth",
     "severity": "INFO"
-  },
-  {
-    "finding": "HTTP header was repeatedly zero.",
-    "id": "scanProblem",
-    "severity": "WARN"
   },
   {
     "finding": "HTTP",
