@@ -10,7 +10,7 @@
     "severity": "INFO"
   },
   {
-    "finding": "Multiple HSTS headers. Using first header: max-age=31536000; includeSubDomains",
+    "finding": "Multiple HSTS headers. Using first header: max-age=31536000;",
     "id": "HSTS_multiple",
     "severity": "MEDIUM"
   },
@@ -20,9 +20,9 @@
     "severity": "INFO"
   },
   {
-    "finding": "includes subdomains",
+    "finding": "only for this domain",
     "id": "HSTS_subdomains",
-    "severity": "OK"
+    "severity": "INFO"
   },
   {
     "finding": "365 days (=31536000 seconds) > 15552000 seconds",
@@ -85,7 +85,7 @@
     "severity": "INFO"
   },
   {
-    "finding": "Apache/2.4.6 (Red Hat Enterprise Linux) OpenSSL/1.0.2k-fips",
+    "finding": "Apache",
     "id": "banner_server",
     "severity": "INFO"
   }

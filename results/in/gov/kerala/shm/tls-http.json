@@ -1,8 +1,13 @@
 [
   {
-    "finding": "object-src 'none'",
+    "finding": "frame-src 'self' https://www.google.com https://maps.google.com https://*.google.com https://www.youtube.com https://www.youtube-nocookie.com; child-src 'self' https://www.google.com https://maps.google.com https://www.youtube.com https://www.youtube-nocookie.com;",
     "id": "Content-Security-Policy",
     "severity": "OK"
+  },
+  {
+    "finding": "Multiple Content-Security-Policy headers. Using first header: frame-src 'self' https://www.google.com https://maps.google.com https://*.google.com https://www.youtube.com https://www.youtube-nocookie.com; child-src 'self' https://www.google.com https://maps.google.com https://www.youtube.com https://www.youtube-nocookie.com;",
+    "id": "Content-Security-Policy_multiple",
+    "severity": "MEDIUM"
   },
   {
     "finding": "No support for HTTP Public Key Pinning",
