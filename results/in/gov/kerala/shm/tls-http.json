@@ -5,32 +5,17 @@
     "severity": "OK"
   },
   {
-    "finding": "Multiple Content-Security-Policy headers. Using first header: frame-src 'self' https://www.google.com https://maps.google.com https://*.google.com https://www.youtube.com https://www.youtube-nocookie.com; child-src 'self' https://www.google.com https://maps.google.com https://www.youtube.com https://www.youtube-nocookie.com;",
-    "id": "Content-Security-Policy_multiple",
-    "severity": "MEDIUM"
-  },
-  {
     "finding": "No support for HTTP Public Key Pinning",
     "id": "HPKP",
     "severity": "INFO"
   },
   {
-    "finding": "domain is NOT marked for preloading",
-    "id": "HSTS_preload",
-    "severity": "INFO"
+    "finding": "not offered",
+    "id": "HSTS",
+    "severity": "LOW"
   },
   {
-    "finding": "includes subdomains",
-    "id": "HSTS_subdomains",
-    "severity": "OK"
-  },
-  {
-    "finding": "182 days (=15768000 seconds) > 15552000 seconds",
-    "id": "HSTS_time",
-    "severity": "OK"
-  },
-  {
-    "finding": "200 OK ('/')",
+    "finding": "302 Found ('/')",
     "id": "HTTP_status_code",
     "severity": "INFO"
   },

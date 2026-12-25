@@ -1,7 +1,22 @@
 [
   {
+    "finding": "no-cache, no-store, must-revalidate",
+    "id": "Cache-Control",
+    "severity": "INFO"
+  },
+  {
     "finding": "no resource record found",
     "id": "DNS_HTTPS_rrecord",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no-cache",
+    "id": "Pragma",
+    "severity": "INFO"
+  },
+  {
+    "finding": "csp-endpoint='/api/r.774cad7c6fc3e629ce05166b'",
+    "id": "Reporting-Endpoints",
     "severity": "INFO"
   },
   {
