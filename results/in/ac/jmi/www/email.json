@@ -12,6 +12,8 @@
     "aspmx4.googlemail.com",
     "aspmx5.googlemail.com"
   ],
-  "spf": [],
+  "spf": [
+    "v=spf1 include:_spf.google.com ~all"
+  ],
   "tls_rpt": []
 }

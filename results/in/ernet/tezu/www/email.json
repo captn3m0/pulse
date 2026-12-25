@@ -1,5 +1,12 @@
 {
-  "dkim": [],
+  "dkim": [
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "google",
+      "type": "rsa"
+    }
+  ],
   "dmarc": [
     "v=DMARC1; p=none; rua=mailto:root@tezu.ernet.in; ruf=mailto:root@tezu.ernet.in; fo=1"
   ],
@@ -8,6 +15,8 @@
   "mx": [
     "smtp.google.com"
   ],
-  "spf": [],
+  "spf": [
+    "v=spf1 include:_spf.google.com ~all"
+  ],
   "tls_rpt": []
 }
