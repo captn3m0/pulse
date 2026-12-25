@@ -1,6 +1,6 @@
 [
   {
-    "finding": "not offered",
+    "finding": "http/1.1",
     "id": "ALPN",
     "severity": "INFO"
   },
@@ -40,17 +40,17 @@
     "severity": "INFO"
   },
   {
-    "finding": "not offered",
+    "finding": "offered",
     "id": "TLS1_2",
-    "severity": "MEDIUM"
+    "severity": "OK"
   },
   {
-    "finding": "not offered",
+    "finding": "offered with final",
     "id": "TLS1_3",
-    "severity": "LOW"
+    "severity": "OK"
   },
   {
-    "finding": "'max fragment length/#1' 'EC point formats/#11' 'application layer protocol negotiation/#16' 'extended main secret/#23' 'session ticket/#35' 'renegotiation info/#65281'",
+    "finding": "'max fragment length/#1' 'EC point formats/#11' 'application layer protocol negotiation/#16' 'extended main secret/#23' 'session ticket/#35' 'supported versions/#43' 'key share/#51' 'renegotiation info/#65281'",
     "id": "TLS_extensions",
     "severity": "INFO"
   },
@@ -65,9 +65,9 @@
     "severity": "INFO"
   },
   {
-    "finding": "No TLS 1.3 offered",
+    "finding": "No early data",
     "id": "early_data",
-    "severity": "INFO"
+    "severity": "OK"
   },
   {
     "finding": "supported",
