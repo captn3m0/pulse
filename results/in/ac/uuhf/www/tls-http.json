@@ -1,10 +1,5 @@
 [
   {
-    "finding": "default-src 'none'; script-src 'nonce'; style-src 'nonce'; img-src data:; connect-src 'self'; base-uri 'none'; frame-ancestors 'self'",
-    "id": "Content-Security-Policy",
-    "severity": "OK"
-  },
-  {
     "finding": "No support for HTTP Public Key Pinning",
     "id": "HPKP",
     "severity": "INFO"
@@ -20,23 +15,8 @@
     "severity": "INFO"
   },
   {
-    "finding": "strict-origin-when-cross-origin",
-    "id": "Referrer-Policy",
-    "severity": "INFO"
-  },
-  {
     "finding": "nosniff",
     "id": "X-Content-Type-Options",
-    "severity": "OK"
-  },
-  {
-    "finding": "Multiple X-Content-Type-Options headers. Using first header: nosniff",
-    "id": "X-Content-Type-Options_multiple",
-    "severity": "MEDIUM"
-  },
-  {
-    "finding": "SAMEORIGIN",
-    "id": "X-Frame-Options",
     "severity": "OK"
   },
   {

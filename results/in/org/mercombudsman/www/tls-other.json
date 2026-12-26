@@ -1,6 +1,11 @@
 [
   {
-    "finding": "private, no-cache, no-store, must-revalidate, max-age=0",
+    "finding": "*",
+    "id": "Access-Control-Allow-Origin",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no-store, no-cache, must-revalidate",
     "id": "Cache-Control",
     "severity": "INFO"
   },
@@ -8,6 +13,11 @@
     "finding": "mercombudsman.org.in.",
     "id": "DNS_HTTPS_rrecord",
     "severity": "OK"
+  },
+  {
+    "finding": "no-cache",
+    "id": "Pragma",
+    "severity": "INFO"
   },
   {
     "finding": "none",
