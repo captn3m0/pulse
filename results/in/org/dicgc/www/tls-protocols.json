@@ -1,10 +1,5 @@
 [
   {
-    "finding": "http/1.1",
-    "id": "ALPN",
-    "severity": "INFO"
-  },
-  {
     "finding": "h2",
     "id": "ALPN_HTTP2",
     "severity": "OK"
@@ -50,9 +45,9 @@
     "severity": "OK"
   },
   {
-    "finding": "unexpected results",
+    "finding": "connection failed rather than downgrading to TLSv1.2",
     "id": "TLS1_3",
-    "severity": "WARN"
+    "severity": "CRITICAL"
   },
   {
     "finding": "'application layer protocol negotiation/#16' 'extended main secret/#23' 'renegotiation info/#65281'",
