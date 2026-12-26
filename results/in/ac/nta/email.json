@@ -19,10 +19,16 @@
       "type": "rsa"
     }
   ],
-  "dmarc": [],
+  "dmarc": [
+    "v=DMARC1; p=none; pct=100; rua=mailto:axpmonitor0@gmail.com"
+  ],
   "domain": "nta.ac.in",
   "mta_sts": [],
-  "mx": [],
-  "spf": [],
+  "mx": [
+    "nta-ac-in.mail.protection.outlook.com"
+  ],
+  "spf": [
+    "v=spf1 ip4:87.98.243.149 include:spf.protection.outlook.com -all"
+  ],
   "tls_rpt": []
 }

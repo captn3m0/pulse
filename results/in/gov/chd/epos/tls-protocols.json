@@ -45,7 +45,7 @@
     "severity": "OK"
   },
   {
-    "finding": "'session ticket/#35' 'renegotiation info/#65281'",
+    "finding": "(none)",
     "id": "TLS_extensions",
     "severity": "INFO"
   },
@@ -55,19 +55,19 @@
     "severity": "MEDIUM"
   },
   {
-    "finding": "no -- no lifetime advertised",
+    "finding": "valid for less than a day (<daily)",
     "id": "TLS_session_ticket",
     "severity": "INFO"
   },
   {
-    "finding": "check failed (no session data)",
+    "finding": "No early data",
     "id": "early_data",
-    "severity": "WARN"
+    "severity": "OK"
   },
   {
-    "finding": "check failed because of connect problem",
+    "finding": "not supported",
     "id": "sessionresumption_ID",
-    "severity": "WARN"
+    "severity": "INFO"
   },
   {
     "finding": "not supported",

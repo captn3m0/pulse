@@ -1,8 +1,13 @@
 {
-  "dkim": [],
-  "dmarc": [
-    "v=DMARC1; p=none; rua=mailto:; ruf=mailto:; pct=100"
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "google",
+      "type": "rsa"
+    }
   ],
+  "dmarc": [],
   "domain": "vnit.ac.in",
   "mta_sts": [],
   "mx": [
@@ -12,8 +17,6 @@
     "alt4.aspmx.l.google.com",
     "aspmx.l.google.com"
   ],
-  "spf": [
-    "v=spf1 include:_spf.google.com ~all"
-  ],
+  "spf": [],
   "tls_rpt": []
 }
