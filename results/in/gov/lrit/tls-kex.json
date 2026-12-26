@@ -1,6 +1,6 @@
 [
   {
-    "finding": "ffdhe2048 ffdhe3072",
+    "finding": "ffdhe2048 ffdhe3072 ffdhe4096 ffdhe6144",
     "id": "DH_groups",
     "severity": "OK"
   },
@@ -20,7 +20,7 @@
     "severity": "MEDIUM"
   },
   {
-    "finding": "RSA-PSS-RSAE+SHA256 RSA-PSS-RSAE+SHA384",
+    "finding": "RSA-PSS-RSAE+SHA256",
     "id": "FS_TLS12_sig_algs",
     "severity": "INFO"
   },
@@ -65,9 +65,9 @@
     "severity": "OK"
   },
   {
-    "finding": "offered",
+    "finding": "not offered",
     "id": "cipherlist_STRONG_NOFS",
-    "severity": "OK"
+    "severity": "INFO"
   },
   {
     "finding": "not offered",
@@ -75,8 +75,8 @@
     "severity": "OK"
   },
   {
-    "finding": "128 cipher limit bug",
+    "finding": "No 128 cipher limit bug",
     "id": "pre_128cipher",
-    "severity": "MEDIUM"
+    "severity": "INFO"
   }
 ]
