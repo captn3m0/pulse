@@ -15,7 +15,7 @@
     "severity": "INFO"
   },
   {
-    "finding": "yes",
+    "finding": "no",
     "id": "SSL_sessionID_support",
     "severity": "INFO"
   },
@@ -30,34 +30,34 @@
     "severity": "OK"
   },
   {
-    "finding": "offered (deprecated)",
+    "finding": "not offered",
     "id": "TLS1",
-    "severity": "LOW"
+    "severity": "INFO"
   },
   {
-    "finding": "offered (deprecated)",
+    "finding": "not offered",
     "id": "TLS1_1",
-    "severity": "LOW"
+    "severity": "INFO"
   },
   {
-    "finding": "not offered and downgraded to a weaker protocol",
+    "finding": "not offered",
     "id": "TLS1_2",
     "severity": "MEDIUM"
   },
   {
-    "finding": "offered with final",
+    "finding": "not offered",
     "id": "TLS1_3",
-    "severity": "OK"
+    "severity": "LOW"
   },
   {
-    "finding": "'server name/#0' 'EC point formats/#11' 'extended main secret/#23' 'supported versions/#43' 'key share/#51' 'renegotiation info/#65281'",
+    "finding": "(none)",
     "id": "TLS_extensions",
     "severity": "INFO"
   },
   {
-    "finding": "Extended main secret extension detected",
+    "finding": "No extended main secret extension, violates RFC 7627/9325 & may cause connection problems",
     "id": "TLS_misses_extension_23",
-    "severity": "INFO"
+    "severity": "MEDIUM"
   },
   {
     "finding": "no -- no lifetime advertised",
@@ -65,12 +65,12 @@
     "severity": "INFO"
   },
   {
-    "finding": "check failed (no session data)",
+    "finding": "No early data: no session SSL ID",
     "id": "early_data",
-    "severity": "WARN"
+    "severity": "OK"
   },
   {
-    "finding": "supported",
+    "finding": "No Session ID, no resumption",
     "id": "sessionresumption_ID",
     "severity": "INFO"
   },

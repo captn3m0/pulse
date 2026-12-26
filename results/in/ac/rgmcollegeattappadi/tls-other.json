@@ -5,9 +5,9 @@
     "severity": "INFO"
   },
   {
-    "finding": ";; no servers could be reached",
+    "finding": "no resource record found",
     "id": "DNS_HTTPS_rrecord",
-    "severity": "OK"
+    "severity": "INFO"
   },
   {
     "finding": "no-cache",
@@ -17,6 +17,16 @@
   {
     "finding": "none",
     "id": "clientAuth",
+    "severity": "INFO"
+  },
+  {
+    "finding": "HTTP header was repeatedly zero.",
+    "id": "scanProblem",
+    "severity": "WARN"
+  },
+  {
+    "finding": "kept from the previous scan",
+    "id": "scanProblem",
     "severity": "INFO"
   },
   {

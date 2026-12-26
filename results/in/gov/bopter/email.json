@@ -1,6 +1,8 @@
 {
   "dkim": [],
-  "dmarc": [],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; fo=1; rua=mailto:pmaster-wlist@bopter.gov.in; ruf=mailto:pmaster-wlist@bopter.gov.in"
+  ],
   "domain": "bopter.gov.in",
   "mta_sts": [],
   "mx": [
