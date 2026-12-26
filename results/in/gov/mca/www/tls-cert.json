@@ -10,9 +10,9 @@
     "severity": "INFO"
   },
   {
-    "finding": "offered",
+    "finding": "not offered",
     "id": "OCSP_stapling <hostCert#1>",
-    "severity": "OK"
+    "severity": "LOW"
   },
   {
     "finding": "offered",
@@ -193,11 +193,6 @@
     "finding": "2",
     "id": "cert_numbers",
     "severity": "INFO"
-  },
-  {
-    "finding": "not revoked",
-    "id": "cert_ocspRevoked <hostCert#1>",
-    "severity": "OK"
   },
   {
     "finding": "not revoked",
