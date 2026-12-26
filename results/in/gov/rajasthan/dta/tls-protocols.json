@@ -5,9 +5,9 @@
     "severity": "INFO"
   },
   {
-    "finding": "not offered",
+    "finding": "not possible for TLS 1.3-only hosts",
     "id": "NPN",
-    "severity": "INFO"
+    "severity": "WARN"
   },
   {
     "finding": "no",
@@ -37,12 +37,12 @@
   {
     "finding": "not offered",
     "id": "TLS1_2",
-    "severity": "MEDIUM"
+    "severity": "INFO"
   },
   {
-    "finding": "not offered",
+    "finding": "unexpected results",
     "id": "TLS1_3",
-    "severity": "LOW"
+    "severity": "WARN"
   },
   {
     "finding": "(none)",
