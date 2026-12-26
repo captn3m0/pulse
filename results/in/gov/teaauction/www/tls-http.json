@@ -15,9 +15,9 @@
     "severity": "LOW"
   },
   {
-    "finding": "200 OK ('/')",
+    "finding": "Unexpected 503 Service Temporarily Unavailable @ '/'",
     "id": "HTTP_status_code",
-    "severity": "INFO"
+    "severity": "WARN"
   },
   {
     "finding": "camera=(), microphone=(), geolocation=(), payment=()",
@@ -50,8 +50,13 @@
     "severity": "INFO"
   },
   {
-    "finding": "No Server banner line in header, interesting!",
+    "finding": "awselb/2.0",
     "id": "banner_server",
     "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "security_headers",
+    "severity": "MEDIUM"
   }
 ]

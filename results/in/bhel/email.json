@@ -1,6 +1,8 @@
 {
   "dkim": [],
-  "dmarc": [],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; rua=mailto:admin@bhel.in"
+  ],
   "domain": "bhel.in",
   "mta_sts": [],
   "mx": [

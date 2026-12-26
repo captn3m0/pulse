@@ -10,14 +10,9 @@
     "severity": "LOW"
   },
   {
-    "finding": "200 OK ('/')",
+    "finding": "Unexpected 500 Internal Server Error @ '/'",
     "id": "HTTP_status_code",
-    "severity": "INFO"
-  },
-  {
-    "finding": "SAMEORIGIN",
-    "id": "X-Frame-Options",
-    "severity": "OK"
+    "severity": "WARN"
   },
   {
     "finding": "No application banner found",
@@ -35,13 +30,8 @@
     "severity": "INFO"
   },
   {
-    "finding": "1/1 at '/' marked as HttpOnly",
-    "id": "cookie_httponly",
-    "severity": "INFO"
-  },
-  {
-    "finding": "All (1) at '/' marked as secure",
-    "id": "cookie_secure",
-    "severity": "OK"
+    "finding": "--",
+    "id": "security_headers",
+    "severity": "MEDIUM"
   }
 ]

@@ -1,7 +1,17 @@
 [
   {
-    "finding": "couldn't identify supplied 'CMDLINE_IP'",
+    "finding": "none",
+    "id": "clientAuth",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Client problem: No server certificate could be retrieved. Thus we can't continue with 'server defaults'.",
     "id": "scanProblem",
-    "severity": "FATAL"
+    "severity": "WARN"
+  },
+  {
+    "finding": "Couldn't determine service, skipping all HTTP checks",
+    "id": "service",
+    "severity": "DEBUG"
   }
 ]
