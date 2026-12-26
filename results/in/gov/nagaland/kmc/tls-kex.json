@@ -1,33 +1,18 @@
 [
   {
-    "finding": "ffdhe2048 ffdhe3072 ffdhe4096 ffdhe6144 ffdhe8192",
-    "id": "DH_groups",
-    "severity": "OK"
-  },
-  {
-    "finding": "offered",
+    "finding": "No ciphers supporting Forward Secrecy offered",
     "id": "FS",
-    "severity": "OK"
+    "severity": "MEDIUM"
   },
   {
-    "finding": "prime256v1",
+    "finding": "",
     "id": "FS_ECDHE_curves",
-    "severity": "OK"
+    "severity": "MEDIUM"
   },
   {
     "finding": "No KEMs offered, no PQ safe key exchange",
     "id": "FS_KEMs",
     "severity": "MEDIUM"
-  },
-  {
-    "finding": "",
-    "id": "FS_TLS13_sig_algs",
-    "severity": "CRITICAL"
-  },
-  {
-    "finding": "TLS_AES_256_GCM_SHA384 TLS_CHACHA20_POLY1305_SHA256 TLS_AES_128_GCM_SHA256",
-    "id": "FS_ciphers",
-    "severity": "INFO"
   },
   {
     "finding": "not offered",
