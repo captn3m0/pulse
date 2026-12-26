@@ -25,9 +25,9 @@
     "severity": "OK"
   },
   {
-    "finding": "200 OK ('/')",
+    "finding": "Unexpected 503 Service Unavailable @ '/'",
     "id": "HTTP_status_code",
-    "severity": "INFO"
+    "severity": "WARN"
   },
   {
     "finding": "nosniff",
@@ -40,11 +40,6 @@
     "severity": "OK"
   },
   {
-    "finding": "1; mode=block",
-    "id": "X-XSS-Protection",
-    "severity": "INFO"
-  },
-  {
     "finding": "No application banner found",
     "id": "banner_application",
     "severity": "INFO"
@@ -55,18 +50,8 @@
     "severity": "INFO"
   },
   {
-    "finding": "",
+    "finding": "Apache",
     "id": "banner_server",
-    "severity": "INFO"
-  },
-  {
-    "finding": "All (1) at '/' marked as HttpOnly",
-    "id": "cookie_httponly",
-    "severity": "OK"
-  },
-  {
-    "finding": "0/1 at '/' marked as secure",
-    "id": "cookie_secure",
     "severity": "INFO"
   }
 ]

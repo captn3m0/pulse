@@ -1,6 +1,12 @@
 {
   "dkim": [],
   "dmarc": [],
+  "dmarc_org": {
+    "domain": "trustedtelecom.gov.in",
+    "record": [
+      "v=DMARC1; p=reject; pct=100; rua=mailto:abuse@railtelindia.com"
+    ]
+  },
   "domain": "secured.trustedtelecom.gov.in",
   "mta_sts": [],
   "mx": [],

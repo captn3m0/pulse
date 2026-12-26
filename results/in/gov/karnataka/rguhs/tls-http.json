@@ -10,12 +10,12 @@
     "severity": "LOW"
   },
   {
-    "finding": "302 Found ('/')",
+    "finding": "Unexpected 503 Service Unavailable @ '/'",
     "id": "HTTP_status_code",
-    "severity": "INFO"
+    "severity": "WARN"
   },
   {
-    "finding": "X-AspNet-Version: 4.0.30319, X-Powered-By: ASP.NET",
+    "finding": "X-Powered-By: ASP.NET",
     "id": "banner_application",
     "severity": "INFO"
   },
@@ -30,8 +30,8 @@
     "severity": "INFO"
   },
   {
-    "finding": "Redirect to insecure URL: 'http://rguhs.karnataka.gov.in/rguhs_online'",
-    "id": "insecure_redirect",
-    "severity": "HIGH"
+    "finding": "--",
+    "id": "security_headers",
+    "severity": "MEDIUM"
   }
 ]
