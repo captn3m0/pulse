@@ -1,16 +1,15 @@
 {
   "dkim": [],
-  "dmarc": [
-    "v=DMARC1; p=quarantine;  rua=mailto:sdcmailreports@gmail.com; ruf=mailto:sdcmailreports@gmail.com; adkim=r;"
-  ],
+  "dmarc": [],
+  "dmarc_org": {
+    "domain": "bsnl.co.in",
+    "record": [
+      "v=DMARC1; p=quarantine; fo=1; rua=mailto:pmaster-wlist@bsnl.co.in ; ruf=mailto:pmaster-wlist@bsnl.co.in"
+    ]
+  },
   "domain": "erp.bsnl.co.in",
   "mta_sts": [],
-  "mx": [
-    "erp.bsnl.co.in",
-    "erp_smtp.erp.bsnl.co.in"
-  ],
-  "spf": [
-    "v=spf1 mx ip4:218.248.6.244  -all"
-  ],
+  "mx": [],
+  "spf": [],
   "tls_rpt": []
 }
