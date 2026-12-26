@@ -1,13 +1,13 @@
 [
   {
-    "finding": "http/1.1",
+    "finding": "not offered",
     "id": "ALPN",
     "severity": "INFO"
   },
   {
-    "finding": "not offered",
+    "finding": "not possible for TLS 1.3-only hosts",
     "id": "NPN",
-    "severity": "INFO"
+    "severity": "WARN"
   },
   {
     "finding": "not offered",
@@ -15,7 +15,7 @@
     "severity": "INFO"
   },
   {
-    "finding": "yes",
+    "finding": "no",
     "id": "SSL_sessionID_support",
     "severity": "INFO"
   },
@@ -40,9 +40,9 @@
     "severity": "INFO"
   },
   {
-    "finding": "offered",
+    "finding": "not offered",
     "id": "TLS1_2",
-    "severity": "OK"
+    "severity": "INFO"
   },
   {
     "finding": "offered with final",
@@ -50,32 +50,32 @@
     "severity": "OK"
   },
   {
-    "finding": "'server name/#0' 'max fragment length/#1' 'EC point formats/#11' 'application layer protocol negotiation/#16' 'extended main secret/#23' 'session ticket/#35' 'supported versions/#43' 'key share/#51' 'renegotiation info/#65281'",
+    "finding": "'server name/#0' 'max fragment length/#1' 'EC point formats/#11' 'application layer protocol negotiation/#16' 'extended main secret/#23' 'session ticket/#35' 'renegotiation info/#65281'",
     "id": "TLS_extensions",
     "severity": "INFO"
   },
   {
-    "finding": "Extended main secret extension detected",
+    "finding": "Misconfiguration: Extended main secret extension detected for TLS 1.3-only",
     "id": "TLS_misses_extension_23",
-    "severity": "INFO"
+    "severity": "LOW"
   },
   {
-    "finding": "valid for less than a day (<daily)",
+    "finding": "no -- no lifetime advertised",
     "id": "TLS_session_ticket",
     "severity": "INFO"
   },
   {
-    "finding": "No early data",
+    "finding": "No early data: no session SSL ID",
     "id": "early_data",
     "severity": "OK"
   },
   {
-    "finding": "supported",
+    "finding": "No Session ID, no resumption",
     "id": "sessionresumption_ID",
     "severity": "INFO"
   },
   {
-    "finding": "supported",
+    "finding": "not supported",
     "id": "sessionresumption_ticket",
     "severity": "INFO"
   }
