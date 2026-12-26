@@ -1,11 +1,11 @@
 {
   "dkim": [],
-  "dmarc": [
-    "v=DMARC1; p=quarantine; rua=mailto:security.reporting@icegate.gov.in; ruf=mailto:security.reporting@icegate.gov.in; rf=afrf; fo=1"
-  ],
+  "dmarc": [],
   "domain": "cbic-gst.gov.in",
   "mta_sts": [],
   "mx": [],
-  "spf": [],
+  "spf": [
+    "v=spf1 -all"
+  ],
   "tls_rpt": []
 }
