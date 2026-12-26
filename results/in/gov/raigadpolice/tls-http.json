@@ -10,9 +10,24 @@
     "severity": "LOW"
   },
   {
-    "finding": "301 Moved Permanently ('/')",
+    "finding": "200 OK ('/')",
     "id": "HTTP_status_code",
     "severity": "INFO"
+  },
+  {
+    "finding": "strict-origin-when-cross-origin",
+    "id": "Referrer-Policy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "nosniff",
+    "id": "X-Content-Type-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "SAMEORIGIN",
+    "id": "X-Frame-Options",
+    "severity": "OK"
   },
   {
     "finding": "X-Powered-By-Plesk: PleskWin",
@@ -28,10 +43,5 @@
     "finding": "No Server banner line in header, interesting!",
     "id": "banner_server",
     "severity": "INFO"
-  },
-  {
-    "finding": "--",
-    "id": "security_headers",
-    "severity": "MEDIUM"
   }
 ]
