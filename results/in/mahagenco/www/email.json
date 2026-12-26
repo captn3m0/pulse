@@ -19,7 +19,9 @@
       "type": "rsa"
     }
   ],
-  "dmarc": [],
+  "dmarc": [
+    "v=DMARC1; p=reject; pct=20; sp=none; fo=1; ri=3600; rua=mailto:admin@mahagenco.in; ruf=mailto:admin@mahagenco.in"
+  ],
   "domain": "mahagenco.in",
   "mta_sts": [],
   "mx": [
