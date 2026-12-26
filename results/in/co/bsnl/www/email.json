@@ -1,15 +1,6 @@
 {
-  "dkim": [
-    {
-      "bits": 2048,
-      "revoked": false,
-      "selector": "k2",
-      "type": "rsa"
-    }
-  ],
-  "dmarc": [
-    "v=DMARC1; p=quarantine; fo=1; rua=mailto:pmaster-wlist@bsnl.co.in ; ruf=mailto:pmaster-wlist@bsnl.co.in"
-  ],
+  "dkim": [],
+  "dmarc": [],
   "domain": "bsnl.co.in",
   "mta_sts": [],
   "mx": [
@@ -17,8 +8,6 @@
     "mx2.mgovcloud.in",
     "mx3.mgovcloud.in"
   ],
-  "spf": [
-    "v=spf1 include:mgovcloud.in ~all"
-  ],
+  "spf": [],
   "tls_rpt": []
 }

@@ -15,9 +15,9 @@
     "severity": "INFO"
   },
   {
-    "finding": "not offered",
+    "finding": "not offered (but UDP connection succeeded) but contradicts HTTPS DNS RR entry",
     "id": "QUIC",
-    "severity": "INFO"
+    "severity": "LOW"
   },
   {
     "finding": "yes",
@@ -75,12 +75,12 @@
     "severity": "OK"
   },
   {
-    "finding": "not supported",
+    "finding": "supported",
     "id": "sessionresumption_ID",
     "severity": "INFO"
   },
   {
-    "finding": "not supported",
+    "finding": "supported",
     "id": "sessionresumption_ticket",
     "severity": "INFO"
   }
