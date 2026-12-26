@@ -1,12 +1,27 @@
 [
   {
+    "finding": "no-store, no-cache, must-revalidate",
+    "id": "Cache-Control",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1 . alpn='h3,h2' ipv4hint=104.21.61.44,172.67.206.2 ech ipv6hint=2606:4700:3031::ac43:ce02,2606:4700:3034::6815:3d2c",
+    "id": "DNS_HTTPS_rrecord",
+    "severity": "OK"
+  },
+  {
+    "finding": "no-cache",
+    "id": "Pragma",
+    "severity": "INFO"
+  },
+  {
     "finding": "none",
     "id": "clientAuth",
     "severity": "INFO"
   },
   {
-    "finding": "Couldn't determine service, skipping all HTTP checks",
+    "finding": "HTTP",
     "id": "service",
-    "severity": "DEBUG"
+    "severity": "INFO"
   }
 ]

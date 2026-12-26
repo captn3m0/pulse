@@ -1,12 +1,22 @@
 [
   {
+    "finding": "private",
+    "id": "Cache-Control",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1 . alpn='h3,h2' ipv4hint=104.21.3.210,172.67.131.51 ech ipv6hint=2606:4700:3032::6815:3d2,2606:4700:3034::ac43:8333",
+    "id": "DNS_HTTPS_rrecord",
+    "severity": "OK"
+  },
+  {
     "finding": "none",
     "id": "clientAuth",
     "severity": "INFO"
   },
   {
-    "finding": "Couldn't determine service, skipping all HTTP checks",
+    "finding": "HTTP",
     "id": "service",
-    "severity": "DEBUG"
+    "severity": "INFO"
   }
 ]
