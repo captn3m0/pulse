@@ -1,7 +1,12 @@
 [
   {
-    "finding": "frame-ancestors 'self' https://egazette.ladakh.gov.in;",
+    "finding": "frame-ancestors 'self';",
     "id": "Content-Security-Policy",
+    "severity": "OK"
+  },
+  {
+    "finding": "default-src 'self'; script-src 'self' report-to default; style-src 'self' report-to default;",
+    "id": "Content-Security-Policy-Report-Only",
     "severity": "OK"
   },
   {

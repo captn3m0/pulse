@@ -1,6 +1,6 @@
 [
   {
-    "finding": "private, no-cache, no-store, must-revalidate, max-age=0",
+    "finding": "no-cache",
     "id": "Cache-Control",
     "severity": "INFO"
   },
@@ -8,6 +8,11 @@
     "finding": "ideck.in.",
     "id": "DNS_HTTPS_rrecord",
     "severity": "OK"
+  },
+  {
+    "finding": "h2c",
+    "id": "Upgrade",
+    "severity": "INFO"
   },
   {
     "finding": "none",
