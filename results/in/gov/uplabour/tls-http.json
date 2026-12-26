@@ -1,66 +1,21 @@
 [
   {
-    "finding": "default-src * 'self' data: 'unsafe-inline' 'unsafe-hashes' 'unsafe-eval' //media.tenor.com/images/556e9ff845b7dd0c62dcdbbb00babb4b/tenor.gif",
-    "id": "Content-Security-Policy",
-    "severity": "OK"
-  },
-  {
     "finding": "No support for HTTP Public Key Pinning",
     "id": "HPKP",
     "severity": "INFO"
   },
   {
-    "finding": "domain is NOT marked for preloading",
-    "id": "HSTS_preload",
-    "severity": "INFO"
+    "finding": "not offered",
+    "id": "HSTS",
+    "severity": "LOW"
   },
   {
-    "finding": "includes subdomains",
-    "id": "HSTS_subdomains",
-    "severity": "OK"
-  },
-  {
-    "finding": "186 days (=16070400 seconds) > 15552000 seconds",
-    "id": "HSTS_time",
-    "severity": "OK"
-  },
-  {
-    "finding": "200 OK ('/')",
+    "finding": "Unexpected 500 Internal Server Error @ '/'",
     "id": "HTTP_status_code",
-    "severity": "INFO"
+    "severity": "WARN"
   },
   {
-    "finding": "strict-origin",
-    "id": "Referrer-Policy",
-    "severity": "INFO"
-  },
-  {
-    "finding": "DENY",
-    "id": "X-Content-Type-Options",
-    "severity": "OK"
-  },
-  {
-    "finding": "SAMEORIGIN",
-    "id": "X-Frame-Options",
-    "severity": "OK"
-  },
-  {
-    "finding": "Multiple X-Frame-Options headers. Using first header: SAMEORIGIN",
-    "id": "X-Frame-Options_multiple",
-    "severity": "MEDIUM"
-  },
-  {
-    "finding": "DENY",
-    "id": "X-Permitted-Cross-Domain-Policies",
-    "severity": "INFO"
-  },
-  {
-    "finding": "1; mode=block",
-    "id": "X-XSS-Protection",
-    "severity": "INFO"
-  },
-  {
-    "finding": "X-AspNet-Version: DENY",
+    "finding": "X-Powered-By: ASP.NET",
     "id": "banner_application",
     "severity": "INFO"
   },
@@ -70,18 +25,13 @@
     "severity": "INFO"
   },
   {
-    "finding": "SERVER: DENY",
+    "finding": "Microsoft-IIS/10.0",
     "id": "banner_server",
     "severity": "INFO"
   },
   {
-    "finding": "All (2) at '/' marked as HttpOnly",
-    "id": "cookie_httponly",
-    "severity": "OK"
-  },
-  {
-    "finding": "All (2) at '/' marked as secure",
-    "id": "cookie_secure",
-    "severity": "OK"
+    "finding": "--",
+    "id": "security_headers",
+    "severity": "MEDIUM"
   }
 ]

@@ -15,6 +15,21 @@
     "severity": "INFO"
   },
   {
+    "finding": "strict-origin-when-cross-origin",
+    "id": "Referrer-Policy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "nosniff",
+    "id": "X-Content-Type-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "SAMEORIGIN",
+    "id": "X-Frame-Options",
+    "severity": "OK"
+  },
+  {
     "finding": "X-Powered-By: ASP.NET, X-Powered-By-Plesk: PleskWin",
     "id": "banner_application",
     "severity": "INFO"
@@ -25,18 +40,18 @@
     "severity": "INFO"
   },
   {
-    "finding": "Microsoft-IIS/8.5",
+    "finding": "Microsoft-IIS/10.0",
     "id": "banner_server",
     "severity": "INFO"
   },
   {
-    "finding": "0/1 at '/' marked as HttpOnly",
+    "finding": "All (1) at '/' marked as HttpOnly",
     "id": "cookie_httponly",
-    "severity": "INFO"
+    "severity": "OK"
   },
   {
-    "finding": "0/1 at '/' marked as secure",
+    "finding": "All (1) at '/' marked as secure",
     "id": "cookie_secure",
-    "severity": "INFO"
+    "severity": "OK"
   }
 ]

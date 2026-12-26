@@ -35,14 +35,14 @@
     "severity": "OK"
   },
   {
-    "finding": "not offered",
+    "finding": "offered (deprecated)",
     "id": "TLS1",
-    "severity": "INFO"
+    "severity": "LOW"
   },
   {
-    "finding": "not offered",
+    "finding": "connection failed rather than downgrading to TLSv1.0",
     "id": "TLS1_1",
-    "severity": "INFO"
+    "severity": "CRITICAL"
   },
   {
     "finding": "offered",
@@ -50,19 +50,19 @@
     "severity": "OK"
   },
   {
-    "finding": "unexpected results",
+    "finding": "offered with final",
     "id": "TLS1_3",
-    "severity": "WARN"
+    "severity": "OK"
   },
   {
-    "finding": "'server name/#0' 'EC point formats/#11' 'session ticket/#35' 'supported versions/#43' 'key share/#51' 'renegotiation info/#65281'",
+    "finding": "'server name/#0' 'max fragment length/#1' 'EC point formats/#11' 'application layer protocol negotiation/#16' 'encrypt-then-mac/#22' 'extended main secret/#23' 'session ticket/#35' 'supported versions/#43' 'key share/#51' 'renegotiation info/#65281'",
     "id": "TLS_extensions",
     "severity": "INFO"
   },
   {
-    "finding": "No extended main secret extension, violates RFC 7627/9325 & may cause connection problems",
+    "finding": "Extended main secret extension detected",
     "id": "TLS_misses_extension_23",
-    "severity": "MEDIUM"
+    "severity": "INFO"
   },
   {
     "finding": "valid for less than a day (<daily)",
