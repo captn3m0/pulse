@@ -3,7 +3,11 @@
   "dmarc": [],
   "domain": "oswan.gov.in",
   "mta_sts": [],
-  "mx": [],
-  "spf": [],
+  "mx": [
+    "mail.oswan.gov.in"
+  ],
+  "spf": [
+    "v=spf1 mx -all"
+  ],
   "tls_rpt": []
 }
