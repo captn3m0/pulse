@@ -1,6 +1,8 @@
 {
   "dkim": [],
-  "dmarc": [],
+  "dmarc": [
+    "v=DMARC1;p=quarantine;sp=quarantine;pct=100;rua=mailto:infonet@uniraj.ac.in;ruf=mailto:infonet@uniraj.ac.in;ri=86400;aspf=r;adkim=r;fo=1"
+  ],
   "domain": "uniraj.ac.in",
   "mta_sts": [],
   "mx": [
