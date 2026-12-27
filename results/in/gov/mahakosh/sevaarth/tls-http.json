@@ -10,17 +10,17 @@
     "severity": "LOW"
   },
   {
-    "finding": "200 OK ('/')",
+    "finding": "Unexpected 503 Service Unavailable @ '/'",
     "id": "HTTP_status_code",
-    "severity": "INFO"
+    "severity": "WARN"
   },
   {
-    "finding": "X-Powered-By: JSP/2.3",
+    "finding": "No application banner found",
     "id": "banner_application",
     "severity": "INFO"
   },
   {
-    "finding": "Via: 1.1 uproxy-5",
+    "finding": "--",
     "id": "banner_reverseproxy",
     "severity": "INFO"
   },
@@ -30,13 +30,8 @@
     "severity": "INFO"
   },
   {
-    "finding": "1/1 at '/' marked as HttpOnly",
-    "id": "cookie_httponly",
-    "severity": "INFO"
-  },
-  {
-    "finding": "All (1) at '/' marked as secure",
-    "id": "cookie_secure",
-    "severity": "OK"
+    "finding": "--",
+    "id": "security_headers",
+    "severity": "MEDIUM"
   }
 ]
