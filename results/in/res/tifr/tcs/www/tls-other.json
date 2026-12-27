@@ -1,7 +1,17 @@
 [
   {
-    "finding": "couldn't identify supplied 'CMDLINE_IP'",
-    "id": "scanProblem",
-    "severity": "FATAL"
+    "finding": ";; communications error to 1.1.1.1#53: timed out",
+    "id": "DNS_HTTPS_rrecord",
+    "severity": "OK"
+  },
+  {
+    "finding": "none",
+    "id": "clientAuth",
+    "severity": "INFO"
+  },
+  {
+    "finding": "HTTP",
+    "id": "service",
+    "severity": "INFO"
   }
 ]
