@@ -3,7 +3,11 @@
   "dmarc": [],
   "domain": "icar-iior.org.in",
   "mta_sts": [],
-  "mx": [],
-  "spf": [],
+  "mx": [
+    "mail.rdsindia.com"
+  ],
+  "spf": [
+    "v=spf1 +a +mx -all"
+  ],
   "tls_rpt": []
 }

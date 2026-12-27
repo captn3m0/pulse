@@ -1,13 +1,21 @@
 {
   "dkim": [
     {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    },
+    {
       "bits": 1024,
       "revoked": false,
       "selector": "google",
       "type": "rsa"
     }
   ],
-  "dmarc": [],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; adkim=s; aspf=s"
+  ],
   "domain": "cukashmir.ac.in",
   "mta_sts": [],
   "mx": [
