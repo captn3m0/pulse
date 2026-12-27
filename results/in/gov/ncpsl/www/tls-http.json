@@ -10,29 +10,9 @@
     "severity": "LOW"
   },
   {
-    "finding": "200 OK ('/')",
+    "finding": "403 Forbidden ('/')",
     "id": "HTTP_status_code",
     "severity": "INFO"
-  },
-  {
-    "finding": "private-state-token-redemption=(self 'https://www.google.com' 'https://www.gstatic.com' 'https://recaptcha.net' 'https://challenges.cloudflare.com' 'https://hcaptcha.com'), private-state-token-issuance=(self 'https://www.google.com' 'https://www.gstatic.com' 'https://recaptcha.net' 'https://challenges.cloudflare.com' 'https://hcaptcha.com')",
-    "id": "Permissions-Policy",
-    "severity": "OK"
-  },
-  {
-    "finding": "strict-origin-when-cross-origin",
-    "id": "Referrer-Policy",
-    "severity": "INFO"
-  },
-  {
-    "finding": "nosniff",
-    "id": "X-Content-Type-Options",
-    "severity": "OK"
-  },
-  {
-    "finding": "SAMEORIGIN",
-    "id": "X-Frame-Options",
-    "severity": "OK"
   },
   {
     "finding": "No application banner found",
@@ -45,18 +25,13 @@
     "severity": "INFO"
   },
   {
-    "finding": "nginx",
+    "finding": "awselb/2.0",
     "id": "banner_server",
     "severity": "INFO"
   },
   {
-    "finding": "1/2 at '/' marked as HttpOnly",
-    "id": "cookie_httponly",
-    "severity": "INFO"
-  },
-  {
-    "finding": "1/2 at '/' marked as secure",
-    "id": "cookie_secure",
-    "severity": "INFO"
+    "finding": "--",
+    "id": "security_headers",
+    "severity": "MEDIUM"
   }
 ]
