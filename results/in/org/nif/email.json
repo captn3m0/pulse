@@ -17,6 +17,8 @@
     "alt4.aspmx.l.google.com",
     "aspmx.l.google.com"
   ],
-  "spf": [],
+  "spf": [
+    "v=spf1 ip4:216.10.250.246 ip4:43.225.54.151 +a +mx ~all"
+  ],
   "tls_rpt": []
 }

@@ -8,6 +8,9 @@
   "mx": [
     "smtp.icfre.gov.in"
   ],
-  "spf": [],
+  "spf": [
+    "v=spf1 a mx -all",
+    "v=spf1mxa:smtp.icfre.gov.in-all"
+  ],
   "tls_rpt": []
 }

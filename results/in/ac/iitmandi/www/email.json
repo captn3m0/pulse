@@ -1,9 +1,24 @@
 {
-  "dkim": [],
-  "dmarc": [],
+  "dkim": [
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "google",
+      "type": "rsa"
+    }
+  ],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; rua=mailto:netadmin@iitmandi.ac.in; ruf=mailto:netadmin@iitmandi.ac.in; fo=1; sp=quarantine"
+  ],
   "domain": "iitmandi.ac.in",
   "mta_sts": [],
-  "mx": [],
+  "mx": [
+    "alt1.aspmx.l.google.com",
+    "alt2.aspmx.l.google.com",
+    "alt3.aspmx.l.google.com",
+    "alt4.aspmx.l.google.com",
+    "aspmx.l.google.com"
+  ],
   "spf": [
     "v=spf1 include:_spf.google.com ~all"
   ],

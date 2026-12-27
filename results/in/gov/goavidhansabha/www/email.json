@@ -7,7 +7,9 @@
       "type": "rsa"
     }
   ],
-  "dmarc": [],
+  "dmarc": [
+    "v=DMARC1; p=none; sp=none; rua=mailto:dmarc@mailinblue.com!10m; ruf=mailto:dmarc@mailinblue.com!10m; rf=afrf; pct=100; ri=86400"
+  ],
   "domain": "goavidhansabha.gov.in",
   "mta_sts": [],
   "mx": [

@@ -1,10 +1,5 @@
 [
   {
-    "finding": "default-src 'self'; script-src 'self' 'unsafe-eval' https://cse.google.com https://www.google.com https://www.gstatic.com; frame-src https://www.google.com https://cse.google.com; style-src 'self' 'unsafe-inline'; img-src 'self';",
-    "id": "Content-Security-Policy",
-    "severity": "OK"
-  },
-  {
     "finding": "No support for HTTP Public Key Pinning",
     "id": "HPKP",
     "severity": "INFO"
@@ -25,9 +20,9 @@
     "severity": "OK"
   },
   {
-    "finding": "200 OK ('/')",
+    "finding": "Unexpected 500 Internal Server Error @ '/'",
     "id": "HTTP_status_code",
-    "severity": "INFO"
+    "severity": "WARN"
   },
   {
     "finding": "accelerometer=(), autoplay=(), camera=(), display-capture=(), encrypted-media=(), fullscreen=(self), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), picture-in-picture=(self), publickey-credentials-get=(self), usb=(), xr-spatial-tracking=()",
@@ -55,7 +50,7 @@
     "severity": "INFO"
   },
   {
-    "finding": "No application banner found",
+    "finding": "X-Powered-By: none",
     "id": "banner_application",
     "severity": "INFO"
   },

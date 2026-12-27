@@ -21,6 +21,8 @@
     "mxa.mailgun.org",
     "mxb.mailgun.org"
   ],
-  "spf": [],
+  "spf": [
+    "v=spf1 include:mailgun.org ~all"
+  ],
   "tls_rpt": []
 }

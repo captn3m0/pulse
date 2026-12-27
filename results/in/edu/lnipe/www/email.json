@@ -20,6 +20,8 @@
     "aspmx.l.google.com",
     "smtp.google.com"
   ],
-  "spf": [],
+  "spf": [
+    "v=spf1 include:_spf.google.com include:eloleather.com ~all"
+  ],
   "tls_rpt": []
 }

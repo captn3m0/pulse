@@ -5,6 +5,12 @@
       "revoked": false,
       "selector": "s1",
       "type": "rsa"
+    },
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "s2",
+      "type": "rsa"
     }
   ],
   "dmarc": [
@@ -12,7 +18,9 @@
   ],
   "domain": "nise.res.in",
   "mta_sts": [],
-  "mx": [],
+  "mx": [
+    "mail.nise.res.in"
+  ],
   "spf": [
     "v=spf1 ip4:34.131.29.0/24 -all"
   ],
