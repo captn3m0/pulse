@@ -5,7 +5,13 @@
   ],
   "domain": "tifr.res.in",
   "mta_sts": [],
-  "mx": [],
-  "spf": [],
+  "mx": [
+    "mx1.tifr.res.in",
+    "mx2.tifr.res.in",
+    "mx3.tifr.res.in"
+  ],
+  "spf": [
+    "v=spf1 ip4:158.144.0.0/16 ip6:2406:f00:0::0/64 a ptr ~all"
+  ],
   "tls_rpt": []
 }

@@ -1,9 +1,18 @@
 {
-  "dkim": [],
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
   "dmarc": [],
   "domain": "amravaticitypolice.gov.in",
   "mta_sts": [],
-  "mx": [],
+  "mx": [
+    "mail.amravaticitypolice.gov.in"
+  ],
   "spf": [
     "v=spf1 ip4:103.21.59.123 a mx include:websitewelcome.com ~all"
   ],

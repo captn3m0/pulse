@@ -1,9 +1,18 @@
 {
-  "dkim": [],
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
   "dmarc": [],
   "domain": "tanmag.org",
   "mta_sts": [],
-  "mx": [],
+  "mx": [
+    "tanmag.org"
+  ],
   "spf": [],
   "tls_rpt": []
 }
