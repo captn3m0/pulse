@@ -1,1 +1,37 @@
-[]
+[
+  {
+    "finding": "No support for HTTP Public Key Pinning",
+    "id": "HPKP",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "HSTS",
+    "severity": "LOW"
+  },
+  {
+    "finding": "401 Unauthorized ('/') -- WWW-Authenticate: Digest qop='auth',algorithm=MD5-sess,nonce='+Upgraded+v1f8b4c2c211a13d5d8058232f38489f5b14c334374596dd01ae27e553d13908d8e6456eead0924dd95670d5f9284600f8c76dfd289ec7300d',charset=utf-8,realm='Digest' WWW-Authenticate: Negotiate WWW-Authenticate: NTLM",
+    "id": "HTTP_status_code",
+    "severity": "INFO"
+  },
+  {
+    "finding": "No application banner found",
+    "id": "banner_application",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "banner_reverseproxy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Microsoft-IIS/10.0",
+    "id": "banner_server",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "security_headers",
+    "severity": "MEDIUM"
+  }
+]

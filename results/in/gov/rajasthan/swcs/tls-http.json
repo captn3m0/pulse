@@ -1,1 +1,72 @@
-[]
+[
+  {
+    "finding": "default-src 'self' *.rajasthan.gov.in/; frame-ancestors 'self'; media-src 'self' *.rajasthan.gov.in/ data:; font-src 'self' ; img-src 'self' *.rajasthan.gov.in/ data: ; script-src 'self' 'unsafe-inline' 'unsafe-eval' *.rajasthan.gov.in/ ; style-src 'self' 'unsafe-inline' *.rajasthan.gov.in/ ; frame-src 'self' genai.rajasthan.gov.in:8501 *.rajasthan.gov.in/ www.google.com https://www.youtube.com/embed/; connect-src 'self' *.rajasthan.gov.in/ ;",
+    "id": "Content-Security-Policy",
+    "severity": "OK"
+  },
+  {
+    "finding": "No support for HTTP Public Key Pinning",
+    "id": "HPKP",
+    "severity": "INFO"
+  },
+  {
+    "finding": "domain IS marked for preloading",
+    "id": "HSTS_preload",
+    "severity": "OK"
+  },
+  {
+    "finding": "includes subdomains",
+    "id": "HSTS_subdomains",
+    "severity": "OK"
+  },
+  {
+    "finding": "180 days (=15552001 seconds) > 15552000 seconds",
+    "id": "HSTS_time",
+    "severity": "OK"
+  },
+  {
+    "finding": "200 OK ('/')",
+    "id": "HTTP_status_code",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no-referrer-when-downgrade",
+    "id": "Referrer-Policy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "nosniff",
+    "id": "X-Content-Type-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "SAMEORIGIN",
+    "id": "X-Frame-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "master-only",
+    "id": "X-Permitted-Cross-Domain-Policies",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1; mode=block",
+    "id": "X-XSS-Protection",
+    "severity": "INFO"
+  },
+  {
+    "finding": "No application banner found",
+    "id": "banner_application",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "banner_reverseproxy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "No Server banner line in header, interesting!",
+    "id": "banner_server",
+    "severity": "INFO"
+  }
+]

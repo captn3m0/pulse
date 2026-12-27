@@ -15,6 +15,16 @@
     "severity": "INFO"
   },
   {
+    "finding": "HTTP header reply empty",
+    "id": "HTTP_status_code",
+    "severity": "WARN"
+  },
+  {
+    "finding": "No HTTP status code",
+    "id": "HTTP_status_code",
+    "severity": "WARN"
+  },
+  {
     "finding": "ch-ua=(self 'https://*.parklogic.com'), ch-ua-arch=(self 'https://*.parklogic.com'), ch-ua-bitness=(self 'https://*.parklogic.com'), ch-ua-full-version=(self 'https://*.parklogic.com'), ch-ua-full-version-list=(self 'https://*.parklogic.com'), ch-ua-mobile=(self 'https://*.parklogic.com'), ch-ua-model=(self 'https://*.parklogic.com'), ch-ua-platform=(self 'https://*.parklogic.com'), ch-ua-platform-version=(self 'https://*.parklogic.com'), ch-ua-wow64=(self 'https://*.parklogic.com')",
     "id": "Permissions-Policy",
     "severity": "OK"
