@@ -3,7 +3,10 @@
   "dmarc": [],
   "domain": "aipmstsecondary.co.in",
   "mta_sts": [],
-  "mx": [],
+  "mx": [
+    "mailstore1.secureserver.net",
+    "smtp.secureserver.net"
+  ],
   "spf": [
     "v=spf1 include:secureserver.net -all"
   ],
