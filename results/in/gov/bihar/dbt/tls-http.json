@@ -10,12 +10,12 @@
     "severity": "LOW"
   },
   {
-    "finding": "302 Found ('/')",
+    "finding": "Unexpected 503 Service Unavailable @ '/'",
     "id": "HTTP_status_code",
-    "severity": "INFO"
+    "severity": "WARN"
   },
   {
-    "finding": "X-AspNet-Version: 4.0.30319, X-Powered-By: ASP.NET",
+    "finding": "No application banner found",
     "id": "banner_application",
     "severity": "INFO"
   },
@@ -25,13 +25,13 @@
     "severity": "INFO"
   },
   {
-    "finding": "Microsoft-IIS/10.0",
+    "finding": "Microsoft-HTTPAPI/2.0",
     "id": "banner_server",
     "severity": "INFO"
   },
   {
-    "finding": "Redirect to insecure URL: 'http://dbt.bihar.gov.in/wp/Default.aspx'",
-    "id": "insecure_redirect",
-    "severity": "HIGH"
+    "finding": "--",
+    "id": "security_headers",
+    "severity": "MEDIUM"
   }
 ]
