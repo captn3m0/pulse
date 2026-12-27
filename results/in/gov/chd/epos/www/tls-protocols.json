@@ -10,6 +10,11 @@
     "severity": "INFO"
   },
   {
+    "finding": "not offered",
+    "id": "QUIC",
+    "severity": "INFO"
+  },
+  {
     "finding": "yes",
     "id": "SSL_sessionID_support",
     "severity": "INFO"
@@ -40,12 +45,12 @@
     "severity": "OK"
   },
   {
-    "finding": "offered with final",
+    "finding": "unexpected results",
     "id": "TLS1_3",
-    "severity": "OK"
+    "severity": "WARN"
   },
   {
-    "finding": "'max fragment length/#1' 'extended main secret/#23' 'session ticket/#35' 'renegotiation info/#65281'",
+    "finding": "'max fragment length/#1' 'supported_groups/#10' 'extended main secret/#23' 'session ticket/#35' 'supported versions/#43' 'key share/#51' 'renegotiation info/#65281'",
     "id": "TLS_extensions",
     "severity": "INFO"
   },
@@ -55,14 +60,14 @@
     "severity": "INFO"
   },
   {
-    "finding": "no -- no lifetime advertised",
+    "finding": "valid for less than a day (<daily)",
     "id": "TLS_session_ticket",
     "severity": "INFO"
   },
   {
-    "finding": "check failed (no session data)",
+    "finding": "No early data",
     "id": "early_data",
-    "severity": "WARN"
+    "severity": "OK"
   },
   {
     "finding": "check failed because of connect problem",
@@ -70,7 +75,7 @@
     "severity": "WARN"
   },
   {
-    "finding": "not supported",
+    "finding": "supported",
     "id": "sessionresumption_ticket",
     "severity": "INFO"
   }

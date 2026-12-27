@@ -1,5 +1,15 @@
 [
   {
+    "finding": "SAMEORIGIN",
+    "id": "Access-Control-Allow-Origin",
+    "severity": "INFO"
+  },
+  {
+    "finding": "must-revalidate, no-cache, private",
+    "id": "Cache-Control",
+    "severity": "INFO"
+  },
+  {
     "finding": "cilcmpdiprod-alb-1709596365.ap-south-1.elb.amazonaws.com.",
     "id": "DNS_HTTPS_rrecord",
     "severity": "OK"
