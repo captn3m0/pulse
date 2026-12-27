@@ -8,6 +8,8 @@
   "mx": [
     "mail.ukapmb.org"
   ],
-  "spf": [],
+  "spf": [
+    "v=spf1 +a +mx ip4:111.118.183.64 ip4:111.118.183.65 ~all"
+  ],
   "tls_rpt": []
 }
