@@ -1,23 +1,8 @@
 [
   {
-    "finding": "no-cache, no-store, must-revalidate",
-    "id": "Cache-Control",
-    "severity": "INFO"
-  },
-  {
     "finding": "indembangola.gov.in.",
     "id": "DNS_HTTPS_rrecord",
     "severity": "OK"
-  },
-  {
-    "finding": "enforce, max-age=21600",
-    "id": "Expect-CT",
-    "severity": "INFO"
-  },
-  {
-    "finding": "no-cache",
-    "id": "Pragma",
-    "severity": "INFO"
   },
   {
     "finding": "none",
@@ -25,9 +10,9 @@
     "severity": "INFO"
   },
   {
-    "finding": "kept from the previous scan",
+    "finding": "HTTP header was repeatedly zero.",
     "id": "scanProblem",
-    "severity": "INFO"
+    "severity": "WARN"
   },
   {
     "finding": "HTTP",

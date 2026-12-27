@@ -40,17 +40,17 @@
     "severity": "INFO"
   },
   {
-    "finding": "offered",
+    "finding": "not offered",
     "id": "TLS1_2",
+    "severity": "INFO"
+  },
+  {
+    "finding": "offered with final",
+    "id": "TLS1_3",
     "severity": "OK"
   },
   {
-    "finding": "unexpected results",
-    "id": "TLS1_3",
-    "severity": "WARN"
-  },
-  {
-    "finding": "'EC point formats/#11' 'supported versions/#43' 'key share/#51' 'renegotiation info/#65281'",
+    "finding": "'supported versions/#43' 'key share/#51'",
     "id": "TLS_extensions",
     "severity": "INFO"
   },
