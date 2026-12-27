@@ -1,0 +1,317 @@
+[
+  {
+    "finding": "Postfix",
+    "id": "DH_groups",
+    "severity": "OK"
+  },
+  {
+    "finding": "not checked IP address scan, no domain to query",
+    "id": "DNS_CAArecord",
+    "severity": "INFO"
+  },
+  {
+    "finding": "offered",
+    "id": "FS",
+    "severity": "OK"
+  },
+  {
+    "finding": "prime256v1 secp384r1 secp521r1 X25519 X448",
+    "id": "FS_ECDHE_curves",
+    "severity": "OK"
+  },
+  {
+    "finding": "No KEMs offered, no PQ safe key exchange",
+    "id": "FS_KEMs",
+    "severity": "MEDIUM"
+  },
+  {
+    "finding": "RSA-PSS-RSAE+SHA512 RSA-PSS-RSAE+SHA384 RSA-PSS-RSAE+SHA256 RSA+SHA512 RSA+SHA384 RSA+SHA256 RSA+SHA224 RSA+SHA1",
+    "id": "FS_TLS12_sig_algs",
+    "severity": "LOW"
+  },
+  {
+    "finding": "RSA-PSS-RSAE+SHA512 RSA-PSS-RSAE+SHA384 RSA-PSS-RSAE+SHA256",
+    "id": "FS_TLS13_sig_algs",
+    "severity": "INFO"
+  },
+  {
+    "finding": "TLS_AES_256_GCM_SHA384 TLS_CHACHA20_POLY1305_SHA256 ECDHE-RSA-AES256-GCM-SHA384 ECDHE-RSA-AES256-SHA384 ECDHE-RSA-AES256-SHA DHE-RSA-AES256-GCM-SHA384 ECDHE-RSA-CHACHA20-POLY1305 DHE-RSA-CHACHA20-POLY1305 DHE-RSA-AES256-CCM8 DHE-RSA-AES256-CCM DHE-RSA-AES256-SHA256 DHE-RSA-AES256-SHA ECDHE-RSA-CAMELLIA256-SHA384 DHE-RSA-CAMELLIA256-SHA256 DHE-RSA-CAMELLIA256-SHA DHE-RSA-ARIA256-GCM-SHA384 ECDHE-ARIA256-GCM-SHA384 TLS_AES_128_GCM_SHA256 ECDHE-RSA-AES128-GCM-SHA256 ECDHE-RSA-AES128-SHA256 ECDHE-RSA-AES128-SHA DHE-RSA-AES128-GCM-SHA256 DHE-RSA-AES128-CCM8 DHE-RSA-AES128-CCM DHE-RSA-AES128-SHA256 DHE-RSA-AES128-SHA ECDHE-RSA-CAMELLIA128-SHA256 DHE-RSA-CAMELLIA128-SHA256 DHE-RSA-SEED-SHA DHE-RSA-CAMELLIA128-SHA DHE-RSA-ARIA128-GCM-SHA256 ECDHE-ARIA128-GCM-SHA256",
+    "id": "FS_ciphers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "OCSP_stapling",
+    "severity": "INFO"
+  },
+  {
+    "finding": "yes",
+    "id": "SSL_sessionID_support",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "SSLv2",
+    "severity": "OK"
+  },
+  {
+    "finding": "not offered",
+    "id": "SSLv3",
+    "severity": "OK"
+  },
+  {
+    "finding": "offered (deprecated)",
+    "id": "TLS1",
+    "severity": "LOW"
+  },
+  {
+    "finding": "offered (deprecated)",
+    "id": "TLS1_1",
+    "severity": "LOW"
+  },
+  {
+    "finding": "offered",
+    "id": "TLS1_2",
+    "severity": "OK"
+  },
+  {
+    "finding": "offered with final",
+    "id": "TLS1_3",
+    "severity": "OK"
+  },
+  {
+    "finding": "'max fragment length/#1' 'supported_groups/#10' 'EC point formats/#11' 'encrypt-then-mac/#22' 'extended main secret/#23' 'session ticket/#35' 'supported versions/#43' 'key share/#51' 'renegotiation info/#65281'",
+    "id": "TLS_extensions",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Extended main secret extension detected",
+    "id": "TLS_misses_extension_23",
+    "severity": "INFO"
+  },
+  {
+    "finding": "valid for less than a day (<daily)",
+    "id": "TLS_session_ticket",
+    "severity": "INFO"
+  },
+  {
+    "finding": "-----BEGIN CERTIFICATE----- MIIDFTCCAf2gAwIBAgIUIqqbFW7YQbhmUQv2j7TYfLgtFkYwDQYJKoZIhvcNAQELBQAwGjEYMBYGA1UEAwwPbXgzLnZzc2MuZ292LmluMB4XDTI1MTIzMTA5MzY1MFoXDTMwMTIzMDA5MzY1MFowGjEYMBYGA1UEAwwPbXgzLnZzc2MuZ292LmluMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA4H0E+c3wXHJ6HwRvb+pW6lPaAQ5hqSD+567AtQXYKozK3+xY3lWetfYB9BILja4XEYgqoJmHRi0Fv8ej0jkGyj471HtZsOrIDlrTMHMZfCCU5ta8Bv3nJaOD8FcLgVnNqB1ngwHU1EtcRy8j+XwXamdemCYCf0I6/kHD9id5cQ8gSRY3mqc4vaPzLrq/enh1lrcjMeEa+7wA9sZx8erI57/Y/OuD08rPzKezl38iosdnIdWYJiMVU0lh/jN9m5aLG+3oqV/v4oe+apg7IQVXjB/ezKDedEFkvqEz7WL0wHYTXzExEwM+BLHFUa8HB3WoflaKIcuXG3QSTkwh/ypDIQIDAQABo1MwUTAdBgNVHQ4EFgQUZlmWVDWtncxxPVXAQ+QLpGyt89owHwYDVR0jBBgwFoAUZlmWVDWtncxxPVXAQ+QLpGyt89owDwYDVR0TAQH/BAUwAwEB/zANBgkqhkiG9w0BAQsFAAOCAQEAHqadesNM7h6kDkWkgZiCEZN3YusgFaESWt0CD2zqIicxqSnUEDSXQnJnXH/hHznOrFXzDU7oIKB3TGQNPkD8gX+ryh1imbm0zSa4qe9cP6dhJuwZP5pNbWqHZNOV5d8FLYfPmfYBfwh6VQdz5X4ta8q9x7s+muWrYpN2FHV33OsDYclB+zzq1UhlgrKzl8xFC4YsD0rqjh1IekqCYg1WXKPCyBwEaIGEP13TzXf6xJktWC4ZBBLrTCmCDENxXZwRHadl6BBL+36dR8EbMWhs8CyAaUFfmg53YZBELGqJTxQxxej5lOJ8o0Pc0spJY7s4TPCdwuP5MFvIX1kUBLZ+SA== -----END CERTIFICATE-----",
+    "id": "cert",
+    "severity": "INFO"
+  },
+  {
+    "finding": "mx3.vssc.gov.in",
+    "id": "cert_caIssuers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "cert_certificatePolicies_EV",
+    "severity": "INFO"
+  },
+  {
+    "finding": "failed (self signed).",
+    "id": "cert_chain_of_trust",
+    "severity": "CRITICAL"
+  },
+  {
+    "finding": "mx3.vssc.gov.in",
+    "id": "cert_commonName",
+    "severity": "OK"
+  },
+  {
+    "finding": "mx3.vssc.gov.in",
+    "id": "cert_commonName_wo_SNI",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_crlDistributionPoints",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not present",
+    "id": "cert_eTLS",
+    "severity": "INFO"
+  },
+  {
+    "finding": "No server extended key usage information",
+    "id": "cert_extKeyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1825 days",
+    "id": "cert_extlifeSpan",
+    "severity": "MEDIUM"
+  },
+  {
+    "finding": "21BF7FBCDBB1726CC7EB1CE74838F6400CEF1E31",
+    "id": "cert_fingerprintSHA1",
+    "severity": "INFO"
+  },
+  {
+    "finding": "ECB61066E7820CAB5198254B5A037E4E2EF119AADB9827CD12A3F8D6396C6235",
+    "id": "cert_fingerprintSHA256",
+    "severity": "INFO"
+  },
+  {
+    "finding": "RSA 2048 bits (exponent is 65537)",
+    "id": "cert_keySize",
+    "severity": "INFO"
+  },
+  {
+    "finding": "No server key usage information",
+    "id": "cert_keyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_mustStapleExtension",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2030-12-30 09:36",
+    "id": "cert_notAfter",
+    "severity": "OK"
+  },
+  {
+    "finding": "2025-12-31 09:36",
+    "id": "cert_notBefore",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1",
+    "id": "cert_numbers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_ocspURL",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Neither CRL nor OCSP URI provided",
+    "id": "cert_revocation",
+    "severity": "HIGH"
+  },
+  {
+    "finding": "22AA9B156ED841B866510BF68FB4D87CB82D1646",
+    "id": "cert_serialNumber",
+    "severity": "INFO"
+  },
+  {
+    "finding": "20",
+    "id": "cert_serialNumberLen",
+    "severity": "INFO"
+  },
+  {
+    "finding": "SHA256 with RSA",
+    "id": "cert_signatureAlgorithm",
+    "severity": "OK"
+  },
+  {
+    "finding": "Providing no SAN is deprecated",
+    "id": "cert_subjectAltName",
+    "severity": "MEDIUM"
+  },
+  {
+    "finding": "via CN only (same w/o SNI)",
+    "id": "cert_trust",
+    "severity": "MEDIUM"
+  },
+  {
+    "finding": "none",
+    "id": "certificate_compression",
+    "severity": "INFO"
+  },
+  {
+    "finding": "N/A",
+    "id": "certificate_transparency",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1",
+    "id": "certs_countServer",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "certs_list_ordering_problem",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "cipherlist_3DES_IDEA",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "cipherlist_EXPORT",
+    "severity": "OK"
+  },
+  {
+    "finding": "not offered",
+    "id": "cipherlist_LOW",
+    "severity": "OK"
+  },
+  {
+    "finding": "not offered",
+    "id": "cipherlist_NULL",
+    "severity": "OK"
+  },
+  {
+    "finding": "offered",
+    "id": "cipherlist_OBSOLETED",
+    "severity": "LOW"
+  },
+  {
+    "finding": "offered",
+    "id": "cipherlist_STRONG_FS",
+    "severity": "OK"
+  },
+  {
+    "finding": "offered",
+    "id": "cipherlist_STRONG_NOFS",
+    "severity": "OK"
+  },
+  {
+    "finding": "offered",
+    "id": "cipherlist_aNULL",
+    "severity": "CRITICAL"
+  },
+  {
+    "finding": "none",
+    "id": "clientAuth",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not tested, as STARTTLS doesn't offer that",
+    "id": "early_data",
+    "severity": "OK"
+  },
+  {
+    "finding": "intermediate certificate(s) is/are ok",
+    "id": "intermediate_cert_badOCSP",
+    "severity": "OK"
+  },
+  {
+    "finding": "No 128 cipher limit bug",
+    "id": "pre_128cipher",
+    "severity": "INFO"
+  },
+  {
+    "finding": "smtp",
+    "id": "service",
+    "severity": "INFO"
+  },
+  {
+    "finding": "supported",
+    "id": "sessionresumption_ID",
+    "severity": "INFO"
+  },
+  {
+    "finding": "supported",
+    "id": "sessionresumption_ticket",
+    "severity": "INFO"
+  }
+]

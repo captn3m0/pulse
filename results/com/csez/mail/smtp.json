@@ -1,0 +1,312 @@
+[
+  {
+    "finding": "not checked IP address scan, no domain to query",
+    "id": "DNS_CAArecord",
+    "severity": "INFO"
+  },
+  {
+    "finding": "No ciphers supporting Forward Secrecy offered",
+    "id": "FS",
+    "severity": "MEDIUM"
+  },
+  {
+    "finding": "",
+    "id": "FS_ECDHE_curves",
+    "severity": "MEDIUM"
+  },
+  {
+    "finding": "No KEMs offered, no PQ safe key exchange",
+    "id": "FS_KEMs",
+    "severity": "MEDIUM"
+  },
+  {
+    "finding": "not offered",
+    "id": "OCSP_stapling",
+    "severity": "INFO"
+  },
+  {
+    "finding": "yes",
+    "id": "SSL_sessionID_support",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "SSLv2",
+    "severity": "OK"
+  },
+  {
+    "finding": "not offered",
+    "id": "SSLv3",
+    "severity": "OK"
+  },
+  {
+    "finding": "received 4xx/5xx after STARTTLS handshake, rerun with DEBUG>=2 or --ssl-native",
+    "id": "SSLv3",
+    "severity": "WARN"
+  },
+  {
+    "finding": "likely not offered",
+    "id": "TLS1",
+    "severity": "INFO"
+  },
+  {
+    "finding": "received 4xx/5xx after STARTTLS handshake, rerun with DEBUG>=2 or --ssl-native",
+    "id": "TLS1",
+    "severity": "WARN"
+  },
+  {
+    "finding": "likely not offered",
+    "id": "TLS1_1",
+    "severity": "INFO"
+  },
+  {
+    "finding": "received 4xx/5xx after STARTTLS handshake, rerun with DEBUG>=2 or --ssl-native",
+    "id": "TLS1_1",
+    "severity": "WARN"
+  },
+  {
+    "finding": "offered",
+    "id": "TLS1_2",
+    "severity": "OK"
+  },
+  {
+    "finding": "not offered + downgraded to weaker protocol",
+    "id": "TLS1_3",
+    "severity": "INFO"
+  },
+  {
+    "finding": "'extended main secret/#23' 'renegotiation info/#65281'",
+    "id": "TLS_extensions",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Extended main secret extension detected",
+    "id": "TLS_misses_extension_23",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no -- no lifetime advertised",
+    "id": "TLS_session_ticket",
+    "severity": "INFO"
+  },
+  {
+    "finding": "-----BEGIN CERTIFICATE----- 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 -----END CERTIFICATE-----",
+    "id": "cert",
+    "severity": "INFO"
+  },
+  {
+    "finding": "csez.gov.in (Cochin Special Economic Zone from IN)",
+    "id": "cert_caIssuers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "cert_certificatePolicies_EV",
+    "severity": "INFO"
+  },
+  {
+    "finding": "failed (self signed).",
+    "id": "cert_chain_of_trust",
+    "severity": "CRITICAL"
+  },
+  {
+    "finding": "csez.gov.in",
+    "id": "cert_commonName",
+    "severity": "OK"
+  },
+  {
+    "finding": "csez.gov.in",
+    "id": "cert_commonName_wo_SNI",
+    "severity": "INFO"
+  },
+  {
+    "finding": "N/A",
+    "id": "cert_compression",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_crlDistributionPoints",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not present",
+    "id": "cert_eTLS",
+    "severity": "INFO"
+  },
+  {
+    "finding": "TLS Web Server Authentication",
+    "id": "cert_extKeyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "certificate has no extended life time according to browser forum",
+    "id": "cert_extlifeSpan",
+    "severity": "OK"
+  },
+  {
+    "finding": "0CC672175B9E8D78CB29CF69FA9D836C6019B109",
+    "id": "cert_fingerprintSHA1",
+    "severity": "INFO"
+  },
+  {
+    "finding": "FF64EF19EFBB07F0A99A80B7847D3DBE30486AE80AB4BA877266651297EA39AC",
+    "id": "cert_fingerprintSHA256",
+    "severity": "INFO"
+  },
+  {
+    "finding": "RSA 4096 bits (exponent is 65537)",
+    "id": "cert_keySize",
+    "severity": "OK"
+  },
+  {
+    "finding": "No server key usage information",
+    "id": "cert_keyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_mustStapleExtension",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2021-04-18 02:07",
+    "id": "cert_notAfter",
+    "severity": "CRITICAL"
+  },
+  {
+    "finding": "2020-04-18 02:07",
+    "id": "cert_notBefore",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1",
+    "id": "cert_numbers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_ocspURL",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Neither CRL nor OCSP URI provided",
+    "id": "cert_revocation",
+    "severity": "HIGH"
+  },
+  {
+    "finding": "5E9A60FC",
+    "id": "cert_serialNumber",
+    "severity": "INFO"
+  },
+  {
+    "finding": "4",
+    "id": "cert_serialNumberLen",
+    "severity": "INFO"
+  },
+  {
+    "finding": "SHA256 with RSA",
+    "id": "cert_signatureAlgorithm",
+    "severity": "OK"
+  },
+  {
+    "finding": "Providing no SAN is deprecated",
+    "id": "cert_subjectAltName",
+    "severity": "MEDIUM"
+  },
+  {
+    "finding": "certificate does not match supplied URI (same w/o SNI)",
+    "id": "cert_trust",
+    "severity": "HIGH"
+  },
+  {
+    "finding": "N/A",
+    "id": "certificate_transparency",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1",
+    "id": "certs_countServer",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "certs_list_ordering_problem",
+    "severity": "INFO"
+  },
+  {
+    "finding": "offered",
+    "id": "cipherlist_3DES_IDEA",
+    "severity": "MEDIUM"
+  },
+  {
+    "finding": "not offered",
+    "id": "cipherlist_EXPORT",
+    "severity": "OK"
+  },
+  {
+    "finding": "not offered",
+    "id": "cipherlist_LOW",
+    "severity": "OK"
+  },
+  {
+    "finding": "not offered",
+    "id": "cipherlist_NULL",
+    "severity": "OK"
+  },
+  {
+    "finding": "offered",
+    "id": "cipherlist_OBSOLETED",
+    "severity": "LOW"
+  },
+  {
+    "finding": "not offered",
+    "id": "cipherlist_STRONG_FS",
+    "severity": "MEDIUM"
+  },
+  {
+    "finding": "offered",
+    "id": "cipherlist_STRONG_NOFS",
+    "severity": "OK"
+  },
+  {
+    "finding": "not offered",
+    "id": "cipherlist_aNULL",
+    "severity": "OK"
+  },
+  {
+    "finding": "none",
+    "id": "clientAuth",
+    "severity": "INFO"
+  },
+  {
+    "finding": "No TLS 1.3 offered",
+    "id": "early_data",
+    "severity": "INFO"
+  },
+  {
+    "finding": "intermediate certificate(s) is/are ok",
+    "id": "intermediate_cert_badOCSP",
+    "severity": "OK"
+  },
+  {
+    "finding": "No 128 cipher limit bug",
+    "id": "pre_128cipher",
+    "severity": "INFO"
+  },
+  {
+    "finding": "smtp",
+    "id": "service",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not supported",
+    "id": "sessionresumption_ID",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not supported",
+    "id": "sessionresumption_ticket",
+    "severity": "INFO"
+  }
+]

@@ -1,0 +1,342 @@
+[
+  {
+    "finding": "not checked IP address scan, no domain to query",
+    "id": "DNS_CAArecord",
+    "severity": "INFO"
+  },
+  {
+    "finding": "offered",
+    "id": "FS",
+    "severity": "OK"
+  },
+  {
+    "finding": "prime256v1 secp384r1 secp521r1 X25519 X448",
+    "id": "FS_ECDHE_curves",
+    "severity": "OK"
+  },
+  {
+    "finding": "No KEMs offered, no PQ safe key exchange",
+    "id": "FS_KEMs",
+    "severity": "MEDIUM"
+  },
+  {
+    "finding": "RSA-PSS-RSAE+SHA512 RSA-PSS-RSAE+SHA384 RSA-PSS-RSAE+SHA256 RSA+SHA512 RSA+SHA384 RSA+SHA256 RSA+SHA224 RSA+SHA1",
+    "id": "FS_TLS12_sig_algs",
+    "severity": "LOW"
+  },
+  {
+    "finding": "RSA-PSS-RSAE+SHA512 RSA-PSS-RSAE+SHA384 RSA-PSS-RSAE+SHA256",
+    "id": "FS_TLS13_sig_algs",
+    "severity": "INFO"
+  },
+  {
+    "finding": "TLS_AES_256_GCM_SHA384 TLS_CHACHA20_POLY1305_SHA256 ECDHE-RSA-AES256-GCM-SHA384 ECDHE-RSA-AES256-SHA384 ECDHE-RSA-AES256-SHA ECDHE-RSA-CHACHA20-POLY1305 TLS_AES_128_GCM_SHA256 ECDHE-RSA-AES128-GCM-SHA256 ECDHE-RSA-AES128-SHA256 ECDHE-RSA-AES128-SHA",
+    "id": "FS_ciphers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "OCSP_stapling",
+    "severity": "INFO"
+  },
+  {
+    "finding": "yes",
+    "id": "SSL_sessionID_support",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "SSLv2",
+    "severity": "OK"
+  },
+  {
+    "finding": "not offered",
+    "id": "SSLv3",
+    "severity": "OK"
+  },
+  {
+    "finding": "offered (deprecated)",
+    "id": "TLS1",
+    "severity": "LOW"
+  },
+  {
+    "finding": "offered (deprecated)",
+    "id": "TLS1_1",
+    "severity": "LOW"
+  },
+  {
+    "finding": "offered",
+    "id": "TLS1_2",
+    "severity": "OK"
+  },
+  {
+    "finding": "offered with final",
+    "id": "TLS1_3",
+    "severity": "OK"
+  },
+  {
+    "finding": "'max fragment length/#1' 'supported_groups/#10' 'EC point formats/#11' 'encrypt-then-mac/#22' 'extended main secret/#23' 'session ticket/#35' 'supported versions/#43' 'key share/#51' 'renegotiation info/#65281'",
+    "id": "TLS_extensions",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Extended main secret extension detected",
+    "id": "TLS_misses_extension_23",
+    "severity": "INFO"
+  },
+  {
+    "finding": "valid for less than a day (<daily)",
+    "id": "TLS_session_ticket",
+    "severity": "INFO"
+  },
+  {
+    "finding": "-----BEGIN CERTIFICATE----- MIIDdTCCAl0CEGswnwMABsMA8G1f5LPFSFowDQYJKoZIhvcNAQELBQAwgYUxCzAJBgNVBAYTAk5BMQswCQYDVQQIDAJOQTELMAkGA1UEBwwCTkExCzAJBgNVBAoMAk5BMQswCQYDVQQLDAJOQTEjMCEGA1UEAwwaRGVmYXVsdF9DQV91QXZCYjFHdDBQRGZ1T2sxHTAbBgkqhkiG9w0BCQEWDm5hQGV4YW1wbGUuY29tMB4XDTI1MDkxOTA5MDY0N1oXDTM1MDkxNzA5MDY0N1owTTEdMBsGA1UECxMUUHJveG1veCBNYWlsIEdhdGV3YXkxFDASBgNVBAoTC2xlb3MuZ292LmluMRYwFAYDVQQDFA0qLmxlb3MuZ292LmluMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA9cFwc6zEU3pMqi0lA4W1L7b7q8lIFntZstueo5d9vTvXFOWi7nYb4ofm0zedpRznX/EdkHIZAIAQZv6bb1iBKJfBDfn4bX0ajOe1xawlNtc07V0G0ZFvBcAQeCaY8CVjDDWI1Y3/gclI3+gLIadqPG7YNYufSR7xTyiz+AHL3EFL0yWWCRuzNYCuYccwxCpa4z8sA4K18oC1GLGWNTv/usPKGPLBhccZ9Bmbr/PQ+IPPSs6YIg/PvqDojWsruOp42gS4RbkbbfGPNBlMbocoTZC8IVkEwd+7+AIQTr1p4J2ut9lUGDHYK8HddKaXgzdWhHJ/BcNXGmfKRdFTUjXxnwIDAQABox0wGzAJBgNVHRMEAjAAMA4GA1UdDwEB/wQEAwIF4DANBgkqhkiG9w0BAQsFAAOCAQEAKdgPJNJkRYVXmd2+iPn5ihEl6H6ufHMocQUvsTPpdksRKPG2o/erQaCy0Uw6xo6dGEe8gMvlJsAUTWdDZNl07Q8Q4EUj+W7oi/xJoqem+9GIQ50CKeqbhSyonYBidLy+r5FUfZJjVAXAYwg+0GjltJf0Cek+ptW8tfBAkQKXY7LHV8Z8ZKPU/pbJlSnhBhewwC4R3V/jqdW5vM7+FC0be8Tdu7j+JIM5XGvsuepF1qd3sARRnK35zj6WnXA9kym58mIpfwCHmO9OFAdJg7c9/iknT0AZAoVpQTmNJKOXYZaq6FDWce9t24CPJSpxfgntvxkVleWFsa7rg6GCiUqvbA== -----END CERTIFICATE-----",
+    "id": "cert",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Default_CA_uAvBb1Gt0PDfuOk (NA from NA)",
+    "id": "cert_caIssuers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "cert_certificatePolicies_EV",
+    "severity": "INFO"
+  },
+  {
+    "finding": "failed (self signed CA in chain).",
+    "id": "cert_chain_of_trust",
+    "severity": "CRITICAL"
+  },
+  {
+    "finding": "*.leos.gov.in",
+    "id": "cert_commonName",
+    "severity": "OK"
+  },
+  {
+    "finding": "*.leos.gov.in",
+    "id": "cert_commonName_wo_SNI",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_crlDistributionPoints",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not present",
+    "id": "cert_eTLS",
+    "severity": "INFO"
+  },
+  {
+    "finding": "No server extended key usage information",
+    "id": "cert_extKeyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "3650 days",
+    "id": "cert_extlifeSpan",
+    "severity": "HIGH"
+  },
+  {
+    "finding": "634EDC6C54F0930D29304AF2E0A80F209382E7A6",
+    "id": "cert_fingerprintSHA1",
+    "severity": "INFO"
+  },
+  {
+    "finding": "FF6FAAF204461B02D80C4D839B06CE6CDE918D5C0728F19ED4D1FE049860CFA7",
+    "id": "cert_fingerprintSHA256",
+    "severity": "INFO"
+  },
+  {
+    "finding": "RSA 2048 bits (exponent is 65537)",
+    "id": "cert_keySize",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Digital Signature, Non Repudiation, Key Encipherment",
+    "id": "cert_keyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_mustStapleExtension",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2035-09-17 09:06",
+    "id": "cert_notAfter",
+    "severity": "OK"
+  },
+  {
+    "finding": "2025-09-19 09:06",
+    "id": "cert_notBefore",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1",
+    "id": "cert_numbers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_ocspURL",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Neither CRL nor OCSP URI provided",
+    "id": "cert_revocation",
+    "severity": "HIGH"
+  },
+  {
+    "finding": "6B309F030006C300F06D5FE4B3C5485A",
+    "id": "cert_serialNumber",
+    "severity": "INFO"
+  },
+  {
+    "finding": "16",
+    "id": "cert_serialNumberLen",
+    "severity": "INFO"
+  },
+  {
+    "finding": "SHA256 with RSA",
+    "id": "cert_signatureAlgorithm",
+    "severity": "OK"
+  },
+  {
+    "finding": "Providing no SAN is deprecated",
+    "id": "cert_subjectAltName",
+    "severity": "MEDIUM"
+  },
+  {
+    "finding": "via CN (wildcard) only (same w/o SNI)",
+    "id": "cert_trust",
+    "severity": "MEDIUM"
+  },
+  {
+    "finding": "trust is via wildcard",
+    "id": "cert_trust_wildcard",
+    "severity": "LOW"
+  },
+  {
+    "finding": "none",
+    "id": "certificate_compression",
+    "severity": "INFO"
+  },
+  {
+    "finding": "N/A",
+    "id": "certificate_transparency",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2",
+    "id": "certs_countServer",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "certs_list_ordering_problem",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "cipherlist_3DES_IDEA",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "cipherlist_EXPORT",
+    "severity": "OK"
+  },
+  {
+    "finding": "not offered",
+    "id": "cipherlist_LOW",
+    "severity": "OK"
+  },
+  {
+    "finding": "not offered",
+    "id": "cipherlist_NULL",
+    "severity": "OK"
+  },
+  {
+    "finding": "offered",
+    "id": "cipherlist_OBSOLETED",
+    "severity": "LOW"
+  },
+  {
+    "finding": "offered",
+    "id": "cipherlist_STRONG_FS",
+    "severity": "OK"
+  },
+  {
+    "finding": "offered",
+    "id": "cipherlist_STRONG_NOFS",
+    "severity": "OK"
+  },
+  {
+    "finding": "not offered",
+    "id": "cipherlist_aNULL",
+    "severity": "OK"
+  },
+  {
+    "finding": "none",
+    "id": "clientAuth",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not tested, as STARTTLS doesn't offer that",
+    "id": "early_data",
+    "severity": "OK"
+  },
+  {
+    "finding": "-----BEGIN CERTIFICATE----- MIIEkzCCA3ugAwIBAgIUc391STQFs8ZADdoEU25m9RYNyJAwDQYJKoZIhvcNAQELBQAwgYUxCzAJBgNVBAYTAk5BMQswCQYDVQQIDAJOQTELMAkGA1UEBwwCTkExCzAJBgNVBAoMAk5BMQswCQYDVQQLDAJOQTEjMCEGA1UEAwwaRGVmYXVsdF9DQV91QXZCYjFHdDBQRGZ1T2sxHTAbBgkqhkiG9w0BCQEWDm5hQGV4YW1wbGUuY29tMB4XDTI0MDMxMTAxNDkxMloXDTM2MTIzMTAxNDkxMlowgYUxCzAJBgNVBAYTAk5BMQswCQYDVQQIDAJOQTELMAkGA1UEBwwCTkExCzAJBgNVBAoMAk5BMQswCQYDVQQLDAJOQTEjMCEGA1UEAwwaRGVmYXVsdF9DQV91QXZCYjFHdDBQRGZ1T2sxHTAbBgkqhkiG9w0BCQEWDm5hQGV4YW1wbGUuY29tMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAwXhgjsCsEpMt4pqZev75YpV3imwtcEV/ZV4S618Mkx2E5X1wjGJddz44/frsaHNp2xzi2FzOAmP0Rf8inDHGKkfPDyOGpKJsjzXITTLkgBpZGS89Lx4mvQ0Xg9u24Tj/XbrBMFp/o1t2Fl+oWtcBD2xH1xE5ekh+W/yP+4BNX8FOpISWf6aLBj/kkyvHhBq0WPUCKyVgl9bdCMOcvanvk3IaQu+bWfpg9hFxxkc8xm/gvBRzG3Mb+DOjxLBrTTNdmxb6i6tXoJS1niALQKr2IYUIvvaoZlhDGgfduPjkowOYbofqCldYgNn4Ws8LMi+m+UjfAvBoXzuF8+5REjIhRQIDAQABo4H4MIH1MB0GA1UdDgQWBBRHuF2JeTGtI+ogKz2XPvaUaN5lJzCBxQYDVR0jBIG9MIG6gBRHuF2JeTGtI+ogKz2XPvaUaN5lJ6GBi6SBiDCBhTELMAkGA1UEBhMCTkExCzAJBgNVBAgMAk5BMQswCQYDVQQHDAJOQTELMAkGA1UECgwCTkExCzAJBgNVBAsMAk5BMSMwIQYDVQQDDBpEZWZhdWx0X0NBX3VBdkJiMUd0MFBEZnVPazEdMBsGCSqGSIb3DQEJARYObmFAZXhhbXBsZS5jb22CFHN/dUk0BbPGQA3aBFNuZvUWDciQMAwGA1UdEwQFMAMBAf8wDQYJKoZIhvcNAQELBQADggEBAD9bsCy3rCw2iZQysUKN7nZ9rq9uVZJSgz+y9iqn8OEMJHbrfgRaeezeAPamIs6mpGt0hMZZQ5sX5Jw/ts+Pfb2bWJ5sFOyU9/a36Mfyp8/4Ocx18mp/vaMYCpv/BfkR7Q63YBM5ifKAHdDnsJSst9LvHBT0D6bGtjHlptPl55Ob6a5evPHYAFKLr9rySugc+GJJ7U6APhr7Mvbw8L0c9k3dpgN3FBwDE0kwjhZeIUPqQCsEcPjvALWTB1cQ/T7zkszmDqCYQylcSAzTUhVs+0so7LbK8PPRUZgei4OXsQw4VxFC8+MsNtIvmufCSzomgDFtunpcjhUqGFEIeo648LE= -----END CERTIFICATE-----",
+    "id": "intermediate_cert <#1>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "intermediate certificate(s) is/are ok",
+    "id": "intermediate_cert_badOCSP",
+    "severity": "OK"
+  },
+  {
+    "finding": "FIXME: cn error <-- Default_CA_uAvBb1Gt0PDfuOk",
+    "id": "intermediate_cert_chain <#1>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1F3ABB13D3B72B0B996D48465BAB2D4846B0842988F4C26F501E34F9BB059120",
+    "id": "intermediate_cert_fingerprintSHA256 <#1>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2036-12-31 01:49",
+    "id": "intermediate_cert_notAfter <#1>",
+    "severity": "OK"
+  },
+  {
+    "finding": "2024-03-11 01:49",
+    "id": "intermediate_cert_notBefore <#1>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "No 128 cipher limit bug",
+    "id": "pre_128cipher",
+    "severity": "INFO"
+  },
+  {
+    "finding": "smtp",
+    "id": "service",
+    "severity": "INFO"
+  },
+  {
+    "finding": "supported",
+    "id": "sessionresumption_ID",
+    "severity": "INFO"
+  },
+  {
+    "finding": "supported",
+    "id": "sessionresumption_ticket",
+    "severity": "INFO"
+  }
+]

@@ -1,0 +1,962 @@
+[
+  {
+    "finding": "Unknown DH group (1024 bits)",
+    "id": "DH_groups",
+    "severity": "MEDIUM"
+  },
+  {
+    "finding": "not checked IP address scan, no domain to query",
+    "id": "DNS_CAArecord",
+    "severity": "INFO"
+  },
+  {
+    "finding": "offered",
+    "id": "FS",
+    "severity": "OK"
+  },
+  {
+    "finding": "prime256v1",
+    "id": "FS_ECDHE_curves",
+    "severity": "OK"
+  },
+  {
+    "finding": "No KEMs offered, no PQ safe key exchange",
+    "id": "FS_KEMs",
+    "severity": "MEDIUM"
+  },
+  {
+    "finding": "RSA-PSS-RSAE+SHA256 RSA-PSS-RSAE+SHA384 RSA-PSS-RSAE+SHA512 RSA+SHA256 RSA+SHA384 RSA+SHA512 RSA+SHA224 RSA+SHA1",
+    "id": "FS_TLS12_sig_algs",
+    "severity": "LOW"
+  },
+  {
+    "finding": "RSA-PSS-RSAE+SHA256 RSA-PSS-RSAE+SHA384 RSA-PSS-RSAE+SHA512",
+    "id": "FS_TLS13_sig_algs",
+    "severity": "INFO"
+  },
+  {
+    "finding": "TLS_AES_256_GCM_SHA384 TLS_CHACHA20_POLY1305_SHA256 ECDHE-RSA-AES256-GCM-SHA384 ECDHE-RSA-AES256-SHA384 ECDHE-RSA-AES256-SHA DHE-RSA-AES256-SHA256 DHE-RSA-AES256-SHA TLS_AES_128_GCM_SHA256 TLS_AES_128_CCM_SHA256 TLS_AES_128_CCM_8_SHA256 ECDHE-RSA-AES128-GCM-SHA256 ECDHE-RSA-AES128-SHA256 ECDHE-RSA-AES128-SHA DHE-RSA-AES128-GCM-SHA256 DHE-RSA-AES128-SHA256 DHE-RSA-AES128-SHA",
+    "id": "FS_ciphers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "OCSP_stapling",
+    "severity": "INFO"
+  },
+  {
+    "finding": "yes",
+    "id": "SSL_sessionID_support",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "SSLv2",
+    "severity": "OK"
+  },
+  {
+    "finding": "not offered",
+    "id": "SSLv3",
+    "severity": "OK"
+  },
+  {
+    "finding": "not offered",
+    "id": "TLS1",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "TLS1_1",
+    "severity": "INFO"
+  },
+  {
+    "finding": "offered",
+    "id": "TLS1_2",
+    "severity": "OK"
+  },
+  {
+    "finding": "offered with final",
+    "id": "TLS1_3",
+    "severity": "OK"
+  },
+  {
+    "finding": "'max fragment length/#1' 'EC point formats/#11' 'encrypt-then-mac/#22' 'extended main secret/#23' 'session ticket/#35' 'supported versions/#43' 'key share/#51' 'renegotiation info/#65281'",
+    "id": "TLS_extensions",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Extended main secret extension detected",
+    "id": "TLS_misses_extension_23",
+    "severity": "INFO"
+  },
+  {
+    "finding": "valid for less than a day (<daily)",
+    "id": "TLS_session_ticket",
+    "severity": "INFO"
+  },
+  {
+    "finding": "-----BEGIN CERTIFICATE----- MIIDwjCCAqqgAwIBAgIDAkHBMA0GCSqGSIb3DQEBCwUAMIGgMQswCQYDVQQGEwJVUzETMBEGA1UECBMKQ2FsaWZvcm5pYTESMBAGA1UEBxMJU3Vubnl2YWxlMREwDwYDVQQKEwhGb3J0aW5ldDEeMBwGA1UECxMVQ2VydGlmaWNhdGUgQXV0aG9yaXR5MRAwDgYDVQQDEwdzdXBwb3J0MSMwIQYJKoZIhvcNAQkBFhRzdXBwb3J0QGZvcnRpbmV0LmNvbTAeFw0xNTA3MDMxNzI0MThaFw0zODAxMTkwMzE0MDdaMIGWMQswCQYDVQQGEwJVUzETMBEGA1UECAwKQ2FsaWZvcm5pYTESMBAGA1UEBwwJU3Vubnl2YWxlMREwDwYDVQQKDAhGb3J0aW5ldDESMBAGA1UECwwJRm9ydGlNYWlsMRIwEAYDVQQDDAlGb3J0aU1haWwxIzAhBgkqhkiG9w0BCQEWFHN1cHBvcnRAZm9ydGluZXQuY29tMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAoA76QIllOChr82/mfQEZDKglVZThPGfcqrGJc/GKhUXX9lr8X3QoQrg7+qWZKL3nItUpYeJqfIqwRXmE7u7wQNqayQHE7QtDZnZyMdS0+oU6R0N8PpJft19QyCVgJ4HZYo/QLlz+hRDYHrqyFYa2Ov7Hb1QaXlIbeSm/TnntPvx1rdYqUY9WAXpBSXNL0Te8AaOugavbeOE/nTFq6tnzhruu5OKR6E2kcWqBuT86DgOe+KSHUtfLNur2ZJo8npyhLnNgoIq/1MtCAyd1PV+IbxczTVlg/2T0KNOyhd1MNwOYosIXRLuSYjexXZ83IyYHUmauJqINIkrBHrIyONoUtQIDAQABow0wCzAJBgNVHRMEAjAAMA0GCSqGSIb3DQEBCwUAA4IBAQCwgizH+OrKp1TezPGgJKUuSiloOoQL8AHosMWiBjMDyuH3ohLni4kwAuIEU60CCPX/RK93nhSAsYq5gCYzeSboNCFzujxMrfjVoEsHwj7BIxiGlJJRObTMk2KvGvV3UOmirU+Ey74DcQ5h+pClx9/KE4ELjW4fxlZzZ3GhIXzPx7ABVVGrj2I1V6Lr0ehL0JouUKMBh6n+m1YrWNd1BQBYRxLujmfImAbFTpdySQ6mt0/nnsEGq6vSlPxYRIZSYnhidLvte+70BHtZt7YgIdysbfvIehc6AVq7M1iBXSPewVmDYOTNYVvKLGtYKtUwduUtWxzjb8/+q6c1RMlToysP -----END CERTIFICATE-----",
+    "id": "cert",
+    "severity": "INFO"
+  },
+  {
+    "finding": "support (Fortinet from US)",
+    "id": "cert_caIssuers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "cert_certificatePolicies_EV",
+    "severity": "INFO"
+  },
+  {
+    "finding": "failed (self signed CA in chain).",
+    "id": "cert_chain_of_trust",
+    "severity": "CRITICAL"
+  },
+  {
+    "finding": "FortiMail",
+    "id": "cert_commonName",
+    "severity": "OK"
+  },
+  {
+    "finding": "FortiMail",
+    "id": "cert_commonName_wo_SNI",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_crlDistributionPoints",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not present",
+    "id": "cert_eTLS",
+    "severity": "INFO"
+  },
+  {
+    "finding": "No server extended key usage information",
+    "id": "cert_extKeyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "8235 days",
+    "id": "cert_extlifeSpan",
+    "severity": "HIGH"
+  },
+  {
+    "finding": "6BCDEAC102BE0C397EE3426D8F59673915A30B15",
+    "id": "cert_fingerprintSHA1",
+    "severity": "INFO"
+  },
+  {
+    "finding": "EFB0FC44E1C66686741F72D89BBA6DB0A2392342468F852FE0EAEE8DE5D20CB5",
+    "id": "cert_fingerprintSHA256",
+    "severity": "INFO"
+  },
+  {
+    "finding": "RSA 2048 bits (exponent is 65537)",
+    "id": "cert_keySize",
+    "severity": "INFO"
+  },
+  {
+    "finding": "No server key usage information",
+    "id": "cert_keyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_mustStapleExtension",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2038-01-19 03:14",
+    "id": "cert_notAfter",
+    "severity": "OK"
+  },
+  {
+    "finding": "2015-07-03 17:24",
+    "id": "cert_notBefore",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1",
+    "id": "cert_numbers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_ocspURL",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Neither CRL nor OCSP URI provided",
+    "id": "cert_revocation",
+    "severity": "HIGH"
+  },
+  {
+    "finding": "0241C1",
+    "id": "cert_serialNumber",
+    "severity": "INFO"
+  },
+  {
+    "finding": "3",
+    "id": "cert_serialNumberLen",
+    "severity": "INFO"
+  },
+  {
+    "finding": "SHA256 with RSA",
+    "id": "cert_signatureAlgorithm",
+    "severity": "OK"
+  },
+  {
+    "finding": "Providing no SAN is deprecated",
+    "id": "cert_subjectAltName",
+    "severity": "MEDIUM"
+  },
+  {
+    "finding": "certificate does not match supplied URI (same w/o SNI)",
+    "id": "cert_trust",
+    "severity": "HIGH"
+  },
+  {
+    "finding": "none",
+    "id": "certificate_compression",
+    "severity": "INFO"
+  },
+  {
+    "finding": "N/A",
+    "id": "certificate_transparency",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2",
+    "id": "certs_countServer",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "certs_list_ordering_problem",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "cipherlist_3DES_IDEA",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "cipherlist_EXPORT",
+    "severity": "OK"
+  },
+  {
+    "finding": "not offered",
+    "id": "cipherlist_LOW",
+    "severity": "OK"
+  },
+  {
+    "finding": "not offered",
+    "id": "cipherlist_NULL",
+    "severity": "OK"
+  },
+  {
+    "finding": "offered",
+    "id": "cipherlist_OBSOLETED",
+    "severity": "LOW"
+  },
+  {
+    "finding": "offered",
+    "id": "cipherlist_STRONG_FS",
+    "severity": "OK"
+  },
+  {
+    "finding": "not offered",
+    "id": "cipherlist_STRONG_NOFS",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "cipherlist_aNULL",
+    "severity": "OK"
+  },
+  {
+    "finding": "optional",
+    "id": "clientAuth",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=SecureSign Root CA15,O=Cybertrust Japan Co., Ltd.,C=JP",
+    "id": "clientAuth_CA_list #1",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=Certum Trusted Network CA,OU=Certum Certification Authority,O=Unizeto Technologies S.A.,C=PL",
+    "id": "clientAuth_CA_list #10",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=e-Szigno Root CA 2017,2.5.4.97=#0C0E56415448552D3233353834343937,O=Microsec Ltd.,L=Budapest,C=HU",
+    "id": "clientAuth_CA_list #100",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=GlobalSign,O=GlobalSign,OU=GlobalSign Root CA - R3",
+    "id": "clientAuth_CA_list #101",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=D-TRUST EV Root CA 2 2023,O=D-Trust GmbH,C=DE",
+    "id": "clientAuth_CA_list #102",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=Go Daddy Root Certificate Authority - G2,O=GoDaddy.com, Inc.,L=Scottsdale,ST=Arizona,C=US",
+    "id": "clientAuth_CA_list #103",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=T-TeleSec GlobalRoot Class 2,OU=T-Systems Trust Center,O=T-Systems Enterprise Services GmbH,C=DE",
+    "id": "clientAuth_CA_list #104",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=vTrus Root CA,O=iTrusChina Co.,Ltd.,C=CN",
+    "id": "clientAuth_CA_list #105",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=TrustAsia TLS RSA Root CA,O=TrustAsia Technologies, Inc.,C=CN",
+    "id": "clientAuth_CA_list #106",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=Telekom Security TLS RSA Root 2023,O=Deutsche Telekom Security GmbH,C=DE",
+    "id": "clientAuth_CA_list #107",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=SSL.com EV Root Certification Authority ECC,O=SSL Corporation,L=Houston,ST=Texas,C=US",
+    "id": "clientAuth_CA_list #108",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=SecureSign Root CA12,O=Cybertrust Japan Co., Ltd.,C=JP",
+    "id": "clientAuth_CA_list #109",
+    "severity": "INFO"
+  },
+  {
+    "finding": "C=DE,O=Atos,CN=Atos TrustedRoot Root CA ECC TLS 2021",
+    "id": "clientAuth_CA_list #11",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=IdenTrust Commercial Root CA 1,O=IdenTrust,C=US",
+    "id": "clientAuth_CA_list #110",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=OISTE Server Root ECC G1,O=OISTE Foundation,C=CH",
+    "id": "clientAuth_CA_list #111",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=Hellenic Academic and Research Institutions ECC RootCA 2015,O=Hellenic Academic and Research Institutions Cert. Authority,L=Athens,C=GR",
+    "id": "clientAuth_CA_list #112",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=NAVER Global Root Certification Authority,O=NAVER BUSINESS PLATFORM Corp.,C=KR",
+    "id": "clientAuth_CA_list #113",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=DigiCert Global Root G2,OU=www.digicert.com,O=DigiCert Inc,C=US",
+    "id": "clientAuth_CA_list #114",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=DigiCert Assured ID Root G3,OU=www.digicert.com,O=DigiCert Inc,C=US",
+    "id": "clientAuth_CA_list #115",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=TrustAsia Global Root CA G3,O=TrustAsia Technologies, Inc.,C=CN",
+    "id": "clientAuth_CA_list #116",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=Hongkong Post Root CA 3,O=Hongkong Post,L=Hong Kong,ST=Hong Kong,C=HK",
+    "id": "clientAuth_CA_list #117",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=OISTE Server Root RSA G1,O=OISTE Foundation,C=CH",
+    "id": "clientAuth_CA_list #118",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=DigiCert TLS RSA4096 Root G5,O=DigiCert, Inc.,C=US",
+    "id": "clientAuth_CA_list #119",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=BJCA Global Root CA2,O=BEIJING CERTIFICATE AUTHORITY,C=CN",
+    "id": "clientAuth_CA_list #12",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=COMODO ECC Certification Authority,O=COMODO CA Limited,L=Salford,ST=Greater Manchester,C=GB",
+    "id": "clientAuth_CA_list #120",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=Amazon Root CA 3,O=Amazon,C=US",
+    "id": "clientAuth_CA_list #121",
+    "severity": "INFO"
+  },
+  {
+    "finding": "emailAddress=support@fortinet.com,CN=fortinet-subca2001,OU=Certificate Authority,O=Fortinet,L=Sunnyvale,ST=California,C=US",
+    "id": "clientAuth_CA_list #122",
+    "severity": "INFO"
+  },
+  {
+    "finding": "emailAddress=support@fortinet.com,CN=fortinet-ca2,OU=Certificate Authority,O=Fortinet,L=Sunnyvale,ST=California,C=US",
+    "id": "clientAuth_CA_list #123",
+    "severity": "INFO"
+  },
+  {
+    "finding": "emailAddress=support@fortinet.com,CN=support,OU=Certificate Authority,O=Fortinet,L=Sunnyvale,ST=California,C=US",
+    "id": "clientAuth_CA_list #124",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=Certainly Root R1,O=Certainly,C=US",
+    "id": "clientAuth_CA_list #13",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=COMODO RSA Certification Authority,O=COMODO CA Limited,L=Salford,ST=Greater Manchester,C=GB",
+    "id": "clientAuth_CA_list #14",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=SZAFIR ROOT CA2,O=Krajowa Izba Rozliczeniowa S.A.,C=PL",
+    "id": "clientAuth_CA_list #15",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=USERTrust RSA Certification Authority,O=The USERTRUST Network,L=Jersey City,ST=New Jersey,C=US",
+    "id": "clientAuth_CA_list #16",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=emSign ECC Root CA - G3,O=eMudhra Technologies Limited,OU=emSign PKI,C=IN",
+    "id": "clientAuth_CA_list #17",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=OISTE WISeKey Global Root GB CA,OU=OISTE Foundation Endorsed,O=WISeKey,C=CH",
+    "id": "clientAuth_CA_list #18",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=ANF Secure Server Root CA,OU=ANF CA Raiz,O=ANF Autoridad de Certificacion,C=ES,serialNumber=G63287510",
+    "id": "clientAuth_CA_list #19",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=DigiCert Trusted Root G4,OU=www.digicert.com,O=DigiCert Inc,C=US",
+    "id": "clientAuth_CA_list #2",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=D-TRUST Root Class 3 CA 2 2009,O=D-Trust GmbH,C=DE",
+    "id": "clientAuth_CA_list #20",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=Entrust Root Certification Authority,OU=(c) 2006 Entrust, Inc.,OU=www.entrust.net/CPS is incorporated by reference,O=Entrust, Inc.,C=US",
+    "id": "clientAuth_CA_list #21",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=Security Communication ECC RootCA1,O=SECOM Trust Systems CO.,LTD.,C=JP",
+    "id": "clientAuth_CA_list #22",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=ISRG Root X2,O=Internet Security Research Group,C=US",
+    "id": "clientAuth_CA_list #23",
+    "severity": "INFO"
+  },
+  {
+    "finding": "OU=certSIGN ROOT CA G2,O=CERTSIGN SA,C=RO",
+    "id": "clientAuth_CA_list #24",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=HARICA TLS ECC Root CA 2021,O=Hellenic Academic and Research Institutions CA,C=GR",
+    "id": "clientAuth_CA_list #25",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=TunTrust Root CA,O=Agence Nationale de Certification Electronique,C=TN",
+    "id": "clientAuth_CA_list #26",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=SSL.com Root Certification Authority ECC,O=SSL Corporation,L=Houston,ST=Texas,C=US",
+    "id": "clientAuth_CA_list #27",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=emSign ECC Root CA - C3,O=eMudhra Inc,OU=emSign PKI,C=US",
+    "id": "clientAuth_CA_list #28",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=D-TRUST Root Class 3 CA 2 EV 2009,O=D-Trust GmbH,C=DE",
+    "id": "clientAuth_CA_list #29",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=DigiCert TLS ECC P384 Root G5,O=DigiCert, Inc.,C=US",
+    "id": "clientAuth_CA_list #3",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=TrustAsia TLS ECC Root CA,O=TrustAsia Technologies, Inc.,C=CN",
+    "id": "clientAuth_CA_list #30",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=GlobalSign,O=GlobalSign,OU=GlobalSign ECC Root CA - R5",
+    "id": "clientAuth_CA_list #31",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=Telekom Security TLS ECC Root 2020,O=Deutsche Telekom Security GmbH,C=DE",
+    "id": "clientAuth_CA_list #32",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=D-TRUST BR Root CA 1 2020,O=D-Trust GmbH,C=DE",
+    "id": "clientAuth_CA_list #33",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=Autoridad de Certificacion Firmaprofesional CIF A62634068,C=ES",
+    "id": "clientAuth_CA_list #34",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=Certainly Root E1,O=Certainly,C=US",
+    "id": "clientAuth_CA_list #35",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=GlobalSign Root E46,O=GlobalSign nv-sa,C=BE",
+    "id": "clientAuth_CA_list #36",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=Amazon Root CA 1,O=Amazon,C=US",
+    "id": "clientAuth_CA_list #37",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=Microsoft RSA Root Certificate Authority 2017,O=Microsoft Corporation,C=US",
+    "id": "clientAuth_CA_list #38",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=TWCA Global Root CA,OU=Root CA,O=TAIWAN-CA,C=TW",
+    "id": "clientAuth_CA_list #39",
+    "severity": "INFO"
+  },
+  {
+    "finding": "OU=Security Communication RootCA2,O=SECOM Trust Systems CO.,LTD.,C=JP",
+    "id": "clientAuth_CA_list #4",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=T-TeleSec GlobalRoot Class 3,OU=T-Systems Trust Center,O=T-Systems Enterprise Services GmbH,C=DE",
+    "id": "clientAuth_CA_list #40",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=SSL.com EV Root Certification Authority RSA R2,O=SSL Corporation,L=Houston,ST=Texas,C=US",
+    "id": "clientAuth_CA_list #41",
+    "severity": "INFO"
+  },
+  {
+    "finding": "OU=ePKI Root Certification Authority,O=Chunghwa Telecom Co., Ltd.,C=TW",
+    "id": "clientAuth_CA_list #42",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=vTrus ECC Root CA,O=iTrusChina Co.,Ltd.,C=CN",
+    "id": "clientAuth_CA_list #43",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=Amazon Root CA 2,O=Amazon,C=US",
+    "id": "clientAuth_CA_list #44",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=GTS Root R1,O=Google Trust Services LLC,C=US",
+    "id": "clientAuth_CA_list #45",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=GTS Root R3,O=Google Trust Services LLC,C=US",
+    "id": "clientAuth_CA_list #46",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=Telia Root CA v2,O=Telia Finland Oyj,C=FI",
+    "id": "clientAuth_CA_list #47",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=TrustAsia Global Root CA G4,O=TrustAsia Technologies, Inc.,C=CN",
+    "id": "clientAuth_CA_list #48",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=BJCA Global Root CA1,O=BEIJING CERTIFICATE AUTHORITY,C=CN",
+    "id": "clientAuth_CA_list #49",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=SwissSign RSA TLS Root CA 2022 - 1,O=SwissSign AG,C=CH",
+    "id": "clientAuth_CA_list #5",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=SecureSign Root CA14,O=Cybertrust Japan Co., Ltd.,C=JP",
+    "id": "clientAuth_CA_list #50",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=OISTE WISeKey Global Root GC CA,OU=OISTE Foundation Endorsed,O=WISeKey,C=CH",
+    "id": "clientAuth_CA_list #51",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=DigiCert Assured ID Root G2,OU=www.digicert.com,O=DigiCert Inc,C=US",
+    "id": "clientAuth_CA_list #52",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=SSL.com Root Certification Authority RSA,O=SSL Corporation,L=Houston,ST=Texas,C=US",
+    "id": "clientAuth_CA_list #53",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=IdenTrust Public Sector Root CA 1,O=IdenTrust,C=US",
+    "id": "clientAuth_CA_list #54",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=D-TRUST EV Root CA 1 2020,O=D-Trust GmbH,C=DE",
+    "id": "clientAuth_CA_list #55",
+    "severity": "INFO"
+  },
+  {
+    "finding": "emailAddress=info@e-szigno.hu,CN=Microsec e-Szigno Root CA 2009,O=Microsec Ltd.,L=Budapest,C=HU",
+    "id": "clientAuth_CA_list #56",
+    "severity": "INFO"
+  },
+  {
+    "finding": "C=DE,O=Atos,CN=Atos TrustedRoot Root CA RSA TLS 2021",
+    "id": "clientAuth_CA_list #57",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=Starfield Root Certificate Authority - G2,O=Starfield Technologies, Inc.,L=Scottsdale,ST=Arizona,C=US",
+    "id": "clientAuth_CA_list #58",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=Certum EC-384 CA,OU=Certum Certification Authority,O=Asseco Data Systems S.A.,C=PL",
+    "id": "clientAuth_CA_list #59",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=Certum Trusted Root CA,OU=Certum Certification Authority,O=Asseco Data Systems S.A.,C=PL",
+    "id": "clientAuth_CA_list #6",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=GDCA TrustAUTH R5 ROOT,O=GUANG DONG CERTIFICATE AUTHORITY CO.,LTD.,C=CN",
+    "id": "clientAuth_CA_list #60",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=QuoVadis Root CA 1 G3,O=QuoVadis Limited,C=BM",
+    "id": "clientAuth_CA_list #61",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=HARICA TLS RSA Root CA 2021,O=Hellenic Academic and Research Institutions CA,C=GR",
+    "id": "clientAuth_CA_list #62",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=UCA Extended Validation Root,O=UniTrust,C=CN",
+    "id": "clientAuth_CA_list #63",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=Actalis Authentication Root CA,O=Actalis S.p.A./03358520967,L=Milan,C=IT",
+    "id": "clientAuth_CA_list #64",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=Certigna Root CA,OU=0002 48146308100036,O=Dhimyotis,C=FR",
+    "id": "clientAuth_CA_list #65",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=Buypass Class 2 Root CA,O=Buypass AS-983163327,C=NO",
+    "id": "clientAuth_CA_list #66",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=GTS Root R4,O=Google Trust Services LLC,C=US",
+    "id": "clientAuth_CA_list #67",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=Starfield Services Root Certificate Authority - G2,O=Starfield Technologies, Inc.,L=Scottsdale,ST=Arizona,C=US",
+    "id": "clientAuth_CA_list #68",
+    "severity": "INFO"
+  },
+  {
+    "finding": "C=DE,O=Atos,CN=Atos TrustedRoot 2011",
+    "id": "clientAuth_CA_list #69",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=emSign Root CA - G1,O=eMudhra Technologies Limited,OU=emSign PKI,C=IN",
+    "id": "clientAuth_CA_list #7",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=Certum Trusted Network CA 2,OU=Certum Certification Authority,O=Unizeto Technologies S.A.,C=PL",
+    "id": "clientAuth_CA_list #70",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=QuoVadis Root CA 2 G3,O=QuoVadis Limited,C=BM",
+    "id": "clientAuth_CA_list #71",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=ISRG Root X1,O=Internet Security Research Group,C=US",
+    "id": "clientAuth_CA_list #72",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=UCA Global G2 Root,O=UniTrust,C=CN",
+    "id": "clientAuth_CA_list #73",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=GlobalSign,O=GlobalSign,OU=GlobalSign Root CA - R6",
+    "id": "clientAuth_CA_list #74",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=e-Szigno TLS Root CA 2023,2.5.4.97=#0C0E56415448552D3233353834343937,O=Microsec Ltd.,L=Budapest,C=HU",
+    "id": "clientAuth_CA_list #75",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=SSL.com TLS ECC Root CA 2022,O=SSL Corporation,C=US",
+    "id": "clientAuth_CA_list #76",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=Microsoft ECC Root Certificate Authority 2017,O=Microsoft Corporation,C=US",
+    "id": "clientAuth_CA_list #77",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=Sectigo Public Server Authentication Root R46,O=Sectigo Limited,C=GB",
+    "id": "clientAuth_CA_list #78",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=NetLock Arany (Class Gold) Főtanúsítvány,OU=Tanúsítványkiadók (Certification Services),O=NetLock Kft.,L=Budapest,C=HU",
+    "id": "clientAuth_CA_list #79",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=TWCA Root Certification Authority,OU=Root CA,O=TAIWAN-CA,C=TW",
+    "id": "clientAuth_CA_list #8",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=emSign Root CA - C1,O=eMudhra Inc,OU=emSign PKI,C=US",
+    "id": "clientAuth_CA_list #80",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=DigiCert Global Root G3,OU=www.digicert.com,O=DigiCert Inc,C=US",
+    "id": "clientAuth_CA_list #81",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=Hellenic Academic and Research Institutions RootCA 2015,O=Hellenic Academic and Research Institutions Cert. Authority,L=Athens,C=GR",
+    "id": "clientAuth_CA_list #82",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=TWCA CYBER Root CA,OU=Root CA,O=TAIWAN-CA,C=TW",
+    "id": "clientAuth_CA_list #83",
+    "severity": "INFO"
+  },
+  {
+    "finding": "C=ES,O=ACCV,OU=PKIACCV,CN=ACCVRAIZ1",
+    "id": "clientAuth_CA_list #84",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=Buypass Class 3 Root CA,O=Buypass AS-983163327,C=NO",
+    "id": "clientAuth_CA_list #85",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=GlobalSign,O=GlobalSign,OU=GlobalSign ECC Root CA - R4",
+    "id": "clientAuth_CA_list #86",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=HiPKI Root CA - G1,O=Chunghwa Telecom Co., Ltd.,C=TW",
+    "id": "clientAuth_CA_list #87",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=TUBITAK Kamu SM SSL Kok Sertifikasi - Surum 1,OU=Kamu Sertifikasyon Merkezi - Kamu SM,O=Turkiye Bilimsel ve Teknolojik Arastirma Kurumu - TUBITAK,L=Gebze - Kocaeli,C=TR",
+    "id": "clientAuth_CA_list #88",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=D-TRUST BR Root CA 2 2023,O=D-Trust GmbH,C=DE",
+    "id": "clientAuth_CA_list #89",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=Izenpe.com,O=IZENPE S.A.,C=ES",
+    "id": "clientAuth_CA_list #9",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=QuoVadis Root CA 3 G3,O=QuoVadis Limited,C=BM",
+    "id": "clientAuth_CA_list #90",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=SSL.com TLS RSA Root CA 2022,O=SSL Corporation,C=US",
+    "id": "clientAuth_CA_list #91",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=CA Disig Root R2,O=Disig a.s.,L=Bratislava,C=SK",
+    "id": "clientAuth_CA_list #92",
+    "severity": "INFO"
+  },
+  {
+    "finding": "OU=AC RAIZ FNMT-RCM,O=FNMT-RCM,C=ES",
+    "id": "clientAuth_CA_list #93",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=Amazon Root CA 4,O=Amazon,C=US",
+    "id": "clientAuth_CA_list #94",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=GlobalSign Root R46,O=GlobalSign nv-sa,C=BE",
+    "id": "clientAuth_CA_list #95",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=AC RAIZ FNMT-RCM SERVIDORES SEGUROS,2.5.4.97=#0C0F56415445532D51323832363030344A,OU=Ceres,O=FNMT-RCM,C=ES",
+    "id": "clientAuth_CA_list #96",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=Sectigo Public Server Authentication Root E46,O=Sectigo Limited,C=GB",
+    "id": "clientAuth_CA_list #97",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=USERTrust ECC Certification Authority,O=The USERTRUST Network,L=Jersey City,ST=New Jersey,C=US",
+    "id": "clientAuth_CA_list #98",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=CFCA EV ROOT,O=China Financial Certification Authority,C=CN",
+    "id": "clientAuth_CA_list #99",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not tested, as STARTTLS doesn't offer that",
+    "id": "early_data",
+    "severity": "OK"
+  },
+  {
+    "finding": "-----BEGIN CERTIFICATE----- MIIDzTCCArWgAwIBAgIBADANBgkqhkiG9w0BAQUFADCBoDELMAkGA1UEBhMCVVMxEzARBgNVBAgTCkNhbGlmb3JuaWExEjAQBgNVBAcTCVN1bm55dmFsZTERMA8GA1UEChMIRm9ydGluZXQxHjAcBgNVBAsTFUNlcnRpZmljYXRlIEF1dGhvcml0eTEQMA4GA1UEAxMHc3VwcG9ydDEjMCEGCSqGSIb3DQEJARYUc3VwcG9ydEBmb3J0aW5ldC5jb20wHhcNMDAwNDA5MDEyNTQ5WhcNMzgwMTE5MDMxNDA3WjCBoDELMAkGA1UEBhMCVVMxEzARBgNVBAgTCkNhbGlmb3JuaWExEjAQBgNVBAcTCVN1bm55dmFsZTERMA8GA1UEChMIRm9ydGluZXQxHjAcBgNVBAsTFUNlcnRpZmljYXRlIEF1dGhvcml0eTEQMA4GA1UEAxMHc3VwcG9ydDEjMCEGCSqGSIb3DQEJARYUc3VwcG9ydEBmb3J0aW5ldC5jb20wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDUO1Fz0DUSEsjDTllBSNE7wbCm1Q+DISmLeL/rw0SdxmaCmu4EH6Cfq+DNeMVs0zTdujaybVLrWElJg5l/5ua26NuCY7RncdRcyi+vt3Ayh1A1fMGQiNA0GS2poYGzSe379FXq4LLiV8afLq8xSQNuaW6sR/V+rtZTrODagjOgkx71afiKpmRrnFZhUEzIfX4hNC9tCBWNCucHPwt1z9T2tAs1y7urJo7a9Ka8F4rBkok5MYNPh00jtuLb9KuQAT4H8zliqV/W+oGjLde694UouRoShJWwgxi7TG3SnJXW6MTQUGeZ8T0TRUtui3XuXbgfI6HOkcHYL/XbMUktex1jAgMBAAGjEDAOMAwGA1UdEwQFMAMBAf8wDQYJKoZIhvcNAQEFBQADggEBAHjzmXm9JxHIzZCozeT2vQUE83cn0qouBcI0HIutlN6c09byMvg7hRrsXFUp2oL53cq9f3XSj5WIUGMk4dXlmXPsd3yLwmmBmVqpm3G5YS07wDPYPccUgIhxJP3MpTRoc75v+OPBK6ryWc6/xY5usxqhnWm95w1euqni89pimo5vRLxWSS3rvH1YD68+n4fE+BCofJwJGpHiQ646zXKRgJBxKqH7++zSN5Ck8b1Q14CqQ8OMg2q+pTwj0NugStRk+ScnG6GjbiEuJsP8oFWjfgzlfHZTd9XC4GDtmzwSMvZK8WvHSdEdZbtj7gLgtVoXnOIAk9WPD2murIIxdB7wmvQ= -----END CERTIFICATE-----",
+    "id": "intermediate_cert <#1>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "intermediate certificate(s) is/are ok",
+    "id": "intermediate_cert_badOCSP",
+    "severity": "OK"
+  },
+  {
+    "finding": "FIXME: cn error <-- support",
+    "id": "intermediate_cert_chain <#1>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "829B41C4BCEA948AE2D47EC1FC70014E446FA4D535B26045CDB86ECFE44DBB6B",
+    "id": "intermediate_cert_fingerprintSHA256 <#1>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2038-01-19 03:14",
+    "id": "intermediate_cert_notAfter <#1>",
+    "severity": "OK"
+  },
+  {
+    "finding": "2000-04-09 01:25",
+    "id": "intermediate_cert_notBefore <#1>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "No 128 cipher limit bug",
+    "id": "pre_128cipher",
+    "severity": "INFO"
+  },
+  {
+    "finding": "smtp",
+    "id": "service",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not supported",
+    "id": "sessionresumption_ID",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not supported",
+    "id": "sessionresumption_ticket",
+    "severity": "INFO"
+  }
+]

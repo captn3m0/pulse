@@ -1,0 +1,847 @@
+[
+  {
+    "finding": "ffdhe4096",
+    "id": "DH_groups",
+    "severity": "OK"
+  },
+  {
+    "finding": "not checked IP address scan, no domain to query",
+    "id": "DNS_CAArecord",
+    "severity": "INFO"
+  },
+  {
+    "finding": "offered",
+    "id": "FS",
+    "severity": "OK"
+  },
+  {
+    "finding": "prime256v1",
+    "id": "FS_ECDHE_curves",
+    "severity": "OK"
+  },
+  {
+    "finding": "No KEMs offered, no PQ safe key exchange",
+    "id": "FS_KEMs",
+    "severity": "MEDIUM"
+  },
+  {
+    "finding": "RSA-PSS-RSAE+SHA256 RSA-PSS-RSAE+SHA384 RSA-PSS-RSAE+SHA512 RSA+SHA256 RSA+SHA384 RSA+SHA512 RSA+SHA224 RSA+SHA1",
+    "id": "FS_TLS12_sig_algs",
+    "severity": "LOW"
+  },
+  {
+    "finding": "RSA-PSS-RSAE+SHA256 RSA-PSS-RSAE+SHA384 RSA-PSS-RSAE+SHA512",
+    "id": "FS_TLS13_sig_algs",
+    "severity": "INFO"
+  },
+  {
+    "finding": "TLS_AES_256_GCM_SHA384 TLS_CHACHA20_POLY1305_SHA256 ECDHE-RSA-AES256-GCM-SHA384 ECDHE-RSA-AES256-SHA384 DHE-RSA-AES256-GCM-SHA384 ECDHE-RSA-CHACHA20-POLY1305 DHE-RSA-CHACHA20-POLY1305 DHE-RSA-AES256-SHA256 TLS_AES_128_GCM_SHA256 TLS_AES_128_CCM_SHA256 ECDHE-RSA-AES128-GCM-SHA256 ECDHE-RSA-AES128-SHA256 DHE-RSA-AES128-GCM-SHA256 DHE-RSA-AES128-SHA256",
+    "id": "FS_ciphers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "OCSP_stapling",
+    "severity": "LOW"
+  },
+  {
+    "finding": "yes",
+    "id": "SSL_sessionID_support",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "SSLv2",
+    "severity": "OK"
+  },
+  {
+    "finding": "not offered",
+    "id": "SSLv3",
+    "severity": "OK"
+  },
+  {
+    "finding": "not offered",
+    "id": "TLS1",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "TLS1_1",
+    "severity": "INFO"
+  },
+  {
+    "finding": "offered",
+    "id": "TLS1_2",
+    "severity": "OK"
+  },
+  {
+    "finding": "offered with final",
+    "id": "TLS1_3",
+    "severity": "OK"
+  },
+  {
+    "finding": "'max fragment length/#1' 'EC point formats/#11' 'encrypt-then-mac/#22' 'extended main secret/#23' 'session ticket/#35' 'supported versions/#43' 'key share/#51' 'renegotiation info/#65281'",
+    "id": "TLS_extensions",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Extended main secret extension detected",
+    "id": "TLS_misses_extension_23",
+    "severity": "INFO"
+  },
+  {
+    "finding": "valid for less than a day (<daily)",
+    "id": "TLS_session_ticket",
+    "severity": "INFO"
+  },
+  {
+    "finding": "-----BEGIN CERTIFICATE----- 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 -----END CERTIFICATE-----",
+    "id": "cert",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Sectigo Public Server Authentication CA OV R36 (Sectigo Limited from GB)",
+    "id": "cert_caIssuers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "cert_certificatePolicies_EV",
+    "severity": "INFO"
+  },
+  {
+    "finding": "passed.",
+    "id": "cert_chain_of_trust",
+    "severity": "OK"
+  },
+  {
+    "finding": "*.mailcontrol.com",
+    "id": "cert_commonName",
+    "severity": "OK"
+  },
+  {
+    "finding": "*.mailcontrol.com",
+    "id": "cert_commonName_wo_SNI",
+    "severity": "INFO"
+  },
+  {
+    "finding": "http://crl.sectigo.com/SectigoPublicServerAuthenticationCAOVR36.crl",
+    "id": "cert_crlDistributionPoints",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not present",
+    "id": "cert_eTLS",
+    "severity": "INFO"
+  },
+  {
+    "finding": "TLS Web Server Authentication, TLS Web Client Authentication",
+    "id": "cert_extKeyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "certificate has no extended life time according to browser forum",
+    "id": "cert_extlifeSpan",
+    "severity": "OK"
+  },
+  {
+    "finding": "668FC0C1C346BCF7D1FD79F6A802FAB818843F5F",
+    "id": "cert_fingerprintSHA1",
+    "severity": "INFO"
+  },
+  {
+    "finding": "0A60AF767444F5D687C660398845E1EC1EB12CB7C2971D01439A1195CD567CF0",
+    "id": "cert_fingerprintSHA256",
+    "severity": "INFO"
+  },
+  {
+    "finding": "RSA 4096 bits (exponent is 65537)",
+    "id": "cert_keySize",
+    "severity": "OK"
+  },
+  {
+    "finding": "Digital Signature, Key Encipherment",
+    "id": "cert_keyUsage",
+    "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "cert_mustStapleExtension",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2027-06-04 23:59",
+    "id": "cert_notAfter",
+    "severity": "OK"
+  },
+  {
+    "finding": "2026-11-18 00:00",
+    "id": "cert_notBefore",
+    "severity": "INFO"
+  },
+  {
+    "finding": "1",
+    "id": "cert_numbers",
+    "severity": "INFO"
+  },
+  {
+    "finding": "http://ocsp.sectigo.com",
+    "id": "cert_ocspURL",
+    "severity": "INFO"
+  },
+  {
+    "finding": "0B462091A5D896F3FDFE985AA5483E75",
+    "id": "cert_serialNumber",
+    "severity": "INFO"
+  },
+  {
+    "finding": "16",
+    "id": "cert_serialNumberLen",
+    "severity": "INFO"
+  },
+  {
+    "finding": "SHA256 with RSA",
+    "id": "cert_signatureAlgorithm",
+    "severity": "OK"
+  },
+  {
+    "finding": "*.mailcontrol.com *.in.mailcontrol.com *.out.mailcontrol.com mailcontrol.com",
+    "id": "cert_subjectAltName",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Ok via SAN wildcard (same w/o SNI)",
+    "id": "cert_trust",
+    "severity": "OK"
+  },
+  {
+    "finding": "trust is via wildcard",
+    "id": "cert_trust_wildcard",
+    "severity": "LOW"
+  },
+  {
+    "finding": "none",
+    "id": "certificate_compression",
+    "severity": "INFO"
+  },
+  {
+    "finding": "yes (certificate extension)",
+    "id": "certificate_transparency",
+    "severity": "OK"
+  },
+  {
+    "finding": "4",
+    "id": "certs_countServer",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no",
+    "id": "certs_list_ordering_problem",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "cipherlist_3DES_IDEA",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not offered",
+    "id": "cipherlist_EXPORT",
+    "severity": "OK"
+  },
+  {
+    "finding": "not offered",
+    "id": "cipherlist_LOW",
+    "severity": "OK"
+  },
+  {
+    "finding": "not offered",
+    "id": "cipherlist_NULL",
+    "severity": "OK"
+  },
+  {
+    "finding": "offered",
+    "id": "cipherlist_OBSOLETED",
+    "severity": "LOW"
+  },
+  {
+    "finding": "offered",
+    "id": "cipherlist_STRONG_FS",
+    "severity": "OK"
+  },
+  {
+    "finding": "offered",
+    "id": "cipherlist_STRONG_NOFS",
+    "severity": "OK"
+  },
+  {
+    "finding": "not offered",
+    "id": "cipherlist_aNULL",
+    "severity": "OK"
+  },
+  {
+    "finding": "optional",
+    "id": "clientAuth",
+    "severity": "INFO"
+  },
+  {
+    "finding": "C=ES,O=EDICOM,OU=PKI,CN=ACEDICOM Root",
+    "id": "clientAuth_CA_list #1",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=CA Disig Root R2,O=Disig a.s.,L=Bratislava,C=SK",
+    "id": "clientAuth_CA_list #10",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=CNNIC ROOT,O=CNNIC,C=CN",
+    "id": "clientAuth_CA_list #11",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=COMODO Certification Authority,O=COMODO CA Limited,L=Salford,ST=Greater Manchester,C=GB",
+    "id": "clientAuth_CA_list #12",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=COMODO ECC Certification Authority,O=COMODO CA Limited,L=Salford,ST=Greater Manchester,C=GB",
+    "id": "clientAuth_CA_list #13",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=COMODO RSA Certification Authority,O=COMODO CA Limited,L=Salford,ST=Greater Manchester,C=GB",
+    "id": "clientAuth_CA_list #14",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=Chambers of Commerce Root,OU=http://www.chambersign.org,O=AC Camerfirma SA CIF A82743287,C=EU",
+    "id": "clientAuth_CA_list #15",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=Global Chambersign Root,OU=http://www.chambersign.org,O=AC Camerfirma SA CIF A82743287,C=EU",
+    "id": "clientAuth_CA_list #16",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=Certigna,O=Dhimyotis,C=FR",
+    "id": "clientAuth_CA_list #17",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=Certum CA,O=Unizeto Sp. z o.o.,C=PL",
+    "id": "clientAuth_CA_list #18",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=Secure Certificate Services,O=Comodo CA Limited,L=Salford,ST=Greater Manchester,C=GB",
+    "id": "clientAuth_CA_list #19",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=Amazon Root CA 1,O=Amazon,C=US",
+    "id": "clientAuth_CA_list #2",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=Trusted Certificate Services,O=Comodo CA Limited,L=Salford,ST=Greater Manchester,C=GB",
+    "id": "clientAuth_CA_list #20",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=DigiCert Assured ID Root CA,OU=www.digicert.com,O=DigiCert Inc,C=US",
+    "id": "clientAuth_CA_list #21",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=DigiCert Assured ID Root G2,OU=www.digicert.com,O=DigiCert Inc,C=US",
+    "id": "clientAuth_CA_list #22",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=DigiCert Assured ID Root G3,OU=www.digicert.com,O=DigiCert Inc,C=US",
+    "id": "clientAuth_CA_list #23",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=DigiCert Global Root CA,OU=www.digicert.com,O=DigiCert Inc,C=US",
+    "id": "clientAuth_CA_list #24",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=DigiCert Global Root G2,OU=www.digicert.com,O=DigiCert Inc,C=US",
+    "id": "clientAuth_CA_list #25",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=DigiCert Global Root G3,OU=www.digicert.com,O=DigiCert Inc,C=US",
+    "id": "clientAuth_CA_list #26",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=DigiCert High Assurance EV Root CA,OU=www.digicert.com,O=DigiCert Inc,C=US",
+    "id": "clientAuth_CA_list #27",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=DigiCert Trusted Root G4,OU=www.digicert.com,O=DigiCert Inc,C=US",
+    "id": "clientAuth_CA_list #28",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=Entrust.net Certification Authority (2048),OU=(c) 1999 Entrust.net Limited,OU=www.entrust.net/CPS_2048 incorp. by ref. (limits liab.),O=Entrust.net",
+    "id": "clientAuth_CA_list #29",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=Amazon Root CA 2,O=Amazon,C=US",
+    "id": "clientAuth_CA_list #3",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=Entrust Root Certification Authority,OU=(c) 2006 Entrust, Inc.,OU=www.entrust.net/CPS is incorporated by reference,O=Entrust, Inc.,C=US",
+    "id": "clientAuth_CA_list #30",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=Entrust Root Certification Authority - EC1,OU=(c) 2012 Entrust, Inc. - for authorized use only,OU=See www.entrust.net/legal-terms,O=Entrust, Inc.,C=US",
+    "id": "clientAuth_CA_list #31",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=Entrust Root Certification Authority - G2,OU=(c) 2009 Entrust, Inc. - for authorized use only,OU=See www.entrust.net/legal-terms,O=Entrust, Inc.,C=US",
+    "id": "clientAuth_CA_list #32",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=GeoTrust Primary Certification Authority,O=GeoTrust Inc.,C=US",
+    "id": "clientAuth_CA_list #33",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=GeoTrust Primary Certification Authority - G2,OU=(c) 2007 GeoTrust Inc. - For authorized use only,O=GeoTrust Inc.,C=US",
+    "id": "clientAuth_CA_list #34",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=GeoTrust Primary Certification Authority - G3,OU=(c) 2008 GeoTrust Inc. - For authorized use only,O=GeoTrust Inc.,C=US",
+    "id": "clientAuth_CA_list #35",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=GeoTrust Universal CA,O=GeoTrust Inc.,C=US",
+    "id": "clientAuth_CA_list #36",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=GeoTrust Universal CA 2,O=GeoTrust Inc.,C=US",
+    "id": "clientAuth_CA_list #37",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=GlobalSign,O=GlobalSign,OU=GlobalSign ECC Root CA - R4",
+    "id": "clientAuth_CA_list #38",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=GlobalSign,O=GlobalSign,OU=GlobalSign ECC Root CA - R5",
+    "id": "clientAuth_CA_list #39",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=Amazon Root CA 3,O=Amazon,C=US",
+    "id": "clientAuth_CA_list #4",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=GlobalSign Root CA,OU=Root CA,O=GlobalSign nv-sa,C=BE",
+    "id": "clientAuth_CA_list #40",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=GlobalSign,O=GlobalSign,OU=GlobalSign Root CA - R3",
+    "id": "clientAuth_CA_list #41",
+    "severity": "INFO"
+  },
+  {
+    "finding": "OU=Go Daddy Class 2 Certification Authority,O=The Go Daddy Group, Inc.,C=US",
+    "id": "clientAuth_CA_list #42",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=Go Daddy Root Certificate Authority - G2,O=GoDaddy.com, Inc.,L=Scottsdale,ST=Arizona,C=US",
+    "id": "clientAuth_CA_list #43",
+    "severity": "INFO"
+  },
+  {
+    "finding": "emailAddress=info@e-szigno.hu,CN=Microsec e-Szigno Root CA 2009,O=Microsec Ltd.,L=Budapest,C=HU",
+    "id": "clientAuth_CA_list #44",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=NetLock Arany (Class Gold) Főtanúsítvány,OU=Tanúsítványkiadók (Certification Services),O=NetLock Kft.,L=Budapest,C=HU",
+    "id": "clientAuth_CA_list #45",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=Network Solutions Certificate Authority,O=Network Solutions L.L.C.,C=US",
+    "id": "clientAuth_CA_list #46",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=OISTE WISeKey Global Root GA CA,OU=OISTE Foundation Endorsed,OU=Copyright (c) 2005,O=WISeKey,C=CH",
+    "id": "clientAuth_CA_list #47",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=OpenTrust Root CA G1,O=OpenTrust,C=FR",
+    "id": "clientAuth_CA_list #48",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=OpenTrust Root CA G2,O=OpenTrust,C=FR",
+    "id": "clientAuth_CA_list #49",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=Amazon Root CA 4,O=Amazon,C=US",
+    "id": "clientAuth_CA_list #5",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=OpenTrust Root CA G3,O=OpenTrust,C=FR",
+    "id": "clientAuth_CA_list #50",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=QuoVadis Root CA 2,O=QuoVadis Limited,C=BM",
+    "id": "clientAuth_CA_list #51",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=QuoVadis Root CA 2 G3,O=QuoVadis Limited,C=BM",
+    "id": "clientAuth_CA_list #52",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=QuoVadis Root CA 3,O=QuoVadis Limited,C=BM",
+    "id": "clientAuth_CA_list #53",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=SecureSign RootCA11,O=Japan Certification Services, Inc.,C=JP",
+    "id": "clientAuth_CA_list #54",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=SecureTrust CA,O=SecureTrust Corporation,C=US",
+    "id": "clientAuth_CA_list #55",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=Secure Global CA,O=SecureTrust Corporation,C=US",
+    "id": "clientAuth_CA_list #56",
+    "severity": "INFO"
+  },
+  {
+    "finding": "OU=Security Communication EV RootCA1,O=SECOM Trust Systems CO.,LTD.,C=JP",
+    "id": "clientAuth_CA_list #57",
+    "severity": "INFO"
+  },
+  {
+    "finding": "OU=Security Communication RootCA1,O=SECOM Trust.net,C=JP",
+    "id": "clientAuth_CA_list #58",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=Staat der Nederlanden Root CA - G3,O=Staat der Nederlanden,C=NL",
+    "id": "clientAuth_CA_list #59",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=Baltimore CyberTrust Root,OU=CyberTrust,O=Baltimore,C=IE",
+    "id": "clientAuth_CA_list #6",
+    "severity": "INFO"
+  },
+  {
+    "finding": "OU=Starfield Class 2 Certification Authority,O=Starfield Technologies, Inc.,C=US",
+    "id": "clientAuth_CA_list #60",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=StartCom Certification Authority,OU=Secure Digital Certificate Signing,O=StartCom Ltd.,C=IL",
+    "id": "clientAuth_CA_list #61",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=SwissSign Gold CA - G2,O=SwissSign AG,C=CH",
+    "id": "clientAuth_CA_list #62",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=SwissSign Silver CA - G2,O=SwissSign AG,C=CH",
+    "id": "clientAuth_CA_list #63",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=Swisscom Root CA 1,OU=Digital Certificate Services,O=Swisscom,C=ch",
+    "id": "clientAuth_CA_list #64",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=TUBITAK Kamu SM SSL Kok Sertifikasi - Surum 1,OU=Kamu Sertifikasyon Merkezi - Kamu SM,O=Turkiye Bilimsel ve Teknolojik Arastirma Kurumu - TUBITAK,L=Gebze - Kocaeli,C=TR",
+    "id": "clientAuth_CA_list #65",
+    "severity": "INFO"
+  },
+  {
+    "finding": "O=Government Root Certification Authority,C=TW",
+    "id": "clientAuth_CA_list #66",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=TeliaSonera Root CA v1,O=TeliaSonera",
+    "id": "clientAuth_CA_list #67",
+    "severity": "INFO"
+  },
+  {
+    "finding": "OU=Trustis FPS Root CA,O=Trustis Limited,C=GB",
+    "id": "clientAuth_CA_list #68",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=USERTrust RSA Certification Authority,O=The USERTRUST Network,L=Jersey City,ST=New Jersey,C=US",
+    "id": "clientAuth_CA_list #69",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=Buypass Class 2 Root CA,O=Buypass AS-983163327,C=NO",
+    "id": "clientAuth_CA_list #7",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=USERTrust ECC Certification Authority,O=The USERTRUST Network,L=Jersey City,ST=New Jersey,C=US",
+    "id": "clientAuth_CA_list #70",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=VeriSign Class 3 Public Primary Certification Authority - G4,OU=(c) 2007 VeriSign, Inc. - For authorized use only,OU=VeriSign Trust Network,O=VeriSign, Inc.,C=US",
+    "id": "clientAuth_CA_list #71",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=VeriSign Class 3 Public Primary Certification Authority - G5,OU=(c) 2006 VeriSign, Inc. - For authorized use only,OU=VeriSign Trust Network,O=VeriSign, Inc.,C=US",
+    "id": "clientAuth_CA_list #72",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=VeriSign Universal Root Certification Authority,OU=(c) 2008 VeriSign, Inc. - For authorized use only,OU=VeriSign Trust Network,O=VeriSign, Inc.,C=US",
+    "id": "clientAuth_CA_list #73",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=VeriSign Class 3 Public Primary Certification Authority - G3,OU=(c) 1999 VeriSign, Inc. - For authorized use only,OU=VeriSign Trust Network,O=VeriSign, Inc.,C=US",
+    "id": "clientAuth_CA_list #74",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=XRamp Global Certification Authority,O=XRamp Security Services Inc,OU=www.xrampsecurity.com,C=US",
+    "id": "clientAuth_CA_list #75",
+    "severity": "INFO"
+  },
+  {
+    "finding": "OU=certSIGN ROOT CA,O=certSIGN,C=RO",
+    "id": "clientAuth_CA_list #76",
+    "severity": "INFO"
+  },
+  {
+    "finding": "OU=ePKI Root Certification Authority,O=Chunghwa Telecom Co., Ltd.,C=TW",
+    "id": "clientAuth_CA_list #77",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=thawte Primary Root CA,OU=(c) 2006 thawte, Inc. - For authorized use only,OU=Certification Services Division,O=thawte, Inc.,C=US",
+    "id": "clientAuth_CA_list #78",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=thawte Primary Root CA - G2,OU=(c) 2007 thawte, Inc. - For authorized use only,O=thawte, Inc.,C=US",
+    "id": "clientAuth_CA_list #79",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=Buypass Class 3 Root CA,O=Buypass AS-983163327,C=NO",
+    "id": "clientAuth_CA_list #8",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=thawte Primary Root CA - G3,OU=(c) 2008 thawte, Inc. - For authorized use only,OU=Certification Services Division,O=thawte, Inc.,C=US",
+    "id": "clientAuth_CA_list #80",
+    "severity": "INFO"
+  },
+  {
+    "finding": "OU=Class 3 Public Primary Certification Authority,O=VeriSign, Inc.,C=US",
+    "id": "clientAuth_CA_list #81",
+    "severity": "INFO"
+  },
+  {
+    "finding": "OU=VeriSign Trust Network,OU=(c) 1998 VeriSign, Inc. - For authorized use only,OU=Class 3 Public Primary Certification Authority - G2,O=VeriSign, Inc.,C=US",
+    "id": "clientAuth_CA_list #82",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=DigiCert SHA2 High Assurance Server CA,OU=www.digicert.com,O=DigiCert Inc,C=US",
+    "id": "clientAuth_CA_list #83",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=D-TRUST Root Class 3 CA 2 2009,O=D-Trust GmbH,C=DE",
+    "id": "clientAuth_CA_list #84",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=Actalis Authentication Root CA,O=Actalis S.p.A./03358520967,L=Milan,C=IT",
+    "id": "clientAuth_CA_list #85",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=Sectigo RSA Organization Validation Secure Server CA,O=Sectigo Limited,L=Salford,ST=Greater Manchester,C=GB",
+    "id": "clientAuth_CA_list #86",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=IdenTrust Commercial Root CA 1,O=IdenTrust,C=US",
+    "id": "clientAuth_CA_list #87",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=Starfield Root Certificate Authority - G2,O=Starfield Technologies, Inc.,L=Scottsdale,ST=Arizona,C=US",
+    "id": "clientAuth_CA_list #88",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=Starfield Services Root Certificate Authority - G2,O=Starfield Technologies, Inc.,L=Scottsdale,ST=Arizona,C=US",
+    "id": "clientAuth_CA_list #89",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=CA Disig Root R1,O=Disig a.s.,L=Bratislava,C=SK",
+    "id": "clientAuth_CA_list #9",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=Sectigo Public Server Authentication Root R46,O=Sectigo Limited,C=GB",
+    "id": "clientAuth_CA_list #90",
+    "severity": "INFO"
+  },
+  {
+    "finding": "CN=Sectigo Public Server Authentication CA OV R36,O=Sectigo Limited,C=GB",
+    "id": "clientAuth_CA_list #91",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not tested, as STARTTLS doesn't offer that",
+    "id": "early_data",
+    "severity": "OK"
+  },
+  {
+    "finding": "-----BEGIN CERTIFICATE----- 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 -----END CERTIFICATE-----",
+    "id": "intermediate_cert <#1>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "-----BEGIN CERTIFICATE----- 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 -----END CERTIFICATE-----",
+    "id": "intermediate_cert <#2>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "-----BEGIN CERTIFICATE----- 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 -----END CERTIFICATE-----",
+    "id": "intermediate_cert <#3>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "intermediate certificate(s) is/are ok",
+    "id": "intermediate_cert_badOCSP",
+    "severity": "OK"
+  },
+  {
+    "finding": "Sectigo Public Server Authentication CA OV R36 <-- Sectigo Public Server Authentication Root R46",
+    "id": "intermediate_cert_chain <#1>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "Sectigo Public Server Authentication Root R46 <-- USERTrust RSA Certification Authority",
+    "id": "intermediate_cert_chain <#2>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "USERTrust RSA Certification Authority <-- USERTrust RSA Certification Authority",
+    "id": "intermediate_cert_chain <#3>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "6542D176BED50F193C0CE297AE44ECD8A0A86BEC2EDE682769344059B4E78530",
+    "id": "intermediate_cert_fingerprintSHA256 <#1>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "92F351BF3D54164DFA8DD8F9E1139D3150349786485D2B9EECD00E2971C1E6C5",
+    "id": "intermediate_cert_fingerprintSHA256 <#2>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "E793C9B02FD8AA13E21C31228ACCB08119643B749C898964B1746D46C3D4CBD2",
+    "id": "intermediate_cert_fingerprintSHA256 <#3>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2036-03-21 23:59",
+    "id": "intermediate_cert_notAfter <#1>",
+    "severity": "OK"
+  },
+  {
+    "finding": "2038-01-18 23:59",
+    "id": "intermediate_cert_notAfter <#2>",
+    "severity": "OK"
+  },
+  {
+    "finding": "2038-01-18 23:59",
+    "id": "intermediate_cert_notAfter <#3>",
+    "severity": "OK"
+  },
+  {
+    "finding": "2021-03-22 00:00",
+    "id": "intermediate_cert_notBefore <#1>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2021-03-22 00:00",
+    "id": "intermediate_cert_notBefore <#2>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2010-02-01 00:00",
+    "id": "intermediate_cert_notBefore <#3>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "No 128 cipher limit bug",
+    "id": "pre_128cipher",
+    "severity": "INFO"
+  },
+  {
+    "finding": "smtp",
+    "id": "service",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not supported",
+    "id": "sessionresumption_ID",
+    "severity": "INFO"
+  },
+  {
+    "finding": "not supported",
+    "id": "sessionresumption_ticket",
+    "severity": "INFO"
+  }
+]
