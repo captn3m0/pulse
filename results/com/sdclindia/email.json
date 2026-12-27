@@ -5,18 +5,6 @@
       "revoked": false,
       "selector": "default",
       "type": "rsa"
-    },
-    {
-      "bits": 2048,
-      "revoked": false,
-      "selector": "selector1",
-      "type": "rsa"
-    },
-    {
-      "bits": 2048,
-      "revoked": false,
-      "selector": "selector2",
-      "type": "rsa"
     }
   ],
   "dmarc": [],
@@ -25,8 +13,6 @@
   "mx": [
     "sdclindia-com.mail.protection.outlook.com"
   ],
-  "spf": [
-    "v=spf1 +a +mx +ip4:103.250.185.248 +include:mgovcloud.in +include:spf.protection.outlook.com -all"
-  ],
+  "spf": [],
   "tls_rpt": []
 }

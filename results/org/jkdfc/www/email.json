@@ -1,12 +1,6 @@
 {
   "dkim": [
     {
-      "bits": null,
-      "revoked": true,
-      "selector": "default",
-      "type": "rsa"
-    },
-    {
       "bits": 1024,
       "revoked": false,
       "selector": "zmail",
@@ -18,11 +12,7 @@
   ],
   "domain": "jkdfc.org",
   "mta_sts": [],
-  "mx": [
-    "mx.zoho.in",
-    "mx2.zoho.in",
-    "mx3.zoho.in"
-  ],
+  "mx": [],
   "spf": [
     "v=spf1 include:zoho.in ~all"
   ],

@@ -1,12 +1,5 @@
 {
-  "dkim": [
-    {
-      "bits": 2048,
-      "revoked": false,
-      "selector": "google",
-      "type": "rsa"
-    }
-  ],
+  "dkim": [],
   "dmarc": [
     "v=DMARC1; p=none; pct=100; rua=mailto:dmarc@math.tifrbng.res.in"
   ],
@@ -19,8 +12,6 @@
     "alt4.aspmx.l.google.com",
     "aspmx.l.google.com"
   ],
-  "spf": [
-    "v=spf1 include:_spf.google.com ~all"
-  ],
+  "spf": [],
   "tls_rpt": []
 }
