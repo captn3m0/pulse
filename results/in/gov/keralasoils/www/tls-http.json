@@ -1,10 +1,5 @@
 [
   {
-    "finding": "frame-src 'self' https://www.google.com https://maps.google.com https://*.google.com https://www.youtube.com https://www.youtube-nocookie.com; child-src 'self' https://www.google.com https://maps.google.com https://www.youtube.com https://www.youtube-nocookie.com;",
-    "id": "Content-Security-Policy",
-    "severity": "OK"
-  },
-  {
     "finding": "No support for HTTP Public Key Pinning",
     "id": "HPKP",
     "severity": "INFO"
@@ -15,23 +10,8 @@
     "severity": "LOW"
   },
   {
-    "finding": "200 OK ('/')",
+    "finding": "302 Found ('/')",
     "id": "HTTP_status_code",
-    "severity": "INFO"
-  },
-  {
-    "finding": "nosniff",
-    "id": "X-Content-Type-Options",
-    "severity": "OK"
-  },
-  {
-    "finding": "ALLOW-FROM https://www.youtube.com",
-    "id": "X-Frame-Options",
-    "severity": "OK"
-  },
-  {
-    "finding": "IE=edge",
-    "id": "X-UA-Compatible",
     "severity": "INFO"
   },
   {
@@ -48,5 +28,10 @@
     "finding": "Apache",
     "id": "banner_server",
     "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "security_headers",
+    "severity": "MEDIUM"
   }
 ]
