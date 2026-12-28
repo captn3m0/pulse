@@ -5,9 +5,9 @@
     "severity": "OK"
   },
   {
-    "finding": "prime256v1 secp384r1 secp521r1 X25519 X448",
+    "finding": "",
     "id": "FS_ECDHE_curves",
-    "severity": "OK"
+    "severity": "MEDIUM"
   },
   {
     "finding": "No KEMs offered, no PQ safe key exchange",
@@ -15,9 +15,9 @@
     "severity": "MEDIUM"
   },
   {
-    "finding": "RSA-PSS-RSAE+SHA512",
+    "finding": "",
     "id": "FS_TLS12_sig_algs",
-    "severity": "INFO"
+    "severity": "CRITICAL"
   },
   {
     "finding": "ECDHE-RSA-AES256-GCM-SHA384",

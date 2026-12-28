@@ -145,7 +145,7 @@
     "severity": "INFO"
   },
   {
-    "finding": "1",
+    "finding": "2",
     "id": "certs_countServer",
     "severity": "INFO"
   },
@@ -155,8 +155,33 @@
     "severity": "INFO"
   },
   {
+    "finding": "-----BEGIN CERTIFICATE----- MIIDYjCCAkqgAwIBAgIFAUdP868wDQYJKoZIhvcNAQELBQAwHzEdMBsGA1UEAwwUbWVyY29tYnVkc21hbi5vcmcuaW4wHhcNMTgwODI5MTA0MTQ2WhcNMTkwODI5MTA0MTQ2WjAfMR0wGwYDVQQDDBRtZXJjb21idWRzbWFuLm9yZy5pbjCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAMmR5xiDXhkr69nQ7XPx/Qdx0B4Xn/K9nsgc3x7y4GRk7Hf15Ua82WHrr4PjSn3qY3OJSzsYqkL1VYow4n3vQj+lgNAAGodnGeU/jpwo77CKiu1nRk46sYkEk2N15thFyUVi6kUWSiIcV/TSqWt2/NtA/8H/QZRfCRiKm+3qsL4HkncP7nQ+IIJz0xKET0wo6MsioKPidGTcMZsSOaotdF9fCPpNevJ8G6aKJNlHmsN0JTFhipJc2Rrr5s01/o4V9gwQQ1mTEw4RseEvVLnFrIE05JOAaGI4SBBDR4lGnhEecmo3OrAhWqo5R/GssK8eWqCsrVPQUXY1md4c53/2bosCAwEAAaOBpDCBoTAdBgNVHQ4EFgQUv4+DNiqF8liAMf4ysuuShj2qDoswHwYDVR0jBBgwFoAUv4+DNiqF8liAMf4ysuuShj2qDoswCQYDVR0TBAIwADBUBgNVHREETTBLghRtZXJjb21idWRzbWFuLm9yZy5pboIZbWFpbC5tZXJjb21idWRzbWFuLm9yZy5pboIYd3d3Lm1lcmNvbWJ1ZHNtYW4ub3JnLmluMA0GCSqGSIb3DQEBCwUAA4IBAQAOz/vVv/2E+K1o4jV2k+dRFUZvi05b0lFp0sYN/BldgOD4BIr9dsSab3vI4g4APjBu/Jx0LvogSKAdD4CX/aKuwwbOcbYmMkzEzP7c4hUyQ0+yheVa4nQMIKACHUTnGCwbIs1y/8I5w6Sf7vDc0rhmk3IrzbFTp9UxYdN/92GHMmB/JnCAwQSLLF+NOPHE1WVyEH91cx082y2qBe1koYOoy5P9ej0x7E8p4WXeziD4iXYtty/z37lz0jT09A72lgNJJNVgZ8c+XnTtoPnlgeNLD4hEQ9Gx6dBrrwQ9iU0xBE4gGeB4SLwTwbJgLg/YYHY2KN5S+ISpYz6CYe5DGE8C -----END CERTIFICATE-----",
+    "id": "intermediate_cert <#1>",
+    "severity": "INFO"
+  },
+  {
     "finding": "intermediate certificate(s) is/are ok",
     "id": "intermediate_cert_badOCSP",
     "severity": "OK"
+  },
+  {
+    "finding": "mercombudsman.org.in <-- mercombudsman.org.in mercombudsman.org.in",
+    "id": "intermediate_cert_chain <#1>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "9D5251AF8AB69181E322A7FA1E11721AAB7D037B5F40E77330B9F834C6730F5B",
+    "id": "intermediate_cert_fingerprintSHA256 <#1>",
+    "severity": "INFO"
+  },
+  {
+    "finding": "2019-08-29 10:41",
+    "id": "intermediate_cert_notAfter <#1>",
+    "severity": "CRITICAL"
+  },
+  {
+    "finding": "2018-08-29 10:41",
+    "id": "intermediate_cert_notBefore <#1>",
+    "severity": "INFO"
   }
 ]

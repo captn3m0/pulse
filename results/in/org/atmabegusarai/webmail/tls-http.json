@@ -1,5 +1,10 @@
 [
   {
+    "finding": "default-src 'none'; script-src 'nonce'; style-src 'nonce'; img-src data:; connect-src 'self'; base-uri 'none'; frame-ancestors 'self'",
+    "id": "Content-Security-Policy",
+    "severity": "OK"
+  },
+  {
     "finding": "No support for HTTP Public Key Pinning",
     "id": "HPKP",
     "severity": "INFO"
@@ -12,6 +17,11 @@
   {
     "finding": "200 OK ('/')",
     "id": "HTTP_status_code",
+    "severity": "INFO"
+  },
+  {
+    "finding": "strict-origin-when-cross-origin",
+    "id": "Referrer-Policy",
     "severity": "INFO"
   },
   {
@@ -35,18 +45,8 @@
     "severity": "INFO"
   },
   {
-    "finding": "LiteSpeed",
+    "finding": "nginx/1.31.9",
     "id": "banner_server",
     "severity": "INFO"
-  },
-  {
-    "finding": "All (6) at '/' marked as HttpOnly",
-    "id": "cookie_httponly",
-    "severity": "OK"
-  },
-  {
-    "finding": "All (6) at '/' marked as secure",
-    "id": "cookie_secure",
-    "severity": "OK"
   }
 ]
