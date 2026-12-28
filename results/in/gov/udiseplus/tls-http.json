@@ -10,6 +10,11 @@
     "severity": "INFO"
   },
   {
+    "finding": "Multiple HSTS headers. Using first header: max-age=15768000;",
+    "id": "HSTS_multiple",
+    "severity": "MEDIUM"
+  },
+  {
     "finding": "domain is NOT marked for preloading",
     "id": "HSTS_preload",
     "severity": "INFO"
