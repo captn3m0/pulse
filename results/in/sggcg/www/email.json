@@ -13,10 +13,13 @@
   "domain": "sggcg.in",
   "mta_sts": [],
   "mx": [
-    "mail.sggcg.in"
+    "mail.sggcg.in",
+    "us2.mx1.mailhostbox.com",
+    "us2.mx2.mailhostbox.com",
+    "us2.mx3.mailhostbox.com"
   ],
   "spf": [
-    "v=spf1 +a +mx +a:determined-jones.103-192-199-42.plesk.page -all"
+    "v=spf1 redirect=_spf.mailhostbox.com"
   ],
   "tls_rpt": []
 }
