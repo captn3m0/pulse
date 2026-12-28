@@ -1,5 +1,10 @@
 [
   {
+    "finding": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self' https://pay.ecourts.gov.in https://vcourts.gov.in https://njdgintra.ecourts.gov.in https://ecourts.gov.in https://gras.mahakosh.gov.in https://finance.jharkhand.gov.in https://www.odishatreasury.gov.in https://wbifms.gov.in https://assamegras.gov.in https://jkbankpg.billdesk.com https://k2.karnataka.gov.in https://epay.sbi.bank.in https://megepayment.gov.in https://egrasmanipur.nic.in https://mptreasury.gov.in https://www.egras.tripura.gov.in https://himkosh.hp.nic.in https://egrashry.nic.in https://www.shcileservices.com https://egras.rajasthan.gov.in https://rajkosh.up.nic.in https://etreasury.kerala.gov.in https://echallanws.goa.gov.in https://e-nidhi-v2.bihar.gov.in https://ifms.rajasthan.gov.in https://hcservices.ecourts.gov.in https://services.ecourts.gov.in; frame-src 'self' https://pay.ecourts.gov.in https://vcourts.gov.in https://njdgintra.ecourts.gov.in https://ecourts.gov.in https://gras.mahakosh.gov.in https://finance.jharkhand.gov.in https://www.odishatreasury.gov.in https://wbifms.gov.in https://assamegras.gov.in https://jkbankpg.billdesk.com https://k2.karnataka.gov.in https://epay.sbi.bank.in https://megepayment.gov.in https://egrasmanipur.nic.in https://mptreasury.gov.in https://www.egras.tripura.gov.in https://himkosh.hp.nic.in https://egrashry.nic.in https://www.shcileservices.com https://egras.rajasthan.gov.in https://rajkosh.up.nic.in https://etreasury.kerala.gov.in https://echallanws.goa.gov.in https://e-nidhi-v2.bihar.gov.in https://ifms.rajasthan.gov.in https://hcservices.ecourts.gov.in https://services.ecourts.gov.in; object-src 'self' ; base-uri 'self'; frame-ancestors 'self' ;",
+    "id": "Content-Security-Policy",
+    "severity": "OK"
+  },
+  {
     "finding": "No support for HTTP Public Key Pinning",
     "id": "HPKP",
     "severity": "INFO"
