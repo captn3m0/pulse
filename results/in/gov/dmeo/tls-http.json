@@ -10,9 +10,24 @@
     "severity": "LOW"
   },
   {
-    "finding": "Unexpected 500 @ '/'",
+    "finding": "200 OK ('/')",
     "id": "HTTP_status_code",
-    "severity": "WARN"
+    "severity": "INFO"
+  },
+  {
+    "finding": "nosniff",
+    "id": "X-Content-Type-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "SAMEORIGIN",
+    "id": "X-Frame-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "IE=edge",
+    "id": "X-UA-Compatible",
+    "severity": "INFO"
   },
   {
     "finding": "X-Powered-By: PHP/7.3.33",
