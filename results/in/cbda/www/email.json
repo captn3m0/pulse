@@ -16,7 +16,7 @@
     "cbda.in"
   ],
   "spf": [
-    "v=spf1 +a +mx +ip4:65.60.39.38 include:spf.websitehostserver.net +ip4:67.208.36.178 ~all"
+    "v=spf1 ip4:65.60.39.38 ip4:67.208.36.178 include:spf.websitehostserver.net +a +mx ~all"
   ],
   "tls_rpt": []
 }
