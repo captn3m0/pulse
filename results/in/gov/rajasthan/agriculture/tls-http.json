@@ -10,11 +10,6 @@
     "severity": "INFO"
   },
   {
-    "finding": "not offered",
-    "id": "HSTS",
-    "severity": "LOW"
-  },
-  {
     "finding": "domain is NOT marked for preloading",
     "id": "HSTS_preload",
     "severity": "INFO"
@@ -30,9 +25,9 @@
     "severity": "OK"
   },
   {
-    "finding": "Unexpected 502 Bad Gateway @ '/'",
+    "finding": "200 OK ('/')",
     "id": "HTTP_status_code",
-    "severity": "WARN"
+    "severity": "INFO"
   },
   {
     "finding": "fullscreen=()",
@@ -65,7 +60,7 @@
     "severity": "INFO"
   },
   {
-    "finding": "X-Powered-By:",
+    "finding": "X-Powered-By: , X-Powered-By:",
     "id": "banner_application",
     "severity": "INFO"
   },
@@ -75,13 +70,8 @@
     "severity": "INFO"
   },
   {
-    "finding": "Microsoft-IIS/10.0",
+    "finding": "No Server banner line in header, interesting!",
     "id": "banner_server",
     "severity": "INFO"
-  },
-  {
-    "finding": "--",
-    "id": "security_headers",
-    "severity": "MEDIUM"
   }
 ]
