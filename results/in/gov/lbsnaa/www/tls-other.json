@@ -1,5 +1,10 @@
 [
   {
+    "finding": "no-cache, private",
+    "id": "Cache-Control",
+    "severity": "INFO"
+  },
+  {
     "finding": "lbsnaa.gov.in.",
     "id": "DNS_HTTPS_rrecord",
     "severity": "OK"
@@ -8,11 +13,6 @@
     "finding": "none",
     "id": "clientAuth",
     "severity": "INFO"
-  },
-  {
-    "finding": "HTTP header was repeatedly zero due to missing X25519/X448 curves.",
-    "id": "scanProblem",
-    "severity": "WARN"
   },
   {
     "finding": "HTTP",

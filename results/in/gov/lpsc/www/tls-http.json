@@ -30,9 +30,19 @@
     "severity": "INFO"
   },
   {
+    "finding": "<Directive> <allowlist>",
+    "id": "Permissions-Policy",
+    "severity": "OK"
+  },
+  {
     "finding": "same-origin",
     "id": "Referrer-Policy",
     "severity": "INFO"
+  },
+  {
+    "finding": "Multiple Referrer-Policy headers. Using first header: same-origin",
+    "id": "Referrer-Policy_multiple",
+    "severity": "MEDIUM"
   },
   {
     "finding": "nosniff",
