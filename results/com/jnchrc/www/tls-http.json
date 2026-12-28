@@ -10,9 +10,9 @@
     "severity": "LOW"
   },
   {
-    "finding": "200 OK ('/')",
+    "finding": "Unexpected 500 Internal Server Error @ '/'",
     "id": "HTTP_status_code",
-    "severity": "INFO"
+    "severity": "WARN"
   },
   {
     "finding": "{'report_to':'cf-nel','success_fraction':0.0,'max_age':604800}",
@@ -32,16 +32,6 @@
   {
     "finding": "cloudflare",
     "id": "banner_server",
-    "severity": "INFO"
-  },
-  {
-    "finding": "1/2 at '/' marked as HttpOnly",
-    "id": "cookie_httponly",
-    "severity": "INFO"
-  },
-  {
-    "finding": "1/2 at '/' marked as secure",
-    "id": "cookie_secure",
     "severity": "INFO"
   }
 ]
