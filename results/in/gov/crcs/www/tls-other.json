@@ -1,12 +1,27 @@
 [
   {
+    "finding": "max-age=0, no-cache, no-store",
+    "id": "Cache-Control",
+    "severity": "INFO"
+  },
+  {
+    "finding": "a1670.dscb.akamai.net.",
+    "id": "DNS_HTTPS_rrecord",
+    "severity": "OK"
+  },
+  {
+    "finding": "no-cache",
+    "id": "Pragma",
+    "severity": "INFO"
+  },
+  {
     "finding": "none",
     "id": "clientAuth",
     "severity": "INFO"
   },
   {
-    "finding": "Couldn't determine service, skipping all HTTP checks",
+    "finding": "HTTP",
     "id": "service",
-    "severity": "DEBUG"
+    "severity": "INFO"
   }
 ]
