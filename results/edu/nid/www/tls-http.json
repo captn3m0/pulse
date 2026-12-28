@@ -1,5 +1,10 @@
 [
   {
+    "finding": "default-src 'none'; script-src 'nonce'; style-src 'nonce'; img-src data:; connect-src 'self'; base-uri 'none'; frame-ancestors 'self'",
+    "id": "Content-Security-Policy",
+    "severity": "OK"
+  },
+  {
     "finding": "No support for HTTP Public Key Pinning",
     "id": "HPKP",
     "severity": "INFO"
@@ -15,6 +20,21 @@
     "severity": "INFO"
   },
   {
+    "finding": "strict-origin-when-cross-origin",
+    "id": "Referrer-Policy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "nosniff",
+    "id": "X-Content-Type-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "SAMEORIGIN",
+    "id": "X-Frame-Options",
+    "severity": "OK"
+  },
+  {
     "finding": "No application banner found",
     "id": "banner_application",
     "severity": "INFO"
@@ -28,10 +48,5 @@
     "finding": "Apache",
     "id": "banner_server",
     "severity": "INFO"
-  },
-  {
-    "finding": "--",
-    "id": "security_headers",
-    "severity": "MEDIUM"
   }
 ]

@@ -7,10 +7,14 @@
       "type": "rsa"
     }
   ],
-  "dmarc": [],
+  "dmarc": [
+    "v=DMARC1;p=none;pct=100;rua=mailto:postmaster@iiap.res.in"
+  ],
   "domain": "iiap.res.in",
   "mta_sts": [],
-  "mx": [],
+  "mx": [
+    "iiap.res.in"
+  ],
   "spf": [],
   "tls_rpt": []
 }
