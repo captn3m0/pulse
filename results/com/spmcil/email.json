@@ -1,12 +1,5 @@
 {
-  "dkim": [
-    {
-      "bits": 2048,
-      "revoked": false,
-      "selector": "default",
-      "type": "rsa"
-    }
-  ],
+  "dkim": [],
   "dmarc": [
     "v=DMARC1; p=quarantine; sp=none; fo=1; ri=3600; rua=mailto:postmaster@spmcil.com; ruf=mailto:postmaster@spmcil.com"
   ],
