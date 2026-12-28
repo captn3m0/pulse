@@ -5,12 +5,6 @@
       "revoked": false,
       "selector": "selector1",
       "type": "rsa"
-    },
-    {
-      "bits": 2048,
-      "revoked": false,
-      "selector": "selector2",
-      "type": "rsa"
     }
   ],
   "dmarc": [
@@ -18,11 +12,7 @@
   ],
   "domain": "wbsedcl.in",
   "mta_sts": [],
-  "mx": [
-    "wbsedcl-in.mail.protection.outlook.com"
-  ],
-  "spf": [
-    "v=spf1 a:smtpavpr.wbsedcl.in mx ip4:1.7.209.205 ip4:122.15.179.10 include:spf.protection.outlook.com ~all"
-  ],
+  "mx": [],
+  "spf": [],
   "tls_rpt": []
 }
