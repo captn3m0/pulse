@@ -1,6 +1,6 @@
 [
   {
-    "finding": "default-src 'self'; script-src 'self' https://fonts.googleapis.com https://unpkg.com https://api.ipify.org https://translation-plugin.bhashini.co.in 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://api.ipify.org https://translation-plugin.bhashini.co.in; img-src 'self' data: blob: https://ucc.uk.gov.in https://api.ipify.org https://translation-plugin.bhashini.co.in; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://api.ipify.org https://translation-plugin.bhashini.co.in http://localhost:5000; media-src 'self' blob: data:; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self' https://connect.csc.gov.in https://wallet.csccloud.in https://merchant.sbi.bank.in; frame-ancestors 'none';",
+    "finding": "default-src 'self'; script-src 'self' https://fonts.googleapis.com https://unpkg.com https://api.ipify.org https://translation-plugin.bhashini.co.in 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://api.ipify.org https://translation-plugin.bhashini.co.in; img-src 'self' data: blob: https://ucc.uk.gov.in https://api.ipify.org https://translation-plugin.bhashini.co.in; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://api.ipify.org https://translation-plugin.bhashini.co.in http://localhost:5000; media-src 'self' blob: data:; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self' https://connect.csc.gov.in https://connectuat.csccloud.in https://wallet.csccloud.in https://merchant.sbi.bank.in; frame-ancestors 'none';",
     "id": "Content-Security-Policy",
     "severity": "OK"
   },
@@ -18,16 +18,6 @@
     "finding": "200 OK ('/')",
     "id": "HTTP_status_code",
     "severity": "INFO"
-  },
-  {
-    "finding": "HTTP header reply empty",
-    "id": "HTTP_status_code",
-    "severity": "WARN"
-  },
-  {
-    "finding": "No HTTP status code",
-    "id": "HTTP_status_code",
-    "severity": "WARN"
   },
   {
     "finding": "nosniff",
