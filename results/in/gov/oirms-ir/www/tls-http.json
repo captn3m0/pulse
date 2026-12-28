@@ -1,5 +1,10 @@
 [
   {
+    "finding": "frame-ancestors 'self'",
+    "id": "Content-Security-Policy",
+    "severity": "OK"
+  },
+  {
     "finding": "No support for HTTP Public Key Pinning",
     "id": "HPKP",
     "severity": "INFO"
@@ -15,6 +20,21 @@
     "severity": "INFO"
   },
   {
+    "finding": "strict-origin-when-cross-origin",
+    "id": "Referrer-Policy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "nosniff",
+    "id": "X-Content-Type-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "SAMEORIGIN",
+    "id": "X-Frame-Options",
+    "severity": "OK"
+  },
+  {
     "finding": "X-Powered-By: PHP/7.2.34",
     "id": "banner_application",
     "severity": "INFO"
@@ -25,7 +45,7 @@
     "severity": "INFO"
   },
   {
-    "finding": "Apache/2.4.37 (centos) OpenSSL/1.1.1g",
+    "finding": "Apache",
     "id": "banner_server",
     "severity": "INFO"
   },

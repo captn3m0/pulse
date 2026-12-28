@@ -5,9 +5,14 @@
     "severity": "INFO"
   },
   {
-    "finding": "not possible for TLS 1.3-only hosts",
+    "finding": "h2",
+    "id": "ALPN_HTTP2",
+    "severity": "OK"
+  },
+  {
+    "finding": "offered with h2, http/1.1 (advertised)",
     "id": "NPN",
-    "severity": "WARN"
+    "severity": "INFO"
   },
   {
     "finding": "not offered",
@@ -45,14 +50,19 @@
     "severity": "OK"
   },
   {
-    "finding": "offered with final",
+    "finding": "unexpected results",
     "id": "TLS1_3",
-    "severity": "OK"
+    "severity": "WARN"
   },
   {
-    "finding": "'server name/#0' 'EC point formats/#11' 'supported versions/#43' 'key share/#51' 'next protocol/#13172' 'renegotiation info/#65281'",
+    "finding": "'server name/#0' 'supported versions/#43' 'key share/#51'",
     "id": "TLS_extensions",
     "severity": "INFO"
+  },
+  {
+    "finding": "No extended main secret extension, violates RFC 7627/9325 & may cause connection problems",
+    "id": "TLS_misses_extension_23",
+    "severity": "MEDIUM"
   },
   {
     "finding": "valid for less than a day (<daily)",
