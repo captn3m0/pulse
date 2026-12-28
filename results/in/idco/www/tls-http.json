@@ -10,19 +10,29 @@
     "severity": "LOW"
   },
   {
-    "finding": "Unexpected 521 @ '/'",
+    "finding": "200 OK ('/')",
     "id": "HTTP_status_code",
-    "severity": "WARN"
-  },
-  {
-    "finding": "same-origin",
-    "id": "Referrer-Policy",
     "severity": "INFO"
   },
   {
-    "finding": "SAMEORIGIN",
+    "finding": "{'report_to':'cf-nel','success_fraction':0.0,'max_age':604800}",
+    "id": "NEL",
+    "severity": "INFO"
+  },
+  {
+    "finding": "nosniff",
+    "id": "X-Content-Type-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "DENY",
     "id": "X-Frame-Options",
     "severity": "OK"
+  },
+  {
+    "finding": "1; mode=block",
+    "id": "X-XSS-Protection",
+    "severity": "INFO"
   },
   {
     "finding": "No application banner found",
@@ -37,6 +47,16 @@
   {
     "finding": "cloudflare",
     "id": "banner_server",
+    "severity": "INFO"
+  },
+  {
+    "finding": "All (1) at '/' marked as HttpOnly",
+    "id": "cookie_httponly",
+    "severity": "OK"
+  },
+  {
+    "finding": "0/1 at '/' marked as secure",
+    "id": "cookie_secure",
     "severity": "INFO"
   }
 ]

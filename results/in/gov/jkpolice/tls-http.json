@@ -1,6 +1,6 @@
 [
   {
-    "finding": "frame-ancestors 'self' https://jkpolice.gov.in; frame-src 'self' https://jkpolice.gov.in https://www.facebook.com https://www.instagram.com https://www.twitter.com https://www.x.com;",
+    "finding": "default-src 'self' https://jkpolice.gov.in https://10.212.188.189 https://45.127.73.96/ https://10.148.2.25 ; script-src 'self' https://jkpolice.gov.in https://10.212.188.189 https://45.127.73.96 https://10.148.2.25 https://code.jquery.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://ajax.googleapis.com https://www.google.com https://www.gstatic.com https://maps.googleapis.com https://maps.gstatic.com https://platform.twitter.com https://connect.facebook.net https://www.instagram.com https://translate.google.com https://translate.googleapis.com https://translate-pa.googleapis.com; style-src 'self' 'unsafe-inline' https://jkpolice.gov.in https://10.212.188.189 https://45.127.73.96 https://10.148.2.25 https://fonts.googleapis.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://use.fontawesome.com https://maxcdn.bootstrapcdn.com https://platform.twitter.com https://translate.googleapis.com https://www.gstatic.com; img-src 'self' data: https:; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://use.fontawesome.com https://maxcdn.bootstrapcdn.com https://s.cdpn.io; connect-src 'self' https://jkpolice.gov.in https://10.212.188.189 https://45.127.73.96 https://10.148.2.25 https://maps.googleapis.com https://maps.gstatic.com https://syndication.twitter.com https://www.facebook.com https://translate.googleapis.com https://translate-pa.googleapis.com; object-src 'none'; base-uri 'self'; form-action 'self' https://jkpolice.gov.in https://10.212.188.189 https://45.127.73.96 https://10.148.2.25; frame-ancestors 'self' https://jkpolice.gov.in https://10.212.188.189 https://45.127.73.96 https://10.148.2.25; frame-src 'self' https://jkpolice.gov.in https://10.212.188.189 https://45.127.73.96 https://10.148.2.25 https://www.facebook.com https://www.instagram.com https://www.twitter.com https://www.x.com https://www.youtube.com https://www.google.com https://platform.twitter.com https://syndication.twitter.com https://docs.google.com; report-uri csp-report.ashx;",
     "id": "Content-Security-Policy",
     "severity": "OK"
   },
@@ -15,9 +15,9 @@
     "severity": "INFO"
   },
   {
-    "finding": "only for this domain",
+    "finding": "includes subdomains",
     "id": "HSTS_subdomains",
-    "severity": "INFO"
+    "severity": "OK"
   },
   {
     "finding": "365 days (=31536000 seconds) > 15552000 seconds",
@@ -30,12 +30,27 @@
     "severity": "INFO"
   },
   {
+    "finding": "camera=(), microphone=(), geolocation=()",
+    "id": "Permissions-Policy",
+    "severity": "OK"
+  },
+  {
+    "finding": "no-referrer",
+    "id": "Referrer-Policy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "nosniff",
+    "id": "X-Content-Type-Options",
+    "severity": "OK"
+  },
+  {
     "finding": "SAMEORIGIN",
     "id": "X-Frame-Options",
     "severity": "OK"
   },
   {
-    "finding": "X-Powered-By: ASP.NET",
+    "finding": "No application banner found",
     "id": "banner_application",
     "severity": "INFO"
   },
@@ -45,7 +60,7 @@
     "severity": "INFO"
   },
   {
-    "finding": "No Server banner line in header, interesting!",
+    "finding": "Webserver",
     "id": "banner_server",
     "severity": "INFO"
   }
