@@ -1,5 +1,12 @@
 {
-  "dkim": [],
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "google",
+      "type": "rsa"
+    }
+  ],
   "dmarc": [
     "v=DMARC1; p=none; rua=mailto:spoofreport@iisermohali.ac.in; pct=100; adkim=r; aspf=r"
   ],
