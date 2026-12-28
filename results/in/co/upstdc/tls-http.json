@@ -10,7 +10,7 @@
     "severity": "LOW"
   },
   {
-    "finding": "200 OK ('/')",
+    "finding": "404 Not Found ('/')",
     "id": "HTTP_status_code",
     "severity": "INFO"
   },
@@ -20,7 +20,7 @@
     "severity": "INFO"
   },
   {
-    "finding": "X-Powered-By: ASP.NET",
+    "finding": "No application banner found",
     "id": "banner_application",
     "severity": "INFO"
   },
@@ -32,16 +32,6 @@
   {
     "finding": "cloudflare",
     "id": "banner_server",
-    "severity": "INFO"
-  },
-  {
-    "finding": "All (1) at '/' marked as HttpOnly",
-    "id": "cookie_httponly",
-    "severity": "OK"
-  },
-  {
-    "finding": "0/1 at '/' marked as secure",
-    "id": "cookie_secure",
     "severity": "INFO"
   }
 ]
