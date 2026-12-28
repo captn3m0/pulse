@@ -10,9 +10,9 @@
     "severity": "OK"
   },
   {
-    "finding": "not offered",
+    "finding": "not possible for TLS 1.3-only hosts",
     "id": "NPN",
-    "severity": "INFO"
+    "severity": "WARN"
   },
   {
     "finding": "yes",
@@ -30,19 +30,19 @@
     "severity": "OK"
   },
   {
-    "finding": "offered (deprecated)",
+    "finding": "not offered",
     "id": "TLS1",
-    "severity": "LOW"
+    "severity": "INFO"
   },
   {
-    "finding": "connection failed rather than downgrading to TLSv1.0",
+    "finding": "not offered",
     "id": "TLS1_1",
-    "severity": "CRITICAL"
+    "severity": "INFO"
   },
   {
-    "finding": "connection failed rather than downgrading to TLSv1.0",
+    "finding": "not offered",
     "id": "TLS1_2",
-    "severity": "CRITICAL"
+    "severity": "INFO"
   },
   {
     "finding": "unexpected results",
