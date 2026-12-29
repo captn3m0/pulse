@@ -10,9 +10,9 @@
     "severity": "INFO"
   },
   {
-    "finding": "domain IS marked for preloading",
+    "finding": "domain is NOT marked for preloading",
     "id": "HSTS_preload",
-    "severity": "OK"
+    "severity": "INFO"
   },
   {
     "finding": "includes subdomains",
@@ -35,7 +35,7 @@
     "severity": "OK"
   },
   {
-    "finding": "no-referrer",
+    "finding": "no-referrer-when-downgrade",
     "id": "Referrer-Policy",
     "severity": "INFO"
   },
