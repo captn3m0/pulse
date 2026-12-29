@@ -10,12 +10,12 @@
     "severity": "LOW"
   },
   {
-    "finding": "Unexpected 500 Internal Server Error @ '/'",
+    "finding": "302 Found ('/')",
     "id": "HTTP_status_code",
-    "severity": "WARN"
+    "severity": "INFO"
   },
   {
-    "finding": "X-Powered-By: ASP.NET",
+    "finding": "X-AspNet-Version: 4.0.30319, X-Powered-By: ASP.NET",
     "id": "banner_application",
     "severity": "INFO"
   },
@@ -28,10 +28,5 @@
     "finding": "Microsoft-IIS/8.0",
     "id": "banner_server",
     "severity": "INFO"
-  },
-  {
-    "finding": "--",
-    "id": "security_headers",
-    "severity": "MEDIUM"
   }
 ]

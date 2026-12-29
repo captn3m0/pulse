@@ -1,5 +1,10 @@
 [
   {
+    "finding": "default-src 'self' https: data: 'unsafe-inline' 'unsafe-eval';",
+    "id": "Content-Security-Policy",
+    "severity": "OK"
+  },
+  {
     "finding": "No support for HTTP Public Key Pinning",
     "id": "HPKP",
     "severity": "INFO"
@@ -25,12 +30,27 @@
     "severity": "INFO"
   },
   {
-    "finding": "deny",
+    "finding": "geolocation=(), camera=(), microphone=()",
+    "id": "Permissions-Policy",
+    "severity": "OK"
+  },
+  {
+    "finding": "strict-origin-when-cross-origin",
+    "id": "Referrer-Policy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "nosniff",
+    "id": "X-Content-Type-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "DENY",
     "id": "X-Frame-Options",
     "severity": "OK"
   },
   {
-    "finding": "X-Powered-By: ASP.NET",
+    "finding": "No application banner found",
     "id": "banner_application",
     "severity": "INFO"
   },

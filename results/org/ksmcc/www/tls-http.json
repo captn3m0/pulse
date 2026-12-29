@@ -1,5 +1,10 @@
 [
   {
+    "finding": "upgrade-insecure-requests",
+    "id": "Content-Security-Policy",
+    "severity": "OK"
+  },
+  {
     "finding": "No support for HTTP Public Key Pinning",
     "id": "HPKP",
     "severity": "INFO"
@@ -10,22 +15,22 @@
     "severity": "LOW"
   },
   {
-    "finding": "Unexpected 525 <none> @ '/'",
+    "finding": "301 Moved Permanently ('/')",
     "id": "HTTP_status_code",
-    "severity": "WARN"
-  },
-  {
-    "finding": "same-origin",
-    "id": "Referrer-Policy",
     "severity": "INFO"
   },
   {
-    "finding": "SAMEORIGIN",
-    "id": "X-Frame-Options",
-    "severity": "OK"
+    "finding": "{'report_to':'cf-nel','success_fraction':0.0,'max_age':604800}",
+    "id": "NEL",
+    "severity": "INFO"
   },
   {
-    "finding": "No application banner found",
+    "finding": "IE=edge",
+    "id": "X-UA-Compatible",
+    "severity": "INFO"
+  },
+  {
+    "finding": "X-Powered-By: PHP/8.3.38",
     "id": "banner_application",
     "severity": "INFO"
   },
