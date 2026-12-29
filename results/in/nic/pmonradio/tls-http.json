@@ -1,6 +1,6 @@
 [
   {
-    "finding": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; style-src-elem 'self' 'unsafe-inline'; connect-src 'self' *.media.nic.in; media-src *.media.nic.in 'self' blob:; worker-src 'self' blob:; img-src 'self' data:; frame-src 'self' *.media.nic.in; font-src 'self' data:;",
+    "finding": "default-src 'self' www.youtube.com wms.nic.in player.mycast.in pmindiawebcast.nic.in rathjatra.nic.in independenceday.nic.in republicday.nic.in budgetlive.nic.in webcast.gov.in yogaday.nic.in *.media.nic.in; script-src-elem 'self' 'unsafe-inline' *.analytics.edgekey.net wms.nic.in; script-src 'self' 'unsafe-inline' 'unsafe-eval' wms.nic.in; style-src 'self' 'unsafe-inline'; style-src-elem 'self' 'unsafe-inline'; connect-src 'self' *.analytics.edgekey.net *.akamaihd.net *.media.nic.in api.ipify.org ipapi.co wms.nic.in; media-src *.akamaihd.net *.media.nic.in wms.nic.in 'self' blob:; worker-src wms.nic.in 'self' blob:; img-src wms.nic.in 'self' pmindiawebcast.nic.in rathjatra.nic.in independenceday.nic.in republicday.nic.in budgetlive.nic.in webcast.gov.in yogaday.nic.in *.media.nic.in; frame-src wms.nic.in 'self' *.media.nic.in player.mycast.in www.youtube.com; font-src 'self' data:;",
     "id": "Content-Security-Policy",
     "severity": "OK"
   },
