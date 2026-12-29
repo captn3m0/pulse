@@ -30,6 +30,16 @@
     "severity": "INFO"
   },
   {
+    "finding": "HTTP header reply empty",
+    "id": "HTTP_status_code",
+    "severity": "WARN"
+  },
+  {
+    "finding": "No HTTP status code",
+    "id": "HTTP_status_code",
+    "severity": "WARN"
+  },
+  {
     "finding": "geolocation=(self), microphone=(self), camera=(), payment=(), usb=(), magnetometer=(), gyroscope=(), accelerometer=()",
     "id": "Permissions-Policy",
     "severity": "OK"
@@ -50,7 +60,7 @@
     "severity": "INFO"
   },
   {
-    "finding": "X-Forwarded-For: i=31",
+    "finding": "X-Forwarded-For: i=20",
     "id": "banner_reverseproxy",
     "severity": "INFO"
   },
