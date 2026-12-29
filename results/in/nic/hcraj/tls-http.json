@@ -10,6 +10,11 @@
     "severity": "INFO"
   },
   {
+    "finding": "Multiple HSTS headers. Using first header: max-age=31536000; includeSubDomains",
+    "id": "HSTS_multiple",
+    "severity": "MEDIUM"
+  },
+  {
     "finding": "domain is NOT marked for preloading",
     "id": "HSTS_preload",
     "severity": "INFO"
@@ -28,16 +33,6 @@
     "finding": "302 Found ('/')",
     "id": "HTTP_status_code",
     "severity": "INFO"
-  },
-  {
-    "finding": "HTTP header reply empty",
-    "id": "HTTP_status_code",
-    "severity": "WARN"
-  },
-  {
-    "finding": "No HTTP status code",
-    "id": "HTTP_status_code",
-    "severity": "WARN"
   },
   {
     "finding": "nosniff",
