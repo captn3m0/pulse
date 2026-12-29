@@ -1,10 +1,5 @@
 [
   {
-    "finding": "default-src* 'self' 'unsafe-inline' 'unsafe-eval' http://10.70.240.136:80/404",
-    "id": "Content-Security-Policy",
-    "severity": "OK"
-  },
-  {
     "finding": "No support for HTTP Public Key Pinning",
     "id": "HPKP",
     "severity": "INFO"
@@ -20,21 +15,6 @@
     "severity": "INFO"
   },
   {
-    "finding": "nosniff",
-    "id": "X-Content-Type-Options",
-    "severity": "OK"
-  },
-  {
-    "finding": "SAMEORIGIN",
-    "id": "X-Frame-Options",
-    "severity": "OK"
-  },
-  {
-    "finding": "1; mode=block",
-    "id": "X-XSS-Protection",
-    "severity": "INFO"
-  },
-  {
     "finding": "No application banner found",
     "id": "banner_application",
     "severity": "INFO"
@@ -45,7 +25,7 @@
     "severity": "INFO"
   },
   {
-    "finding": "Microsoft-IIS/10.0",
+    "finding": "No Server banner line in header, interesting!",
     "id": "banner_server",
     "severity": "INFO"
   }

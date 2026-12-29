@@ -1,27 +1,12 @@
 [
   {
-    "finding": "1 . alpn='h3,h2' ipv4hint=104.21.92.146,172.67.195.52 ech ipv6hint=2606:4700:3036::6815:5c92,2606:4700:3036::ac43:c334",
-    "id": "DNS_HTTPS_rrecord",
-    "severity": "OK"
-  },
-  {
     "finding": "none",
     "id": "clientAuth",
     "severity": "INFO"
   },
   {
-    "finding": "HTTP header was repeatedly zero.",
-    "id": "scanProblem",
-    "severity": "WARN"
-  },
-  {
-    "finding": "kept from the previous scan",
-    "id": "scanProblem",
-    "severity": "INFO"
-  },
-  {
-    "finding": "HTTP",
+    "finding": "Couldn't determine service, skipping all HTTP checks",
     "id": "service",
-    "severity": "INFO"
+    "severity": "DEBUG"
   }
 ]
