@@ -5,7 +5,15 @@
   ],
   "domain": "jserc.org",
   "mta_sts": [],
-  "mx": [],
-  "spf": [],
+  "mx": [
+    "alt1.aspmx.l.google.com",
+    "alt2.aspmx.l.google.com",
+    "aspmx.l.google.com",
+    "aspmx2.googlemail.com",
+    "aspmx3.googlemail.com"
+  ],
+  "spf": [
+    "v=spf1 a mx ~all"
+  ],
   "tls_rpt": []
 }

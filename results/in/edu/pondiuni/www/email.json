@@ -7,10 +7,14 @@
       "type": "rsa"
     }
   ],
-  "dmarc": [],
+  "dmarc": [
+    "v=DMARC1; p=reject; rua=mailto:dmarc@pondiuni.edu.in; pct=100; adkim=s; aspf=s"
+  ],
   "domain": "pondiuni.edu.in",
   "mta_sts": [],
-  "mx": [],
+  "mx": [
+    "smtp.google.com"
+  ],
   "spf": [
     "v=spf1 include:_spf.google.com ~all"
   ],
