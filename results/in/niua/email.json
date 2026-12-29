@@ -1,6 +1,8 @@
 {
   "dkim": [],
-  "dmarc": [],
+  "dmarc": [
+    "v=DMARC1; p=quarantine; fo=1;rua=mailto:pmaster-wlist@niua.in;ruf=mailto:pmaster-wlist@niua.in"
+  ],
   "domain": "niua.in",
   "mta_sts": [],
   "mx": [
