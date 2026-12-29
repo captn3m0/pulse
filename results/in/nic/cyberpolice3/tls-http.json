@@ -1,5 +1,10 @@
 [
   {
+    "finding": "default-src *; img-src * data:;",
+    "id": "Content-Security-Policy",
+    "severity": "OK"
+  },
+  {
     "finding": "No support for HTTP Public Key Pinning",
     "id": "HPKP",
     "severity": "INFO"
@@ -20,9 +25,29 @@
     "severity": "OK"
   },
   {
-    "finding": "Unexpected 500 Internal Server Error @ '/'",
+    "finding": "307 Temporary Redirect ('/')",
     "id": "HTTP_status_code",
-    "severity": "WARN"
+    "severity": "INFO"
+  },
+  {
+    "finding": "same-origin",
+    "id": "Referrer-Policy",
+    "severity": "INFO"
+  },
+  {
+    "finding": "nosniff",
+    "id": "X-Content-Type-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "SAMEORIGIN",
+    "id": "X-Frame-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "1",
+    "id": "X-XSS-Protection",
+    "severity": "INFO"
   },
   {
     "finding": "X-Powered-By: ASP.NET",
@@ -38,10 +63,5 @@
     "finding": "Microsoft-IIS/10.0",
     "id": "banner_server",
     "severity": "INFO"
-  },
-  {
-    "finding": "--",
-    "id": "security_headers",
-    "severity": "MEDIUM"
   }
 ]
