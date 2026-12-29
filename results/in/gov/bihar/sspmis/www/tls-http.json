@@ -1,10 +1,5 @@
 [
   {
-    "finding": "base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'",
-    "id": "Content-Security-Policy",
-    "severity": "OK"
-  },
-  {
     "finding": "No support for HTTP Public Key Pinning",
     "id": "HPKP",
     "severity": "INFO"
@@ -15,29 +10,9 @@
     "severity": "LOW"
   },
   {
-    "finding": "200 OK ('/')",
+    "finding": "Unexpected 503 Service Unavailable @ '/'",
     "id": "HTTP_status_code",
-    "severity": "INFO"
-  },
-  {
-    "finding": "camera=(), microphone=(), geolocation=(), payment=()",
-    "id": "Permissions-Policy",
-    "severity": "OK"
-  },
-  {
-    "finding": "strict-origin-when-cross-origin",
-    "id": "Referrer-Policy",
-    "severity": "INFO"
-  },
-  {
-    "finding": "nosniff",
-    "id": "X-Content-Type-Options",
-    "severity": "OK"
-  },
-  {
-    "finding": "DENY",
-    "id": "X-Frame-Options",
-    "severity": "OK"
+    "severity": "WARN"
   },
   {
     "finding": "No application banner found",
@@ -45,7 +20,7 @@
     "severity": "INFO"
   },
   {
-    "finding": "Via: 1.1 192.168.23.171",
+    "finding": "--",
     "id": "banner_reverseproxy",
     "severity": "INFO"
   },
@@ -55,13 +30,8 @@
     "severity": "INFO"
   },
   {
-    "finding": "0/2 at '/' marked as HttpOnly",
-    "id": "cookie_httponly",
-    "severity": "INFO"
-  },
-  {
-    "finding": "0/2 at '/' marked as secure",
-    "id": "cookie_secure",
-    "severity": "INFO"
+    "finding": "--",
+    "id": "security_headers",
+    "severity": "MEDIUM"
   }
 ]
