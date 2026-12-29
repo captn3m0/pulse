@@ -20,34 +20,9 @@
     "severity": "OK"
   },
   {
-    "finding": "302 Found ('/')",
+    "finding": "Unexpected 503 Service Unavailable @ '/'",
     "id": "HTTP_status_code",
-    "severity": "INFO"
-  },
-  {
-    "finding": "nosniff",
-    "id": "X-Content-Type-Options",
-    "severity": "OK"
-  },
-  {
-    "finding": "Deny",
-    "id": "X-Frame-Options",
-    "severity": "OK"
-  },
-  {
-    "finding": "master-only",
-    "id": "X-Permitted-Cross-Domain-Policies",
-    "severity": "INFO"
-  },
-  {
-    "finding": "default-src 'self'",
-    "id": "X-WebKit-CSP",
-    "severity": "INFO"
-  },
-  {
-    "finding": "1; mode=block",
-    "id": "X-XSS-Protection",
-    "severity": "INFO"
+    "severity": "WARN"
   },
   {
     "finding": "No application banner found",
@@ -60,8 +35,13 @@
     "severity": "INFO"
   },
   {
-    "finding": "Unknown",
+    "finding": "Apache",
     "id": "banner_server",
     "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "security_headers",
+    "severity": "MEDIUM"
   }
 ]
