@@ -1,12 +1,17 @@
 [
   {
+    "finding": ";; communications error to 127.0.0.53#53: timed out",
+    "id": "DNS_HTTPS_rrecord",
+    "severity": "OK"
+  },
+  {
     "finding": "none",
     "id": "clientAuth",
     "severity": "INFO"
   },
   {
-    "finding": "Couldn't determine service, skipping all HTTP checks",
+    "finding": "HTTP",
     "id": "service",
-    "severity": "DEBUG"
+    "severity": "INFO"
   }
 ]

@@ -1,8 +1,18 @@
 [
   {
+    "finding": "frame-src 'self'",
+    "id": "Content-Security-Policy",
+    "severity": "OK"
+  },
+  {
     "finding": "No support for HTTP Public Key Pinning",
     "id": "HPKP",
     "severity": "INFO"
+  },
+  {
+    "finding": "Multiple HSTS headers. Using first header: max-age=31536000; includeSubDomains",
+    "id": "HSTS_multiple",
+    "severity": "MEDIUM"
   },
   {
     "finding": "domain is NOT marked for preloading",
@@ -22,6 +32,11 @@
   {
     "finding": "200 OK ('/')",
     "id": "HTTP_status_code",
+    "severity": "INFO"
+  },
+  {
+    "finding": "strict-origin-when-cross-origin",
+    "id": "Referrer-Policy",
     "severity": "INFO"
   },
   {
