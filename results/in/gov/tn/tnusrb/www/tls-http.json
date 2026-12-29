@@ -1,13 +1,18 @@
 [
   {
+    "finding": "default-src 'self'; script-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; frame-ancestors 'self'; base-uri 'self'; form-action 'self';",
+    "id": "Content-Security-Policy-Report-Only",
+    "severity": "OK"
+  },
+  {
     "finding": "No support for HTTP Public Key Pinning",
     "id": "HPKP",
     "severity": "INFO"
   },
   {
-    "finding": "domain IS marked for preloading",
+    "finding": "domain is NOT marked for preloading",
     "id": "HSTS_preload",
-    "severity": "OK"
+    "severity": "INFO"
   },
   {
     "finding": "includes subdomains",
@@ -50,7 +55,7 @@
     "severity": "INFO"
   },
   {
-    "finding": "X-Powered-By: PHP/8.5.12",
+    "finding": "No application banner found",
     "id": "banner_application",
     "severity": "INFO"
   },
@@ -65,13 +70,13 @@
     "severity": "INFO"
   },
   {
-    "finding": "0/1 at '/' marked as HttpOnly",
+    "finding": "All (1) at '/' marked as HttpOnly",
     "id": "cookie_httponly",
-    "severity": "INFO"
+    "severity": "OK"
   },
   {
-    "finding": "0/1 at '/' marked as secure",
+    "finding": "All (1) at '/' marked as secure",
     "id": "cookie_secure",
-    "severity": "INFO"
+    "severity": "OK"
   }
 ]
