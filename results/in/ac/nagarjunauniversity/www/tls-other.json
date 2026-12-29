@@ -1,12 +1,17 @@
 [
   {
+    "finding": "1 . alpn='h3,h2' ipv4hint=104.21.96.66,172.67.173.252 ech ipv6hint=2606:4700:3030::ac43:adfc,2606:4700:3031::6815:6042",
+    "id": "DNS_HTTPS_rrecord",
+    "severity": "OK"
+  },
+  {
     "finding": "none",
     "id": "clientAuth",
     "severity": "INFO"
   },
   {
-    "finding": "Couldn't determine service, skipping all HTTP checks",
+    "finding": "HTTP",
     "id": "service",
-    "severity": "DEBUG"
+    "severity": "INFO"
   }
 ]

@@ -5,14 +5,14 @@
     "severity": "OK"
   },
   {
-    "finding": "No ciphers supporting Forward Secrecy offered",
+    "finding": "offered",
     "id": "FS",
-    "severity": "MEDIUM"
+    "severity": "OK"
   },
   {
-    "finding": "",
+    "finding": "prime256v1 secp384r1 X25519",
     "id": "FS_ECDHE_curves",
-    "severity": "MEDIUM"
+    "severity": "OK"
   },
   {
     "finding": "No KEMs offered, no PQ safe key exchange",
@@ -30,9 +30,9 @@
     "severity": "INFO"
   },
   {
-    "finding": "not offered",
+    "finding": "offered",
     "id": "cipherlist_3DES_IDEA",
-    "severity": "INFO"
+    "severity": "MEDIUM"
   },
   {
     "finding": "not offered",
@@ -50,19 +50,19 @@
     "severity": "OK"
   },
   {
-    "finding": "not offered",
+    "finding": "offered",
     "id": "cipherlist_OBSOLETED",
-    "severity": "INFO"
+    "severity": "LOW"
   },
   {
-    "finding": "not offered",
+    "finding": "offered",
     "id": "cipherlist_STRONG_FS",
-    "severity": "MEDIUM"
+    "severity": "OK"
   },
   {
-    "finding": "not offered",
+    "finding": "offered",
     "id": "cipherlist_STRONG_NOFS",
-    "severity": "INFO"
+    "severity": "OK"
   },
   {
     "finding": "not offered",

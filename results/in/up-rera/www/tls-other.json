@@ -1,33 +1,8 @@
 [
   {
-    "finding": "true",
-    "id": "Access-Control-Allow-Credentials",
-    "severity": "INFO"
-  },
-  {
-    "finding": "*",
-    "id": "Access-Control-Allow-Origin",
-    "severity": "INFO"
-  },
-  {
-    "finding": "Multiple Access-Control-Allow-Origin headers. Using first header: *",
-    "id": "Access-Control-Allow-Origin_multiple",
-    "severity": "MEDIUM"
-  },
-  {
-    "finding": "private,no-cache, no-store, must-revalidate",
-    "id": "Cache-Control",
-    "severity": "INFO"
-  },
-  {
     "finding": "up-rera.in.",
     "id": "DNS_HTTPS_rrecord",
     "severity": "OK"
-  },
-  {
-    "finding": "no-cache",
-    "id": "Pragma",
-    "severity": "INFO"
   },
   {
     "finding": "none",
@@ -38,11 +13,6 @@
     "finding": "HTTP header was repeatedly zero.",
     "id": "scanProblem",
     "severity": "WARN"
-  },
-  {
-    "finding": "kept from the previous scan",
-    "id": "scanProblem",
-    "severity": "INFO"
   },
   {
     "finding": "HTTP",
