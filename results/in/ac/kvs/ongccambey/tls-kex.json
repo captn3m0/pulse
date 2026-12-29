@@ -15,12 +15,12 @@
     "severity": "MEDIUM"
   },
   {
-    "finding": "ECDSA+SHA512 ECDSA+SHA384 ECDSA+SHA256 ECDSA+SHA224 ECDSA+SHA1",
+    "finding": "",
     "id": "FS_TLS12_sig_algs",
-    "severity": "LOW"
+    "severity": "CRITICAL"
   },
   {
-    "finding": "ECDSA+SHA256",
+    "finding": "ECDSA+SHA256 RSA-PSS-RSAE+SHA256 RSA-PSS-RSAE+SHA384 RSA-PSS-RSAE+SHA512",
     "id": "FS_TLS13_sig_algs",
     "severity": "INFO"
   },

@@ -20,7 +20,7 @@
     "severity": "OK"
   },
   {
-    "finding": "301 Moved Permanently ('/')",
+    "finding": "200 OK ('/')",
     "id": "HTTP_status_code",
     "severity": "INFO"
   },
@@ -45,6 +45,11 @@
     "severity": "OK"
   },
   {
+    "finding": "1; mode=block",
+    "id": "X-XSS-Protection",
+    "severity": "INFO"
+  },
+  {
     "finding": "No application banner found",
     "id": "banner_application",
     "severity": "INFO"
@@ -55,7 +60,7 @@
     "severity": "INFO"
   },
   {
-    "finding": "Apache",
+    "finding": "",
     "id": "banner_server",
     "severity": "INFO"
   }
