@@ -40,6 +40,11 @@
     "severity": "INFO"
   },
   {
+    "finding": "N/A",
+    "id": "cert_compression",
+    "severity": "INFO"
+  },
+  {
     "finding": "http://cdp.rapidssl.com/RapidSSLTLSRSACAG1-1.crl",
     "id": "cert_crlDistributionPoints",
     "severity": "INFO"
@@ -128,11 +133,6 @@
     "finding": "Ok via SAN (same w/o SNI)",
     "id": "cert_trust",
     "severity": "OK"
-  },
-  {
-    "finding": "",
-    "id": "certificate_compression",
-    "severity": "INFO"
   },
   {
     "finding": "yes (certificate extension)",
