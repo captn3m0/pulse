@@ -1,6 +1,6 @@
 [
   {
-    "finding": "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://gailgaspdfdownloads.s3.ap-south-1.amazonaws.com https://gailgasapi.gail.co.in/; font-src 'self'; connect-src 'self' https://gailgaspdfdownloads.s3.ap-south-1.amazonaws.com https://gailgasapi.gail.co.in/; media-src 'self' https://gailgaspdfdownloads.s3.ap-south-1.amazonaws.com https://gailgasapi.gail.co.in/; object-src 'none'; frame-src 'self' https://gailgaspdfdownloads.s3.ap-south-1.amazonaws.com https://gailgasapi.gail.co.in/; form-action 'self'; frame-ancestors 'none'; base-uri 'self'",
+    "finding": "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://gailgaspdfdownloads.s3.ap-south-1.amazonaws.com https://gailgaspdf.s3.ap-south-1.amazonaws.com https://gailgasapi.gail.co.in/; font-src 'self'; connect-src 'self' https://gailgaspdfdownloads.s3.ap-south-1.amazonaws.com https://gailgaspdf.s3.ap-south-1.amazonaws.com https://gailgasapi.gail.co.in/; media-src 'self' https://gailgaspdfdownloads.s3.ap-south-1.amazonaws.com https://gailgaspdf.s3.ap-south-1.amazonaws.com https://gailgasapi.gail.co.in/; object-src 'none'; frame-src 'self' https://gailgaspdfdownloads.s3.ap-south-1.amazonaws.com https://gailgaspdf.s3.ap-south-1.amazonaws.com https://gailgasapi.gail.co.in/; form-action 'self'; frame-ancestors 'none'; base-uri 'self'",
     "id": "Content-Security-Policy",
     "severity": "OK"
   },
@@ -60,12 +60,12 @@
     "severity": "INFO"
   },
   {
-    "finding": "X-Cache: from cloudfrontVia: 1.1 cloudfront.net (CloudFront)",
+    "finding": "--",
     "id": "banner_reverseproxy",
     "severity": "INFO"
   },
   {
-    "finding": "nginx/1.18.0 (Ubuntu)",
+    "finding": "No Server banner line in header, interesting!",
     "id": "banner_server",
     "severity": "INFO"
   }
