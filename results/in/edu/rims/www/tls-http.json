@@ -10,9 +10,9 @@
     "severity": "LOW"
   },
   {
-    "finding": "Unexpected 500 Internal Server Error @ '/'",
+    "finding": "302 Found ('/')",
     "id": "HTTP_status_code",
-    "severity": "WARN"
+    "severity": "INFO"
   },
   {
     "finding": "X-Powered-By: PHP/8.2.37",
@@ -28,5 +28,10 @@
     "finding": "Apache",
     "id": "banner_server",
     "severity": "INFO"
+  },
+  {
+    "finding": "Redirect to insecure URL: 'http://www.rims.edu.in/rimsman/'",
+    "id": "insecure_redirect",
+    "severity": "HIGH"
   }
 ]
