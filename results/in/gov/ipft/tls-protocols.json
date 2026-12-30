@@ -45,7 +45,7 @@
     "severity": "OK"
   },
   {
-    "finding": "'server name/#0' 'EC point formats/#11' 'session ticket/#35' 'supported versions/#43' 'key share/#51' 'renegotiation info/#65281'",
+    "finding": "(none)",
     "id": "TLS_extensions",
     "severity": "INFO"
   },
@@ -55,7 +55,7 @@
     "severity": "MEDIUM"
   },
   {
-    "finding": "valid for less than a day (<daily)",
+    "finding": "no -- no lifetime advertised",
     "id": "TLS_session_ticket",
     "severity": "INFO"
   },
@@ -70,7 +70,7 @@
     "severity": "INFO"
   },
   {
-    "finding": "supported",
+    "finding": "not supported",
     "id": "sessionresumption_ticket",
     "severity": "INFO"
   }

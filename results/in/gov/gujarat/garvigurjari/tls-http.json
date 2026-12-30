@@ -15,6 +15,16 @@
     "severity": "INFO"
   },
   {
+    "finding": "HTTP header reply empty",
+    "id": "HTTP_status_code",
+    "severity": "WARN"
+  },
+  {
+    "finding": "No HTTP status code",
+    "id": "HTTP_status_code",
+    "severity": "WARN"
+  },
+  {
     "finding": "No application banner found",
     "id": "banner_application",
     "severity": "INFO"
@@ -30,12 +40,12 @@
     "severity": "INFO"
   },
   {
-    "finding": "0/3 at '/' marked as HttpOnly",
+    "finding": "0/4 at '/' marked as HttpOnly",
     "id": "cookie_httponly",
     "severity": "INFO"
   },
   {
-    "finding": "0/3 at '/' marked as secure",
+    "finding": "0/4 at '/' marked as secure",
     "id": "cookie_secure",
     "severity": "INFO"
   },
