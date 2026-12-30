@@ -1,6 +1,6 @@
 [
   {
-    "finding": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://translate.google.com https://translate.googleapis.com https://translate-pa.googleapis.com; style-src 'self' 'unsafe-inline' https://translate.googleapis.com https://www.gstatic.com https://fonts.googleapis.com; img-src 'self' data: blob: https://translate.google.com https://www.gstatic.com https://fonts.gstatic.com https://www.google.com; font-src 'self' data: https://fonts.gstatic.com; object-src 'self' blob:; frame-src 'self' blob: https://translate.google.com; connect-src 'self' https://translate.googleapis.com https://translate-pa.googleapis.com; base-uri 'self'; form-action 'self'; frame-ancestors 'self';",
+    "finding": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://translate.google.com https://translate.googleapis.com https://translate-pa.googleapis.com; style-src 'self' 'unsafe-inline' https://translate.googleapis.com https://www.gstatic.com https://fonts.googleapis.com; img-src 'self' data: blob: https://translate.google.com https://www.gstatic.com https://fonts.gstatic.com https://www.google.com; font-src 'self' data: https://fonts.gstatic.com; object-src 'self' blob:; frame-src 'self' blob: https://translate.google.com https://www.google.com https://maps.google.com; connect-src 'self' https://translate.googleapis.com https://translate-pa.googleapis.com; base-uri 'self'; form-action 'self'; frame-ancestors 'self';",
     "id": "Content-Security-Policy",
     "severity": "OK"
   },
@@ -55,7 +55,7 @@
     "severity": "INFO"
   },
   {
-    "finding": "X-Powered-By: PHP/8.5.12",
+    "finding": "No application banner found",
     "id": "banner_application",
     "severity": "INFO"
   },
@@ -65,7 +65,7 @@
     "severity": "INFO"
   },
   {
-    "finding": "Apache/2.4.69 (Win64) OpenSSL/3.5.9 PHP/8.5.12",
+    "finding": "Apache",
     "id": "banner_server",
     "severity": "INFO"
   }
