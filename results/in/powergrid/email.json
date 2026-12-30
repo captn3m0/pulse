@@ -19,16 +19,10 @@
       "type": "rsa"
     }
   ],
-  "dmarc": [
-    "v=DMARC1; p=quarantine; fo=1; rua=mailto:dmarc@powergrid.in; ruf=mailto:dmarc@powergrid.in"
-  ],
+  "dmarc": [],
   "domain": "powergrid.in",
   "mta_sts": [],
-  "mx": [
-    "powergrid-in.mail.protection.outlook.com"
-  ],
-  "spf": [
-    "v=spf1 include:mgovcloud.in mx ip4:103.7.131.77 ip4:43.227.133.118 include:spf.protection.outlook.com -all"
-  ],
+  "mx": [],
+  "spf": [],
   "tls_rpt": []
 }

@@ -3,12 +3,6 @@
     {
       "bits": 1024,
       "revoked": false,
-      "selector": "selector1",
-      "type": "rsa"
-    },
-    {
-      "bits": 1024,
-      "revoked": false,
       "selector": "smtp",
       "type": "rsa"
     }
@@ -18,10 +12,7 @@
   ],
   "domain": "nisg.org",
   "mta_sts": [],
-  "mx": [
-    "mx01.cloudzimail.com",
-    "mx02.cloudzimail.com"
-  ],
+  "mx": [],
   "spf": [
     "v=spf1 include:_spfnew.logix.in include:spf.protection.outlook.com include:sendgrid.net ~all"
   ],

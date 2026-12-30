@@ -1,12 +1,6 @@
 {
   "dkim": [
     {
-      "bits": 2048,
-      "revoked": false,
-      "selector": "s1",
-      "type": "rsa"
-    },
-    {
       "bits": 1024,
       "revoked": false,
       "selector": "s2",
@@ -19,8 +13,6 @@
   "domain": "diksha.gov.in",
   "mta_sts": [],
   "mx": [],
-  "spf": [
-    "v=spf1 include:ap.rp.oracleemaildelivery.com ~all"
-  ],
+  "spf": [],
   "tls_rpt": []
 }
