@@ -1,5 +1,10 @@
 [
   {
+    "finding": "frame-ancestors 'self'",
+    "id": "Content-Security-Policy",
+    "severity": "OK"
+  },
+  {
     "finding": "No support for HTTP Public Key Pinning",
     "id": "HPKP",
     "severity": "INFO"
@@ -10,12 +15,22 @@
     "severity": "LOW"
   },
   {
-    "finding": "404 Not Found ('/')",
+    "finding": "200 OK ('/')",
     "id": "HTTP_status_code",
     "severity": "INFO"
   },
   {
-    "finding": "No application banner found",
+    "finding": "nosniff",
+    "id": "X-Content-Type-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "1; mode=block",
+    "id": "X-XSS-Protection",
+    "severity": "INFO"
+  },
+  {
+    "finding": "X-AspNet-Version: 4.0.30319, X-Powered-By: Asp.Net",
     "id": "banner_application",
     "severity": "INFO"
   },
@@ -25,13 +40,8 @@
     "severity": "INFO"
   },
   {
-    "finding": "Microsoft-HTTPAPI/2.0",
+    "finding": "No Server banner line in header, interesting!",
     "id": "banner_server",
     "severity": "INFO"
-  },
-  {
-    "finding": "--",
-    "id": "security_headers",
-    "severity": "MEDIUM"
   }
 ]

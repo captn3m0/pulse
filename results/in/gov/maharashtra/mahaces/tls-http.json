@@ -1,6 +1,6 @@
 [
   {
-    "finding": "default-src 'self' https://dessasva.maharashtra.gov.in; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://dessasva.maharashtra.gov.in https://code.jquery.com; connect-src 'self' https://dessasva.maharashtra.gov.in; img-src 'self' data: blob: https://dessasva.maharashtra.gov.in; style-src 'self' 'unsafe-inline' https://dessasva.maharashtra.gov.in https://code.jquery.com; font-src 'self' data: https://dessasva.maharashtra.gov.in;",
+    "finding": "default-src 'self' https://dessasva.maharashtra.gov.in; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://dessasva.maharashtra.gov.in https://code.jquery.com https://unpkg.com https://cdn.jsdelivr.net; connect-src 'self' https://dessasva.maharashtra.gov.in https://*.supabase.co wss://*.supabase.co; img-src 'self' data: blob: https://dessasva.maharashtra.gov.in; style-src 'self' 'unsafe-inline' https://dessasva.maharashtra.gov.in https://code.jquery.com; font-src 'self' data: https://dessasva.maharashtra.gov.in;",
     "id": "Content-Security-Policy",
     "severity": "OK"
   },
