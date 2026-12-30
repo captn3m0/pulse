@@ -35,7 +35,7 @@
     "severity": "OK"
   },
   {
-    "finding": "autoconfig.rs3-mbi.serverhostgroup.com",
+    "finding": "*.811motorsport.net",
     "id": "cert_commonName_wo_SNI",
     "severity": "INFO"
   },
@@ -130,7 +130,12 @@
     "severity": "OK"
   },
   {
-    "finding": "0002/Brotli",
+    "finding": "trust is via wildcard",
+    "id": "cert_trust_wildcard",
+    "severity": "LOW"
+  },
+  {
+    "finding": "none",
     "id": "certificate_compression",
     "severity": "INFO"
   },
