@@ -1,10 +1,5 @@
 [
   {
-    "finding": "No support for HTTP Public Key Pinning",
-    "id": "HPKP",
-    "severity": "INFO"
-  },
-  {
     "finding": "None of the SPKI match your host certificate, intermediate CA or known root CAs. Bricked site?",
     "id": "HPKP_SPKImatch",
     "severity": "HIGH"
@@ -33,11 +28,6 @@
     "finding": "is valid for this domain only",
     "id": "HPKP_subdomains",
     "severity": "INFO"
-  },
-  {
-    "finding": "not offered",
-    "id": "HSTS",
-    "severity": "LOW"
   },
   {
     "finding": "domain is NOT marked for preloading",

@@ -1,27 +1,7 @@
 [
   {
-    "finding": ";; communications error to 1.1.1.1#53: timed out",
-    "id": "DNS_HTTPS_rrecord",
-    "severity": "OK"
-  },
-  {
-    "finding": "none",
-    "id": "clientAuth",
-    "severity": "INFO"
-  },
-  {
-    "finding": "kept from the previous scan",
-    "id": "scanProblem",
-    "severity": "INFO"
-  },
-  {
-    "finding": "repeated openssl s_client connect problem, doesn't make sense to continue",
+    "finding": "couldn't identify supplied 'CMDLINE_IP'",
     "id": "scanProblem",
     "severity": "FATAL"
-  },
-  {
-    "finding": "HTTP",
-    "id": "service",
-    "severity": "INFO"
   }
 ]
