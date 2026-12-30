@@ -1,5 +1,12 @@
 {
-  "dkim": [],
+  "dkim": [
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "default",
+      "type": "rsa"
+    }
+  ],
   "dmarc": [
     "v=DMARC1;p=quarantine;rua=mailto: gyan@ slbsrsv.ac.in ;pct=100;ruf=mailto:gyan@ slbsrsv.ac.in;fo=0:d:s;aspf=r;adkim=r;"
   ],

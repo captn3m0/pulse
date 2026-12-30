@@ -25,12 +25,22 @@
     "severity": "INFO"
   },
   {
+    "finding": "SAMEORIGIN",
+    "id": "X-Frame-Options",
+    "severity": "OK"
+  },
+  {
+    "finding": "IE=10",
+    "id": "X-UA-Compatible",
+    "severity": "INFO"
+  },
+  {
     "finding": "No application banner found",
     "id": "banner_application",
     "severity": "INFO"
   },
   {
-    "finding": "Via: 1.1 uproxy-8",
+    "finding": "Via: 1.1 uproxy-16",
     "id": "banner_reverseproxy",
     "severity": "INFO"
   },
