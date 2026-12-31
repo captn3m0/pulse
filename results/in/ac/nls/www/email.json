@@ -5,12 +5,32 @@
       "revoked": false,
       "selector": "google",
       "type": "rsa"
+    },
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "s1",
+      "type": "rsa"
+    },
+    {
+      "bits": 2048,
+      "revoked": false,
+      "selector": "s2",
+      "type": "rsa"
     }
   ],
-  "dmarc": [],
+  "dmarc": [
+    "v=DMARC1; p=reject; rua=mailto:itdept@nls.ac.in; pct=100; adkim=s; aspf=s"
+  ],
   "domain": "nls.ac.in",
   "mta_sts": [],
-  "mx": [],
+  "mx": [
+    "alt1.aspmx.l.google.com",
+    "alt2.aspmx.l.google.com",
+    "alt3.aspmx.l.google.com",
+    "alt4.aspmx.l.google.com",
+    "aspmx.l.google.com"
+  ],
   "spf": [
     "v=spf1 include:_spf.google.com ~all"
   ],
