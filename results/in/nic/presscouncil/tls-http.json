@@ -1,6 +1,6 @@
 [
   {
-    "finding": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; object-src 'self' blob:; frame-src 'self' blob:; frame-ancestors 'self'; base-uri 'self'; form-action 'none';",
+    "finding": "default-src 'self'; script-src 'self' https://x.com https://twitter.com; style-src 'self' 'unsafe-inline' https://googleapis.com; font-src 'self' https://gstatic.com; img-src 'self' data: blob: https://twimg.com https://twimg.com https://*.ytimg.com; object-src 'self' blob:; frame-src 'self' blob: https://youtube.com https://x.com https://twitter.com https://twitter.com; connect-src 'self' https://x.com https://twitter.com; frame-ancestors 'self'; base-uri 'self'; form-action 'self';",
     "id": "Content-Security-Policy",
     "severity": "OK"
   },
@@ -33,6 +33,11 @@
     "finding": "200 OK ('/')",
     "id": "HTTP_status_code",
     "severity": "INFO"
+  },
+  {
+    "finding": "accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()",
+    "id": "Permissions-Policy",
+    "severity": "OK"
   },
   {
     "finding": "no-referrer-when-downgrade",

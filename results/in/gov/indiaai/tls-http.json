@@ -1,15 +1,5 @@
 [
   {
-    "finding": "base-uri 'self'; object-src 'none'",
-    "id": "Content-Security-Policy",
-    "severity": "OK"
-  },
-  {
-    "finding": "default-src 'self'; frame-ancestors 'self'; form-action 'self'",
-    "id": "Content-Security-Policy-Report-Only",
-    "severity": "OK"
-  },
-  {
     "finding": "No support for HTTP Public Key Pinning",
     "id": "HPKP",
     "severity": "INFO"
@@ -20,22 +10,12 @@
     "severity": "LOW"
   },
   {
-    "finding": "200 OK ('/')",
+    "finding": "403 Forbidden ('/')",
     "id": "HTTP_status_code",
     "severity": "INFO"
   },
   {
-    "finding": "payment=(), usb=()",
-    "id": "Permissions-Policy",
-    "severity": "OK"
-  },
-  {
-    "finding": "strict-origin-when-cross-origin",
-    "id": "Referrer-Policy",
-    "severity": "INFO"
-  },
-  {
-    "finding": "X-Powered-By: Nuxt",
+    "finding": "No application banner found",
     "id": "banner_application",
     "severity": "INFO"
   },
@@ -45,8 +25,13 @@
     "severity": "INFO"
   },
   {
-    "finding": "nginx",
+    "finding": "awselb/2.0",
     "id": "banner_server",
     "severity": "INFO"
+  },
+  {
+    "finding": "--",
+    "id": "security_headers",
+    "severity": "MEDIUM"
   }
 ]
