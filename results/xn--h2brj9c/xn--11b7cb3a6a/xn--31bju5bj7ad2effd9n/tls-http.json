@@ -1,10 +1,5 @@
 [
   {
-    "finding": "default-src 'self'; script-src 'self' 'unsafe-inline' https://translation-plugin.bhashini.co.in https://www.googletagmanager.com https://www.google-analytics.com https://platform.twitter.com https://connect.facebook.net https://www.instagram.com; style-src 'self' 'unsafe-inline' https://translation-plugin.bhashini.co.in https://fonts.googleapis.com https://platform.twitter.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https: http:; media-src 'self' blob: data: https: http: https://cbpssubscriber.mygov.in; connect-src 'self' https://translation-plugin.bhashini.co.in https://www.googletagmanager.com https://www.google-analytics.com https://sansad.in https://archive.pib.gov.in https://www.commerce.gov.in; frame-src 'self' https://platform.twitter.com https://www.facebook.com https://www.instagram.com https://www.youtube.com https://www.youtube-nocookie.com https://syndication.twitter.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://www.commerce.gov.in https://commerce.gov.in https://xn--31bju5bj7ad2effd9n.xn--11b7cb3a6a.xn--h2brj9c;",
-    "id": "Content-Security-Policy",
-    "severity": "OK"
-  },
-  {
     "finding": "No support for HTTP Public Key Pinning",
     "id": "HPKP",
     "severity": "INFO"
