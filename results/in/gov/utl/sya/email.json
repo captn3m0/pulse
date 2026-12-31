@@ -1,6 +1,12 @@
 {
   "dkim": [],
   "dmarc": [],
+  "dmarc_org": {
+    "domain": "utl.gov.in",
+    "record": [
+      "v=DMARC1; p=quarantine; fo=1; rua=mailto:pmaster-wlist@utl.gov.in; ruf=mailto:pmaster-wlist@utl.gov.in"
+    ]
+  },
   "domain": "sya.utl.gov.in",
   "mta_sts": [],
   "mx": [],
