@@ -25,9 +25,14 @@
     "severity": "INFO"
   },
   {
-    "finding": "nosniff",
+    "finding": "0",
     "id": "Permissions-Policy",
     "severity": "OK"
+  },
+  {
+    "finding": "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
+    "id": "Referrer-Policy",
+    "severity": "INFO"
   },
   {
     "finding": "strict-origin-when-cross-origin",
@@ -45,7 +50,7 @@
     "severity": "MEDIUM"
   },
   {
-    "finding": "1: mode=block",
+    "finding": "default-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'self';",
     "id": "X-XSS-Protection",
     "severity": "INFO"
   },
