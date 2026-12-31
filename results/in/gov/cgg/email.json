@@ -11,6 +11,12 @@
       "revoked": true,
       "selector": "smtp",
       "type": "rsa"
+    },
+    {
+      "bits": 1024,
+      "revoked": false,
+      "selector": "email",
+      "type": "rsa"
     }
   ],
   "dmarc": [
@@ -18,7 +24,9 @@
   ],
   "domain": "cgg.gov.in",
   "mta_sts": [],
-  "mx": [],
+  "mx": [
+    "cgg-gov-in.mail.protection.outlook.com"
+  ],
   "spf": [
     "v=spf1 include:spf.protection.outlook.com ip4:112.133.222.124 ip4:61.0.227.124  mx -all"
   ],

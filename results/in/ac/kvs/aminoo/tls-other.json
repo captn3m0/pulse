@@ -1,6 +1,6 @@
 [
   {
-    "finding": "no-store, no-cache, must-revalidate, post-check=0, pre-check=0",
+    "finding": "max-age=3, must-revalidate",
     "id": "Cache-Control",
     "severity": "INFO"
   },
@@ -12,11 +12,6 @@
   {
     "finding": "enforce,max-age=2592000",
     "id": "Expect-CT",
-    "severity": "INFO"
-  },
-  {
-    "finding": "no-cache",
-    "id": "Pragma",
     "severity": "INFO"
   },
   {

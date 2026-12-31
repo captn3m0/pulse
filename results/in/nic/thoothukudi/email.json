@@ -1,6 +1,8 @@
 {
   "dkim": [],
-  "dmarc": [],
+  "dmarc": [
+    "v=DMARC1;p=quarantine;sp=quarantine;pct=100"
+  ],
   "domain": "thoothukudi.nic.in",
   "mta_sts": [],
   "mx": [],
