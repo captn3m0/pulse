@@ -1,6 +1,6 @@
 [
   {
-    "finding": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://maps.googleapis.com https://*.googleapis.com; connect-src 'self' *.supabase.co https://*.googleapis.com https://sms-be.austere.biz; img-src 'self' data: https://*.googleapis.com https://*.gstatic.com https://*.ggpht.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; frame-ancestors 'self';",
+    "finding": "default-src 'self'; script-src 'self' https://maps.googleapis.com https://*.googleapis.com; connect-src 'self' *.supabase.co https://*.googleapis.com https://sms-be.austere.biz; img-src 'self' data: https://*.googleapis.com https://*.gstatic.com https://*.ggpht.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; frame-ancestors 'self';",
     "id": "Content-Security-Policy",
     "severity": "OK"
   },
@@ -60,7 +60,7 @@
     "severity": "INFO"
   },
   {
-    "finding": "nginx",
+    "finding": "No Server banner line in header, interesting!",
     "id": "banner_server",
     "severity": "INFO"
   }
