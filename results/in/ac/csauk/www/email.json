@@ -10,7 +10,7 @@
     "aspmx2.googlemail.com"
   ],
   "spf": [
-    "v=spf1 redirect=_spf.mailhostbox.com"
+    "v=spf1 include:_spf.google.com include:_spf.mailhostbox.com ~all"
   ],
   "tls_rpt": []
 }
