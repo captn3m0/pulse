@@ -60,22 +60,22 @@
     "severity": "INFO"
   },
   {
-    "finding": "no -- no lifetime advertised",
+    "finding": "valid for less than a day (<daily)",
     "id": "TLS_session_ticket",
     "severity": "INFO"
   },
   {
-    "finding": "check failed (no session data)",
+    "finding": "No early data",
     "id": "early_data",
-    "severity": "WARN"
+    "severity": "OK"
   },
   {
-    "finding": "check failed because of connect problem",
+    "finding": "supported",
     "id": "sessionresumption_ID",
-    "severity": "WARN"
+    "severity": "INFO"
   },
   {
-    "finding": "not supported",
+    "finding": "supported",
     "id": "sessionresumption_ticket",
     "severity": "INFO"
   }

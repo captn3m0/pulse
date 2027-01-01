@@ -1,17 +1,12 @@
 [
   {
-    "finding": "must-revalidate, no-cache, private",
+    "finding": "private, no-cache, no-store, must-revalidate, max-age=0",
     "id": "Cache-Control",
     "severity": "INFO"
   },
   {
     "finding": "no resource record found",
     "id": "DNS_HTTPS_rrecord",
-    "severity": "INFO"
-  },
-  {
-    "finding": "h2c",
-    "id": "Upgrade",
     "severity": "INFO"
   },
   {
