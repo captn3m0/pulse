@@ -1,11 +1,6 @@
 [
   {
-    "finding": "*",
-    "id": "Access-Control-Allow-Origin",
-    "severity": "INFO"
-  },
-  {
-    "finding": "no-cache, must-revalidate, max-age=0, no-store, private",
+    "finding": "public, max-age=604800",
     "id": "Cache-Control",
     "severity": "INFO"
   },
