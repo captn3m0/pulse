@@ -1,12 +1,27 @@
 [
   {
+    "finding": "no-store, no-cache, must-revalidate, post-check=0, pre-check=0",
+    "id": "Cache-Control",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no resource record found",
+    "id": "DNS_HTTPS_rrecord",
+    "severity": "INFO"
+  },
+  {
+    "finding": "no-cache",
+    "id": "Pragma",
+    "severity": "INFO"
+  },
+  {
     "finding": "none",
     "id": "clientAuth",
     "severity": "INFO"
   },
   {
-    "finding": "Couldn't determine service, skipping all HTTP checks",
+    "finding": "HTTP",
     "id": "service",
-    "severity": "DEBUG"
+    "severity": "INFO"
   }
 ]
