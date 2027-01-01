@@ -25,9 +25,9 @@
     "severity": "MEDIUM"
   },
   {
-    "finding": "Unexpected 500 Internal Server Error @ '/'",
+    "finding": "200 OK ('/')",
     "id": "HTTP_status_code",
-    "severity": "WARN"
+    "severity": "INFO"
   },
   {
     "finding": "strict-origin-when-cross-origin",
@@ -62,6 +62,16 @@
   {
     "finding": "Microsoft-IIS/10.0None",
     "id": "banner_server",
+    "severity": "INFO"
+  },
+  {
+    "finding": "All (1) at '/' marked as HttpOnly",
+    "id": "cookie_httponly",
+    "severity": "OK"
+  },
+  {
+    "finding": "0/1 at '/' marked as secure",
+    "id": "cookie_secure",
     "severity": "INFO"
   }
 ]
