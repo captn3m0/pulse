@@ -1,22 +1,22 @@
 [
   {
+    "finding": "no-cache, no-store,private, no-cache, no-store, pre-check=0, post-check=0, must-revalidate",
+    "id": "Cache-Control",
+    "severity": "INFO"
+  },
+  {
     "finding": "no resource record found",
     "id": "DNS_HTTPS_rrecord",
     "severity": "INFO"
   },
   {
-    "finding": "none",
-    "id": "clientAuth",
+    "finding": "no-cache,no-cache",
+    "id": "Pragma",
     "severity": "INFO"
   },
   {
-    "finding": "HTTP header was repeatedly zero.",
-    "id": "scanProblem",
-    "severity": "WARN"
-  },
-  {
-    "finding": "kept from the previous scan",
-    "id": "scanProblem",
+    "finding": "none",
+    "id": "clientAuth",
     "severity": "INFO"
   },
   {
