@@ -1,18 +1,18 @@
 [
   {
-    "finding": "no resource record found",
-    "id": "DNS_HTTPS_rrecord",
+    "finding": "no-cache, private",
+    "id": "Cache-Control",
     "severity": "INFO"
+  },
+  {
+    "finding": "1 . alpn='h3,h2' ipv4hint=104.21.18.41,172.67.180.92 ech ipv6hint=2606:4700:3031::6815:1229,2606:4700:3036::ac43:b45c",
+    "id": "DNS_HTTPS_rrecord",
+    "severity": "OK"
   },
   {
     "finding": "none",
     "id": "clientAuth",
     "severity": "INFO"
-  },
-  {
-    "finding": "HTTP header was repeatedly zero.",
-    "id": "scanProblem",
-    "severity": "WARN"
   },
   {
     "finding": "HTTP",
