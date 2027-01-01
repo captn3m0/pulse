@@ -25,9 +25,9 @@
     "severity": "OK"
   },
   {
-    "finding": "200 OK ('/')",
+    "finding": "Unexpected 500 Internal Server Error @ '/'",
     "id": "HTTP_status_code",
-    "severity": "INFO"
+    "severity": "WARN"
   },
   {
     "finding": "camera=(), microphone=()",
@@ -40,22 +40,12 @@
     "severity": "INFO"
   },
   {
-    "finding": "nosniff",
-    "id": "X-Content-Type-Options",
-    "severity": "OK"
-  },
-  {
-    "finding": "SAMEORIGIN",
-    "id": "X-Frame-Options",
-    "severity": "OK"
-  },
-  {
     "finding": "1; mode=block",
     "id": "X-XSS-Protection",
     "severity": "INFO"
   },
   {
-    "finding": "X-Powered-By: PHP/8.3.36",
+    "finding": "No application banner found",
     "id": "banner_application",
     "severity": "INFO"
   },
