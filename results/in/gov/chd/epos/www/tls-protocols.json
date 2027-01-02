@@ -65,9 +65,9 @@
     "severity": "INFO"
   },
   {
-    "finding": "No early data",
+    "finding": "check failed (no session data)",
     "id": "early_data",
-    "severity": "OK"
+    "severity": "WARN"
   },
   {
     "finding": "not supported",
@@ -75,8 +75,8 @@
     "severity": "INFO"
   },
   {
-    "finding": "not supported",
+    "finding": "check failed because of connect problem",
     "id": "sessionresumption_ticket",
-    "severity": "INFO"
+    "severity": "WARN"
   }
 ]
