@@ -25,9 +25,9 @@
     "severity": "OK"
   },
   {
-    "finding": "200 OK ('/')",
+    "finding": "Unexpected 502 Bad Gateway @ '/'",
     "id": "HTTP_status_code",
-    "severity": "INFO"
+    "severity": "WARN"
   },
   {
     "finding": "accelerometer=(),ambient-light-sensor=(),autoplay=(),battery=(),camera=(),display-capture=(),document-domain=(),encrypted-media=(),execution-while-not-rendered=(),execution-while-not-rendered=(),execution-while-out-of-viewport=(),fullscreen=(),gamepad=(),geolocation=(),magnetometer=(),gyroscope=(),magnetometer=(),layout-animations=(),legacy-image-formats=(self),microphone=(),midi=(),navigation-override=(),oversized-images=(self),payment=(),picture-in-picture=(),publickey-credentials-get=(),speaker-selection=(),sync-xhr=(self),unoptimized-images=(self),unsized-media=(self),usb=(),vibrate=(),vr=(),screen-wake-lock=(),screen-wake-lock=(),web-share=(),xr-spatial-tracking=()",
@@ -68,15 +68,5 @@
     "finding": "No Server banner line in header, interesting!",
     "id": "banner_server",
     "severity": "INFO"
-  },
-  {
-    "finding": "All (2) at '/' marked as HttpOnly",
-    "id": "cookie_httponly",
-    "severity": "OK"
-  },
-  {
-    "finding": "All (2) at '/' marked as secure",
-    "id": "cookie_secure",
-    "severity": "OK"
   }
 ]
