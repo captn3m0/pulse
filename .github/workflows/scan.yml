@@ -32,6 +32,11 @@ jobs:
           ref: d7853ed5155d3695863ce81f413aee46c0ac7d2c
           path: testssl
           persist-credentials: false
+      - name: Repair files git wrongly thinks are clean
+        run: |
+          git read-tree HEAD
+          git diff --name-only
+          git reset -q --hard
       - name: Scan
         env:
           MINUTES: ${{ inputs.minutes || '90' }}
