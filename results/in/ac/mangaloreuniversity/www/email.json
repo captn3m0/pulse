@@ -1,22 +1,13 @@
 {
-  "dkim": [
-    {
-      "bits": 1024,
-      "revoked": false,
-      "selector": "selector1",
-      "type": "rsa"
-    }
-  ],
-  "dmarc": [
-    "v=DMARC1; p=none; rua=mailto:518304b1ef834188a59700f3cc1ea79d@dmarc-reports.cloudflare.net"
-  ],
+  "dkim": [],
+  "dmarc": [],
   "domain": "mangaloreuniversity.ac.in",
   "mta_sts": [],
   "mx": [
     "mangaloreuniversity-ac-in.mail.protection.outlook.com"
   ],
   "spf": [
-    "v=spf1 include:spf.protection.outlook.com -all"
+    "v=spf1 include:spf.protection.outlook.com ip4:146.59.87.209 ~all"
   ],
   "tls_rpt": []
 }
