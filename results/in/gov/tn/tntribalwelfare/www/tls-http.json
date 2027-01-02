@@ -1,5 +1,10 @@
 [
   {
+    "finding": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://images.unsplash.com; font-src 'self' data:; connect-src 'self' https://abacus.jasoncameron.dev; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests",
+    "id": "Content-Security-Policy",
+    "severity": "OK"
+  },
+  {
     "finding": "No support for HTTP Public Key Pinning",
     "id": "HPKP",
     "severity": "INFO"
@@ -25,7 +30,7 @@
     "severity": "INFO"
   },
   {
-    "finding": "geolocation=(self), microphone=(), camera=();",
+    "finding": "geolocation=(self), microphone=(), camera=()",
     "id": "Permissions-Policy",
     "severity": "OK"
   },
